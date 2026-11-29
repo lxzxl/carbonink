@@ -4,6 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/lxzxl/carbonink)](https://github.com/lxzxl/carbonink/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue.svg)](https://github.com/lxzxl/carbonink/releases/latest)
 [![Download](https://img.shields.io/badge/download-latest%20release-brightgreen.svg)](https://github.com/lxzxl/carbonink/releases/latest)
+[![Listed on Awesome NSGo](https://awesomensgo.dev/badge.svg)](https://awesomensgo.dev/apps/carbonink)
 
 **Free, open-source, local-first GHG accounting for the desktop.** CarbonInk 2.0 is a native macOS and Windows desktop app (~15–18 MB installers, built-in auto-updates) that runs entirely offline on a local SQLite database. Import bills or whole activity ledgers, let AI extract and match data, and export audit-ready ISO 14064-1 or TCFD reports — no account, no cloud, no subscription.
 
