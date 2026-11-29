@@ -95,7 +95,7 @@ func (g *guidance) render(cx *core.Scope, s *Session, ready func() bool) core.No
 			TestID: "guidance-" + g.id + "-done"})
 	}
 
-	status := ui.Badge{Text: locales.GuidanceProgress(cx, strconv.Itoa(index+1),
+	status := appBadge{Text: locales.GuidanceProgress(cx, strconv.Itoa(index+1),
 		strconv.Itoa(len(steps))), Variant: ui.BadgeNeutral}
 
 	colors := ui.ColorsOf(cx)

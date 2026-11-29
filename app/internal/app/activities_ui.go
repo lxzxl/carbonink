@@ -240,7 +240,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 			Content: core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6},
 				Children: []core.Node{
 					core.Text{Content: label, Style: core.Style{FontSize: 12}},
-					ui.Badge{TextFunc: func() string {
+					appBadge{TextFunc: func() string {
 						return strconv.Itoa(scopeCounts.Get()[value])
 					}},
 				}},
@@ -386,7 +386,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 							core.Text{ContentFunc: text(func(a store.Activity) string { return a.Source }),
 								Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium,
 									FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
-							ui.Badge{TextFunc: text(func(a store.Activity) string { return dataScopeLabel(cx, a.Scope) }),
+							appBadge{TextFunc: text(func(a store.Activity) string { return dataScopeLabel(cx, a.Scope) }),
 								Variant: ui.BadgeNeutral},
 							core.Text{ContentFunc: text(func(a store.Activity) string { return dataActivityDate(a) }),
 								Style: core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums,

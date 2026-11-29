@@ -658,7 +658,7 @@ func (s *Session) importGroupsBody(cx *core.Scope, w *importWizard) core.Node {
 				core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8}, Children: []core.Node{
 					core.Text{Content: group.Description, Style: core.Style{FontSize: 13, FontWeight: ui.Semibold},
 						MaxLines: 1},
-					ui.Badge{Text: dataScopeLabel(cx, s.importScope(group.SourceID)), Variant: ui.BadgeNeutral},
+					appBadge{Text: dataScopeLabel(cx, s.importScope(group.SourceID)), Variant: ui.BadgeNeutral},
 					core.Text{Content: status, Style: core.Style{FontSize: 11},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Faint)},
 				}},

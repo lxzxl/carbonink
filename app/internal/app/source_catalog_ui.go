@@ -277,7 +277,7 @@ func catalogList(cx *core.Scope, c *sourceCatalog) core.Node {
 				}},
 		}
 		if already {
-			kids = append(kids, ui.Badge{Text: locales.SourcesCatalogAdded(cx), Variant: ui.BadgeNeutral})
+			kids = append(kids, appBadge{Text: locales.SourcesCatalogAdded(cx), Variant: ui.BadgeNeutral})
 		}
 		borders := core.Edges{}
 		if i < shown-1 {

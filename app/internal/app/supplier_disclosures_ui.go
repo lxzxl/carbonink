@@ -877,7 +877,7 @@ func (d *supplierDetail) dialog(cx *core.Scope, s *Session, dataRev *core.Signal
 		body := []core.Node{
 			core.View{Style: core.Style{Direction: core.Row, Gap: 8, AlignItems: core.AlignCenter},
 				Children: []core.Node{
-					ui.Badge{
+					appBadge{
 						TextFunc:    func() string { return supplierStatusLabel(cx, d.status.Get()) },
 						VariantFunc: func() ui.BadgeVariant { return supplierStatusVariant(d.status.Get()) },
 					},
@@ -977,7 +977,7 @@ func supplierQuestionRow(cx *core.Scope, index int, bottomBorder bool,
 						FontWeight: ui.Semibold, FontVariant: core.FontTabularNums}},
 					core.Show{When: func() bool { return finalized },
 						Then: func(cx *core.Scope) core.Node {
-							return ui.Badge{Text: locales.SupplierDisclosuresDetailFinalized(cx),
+							return appBadge{Text: locales.SupplierDisclosuresDetailFinalized(cx),
 								Variant: ui.BadgeAccent}
 						}},
 				}},

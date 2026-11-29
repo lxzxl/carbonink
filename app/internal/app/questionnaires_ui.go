@@ -1065,11 +1065,11 @@ func (d *questionnaireDetail) dialog(cx *core.Scope, s *Session,
 			if strings.TrimSpace(answer) == "" {
 				answer = locales.AnswerNotGenerated(cx)
 			}
-			badge := ui.Badge{Text: locales.AnswerDraft(cx), Variant: ui.BadgeNeutral}
+			badge := appBadge{Text: locales.AnswerDraft(cx), Variant: ui.BadgeNeutral}
 			if q.AnswerFinalizedAt != "" {
-				badge = ui.Badge{Text: locales.AnswerFinalized(cx), Variant: ui.BadgeAccent}
+				badge = appBadge{Text: locales.AnswerFinalized(cx), Variant: ui.BadgeAccent}
 			} else if !q.Answered() {
-				badge = ui.Badge{Text: locales.QuestionnairesStatusMapping(cx), Variant: ui.BadgeNeutral}
+				badge = appBadge{Text: locales.QuestionnairesStatusMapping(cx), Variant: ui.BadgeNeutral}
 			}
 			borders := core.Edges{}
 			if i < len(d.questions)-1 {
@@ -1265,7 +1265,7 @@ func (d *questionnaireDetail) agentTraceDrawer(cx *core.Scope) core.Node {
 				Gap: 8, Wrap: core.Wrap}, Children: []core.Node{
 				core.Text{Content: locales.AnswerAgentTraceTitle(cx),
 					Style: core.Style{FontSize: typeSectionTitle, FontWeight: ui.Semibold}},
-				ui.Badge{Text: modeLabel, Variant: badgeVariant},
+				appBadge{Text: modeLabel, Variant: badgeVariant},
 				core.Text{Content: meta, Style: core.Style{FontSize: typeCaption,
 					FontVariant: core.FontTabularNums}, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
 					MaxLines: 1},
@@ -1295,7 +1295,7 @@ func (d *questionnaireDetail) agentTraceDrawer(cx *core.Scope) core.Node {
 			for i, step := range trace.Steps {
 				step := step
 				headerChildren := []core.Node{
-					ui.Badge{Text: locales.AnswerAgentTraceTurnTool(cx,
+					appBadge{Text: locales.AnswerAgentTraceTurnTool(cx,
 						strconv.Itoa(step.Turn), step.Tool), Variant: ui.BadgeNeutral},
 				}
 				if step.DurationMs > 0 {
@@ -1307,7 +1307,7 @@ func (d *questionnaireDetail) agentTraceDrawer(cx *core.Scope) core.Node {
 					})
 				}
 				if step.Error {
-					headerChildren = append(headerChildren, ui.Badge{
+					headerChildren = append(headerChildren, appBadge{
 						Text: locales.AnswerAgentTraceError(cx), Variant: ui.BadgeDanger,
 					})
 				}

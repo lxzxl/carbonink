@@ -139,7 +139,7 @@ func (s *Session) workspacesCard(cx *core.Scope) core.Node {
 			active := w.ID == reg.ActiveID
 			badge := []core.Node{}
 			if active {
-				badge = append(badge, ui.Badge{Text: locales.WorkspaceActiveBadge(cx), Variant: ui.BadgeAccent})
+				badge = append(badge, appBadge{Text: locales.WorkspaceActiveBadge(cx), Variant: ui.BadgeAccent})
 			}
 			buttons := []core.Node{
 				ui.Button{Text: locales.WorkspaceRenameButton(cx), Variant: ui.ButtonGhost, Size: ui.SizeSmall,

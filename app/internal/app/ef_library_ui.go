@@ -277,7 +277,7 @@ func efBrowseList(cx *core.Scope, b *efBrowser, load func(bool)) core.Node {
 							Style:     core.Style{FontSize: 11},
 							StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 					}},
-				ui.Badge{Text: locales.EfLibraryBrowseScope(cx, strconv.Itoa(factor.Scope)),
+				appBadge{Text: locales.EfLibraryBrowseScope(cx, strconv.Itoa(factor.Scope)),
 					Variant: ui.BadgeNeutral},
 			},
 		})

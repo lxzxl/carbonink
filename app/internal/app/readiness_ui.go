@@ -186,7 +186,7 @@ func (s *Session) readinessSection(cx *core.Scope, period *core.Signal[string],
 					return style
 				},
 				Children: []core.Node{
-					ui.Badge{TextFunc: func() string { return readinessSeverityLabel(cx, finding.Severity) },
+					appBadge{TextFunc: func() string { return readinessSeverityLabel(cx, finding.Severity) },
 						VariantFunc: func() ui.BadgeVariant {
 							switch finding.Severity {
 							case readiness.SeverityBlocker:

@@ -1097,7 +1097,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 				FontWeight: ui.Medium, FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
 		}
 		if !src.IsActive {
-			nameLine = append(nameLine, ui.Badge{Text: locales.SourcesInactiveChip(cx),
+			nameLine = append(nameLine, appBadge{Text: locales.SourcesInactiveChip(cx),
 				Variant: ui.BadgeNeutral})
 		}
 		scopeShort := func(scope int) string {
@@ -1116,7 +1116,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1}
 		}
 		metaLine := []core.Node{
-			ui.Badge{Text: scopeShort(src.Scope), Variant: ui.BadgeNeutral},
+			appBadge{Text: scopeShort(src.Scope), Variant: ui.BadgeNeutral},
 			mutedMeta("·"),
 			mutedMeta(categoryLabel),
 		}
@@ -1219,7 +1219,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 			Content: core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6},
 				Children: []core.Node{
 					core.Text{Content: label, Style: core.Style{FontSize: 12}},
-					ui.Badge{Text: strconv.Itoa(scopeCounts[value])},
+					appBadge{Text: strconv.Itoa(scopeCounts[value])},
 				}},
 		})
 	}
@@ -2612,7 +2612,7 @@ func (s *Session) auditBody(cx *core.Scope, kind *core.Signal[string], since *co
 				Children: []core.Node{
 					core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 						Gap: 8}, Children: []core.Node{
-						ui.Badge{Text: dataAuditKind(cx, event.Kind), Variant: ui.BadgeNeutral},
+						appBadge{Text: dataAuditKind(cx, event.Kind), Variant: ui.BadgeNeutral},
 						core.View{Style: core.Style{FlexGrow: 1}},
 						core.Text{Content: auditTimestamp(event.OccurredAt),
 							Style:     core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},

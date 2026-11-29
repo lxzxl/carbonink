@@ -871,7 +871,7 @@ func (s *Session) documentExtractionResult(cx *core.Scope, detail *documentDetai
 			Children: []core.Node{
 				core.Text{ContentFunc: func() string { return locales.DocumentsReviewConfidence(cx) },
 					Style: core.Style{FontSize: 11}, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
-				ui.Badge{Text: extractionConfidenceLabel(cx, confidence), Variant: ui.BadgeNeutral},
+				appBadge{Text: extractionConfidenceLabel(cx, confidence), Variant: ui.BadgeNeutral},
 			}})
 	}
 	if len(fields) > 0 {
@@ -911,13 +911,13 @@ func (s *Session) documentExtractionResult(cx *core.Scope, detail *documentDetai
 func extractionStatusBadge(cx *core.Scope, status string) core.Node {
 	switch status {
 	case store.ExtractionReviewNeeded:
-		return ui.Badge{Text: locales.DocumentsStatusReviewNeeded(cx), Variant: ui.BadgeWarn}
+		return appBadge{Text: locales.DocumentsStatusReviewNeeded(cx), Variant: ui.BadgeWarn}
 	case store.ExtractionParsed:
-		return ui.Badge{Text: locales.DocumentsStatusParsed(cx), Variant: ui.BadgeAccent}
+		return appBadge{Text: locales.DocumentsStatusParsed(cx), Variant: ui.BadgeAccent}
 	case store.ExtractionRejected:
-		return ui.Badge{Text: locales.DocumentsStatusRejected(cx), Variant: ui.BadgeNeutral}
+		return appBadge{Text: locales.DocumentsStatusRejected(cx), Variant: ui.BadgeNeutral}
 	default:
-		return ui.Badge{Text: locales.DocumentsStatusUnclassified(cx), Variant: ui.BadgeNeutral}
+		return appBadge{Text: locales.DocumentsStatusUnclassified(cx), Variant: ui.BadgeNeutral}
 	}
 }
 
@@ -1132,7 +1132,7 @@ func (s *Session) documentDetailBody(cx *core.Scope, detail *documentDetail) cor
 				core.Text{Content: meta, Style: core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},
 					MaxLines: 1, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 				core.View{Style: core.Style{FlexGrow: 1}},
-				ui.Badge{Text: dataScopeLabel(cx, item.Scope), Variant: ui.BadgeNeutral},
+				appBadge{Text: dataScopeLabel(cx, item.Scope), Variant: ui.BadgeNeutral},
 			},
 		})
 	}
@@ -1181,7 +1181,7 @@ func (s *Session) documentDetailBody(cx *core.Scope, detail *documentDetail) cor
 				core.View{Style: core.Style{FlexGrow: 1}},
 				core.Show{When: func() bool { return detail.pages > 0 },
 					Then: func(cx *core.Scope) core.Node {
-						return ui.Badge{Text: locales.DocumentsDetailPages(cx, strconv.Itoa(detail.pages)),
+						return appBadge{Text: locales.DocumentsDetailPages(cx, strconv.Itoa(detail.pages)),
 							Variant: ui.BadgeNeutral}
 					}},
 			}},

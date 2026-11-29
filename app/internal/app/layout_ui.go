@@ -274,6 +274,32 @@ func countBadge(cx *core.Scope, count func() int, active bool) core.Node {
 	}
 }
 
+// appBadge wraps ui.Badge so it follows its parent Row's vertical alignment.
+// NSGo's ui.Badge sets AlignSelf: core.AlignStart (to stay content-sized in a
+// Column), which overrides AlignItems: core.AlignCenter in a Row and pins the
+// capsule to the row's top edge. Wrapping it in a neutral view preserves
+// content-sizing inside Columns while honoring Row cross-axis alignment.
+type appBadge struct {
+	Text        string
+	TextFunc    func() string
+	Variant     ui.BadgeVariant
+	VariantFunc func() ui.BadgeVariant
+	TestID      string
+}
+
+func (b appBadge) Render(cx *core.Scope) core.Node {
+	return core.View{
+		TestID: b.TestID,
+		Style:  core.Style{FlexShrink: 0},
+		Children: []core.Node{ui.Badge{
+			Text:        b.Text,
+			TextFunc:    b.TextFunc,
+			Variant:     b.Variant,
+			VariantFunc: b.VariantFunc,
+		}},
+	}
+}
+
 // filterChip is 1.x's compact status filter: a borderless label and count.
 // dense is the 11 pt variant the questionnaire lists use; documents use the
 // 12 pt one.

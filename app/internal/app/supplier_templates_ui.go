@@ -176,7 +176,7 @@ func (e *supplierTemplatesEditor) listDialog(cx *core.Scope, s *Session, dataRev
 							Style:     core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},
 							StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 					}},
-				ui.Badge{Text: locales.SupplierTemplatesBuiltInBadge(cx), Variant: ui.BadgeNeutral},
+				appBadge{Text: locales.SupplierTemplatesBuiltInBadge(cx), Variant: ui.BadgeNeutral},
 				ui.Button{Text: locales.SupplierTemplatesDuplicate(cx), Variant: ui.ButtonSecondary,
 					Size: ui.SizeSmall,
 					OnPress: func() { e.startFromTemplate(tmpl, true) },

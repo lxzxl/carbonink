@@ -575,7 +575,8 @@ func navButton(cx *core.Scope, sc screenInfo, badge int, selected func() bool, o
 		},
 	}
 	if badge > 0 {
-		children = append(children, ui.Badge{Text: strconv.Itoa(badge), Variant: ui.BadgeDanger})
+		children = append(children, appBadge{Text: strconv.Itoa(badge), Variant: ui.BadgeDanger,
+			TestID: "nav-badge:" + string(sc.ID)})
 	}
 	children = append(children, trailing...)
 	return core.View{
