@@ -173,6 +173,7 @@ func (s appSelect[T]) Render(cx *core.Scope) core.Node {
 			CornerRadius: ui.RadiusControl,
 			BorderCurve:  core.BorderCurveContinuous,
 			BorderWidth:  1,
+			Transition:   microTransition,
 		}.Merge(field),
 		StyleFunc: func() core.Style {
 			border := colors.FieldBorder()
@@ -452,7 +453,7 @@ func (s wideSelect) Render(cx *core.Scope) core.Node {
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6,
 			Height: core.Pt(height), Padding: core.Edges{Left: 10, Right: 8},
 			CornerRadius: ui.RadiusControl, BorderCurve: core.BorderCurveContinuous,
-			BorderWidth: 1},
+			BorderWidth: 1, Transition: microTransition},
 		StyleFunc: func() core.Style {
 			border := colors.FieldBorder()
 			if open.Get() {

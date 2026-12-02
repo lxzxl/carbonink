@@ -45,7 +45,8 @@ func dataClickableRowBordered(cx *core.Scope, testID string, onPress func(),
 			onPress()
 		},
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 12,
-			Padding: core.Symmetric(10, 16), CornerRadius: radiusItem, Borders: borders},
+			Padding: core.Symmetric(10, 16), CornerRadius: radiusItem, Borders: borders,
+			Transition: rowHoverTransition},
 		StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
 			style := core.Style{

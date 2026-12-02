@@ -52,7 +52,7 @@ func sideDrawer(cx *core.Scope, open *core.Signal[bool], title string, width cor
 		Side:          core.PlaceRight,
 		Label:         title,
 		TestID:        testID,
-		BackdropStyle: core.Style{Background: ui.Black(0.28)},
+		BackdropStyle: core.Style{Background: core.RGBA(foreground, 0.20)},
 		PopupStyleFunc: func() core.Style {
 			return core.Style{Width: core.Pt(width), MaxWidth: core.Pct(92),
 				Background: colors.Surface(), Borders: core.Edges{Left: 1},

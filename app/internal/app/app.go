@@ -103,6 +103,11 @@ type Session struct {
 	// mcpRev changes when the agent-host configuration changes, so the
 	// sidebar's MCP status dot follows Settings without a restart.
 	mcpRev *core.Signal[int]
+	// dashboardAnimKey and dashboardPrevTotals guard KPI/chart animations so
+	// revisiting Dashboard with unchanged data settles immediately instead of
+	// replaying from zero.
+	dashboardAnimKey    string
+	dashboardPrevTotals store.ReportTotals
 }
 
 // Root opens the active workspace and returns the shell. It is the app's
@@ -406,12 +411,37 @@ func (s *Session) view(cx *core.Scope) core.Node {
 			Style:     core.Style{FontSize: typeMicro, Padding: core.Symmetric(6, 10)},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)})
 	}
-	items = append(items, core.Show{When: func() bool { return undoStatus.Get() != "" },
+	lastUndo := ""
+	items = append(items, core.Presence{
+		When: func() bool { return undoStatus.Get() != "" },
 		Then: func(cx *core.Scope) core.Node {
-			return core.Text{ContentFunc: func() string { return undoStatus.Get() },
-				Style:     core.Style{FontSize: typeMicro, Padding: core.All(10)},
-				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 2}
-		}})
+			if msg := undoStatus.Get(); msg != "" {
+				lastUndo = msg
+			}
+			var anim *core.AnimatedStyle
+			if !ui.ReduceMotion(cx) {
+				enter := enterFadeSpec(durState, 6)
+				m := core.NewMotion(cx, &enter)
+				exit := core.FadeOut.Spec()
+				exit.Timing.Duration = durPanelOut
+				m.Exit(exit)
+				anim = m.Style()
+			}
+			return core.View{
+				Style: core.Style{Animated: anim},
+				Children: []core.Node{
+					core.Text{ContentFunc: func() string {
+						if msg := undoStatus.Get(); msg != "" {
+							lastUndo = msg
+						}
+						return lastUndo
+					},
+						Style:     core.Style{FontSize: typeMicro, Padding: core.All(10)},
+						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 2},
+				},
+			}
+		},
+	})
 
 	shortcutHint := "Ctrl+K"
 	if runtime.GOOS == "darwin" {
@@ -426,7 +456,8 @@ func (s *Session) view(cx *core.Scope) core.Node {
 		},
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
 			Height: core.Pt(ui.ButtonHeight), Padding: core.Edges{Left: 10, Right: 6},
-			CornerRadius: radiusItem, BorderWidth: 1, FlexShrink: 0},
+			CornerRadius: radiusItem, BorderWidth: 1, FlexShrink: 0,
+			Transition: microTransition},
 		StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
 			return core.Style{
@@ -459,28 +490,28 @@ func (s *Session) view(cx *core.Scope) core.Node {
 
 	content := []core.Node{
 		core.Show{When: func() bool { return nav.Get() == ScreenActivities },
-			Then: func(cx *core.Scope) core.Node { return s.activitiesScreen(cx, dataRev, nav) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.activitiesScreen(cx, dataRev, nav)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenDashboard },
-			Then: func(cx *core.Scope) core.Node { return s.dashboardScreen(cx, dataRev, nav) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.dashboardScreen(cx, dataRev, nav)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenSources },
-			Then: func(cx *core.Scope) core.Node { return s.sourcesScreen(cx, dataRev) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.sourcesScreen(cx, dataRev)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenDocuments },
-			Then: func(cx *core.Scope) core.Node { return s.documentsScreen(cx, dataRev) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.documentsScreen(cx, dataRev)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenQuestionnaires },
-			Then: func(cx *core.Scope) core.Node { return s.questionnairesScreen(cx, dataRev) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.questionnairesScreen(cx, dataRev)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenSupplierDisclosures },
-			Then: func(cx *core.Scope) core.Node { return s.supplierDisclosuresScreen(cx, dataRev) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.supplierDisclosuresScreen(cx, dataRev)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenReports },
-			Then: func(cx *core.Scope) core.Node { return s.reportsScreen(cx, dataRev, nav) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.reportsScreen(cx, dataRev, nav)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenAudit },
 			Then: func(cx *core.Scope) core.Node {
-				return s.auditScreen(cx, dataRev, func(id string) {
+				return enterFadeView(cx, durMicro, 4, s.auditScreen(cx, dataRev, func(id string) {
 					s.pendingActivity = id
 					nav.Set(ScreenActivities)
-				})
+				}))
 			}},
 		core.Show{When: func() bool { return nav.Get() == ScreenSettings },
-			Then: func(cx *core.Scope) core.Node { return s.settingsScreen(cx, dataRev) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.settingsScreen(cx, dataRev)) }},
 		core.Show{When: func() bool {
 			id := nav.Get()
 			return id != ScreenActivities && id != ScreenDashboard &&
@@ -488,7 +519,7 @@ func (s *Session) view(cx *core.Scope) core.Node {
 				id != ScreenSupplierDisclosures && id != ScreenReports &&
 				id != ScreenAudit && id != ScreenSettings
 		},
-			Then: func(cx *core.Scope) core.Node { return placeholder(cx) }},
+			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, placeholder(cx)) }},
 		s.commandDialog(cx, paletteOpen, nav),
 		s.agentFirstRunDialog(cx, agentPromptOpen, nav),
 	}
@@ -586,7 +617,8 @@ func navButton(cx *core.Scope, sc screenInfo, badge int, selected func() bool, o
 			onPress()
 		},
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
-			Height: core.Pt(30), Padding: core.Symmetric(0, 8), CornerRadius: radiusItem},
+			Height: core.Pt(30), Padding: core.Symmetric(0, 8), CornerRadius: radiusItem,
+			Transition: microTransition},
 		StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
 			style := core.Style{
@@ -683,33 +715,33 @@ func co2eWithUnit(kg float64) string {
 // mcpStatusDot is 1.x's footer status: green when any detected agent host
 // points at this app, amber while one is installed but not configured.
 func (s *Session) mcpStatusDot(cx *core.Scope) core.Node {
-	return core.Dynamic(func(cx *core.Scope) core.Node {
+	isConfigured := func() bool {
 		_ = s.mcpRev.Get()
-		configured := false
 		for _, status := range mcpconfig.Detect(agentHome(), agentConfigDir(), agentEntry()) {
 			if status.Configured {
-				configured = true
-				break
+				return true
 			}
 		}
-		label := locales.SidebarMcpLabelPending(cx)
-		if configured {
-			label = locales.SidebarMcpLabelAvailable(cx)
-		}
-		return core.View{
-			TestID: "sidebar-mcp-status",
-			Role:   core.RoleStatus,
-			Label:  label,
-			Style: core.Style{Width: core.Pt(8), Height: core.Pt(8),
-				CornerRadius: radiusMark, FlexShrink: 0},
-			StyleFunc: func() core.Style {
-				if configured {
-					return core.Style{Background: ui.ColorsOf(cx).Accent()}
-				}
-				return core.Style{Background: ui.ColorsOf(cx).Warn()}
-			},
-		}
-	})
+		return false
+	}
+	return core.View{
+		TestID: "sidebar-mcp-status",
+		Role:   core.RoleStatus,
+		LabelFunc: func() string {
+			if isConfigured() {
+				return locales.SidebarMcpLabelAvailable(cx)
+			}
+			return locales.SidebarMcpLabelPending(cx)
+		},
+		Style: core.Style{Width: core.Pt(8), Height: core.Pt(8),
+			CornerRadius: radiusMark, FlexShrink: 0, Transition: stateTransition},
+		StyleFunc: func() core.Style {
+			if isConfigured() {
+				return core.Style{Background: ui.ColorsOf(cx).Accent()}
+			}
+			return core.Style{Background: ui.ColorsOf(cx).Warn()}
+		},
+	}
 }
 
 // bumpMCP re-renders the footer dot after Settings writes a host config.

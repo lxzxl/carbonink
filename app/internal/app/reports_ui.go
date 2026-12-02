@@ -523,7 +523,7 @@ func (s *Session) reportsScreen(cx *core.Scope, dataRev *core.Signal[int],
 				invalidate()
 			},
 			Style: core.Style{Gap: 2, Padding: core.Symmetric(12, 16),
-				Borders: borders},
+				Borders: borders, Transition: rowHoverTransition},
 			StyleFunc: func() core.Style {
 				colors := ui.ColorsOf(cx)
 				style := core.Style{

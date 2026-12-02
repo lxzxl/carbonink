@@ -632,7 +632,7 @@ func (s *Session) importGroupsBody(cx *core.Scope, w *importWizard) core.Node {
 					},
 					TestID: "activity-import-ef-recommend-" + strconv.Itoa(index) + "-" + strconv.Itoa(at),
 					Style: core.Style{Direction: core.Row, AlignItems: core.AlignStart, Gap: 6,
-						Padding: core.All(6), CornerRadius: 6},
+						Padding: core.All(6), CornerRadius: 6, Transition: microTransition},
 					StyleFunc: func() core.Style {
 						colors := ui.ColorsOf(cx)
 						return core.Style{Background: colors.Raised(),

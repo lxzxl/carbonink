@@ -132,7 +132,7 @@ func (s *Session) latestPeriodActivities() []store.Activity {
 // dashboardWidgets is the monthly trend and recent ledger shown once the
 // current period has emissions. It is the same pair, and the same newness
 // rule, as the 1.x dashboard.
-func (s *Session) dashboardWidgets(cx *core.Scope, nav *screenNav) core.Node {
+func (s *Session) dashboardWidgets(cx *core.Scope, nav *screenNav, animate bool) core.Node {
 	activities := s.latestPeriodActivities()
 	if s.totals.TotalKg == 0 || len(activities) == 0 {
 		return core.View{}
@@ -141,7 +141,7 @@ func (s *Session) dashboardWidgets(cx *core.Scope, nav *screenNav) core.Node {
 	if len(s.periods) > 0 {
 		year = s.periods[len(s.periods)-1].Year
 	}
-	monthly := s.monthlyTrendCard(cx, activities, year)
+	monthly := s.monthlyTrendCard(cx, activities, year, animate)
 	recent := s.recentActivitiesCard(cx, activities, nav)
 	if cx.Env().Window().Width < 900 {
 		return core.View{Style: core.Style{Gap: 12}, Children: []core.Node{monthly, recent}}
@@ -185,7 +185,7 @@ func (s *Session) readinessHomeCard(cx *core.Scope, nav *screenNav) core.Node {
 	}
 }
 
-func (s *Session) monthlyTrendCard(cx *core.Scope, activities []store.Activity, year int) core.Node {
+func (s *Session) monthlyTrendCard(cx *core.Scope, activities []store.Activity, year int, animate bool) core.Node {
 	buckets := buildMonthBuckets(activities, year)
 	maxTotal := 0.0
 	for _, bucket := range buckets {
@@ -221,10 +221,25 @@ func (s *Session) monthlyTrendCard(cx *core.Scope, activities []store.Activity, 
 	}
 
 	bars := make([]core.Node, 0, len(buckets))
+	var barAnims []*core.Animation
+	animateBars := animate && !ui.ReduceMotion(cx)
+	barTiming := core.TimingConfig{
+		Duration: durData,
+		Easing:   core.BezierEasing(easeOutLedger),
+	}
 	for _, bucket := range buckets {
 		height := core.Points(2)
 		if bucket.total > 0 {
 			height = core.Points(max(2, bucket.total/maxTotal*104))
+		}
+		barStyle := core.Style{Height: core.Pt(height), CornerRadius: radiusMark, Opacity: core.Alpha(0.7)}
+		if animateBars && bucket.total > 0 {
+			grow := core.NewAnimatedValue(cx, 0)
+			barStyle.Animated = &core.AnimatedStyle{
+				ScaleY:     grow,
+				TranslateY: ui.Lerp(grow, float64(height)/2, 0),
+			}
+			barAnims = append(barAnims, core.Timing(grow, 1, barTiming))
 		}
 		bars = append(bars, core.View{
 			TestID: "dashboard-trend-" + bucket.label,
@@ -232,7 +247,7 @@ func (s *Session) monthlyTrendCard(cx *core.Scope, activities []store.Activity, 
 			Children: []core.Node{
 				core.View{Style: core.Style{Height: core.Pt(112), JustifyContent: core.JustifyEnd},
 					Children: []core.Node{core.View{
-						Style: core.Style{Height: core.Pt(height), CornerRadius: radiusMark, Opacity: core.Alpha(0.7)},
+						Style: barStyle,
 						StyleFunc: func() core.Style {
 							return core.Style{Background: ui.ColorsOf(cx).Accent()}
 						},
@@ -242,6 +257,9 @@ func (s *Session) monthlyTrendCard(cx *core.Scope, activities []store.Activity, 
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 			},
 		})
+	}
+	if len(barAnims) > 0 {
+		cx.StartAnimation(core.Stagger(20*time.Millisecond, barAnims...), nil)
 	}
 	children = append(children, core.View{
 		TestID:   "dashboard-trend",

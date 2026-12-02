@@ -55,7 +55,8 @@ func (s *Session) settingsScreen(cx *core.Scope, dataRev *core.Signal[int]) core
 				active.Set(section.key)
 			},
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
-				Height: core.Pt(30), Padding: core.Symmetric(0, 8), CornerRadius: radiusItem},
+				Height: core.Pt(30), Padding: core.Symmetric(0, 8), CornerRadius: radiusItem,
+				Transition: microTransition},
 			StyleFunc: func() core.Style {
 				colors := ui.ColorsOf(cx)
 				st := core.Style{
@@ -103,10 +104,10 @@ func (s *Session) settingsScreen(cx *core.Scope, dataRev *core.Signal[int]) core
 			if section.key != key {
 				continue
 			}
-			return core.View{Style: core.Style{Gap: 16}, Children: []core.Node{
+			return enterFadeBlock(cx, durMicro, 0, core.View{Style: core.Style{Gap: 16}, Children: []core.Node{
 				settingsSectionHeading(cx, section.title, section.description),
 				bodies[key],
-			}}
+			}})
 		}
 		return core.View{}
 	})

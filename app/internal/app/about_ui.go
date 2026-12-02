@@ -116,7 +116,7 @@ func (s *Session) aboutCard(cx *core.Scope) core.Node {
 			onPress()
 		}, Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 			Gap: 4, AlignSelf: core.AlignStart, Padding: core.Symmetric(2, 4),
-			CornerRadius: radiusMark},
+			CornerRadius: radiusMark, Transition: microTransition},
 			StyleFunc: func() core.Style {
 				return core.Style{
 					Hover:        &core.Style{Background: ui.ColorsOf(cx).Hover()},

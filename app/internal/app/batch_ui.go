@@ -38,9 +38,12 @@ type batchFailure struct {
 // Session so navigating away and back keeps the progress; every field except
 // cancel is written on the UI thread through scope.Post.
 type batchExtraction struct {
-	rev      *core.Signal[int]
-	cancel   atomic.Bool
-	cancelFn context.CancelFunc
+	scope       *core.Scope
+	rev         *core.Signal[int]
+	progressPct *core.Signal[float64]
+	progressRun *core.AnimationRun
+	cancel      atomic.Bool
+	cancelFn    context.CancelFunc
 
 	running  bool
 	canceled bool
@@ -55,7 +58,31 @@ type batchExtraction struct {
 }
 
 func newBatchExtraction(cx *core.Scope) *batchExtraction {
-	return &batchExtraction{rev: core.NewSignal(cx, 0), current: map[string]string{}}
+	return &batchExtraction{
+		scope:       cx,
+		rev:         core.NewSignal(cx, 0),
+		progressPct: core.NewSignal(cx, 0.0),
+		current:     map[string]string{},
+	}
+}
+
+func (b *batchExtraction) setProgress(ratio float64, immediate bool) {
+	if b.progressPct == nil {
+		return
+	}
+	if b.progressRun != nil {
+		b.progressRun.Stop()
+		b.progressRun = nil
+	}
+	if immediate || b.scope == nil || ui.ReduceMotion(b.scope) {
+		b.progressPct.Set(ratio)
+		return
+	}
+	from := b.progressPct.GetUntracked()
+	b.progressRun = b.scope.Tween(from, ratio, core.TimingConfig{
+		Duration: durPanelIn,
+		Easing:   core.BezierEasing(easeOutLedger),
+	}, b.progressPct.Set, nil)
 }
 
 // batchCandidates is the 1.x pool: PDFs with no extraction history at all.
@@ -93,6 +120,7 @@ func (s *Session) startBatch(cx *core.Scope, docs []batchDoc) {
 	b.failures = nil
 	b.cancel.Store(false)
 	b.cancelFn = cancel
+	b.setProgress(0, true)
 	b.rev.Set(b.rev.Get() + 1)
 	go func() {
 		defer cancel()
@@ -120,6 +148,9 @@ func (s *Session) startBatch(cx *core.Scope, docs []batchDoc) {
 				s.scope.Post(func() {
 					delete(b.current, document.ID)
 					b.done++
+					if b.total > 0 {
+						b.setProgress(float64(b.done)/float64(b.total), false)
+					}
 					if err != nil {
 						b.failed++
 						if len(b.failures) < maxBatchFailures {
@@ -152,6 +183,7 @@ func (s *Session) startBatch(cx *core.Scope, docs []batchDoc) {
 		}
 		wg.Wait()
 		s.scope.Post(func() {
+			animateLayoutIfAllowed(s.scope, durPanelIn)
 			b.running = false
 			b.finished = true
 			b.current = map[string]string{}
@@ -194,19 +226,58 @@ func (s *Session) batchCard(cx *core.Scope) core.Node {
 		if b.failed > 0 {
 			text += " · " + strconv.Itoa(b.failed) + " × " + locales.DocumentsBatchReasonError(cx)
 		}
-		return core.View{Style: style, StyleFunc: bannerFunc, Children: []core.Node{
-			core.Text{Content: text, Style: core.Style{FontSize: typeCaption,
-				FontVariant: core.FontTabularNums, FlexGrow: 1},
-				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 2},
-			ui.Button{Text: locales.DocumentsBatchCancel(cx), Variant: ui.ButtonSecondary,
-				OnPress: func() {
-					b.cancel.Store(true)
-					if b.cancelFn != nil {
-						b.cancelFn()
-					}
-					b.rev.Set(b.rev.Get() + 1)
+		dotStyle := core.Style{Width: core.Pt(6), Height: core.Pt(6), CornerRadius: radiusMark, FlexShrink: 0}
+		if !ui.ReduceMotion(cx) {
+			dotStyle.Animation = core.KeyframeAnimation{
+				Keyframes:  core.KeyframesPulse,
+				Duration:   durPulse,
+				Iterations: core.Forever,
+			}
+		}
+		progressTrack := core.View{
+			Style: core.Style{Height: core.Pt(3), Width: core.Pct(100), CornerRadius: radiusMark, Overflow: core.Hidden},
+			StyleFunc: func() core.Style {
+				return core.Style{Background: ui.ColorsOf(cx).Border()}
+			},
+			Children: []core.Node{
+				core.View{
+					Style: core.Style{Height: core.Pt(3), CornerRadius: radiusMark},
+					StyleFunc: func() core.Style {
+						pct := 0.0
+						if b.progressPct != nil {
+							pct = b.progressPct.Get()
+						}
+						return core.Style{
+							Width:      core.Pct(float32(pct * 100)),
+							Background: ui.ColorsOf(cx).Accent(),
+						}
+					},
 				},
-				TestID: "documents-batch-cancel"},
+			},
+		}
+		runningStyle := style
+		runningStyle.Direction = core.Column
+		runningStyle.AlignItems = core.AlignStretch
+		runningStyle.Gap = 8
+		return core.View{Style: runningStyle, StyleFunc: bannerFunc, Children: []core.Node{
+			core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8}, Children: []core.Node{
+				core.View{Style: dotStyle, StyleFunc: func() core.Style {
+					return core.Style{Background: ui.ColorsOf(cx).Accent()}
+				}},
+				core.Text{Content: text, Style: core.Style{FontSize: typeCaption,
+					FontVariant: core.FontTabularNums, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 2},
+				ui.Button{Text: locales.DocumentsBatchCancel(cx), Variant: ui.ButtonSecondary,
+					OnPress: func() {
+						b.cancel.Store(true)
+						if b.cancelFn != nil {
+							b.cancelFn()
+						}
+						b.rev.Set(b.rev.Get() + 1)
+					},
+					TestID: "documents-batch-cancel"},
+			}},
+			progressTrack,
 		}}
 	case b.finished:
 		text := locales.DocumentsBatchSummaryToast(cx, strconv.Itoa(b.ok), strconv.Itoa(b.failed))

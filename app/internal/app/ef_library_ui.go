@@ -190,7 +190,8 @@ func (s *Session) efLibraryBrowseButton(cx *core.Scope, library store.EFLibrary)
 			},
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
 				FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0),
-				Padding: core.Symmetric(4, 6), CornerRadius: radiusItem},
+				Padding: core.Symmetric(4, 6), CornerRadius: radiusItem,
+				Transition: rowHoverTransition},
 			StyleFunc: func() core.Style {
 				return core.Style{
 					Hover:        &core.Style{Background: ui.Alpha(ui.ColorsOf(cx).Text(), 0.04)},

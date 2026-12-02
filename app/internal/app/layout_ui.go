@@ -163,10 +163,10 @@ func detailPaneShell(cx *core.Scope, testID, title string, actions, body, footer
 			FlexShrink: 0}, StyleFunc: func() core.Style {
 			return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
 		}, Children: header},
-		core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		enterFadeView(cx, durMicro, 0, core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
 			Children: []core.Node{core.View{Style: core.Style{Width: core.Pct(100),
 				MaxWidth: core.Pt(880), Padding: core.Symmetric(20, 24), Gap: 16},
-				Children: body}}},
+				Children: body}}}),
 	}
 	if len(footer) > 0 {
 		children = append(children, core.View{
@@ -215,7 +215,8 @@ func segmentedControl(cx *core.Scope, options []segment, value func() int,
 		}
 		style := core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 			JustifyContent: core.JustifyCenter, Gap: 4, Height: core.Pt(ui.ButtonHeight),
-			Padding: core.Symmetric(0, 10), CornerRadius: radiusItem}
+			Padding: core.Symmetric(0, 10), CornerRadius: radiusItem,
+			Transition: microTransition}
 		if fill {
 			style.FlexGrow = 1
 			style.FlexBasis = core.Pt(0)
@@ -321,7 +322,8 @@ func filterChip(cx *core.Scope, dense bool, testID, label string, count func() i
 			onPress()
 		},
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 4,
-			Padding: core.Symmetric(padY, padX), CornerRadius: radiusItem, FlexShrink: 0},
+			Padding: core.Symmetric(padY, padX), CornerRadius: radiusItem, FlexShrink: 0,
+			Transition: microTransition},
 		StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
 			st := core.Style{FocusVisible: ui.FocusRing(cx, -2)}
@@ -383,7 +385,7 @@ func sortMenu[T comparable](cx *core.Scope, options []ui.Option[T],
 	face := core.View{
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6,
 			Height: core.Pt(ui.ButtonHeight), Padding: core.Symmetric(0, 8),
-			CornerRadius: radiusItem},
+			CornerRadius: radiusItem, Transition: microTransition},
 		StyleFunc: func() core.Style {
 			return core.Style{BorderWidth: 1, BorderColor: colors.Border(),
 				Background:   colors.Background(),

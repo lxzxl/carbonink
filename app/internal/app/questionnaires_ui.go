@@ -1079,7 +1079,8 @@ func (d *questionnaireDetail) dialog(cx *core.Scope, s *Session,
 				Role:    core.RoleButton,
 				OnPress: func(core.PressEvent) { d.selectQuestion(i) },
 				Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 10,
-					Padding: core.Symmetric(10, 12), Borders: borders},
+					Padding: core.Symmetric(10, 12), Borders: borders,
+					Transition: rowHoverTransition},
 				StyleFunc: func() core.Style {
 					colors := ui.ColorsOf(cx)
 					style := core.Style{

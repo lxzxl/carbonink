@@ -6,7 +6,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"time"
 
 	"app.carbonink.desktop/internal/store"
 	"app.carbonink.desktop/locales"
@@ -433,8 +432,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 		}
 		return core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 12,
 			Padding: core.Symmetric(12, 16), FlexGrow: 1, MinWidth: core.Pt(0),
-			Transition: core.Transition{Duration: 120 * time.Millisecond, Easing: core.EaseOut,
-				Properties: core.TransitionBackground}}, StyleFunc: func() core.Style {
+			Transition: rowHoverTransition}, StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
 			st := core.Style{}
 			if row.Index() < len(visible.Get())-1 {

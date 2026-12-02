@@ -481,7 +481,33 @@ func (s *Session) dashboardScreen(cx *core.Scope, dataRev *core.Signal[int],
 func (s *Session) dashboardBody(cx *core.Scope, dataRev *core.Signal[int],
 	nav *screenNav) core.Node {
 	unit := locales.UnitKgCo2e(cx)
-	co2e := func(testID, label string, value float64) core.Node {
+	activePeriod := dataYearPeriod(s.periods)
+	periodID := ""
+	if activePeriod != nil {
+		periodID = activePeriod.ID
+	}
+	animKey := periodID + ":" + strconv.Itoa(dataRev.Get())
+	animateData := s.dashboardAnimKey != animKey
+	prevTotals := s.dashboardPrevTotals
+	s.dashboardAnimKey = animKey
+	s.dashboardPrevTotals = s.totals
+
+	co2e := func(testID, label string, from, value float64) core.Node {
+		var figureNode core.Node
+		if animateData && !ui.ReduceMotion(cx) && from != value {
+			shown := core.NewSignal(cx, from)
+			cx.Tween(from, value, core.TimingConfig{
+				Duration: durData,
+				Easing:   core.BezierEasing(easeOutLedger),
+			}, shown.Set, nil)
+			figureNode = core.Text{ContentFunc: func() string { return commaFloat(shown.Get()) },
+				Style: core.Style{FontSize: typeKPI, FontWeight: ui.Semibold,
+					FontVariant: core.FontTabularNums, Margin: core.Edges{Top: 8}}}
+		} else {
+			figureNode = core.Text{Content: commaFloat(value),
+				Style: core.Style{FontSize: typeKPI, FontWeight: ui.Semibold,
+					FontVariant: core.FontTabularNums, Margin: core.Edges{Top: 8}}}
+		}
 		return core.View{TestID: testID,
 			Style: core.Style{Padding: core.All(20), CornerRadius: radiusCard, BorderWidth: 1},
 			StyleFunc: func() core.Style {
@@ -496,9 +522,7 @@ func (s *Session) dashboardBody(cx *core.Scope, dataRev *core.Signal[int],
 			Children: []core.Node{
 				core.Text{Content: label, Style: core.Style{FontSize: typeCaption, FontWeight: ui.Medium},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
-				core.Text{Content: commaFloat(value),
-					Style: core.Style{FontSize: typeKPI, FontWeight: ui.Semibold,
-						FontVariant: core.FontTabularNums, Margin: core.Edges{Top: 8}}},
+				figureNode,
 				core.Text{Content: unit, Style: core.Style{FontSize: typeCaption,
 					Margin: core.Edges{Top: 2}},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
@@ -506,7 +530,7 @@ func (s *Session) dashboardBody(cx *core.Scope, dataRev *core.Signal[int],
 	}
 
 	var headingActions []core.Node
-	if activePeriod := dataYearPeriod(s.periods); activePeriod != nil {
+	if activePeriod != nil {
 		headingActions = append(headingActions, core.View{
 			Style: core.Style{Padding: core.Symmetric(4, 10), CornerRadius: radiusItem,
 				BorderWidth: 1},
@@ -529,13 +553,13 @@ func (s *Session) dashboardBody(cx *core.Scope, dataRev *core.Signal[int],
 		pageHeading(cx, locales.DashboardInventoryTitle, headingActions...),
 		core.View{TestID: "dashboard-totals", Style: core.Style{Direction: core.Row,
 			Wrap: core.Wrap, AlignItems: core.AlignStretch, Gap: 16}, Children: []core.Node{
-			co2e("dashboard-total", locales.DashboardTotalCo2e(cx), s.totals.TotalKg),
-			co2e("dashboard-scope1", locales.DashboardScope1(cx), s.totals.Scope1Kg),
-			co2e("dashboard-scope2", locales.DashboardScope2(cx), s.totals.Scope2Kg),
-			co2e("dashboard-scope3", locales.DashboardScope3(cx), s.totals.Scope3Kg),
+			co2e("dashboard-total", locales.DashboardTotalCo2e(cx), prevTotals.TotalKg, s.totals.TotalKg),
+			co2e("dashboard-scope1", locales.DashboardScope1(cx), prevTotals.Scope1Kg, s.totals.Scope1Kg),
+			co2e("dashboard-scope2", locales.DashboardScope2(cx), prevTotals.Scope2Kg, s.totals.Scope2Kg),
+			co2e("dashboard-scope3", locales.DashboardScope3(cx), prevTotals.Scope3Kg, s.totals.Scope3Kg),
 		}},
 		s.gettingStartedCard(cx, nav),
-		s.dashboardWidgets(cx, nav),
+		s.dashboardWidgets(cx, nav, animateData),
 		s.readinessHomeCard(cx, nav),
 	}}
 }
@@ -1159,7 +1183,8 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 				showEdit(id)
 			},
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 12,
-				Padding: core.Symmetric(12, 16), Borders: borders},
+				Padding: core.Symmetric(12, 16), Borders: borders,
+				Transition: rowHoverTransition},
 			StyleFunc: func() core.Style {
 				colors := ui.ColorsOf(cx)
 				style := core.Style{BorderColor: colors.Line(),
@@ -1990,7 +2015,7 @@ func (s *Session) newActivityForm(cx *core.Scope, dataRev *core.Signal[int],
 				},
 				TestID: fmt.Sprintf("%s-ef-recommend-%d", prefix, index),
 				Style: core.Style{Direction: core.Row, AlignItems: core.AlignStart, Gap: 8,
-					Padding: core.All(8), CornerRadius: 6},
+					Padding: core.All(8), CornerRadius: 6, Transition: microTransition},
 				StyleFunc: func() core.Style {
 					colors := ui.ColorsOf(cx)
 					return core.Style{Background: colors.Raised(),

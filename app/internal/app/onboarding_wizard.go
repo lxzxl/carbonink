@@ -139,12 +139,19 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 		},
 	}
 
+	stepDir := 1
+	lastStep := 1
+
 	back := func() {
 		if w.busy.Get() {
 			return
 		}
+		if w.status.Get() != "" {
+			animateLayoutIfAllowed(cx, durPanelOut)
+		}
 		w.status.Set("")
 		if w.step.Get() > 1 {
+			stepDir = -1
 			w.step.Set(w.step.Get() - 1)
 		}
 	}
@@ -157,8 +164,12 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 			w.attempted.Set(step)
 			return
 		}
+		if w.status.Get() != "" {
+			animateLayoutIfAllowed(cx, durPanelOut)
+		}
 		w.status.Set("")
 		if step < onboardingSteps {
+			stepDir = 1
 			w.step.Set(step + 1)
 		}
 	}
@@ -168,6 +179,7 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 		}
 		for step := 1; step <= 4; step++ {
 			if !w.validStep(step) {
+				stepDir = -1
 				w.attempted.Set(step)
 				w.step.Set(step)
 				return
@@ -175,6 +187,7 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 		}
 		year, err := strconv.Atoi(strings.TrimSpace(w.year.Get()))
 		if err != nil {
+			animateLayoutIfAllowed(cx, durPanelIn)
 			w.status.Set(locales.OnboardingRequired(cx))
 			return
 		}
@@ -192,6 +205,7 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 		})
 		if err != nil {
 			w.busy.Set(false)
+			animateLayoutIfAllowed(cx, durPanelIn)
 			w.status.Set(locales.OnboardingCompleteFailed(cx) + ": " + err.Error())
 			return
 		}
@@ -206,6 +220,7 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 		}
 		if err := dataRefresh(s, s.dataRev); err != nil {
 			w.busy.Set(false)
+			animateLayoutIfAllowed(cx, durPanelIn)
 			w.status.Set(err.Error())
 		}
 	}
@@ -220,26 +235,36 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 				_ = i18n.Language(cx)
 				step := w.step.Get()
 				title, subtitle := onboardingStepCopy(cx, step)
+				var anim *core.AnimatedStyle
+				if step != lastStep {
+					lastStep = step
+					if !ui.ReduceMotion(cx) {
+						spec := enterSlideXSpec(durPanelIn, float64(stepDir)*12)
+						anim = core.NewMotion(cx, &spec).Style()
+					}
+				}
 				return core.View{
-					Style: core.Style{Padding: core.Edges{Left: 32, Right: 32, Top: 32, Bottom: 24},
-						Gap: 8},
+					Style: core.Style{Animated: anim},
 					Children: []core.Node{
-						core.Text{Content: locales.OnboardingEyebrow(cx,
-							strconv.Itoa(step), strconv.Itoa(onboardingSteps)),
-							Style:     core.Style{FontSize: typeCaption, FontWeight: ui.Medium},
-							StyleFunc: ui.Colored(accentInk(cx))},
-						core.Text{Content: title, Style: core.Style{FontSize: typePageTitle,
-							FontWeight: ui.Semibold, LetterSpacingEm: -0.01}},
-						core.Text{Content: subtitle, Style: core.Style{FontSize: typeBody,
-							LineHeightEm: 1.5}, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
-							MaxLines: 3},
-					}}
+						core.View{
+							Style: core.Style{Padding: core.Edges{Left: 32, Right: 32, Top: 32, Bottom: 24},
+								Gap: 8},
+							Children: []core.Node{
+								core.Text{Content: locales.OnboardingEyebrow(cx,
+									strconv.Itoa(step), strconv.Itoa(onboardingSteps)),
+									Style:     core.Style{FontSize: typeCaption, FontWeight: ui.Medium},
+									StyleFunc: ui.Colored(accentInk(cx))},
+								core.Text{Content: title, Style: core.Style{FontSize: typePageTitle,
+									FontWeight: ui.Semibold, LetterSpacingEm: -0.01}},
+								core.Text{Content: subtitle, Style: core.Style{FontSize: typeBody,
+									LineHeightEm: 1.5}, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
+									MaxLines: 3},
+							}},
+						core.View{Style: core.Style{Padding: core.Edges{Left: 32, Right: 32, Bottom: 24}},
+							Children: []core.Node{w.body(cx, finish, finishAI)}},
+					},
+				}
 			}),
-			core.View{Style: core.Style{Padding: core.Edges{Left: 32, Right: 32, Bottom: 24}},
-				Children: []core.Node{core.Dynamic(func(cx *core.Scope) core.Node {
-					_ = i18n.Language(cx)
-					return w.body(cx, finish, finishAI)
-				})}},
 			core.View{
 				Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 					JustifyContent: core.JustifySpaceBetween, Gap: 12,
@@ -310,7 +335,12 @@ func onboardingProgress(cx *core.Scope, step func() int) core.Node {
 	for i := 1; i <= onboardingSteps; i++ {
 		i := i
 		segments = append(segments, core.View{
-			Style: core.Style{Height: core.Pt(6), CornerRadius: 3},
+			Style: core.Style{Height: core.Pt(6), CornerRadius: 3,
+				Transition: core.Transition{
+					Duration:   durPanelIn,
+					Easing:     easeOutLedger,
+					Properties: core.TransitionBackground | core.TransitionLayout,
+				}},
 			StyleFunc: func() core.Style {
 				current := step()
 				colors := ui.ColorsOf(cx)
@@ -336,7 +366,7 @@ func onboardingLocaleButton(cx *core.Scope, value string, label func(*core.Scope
 	}
 	return core.View{TestID: "onboarding-locale-" + value, Role: core.RoleButton,
 		OnPress: func(core.PressEvent) { onChange(value) },
-		Style:   core.Style{Padding: core.Symmetric(4, 10), CornerRadius: 4},
+		Style:   core.Style{Padding: core.Symmetric(4, 10), CornerRadius: 4, Transition: microTransition},
 		StyleFunc: func() core.Style {
 			if active() {
 				return core.Style{Background: ui.ColorsOf(cx).Text()}
