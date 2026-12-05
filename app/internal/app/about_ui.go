@@ -43,12 +43,12 @@ func (s *Session) aboutCard(cx *core.Scope) core.Node {
 
 	label := func(text func(*core.Scope) string) core.Node {
 		return core.Text{ContentFunc: func() string { return text(cx) },
-			Style:     core.Style{FontSize: typeBody, Width: core.Pt(96), FlexShrink: 0},
+			Style:     core.Style{FontSize: typeBody, Width: core.Pt(96), FlexShrink: core.NoShrink},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)}
 	}
 	value := func(text func(*core.Scope) string) core.Node {
 		return core.Text{ContentFunc: func() string { return text(cx) },
-			Style: core.Style{FontSize: typeBody, FlexShrink: 1}}
+			Style: core.Style{FontSize: typeBody, FlexShrink: core.Shrink(1)}}
 	}
 	row := func(testID string, left, right core.Node) core.Node {
 		return core.View{TestID: testID, Style: core.Style{Direction: core.Row,
@@ -74,7 +74,7 @@ func (s *Session) aboutCard(cx *core.Scope) core.Node {
 	}
 	rows = append(rows, row("settings-about-user-data", label(locales.SettingsAboutUserData),
 		core.Text{Content: cx.DataDir(), Style: core.Style{FontSize: typeCaption,
-			FontFamily: core.FontMonospace, FlexShrink: 1},
+			FontFamily: core.FontMonospace, FlexShrink: core.Shrink(1)},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)}))
 
 	action := func(text func(*core.Scope) string, hint func(*core.Scope) string,

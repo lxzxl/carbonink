@@ -253,7 +253,7 @@ func lineageDownstreamBlock(cx *core.Scope, chain *lineage.ActivityLineage) core
 	children := make([]core.Node, 0, len(chain.Answers)+len(chain.Snapshots)+2)
 	if len(chain.Answers) > 0 {
 		children = append(children, core.Text{Content: locales.LineageNodeAnswers(cx),
-			Style: core.Style{FontSize: typeMicro, FontWeight: ui.Semibold},
+			Style:     core.Style{FontSize: typeMicro, FontWeight: ui.Semibold},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)})
 		for _, answer := range chain.Answers {
 			children = append(children, core.View{
@@ -264,7 +264,7 @@ func lineageDownstreamBlock(cx *core.Scope, chain *lineage.ActivityLineage) core
 	}
 	if len(chain.Snapshots) > 0 {
 		children = append(children, core.Text{Content: locales.LineageNodeSnapshots(cx),
-			Style: core.Style{FontSize: typeMicro, FontWeight: ui.Semibold},
+			Style:     core.Style{FontSize: typeMicro, FontWeight: ui.Semibold},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)})
 		for _, snapshot := range chain.Snapshots {
 			date := snapshot.FrozenAt
@@ -363,7 +363,7 @@ func (p *lineagePanel) evidenceSection(cx *core.Scope, s *Session,
 				return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
 			},
 			Children: []core.Node{
-				core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0),
+				core.View{Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(0),
 					Gap: 2}, Children: []core.Node{
 					core.Text{Content: item.Filename, Style: core.Style{FontSize: 12}, MaxLines: 1},
 					core.Text{Content: meta, Style: core.Style{FontSize: 11},

@@ -142,9 +142,7 @@ func (s appSelect[T]) Render(cx *core.Scope) core.Node {
 				FontSize:   field.FontSize,
 				LineHeight: field.LineHeight,
 				FlexGrow:   1,
-				FlexShrink: 1,
-				MinWidth:   core.Pt(0),
-			}),
+				MinWidth:   core.Pt(0)}),
 			ContentFunc: func() string {
 				if v := title(); v != "" {
 					return v
@@ -159,7 +157,7 @@ func (s appSelect[T]) Render(cx *core.Scope) core.Node {
 			},
 		},
 		core.View{
-			Style:    core.Style{FlexShrink: 0},
+			Style:    core.Style{FlexShrink: core.NoShrink},
 			Children: []core.Node{ui.Icon(lucide.ChevronDown, 14, colors.Muted)},
 		},
 	}
@@ -322,18 +320,18 @@ func (s appSelect[T]) Render(cx *core.Scope) core.Node {
 			var children []core.Node
 			if o.Leading != nil {
 				children = append(children, core.View{
-					Style:    core.Style{FlexShrink: 0},
+					Style:    core.Style{FlexShrink: core.NoShrink},
 					Children: []core.Node{o.Leading},
 				})
 			}
 			children = append(children, core.Text{
 				Content:   o.Label,
-				Style:     ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}),
+				Style:     ui.TypeBody.Merge(core.Style{FlexGrow: 1, MinWidth: core.Pt(0)}),
 				StyleFunc: ui.Colored(colors.Text),
 			})
 			if o.Trailing != nil {
 				children = append(children, core.View{
-					Style:    core.Style{FlexShrink: 0},
+					Style:    core.Style{FlexShrink: core.NoShrink},
 					Children: []core.Node{o.Trailing},
 				})
 			}
@@ -344,9 +342,7 @@ func (s appSelect[T]) Render(cx *core.Scope) core.Node {
 					AlignItems: core.AlignCenter,
 					Gap:        6,
 					FlexGrow:   1,
-					FlexShrink: 1,
-					MinWidth:   core.Pt(0),
-				},
+					MinWidth:   core.Pt(0)},
 				Children: children,
 			}
 		},
@@ -470,7 +466,7 @@ func (s wideSelect) Render(cx *core.Scope) core.Node {
 		},
 		Children: []core.Node{
 			core.Text{ContentFunc: title, MaxLines: 1,
-				Style: core.Style{FontSize: typeBody, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				Style: core.Style{FontSize: typeBody, FlexGrow: 1, MinWidth: core.Pt(0)},
 				StyleFunc: func() core.Style {
 					if !hasValue() {
 						return core.Style{Color: colors.Faint()}
@@ -478,7 +474,7 @@ func (s wideSelect) Render(cx *core.Scope) core.Node {
 					return core.Style{Color: colors.Text()}
 				}},
 			core.View{
-				Style:    core.Style{FlexShrink: 0},
+				Style:    core.Style{FlexShrink: core.NoShrink},
 				Children: []core.Node{ui.Icon(lucide.ChevronDown, 14, colors.Muted)},
 			},
 		},
@@ -568,21 +564,21 @@ func (s wideSelect) Render(cx *core.Scope) core.Node {
 			}
 			option := s.Options[entry.Index]
 			children := []core.Node{core.View{
-				Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 				Children: []core.Node{
 					core.Text{Content: option.Label,
-						Style: core.Style{FontSize: 13, FlexShrink: 1, MinWidth: core.Pt(0)}},
+						Style: core.Style{FontSize: 13, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}},
 					core.Show{When: func() bool { return option.Detail != "" },
 						Then: func(cx *core.Scope) core.Node {
 							return core.Text{Content: option.Detail,
-								Style:     core.Style{FontSize: 11, FlexShrink: 1, MinWidth: core.Pt(0)},
+								Style:     core.Style{FontSize: 11, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 								StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)}
 						}},
 				},
 			}}
 			if option.Value == value() {
 				children = append(children, core.View{
-					Style:    core.Style{FlexShrink: 0},
+					Style:    core.Style{FlexShrink: core.NoShrink},
 					Children: []core.Node{ui.Icon(lucide.Check, 14, colors.Accent)},
 				})
 			}
@@ -591,7 +587,7 @@ func (s wideSelect) Render(cx *core.Scope) core.Node {
 				testID = s.TestID + "-" + strconv.Itoa(entry.Index)
 			}
 			return core.View{TestID: testID, Style: core.Style{Direction: core.Row,
-				AlignItems: core.AlignCenter, Gap: 8, FlexGrow: 1, FlexShrink: 1,
+				AlignItems: core.AlignCenter, Gap: 8, FlexGrow: 1,
 				MinWidth: core.Pt(0)}, Children: children}
 		},
 		OnChange: func(next *string) {

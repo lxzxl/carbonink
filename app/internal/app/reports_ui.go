@@ -479,7 +479,7 @@ func (s *Session) reportsScreen(cx *core.Scope, dataRev *core.Signal[int],
 								StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 						}},
 						core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
-							Wrap: core.Wrap, Gap: 8, FlexShrink: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
+							Wrap: core.Wrap, Gap: 8, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, Children: []core.Node{
 							ui.Button{Text: locales.ReportsExportPdfButton(cx), Variant: ui.ButtonOutline,
 								OnPress: func() { export("pdf") }, Busy: state.exportBusy.Get,
 								TestID: "reports-export-pdf"},
@@ -557,7 +557,7 @@ func (s *Session) reportsScreen(cx *core.Scope, dataRev *core.Signal[int],
 			return detailEmptyIcon(cx, lucide.FileText, locales.ReportsListSubheading)
 		}
 		return core.Scroll{
-			Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+			Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: []core.Node{core.View{
 				Style: core.Style{Padding: core.All(24), Gap: 16,
 					Width: core.Pct(100), MaxWidth: core.Pt(980)},

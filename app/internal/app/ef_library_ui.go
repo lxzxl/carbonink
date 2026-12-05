@@ -117,7 +117,7 @@ func (s *Session) efLibraryDeleteButton(cx *core.Scope, library store.EFLibrary,
 		open.Set(false)
 		_ = dataRefresh(s, dataRev)
 	}
-	return core.View{Style: core.Style{FlexShrink: 0}, Children: []core.Node{
+	return core.View{Style: core.Style{FlexShrink: core.NoShrink}, Children: []core.Node{
 		ui.Button{Icon: lucide.Trash, Variant: ui.ButtonGhost, Side: 28, IconSize: 14,
 			Label:   locales.EfLibraryDeleteButton(cx),
 			Tint:    func() core.Color { return ui.ColorsOf(cx).Muted() },
@@ -180,7 +180,7 @@ func (s *Session) efLibraryBrowseButton(cx *core.Scope, library store.EFLibrary)
 		load(true)
 		b.open.Set(true)
 	}
-	return core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
+	return core.View{Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
 		core.View{
 			TestID: "ef-library-browse-" + library.Name,
 			Role:   core.RoleButton,
@@ -189,7 +189,7 @@ func (s *Session) efLibraryBrowseButton(cx *core.Scope, library store.EFLibrary)
 				show()
 			},
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
-				FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0),
+				FlexGrow: 1, MinWidth: core.Pt(0),
 				Padding: core.Symmetric(4, 6), CornerRadius: radiusItem,
 				Transition: rowHoverTransition},
 			StyleFunc: func() core.Style {
@@ -199,13 +199,13 @@ func (s *Session) efLibraryBrowseButton(cx *core.Scope, library store.EFLibrary)
 				}
 			},
 			Children: []core.Node{
-				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 					Children: []core.Node{
 						core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 							Gap: 8, MinWidth: core.Pt(0)}, Children: []core.Node{
 							core.Text{Content: library.Name,
 								Style: core.Style{FontSize: typeBody, FontWeight: ui.Semibold,
-									FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+									FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1},
 							core.Text{Content: library.Source,
 								Style:     core.Style{FontSize: typeMicro, FontFamily: core.FontMonospace},
 								StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
@@ -268,7 +268,7 @@ func efBrowseList(cx *core.Scope, b *efBrowser, load func(bool)) core.Node {
 				Padding: core.Symmetric(7, 0), Borders: core.Edges{Bottom: 1}},
 			StyleFunc: func() core.Style { return core.Style{BorderColor: ui.ColorsOf(cx).Line()} },
 			Children: []core.Node{
-				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 					Children: []core.Node{
 						core.Text{Content: name, Style: core.Style{FontSize: 13, FontWeight: ui.Semibold},
 							MaxLines: 1},
@@ -411,7 +411,7 @@ func (s *Session) efImportDialog(cx *core.Scope, dataRev *core.Signal[int]) core
 			Icon:    lucide.FileUp,
 			OnPress: show, TestID: "ef-library-import"},
 		dataDialogSized(cx, w.open, locales.EfImportTitle(cx), []core.Node{
-			core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+			core.Scroll{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 				MaxHeight: core.Pt(560)}, Children: []core.Node{
 				core.Dynamic(func(cx *core.Scope) core.Node {
 					_ = w.rev.Get()

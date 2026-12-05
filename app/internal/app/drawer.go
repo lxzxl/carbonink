@@ -24,14 +24,14 @@ func sideDrawer(cx *core.Scope, open *core.Signal[bool], title string, width cor
 		StyleFunc: func() core.Style { return core.Style{BorderColor: colors.Line()} },
 		Children: []core.Node{
 			core.Text{Content: title, Style: core.Style{FontSize: typeSectionTitle,
-				FontWeight: ui.Semibold, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				FontWeight: ui.Semibold, FlexGrow: 1, MinWidth: core.Pt(0)},
 				MaxLines: 1},
 			ui.IconButton{Icon: lucide.X, Label: closeLabel, Size: 28,
 				OnPress: func() { open.Set(false) }, TestID: testID + "-close"},
 		},
 	}
 	children := []core.Node{header, core.Scroll{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{core.View{Style: core.Style{Padding: core.All(16), Gap: 16},
 			Children: body}},
 	}}

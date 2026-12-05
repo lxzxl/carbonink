@@ -40,14 +40,14 @@ func dataHeading(cx *core.Scope, title string, detail string) core.Node {
 		children = append(children, core.Text{Content: detail, Style: core.Style{FontSize: typeCaption},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)})
 	}
-	return core.View{Style: core.Style{Gap: 2, FlexShrink: 1, MinWidth: core.Pt(0)}, Children: children}
+	return core.View{Style: core.Style{Gap: 2, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, Children: children}
 }
 
 // dataHeaderRow places a card's heading beside its actions, and stacks them
 // when the window is too narrow for both.
 func dataHeaderRow(cx *core.Scope, heading core.Node, actions ...core.Node) core.Node {
 	children := []core.Node{core.View{
-		Style:    core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+		Style:    core.Style{FlexGrow: 1, MinWidth: core.Pt(0)},
 		Children: []core.Node{heading},
 	}}
 	if len(actions) > 0 {
@@ -77,7 +77,7 @@ func dataColumns(cx *core.Scope, gap core.Points, children ...core.Node) core.No
 				if cx.Env().Window().Width < 900 {
 					return core.Style{}
 				}
-				return core.Style{FlexGrow: 1, FlexShrink: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(0)}
+				return core.Style{FlexGrow: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(0)}
 			},
 			Children: []core.Node{child},
 		})
@@ -227,7 +227,7 @@ func dataDialogSized(cx *core.Scope, open *core.Signal[bool], title string, chil
 		// The popup is capped to the window. Keeping the form in its own
 		// scroll view lets the title and footer stay put while it scrolls.
 		Children: []core.Node{core.Scroll{
-			Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+			Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: []core.Node{core.View{
 				Style:    core.Style{Gap: 12, Padding: core.Edges{Right: 2}},
 				Children: children,
@@ -606,7 +606,7 @@ func (s *Session) gettingStartedCard(cx *core.Scope, nav *screenNav) core.Node {
 		if step.done {
 			marker = core.View{Style: core.Style{Width: core.Pt(20), Height: core.Pt(20),
 				CornerRadius: 10, AlignItems: core.AlignCenter,
-				JustifyContent: core.JustifyCenter, FlexShrink: 0},
+				JustifyContent: core.JustifyCenter, FlexShrink: core.NoShrink},
 				StyleFunc: func() core.Style {
 					return core.Style{Background: ui.Alpha(colors.Accent(), 0.10)}
 				},
@@ -614,7 +614,7 @@ func (s *Session) gettingStartedCard(cx *core.Scope, nav *screenNav) core.Node {
 		} else if i == current {
 			marker = core.View{Style: core.Style{Width: core.Pt(20), Height: core.Pt(20),
 				CornerRadius: 10, AlignItems: core.AlignCenter,
-				JustifyContent: core.JustifyCenter, FlexShrink: 0},
+				JustifyContent: core.JustifyCenter, FlexShrink: core.NoShrink},
 				StyleFunc: func() core.Style {
 					return core.Style{Background: colors.Accent()}
 				},
@@ -626,7 +626,7 @@ func (s *Session) gettingStartedCard(cx *core.Scope, nav *screenNav) core.Node {
 		} else {
 			marker = core.View{Style: core.Style{Width: core.Pt(20), Height: core.Pt(20),
 				CornerRadius: 10, AlignItems: core.AlignCenter,
-				JustifyContent: core.JustifyCenter, FlexShrink: 0, BorderWidth: 1},
+				JustifyContent: core.JustifyCenter, FlexShrink: core.NoShrink, BorderWidth: 1},
 				StyleFunc: func() core.Style {
 					return core.Style{BorderColor: colors.Border()}
 				},
@@ -651,7 +651,7 @@ func (s *Session) gettingStartedCard(cx *core.Scope, nav *screenNav) core.Node {
 					StyleFunc: ui.Colored(colors.Muted), MaxLines: 3})
 		}
 		rowChildren := []core.Node{marker, core.View{Style: core.Style{Gap: 6,
-			FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}, Children: text}}
+			FlexGrow: 1, MinWidth: core.Pt(0)}, Children: text}}
 		if i == current {
 			rowChildren = append(rowChildren,
 				ui.Button{Text: step.cta(cx), Size: ui.SizeSmall, OnPress: func() {
@@ -663,7 +663,7 @@ func (s *Session) gettingStartedCard(cx *core.Scope, nav *screenNav) core.Node {
 					}
 					nav.Set(step.screen)
 				}, TestID: "dashboard-start-" + step.key,
-					Style: core.Style{FlexShrink: 0}})
+					Style: core.Style{FlexShrink: core.NoShrink}})
 		}
 		borders := core.Edges{}
 		if i < len(steps)-1 {
@@ -754,7 +754,7 @@ func (s *Session) onboardingScreen(cx *core.Scope, dataRev *core.Signal[int]) co
 	required := func(label string) string { return label + " *" }
 
 	return core.Scroll{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{core.View{
 			Style: core.Style{Padding: core.All(16), Gap: 12, Width: core.Pct(100),
 				MaxWidth: core.Pt(680), AlignSelf: core.AlignCenter},
@@ -1118,7 +1118,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 		}
 		nameLine := []core.Node{
 			core.Text{Content: src.Name, Style: core.Style{FontSize: typeBody,
-				FontWeight: ui.Medium, FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+				FontWeight: ui.Medium, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1},
 		}
 		if !src.IsActive {
 			nameLine = append(nameLine, appBadge{Text: locales.SourcesInactiveChip(cx),
@@ -1136,7 +1136,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 		}
 		mutedMeta := func(text string) core.Node {
 			return core.Text{Content: text, Style: core.Style{FontSize: typeCaption,
-				FlexShrink: 1, MinWidth: core.Pt(0)},
+				FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1}
 		}
 		metaLine := []core.Node{
@@ -1157,7 +1157,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 			core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 				Wrap: core.Wrap, Gap: 8}, Children: metaLine},
 			core.Text{Content: stats,
-				Style: core.Style{FontSize: typeCaption, FlexShrink: 1, MinWidth: core.Pt(0),
+				Style: core.Style{FontSize: typeCaption, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0),
 					FontStyle: statsStyle, FontVariant: core.FontTabularNums},
 				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 2},
 		}
@@ -1196,10 +1196,10 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 				return style
 			},
 			Children: []core.Node{
-				core.View{Style: core.Style{Gap: 4, FlexGrow: 1, FlexShrink: 1,
+				core.View{Style: core.Style{Gap: 4, FlexGrow: 1,
 					MinWidth: core.Pt(0)}, Children: texts},
 				core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
-					Gap: 8, FlexShrink: 0}, Children: []core.Node{
+					Gap: 8, FlexShrink: core.NoShrink}, Children: []core.Node{
 					core.Text{Content: totalLabel,
 						Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium,
 							FontVariant: core.FontTabularNums, TextAlign: core.TextAlignEnd},
@@ -1260,7 +1260,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 			},
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6,
 				Padding: core.Symmetric(2, 10), CornerRadius: 999,
-				BorderWidth: 1, FlexShrink: 0},
+				BorderWidth: 1, FlexShrink: core.NoShrink},
 			StyleFunc: func() core.Style {
 				if selected() {
 					return core.Style{Background: selectionTint(cx),
@@ -1311,7 +1311,7 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 		catalog, _ := s.sourceCatalogDialogWithShow(cx, dataRev, pendingCatalog)
 		add := s.sourceAddDialog(cx, dataRev, "source-add")
 		empty := core.View{
-			Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+			Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 				BorderWidth: 1, BorderStyle: core.BorderDashed, CornerRadius: 8,
 				Padding: core.All(32), Gap: 12,
 				AlignItems: core.AlignCenter, JustifyContent: core.JustifyCenter},
@@ -1332,14 +1332,14 @@ func (s *Session) sourcesBody(cx *core.Scope, dataRev *core.Signal[int],
 		}
 		return appFixedPage(pageHeading(cx, locales.NavSources), empty)
 	}
-	list := core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+	list := core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 		CornerRadius: 8, BorderWidth: 1, Overflow: core.Hidden},
 		StyleFunc: func() core.Style {
 			return core.Style{Background: ui.ColorsOf(cx).Surface(),
 				BorderColor: ui.ColorsOf(cx).Border()}
 		},
 		Children: []core.Node{core.Scroll{
-			Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+			Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: func() []core.Node {
 				if len(visible) == 0 {
 					return []core.Node{core.View{Style: core.Style{Padding: core.All(24), Gap: 8,
@@ -2119,10 +2119,10 @@ func (s *Session) newActivityForm(cx *core.Scope, dataRev *core.Signal[int],
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 10},
 			Children: []core.Node{
 				ui.Icon(lucide.CloudUpload, 16, ui.ColorsOf(cx).Muted),
-				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 					Children: []core.Node{
 						core.Text{ContentFunc: func() string { return locales.ActivitiesDropHint(cx) },
-							Style: core.Style{FontSize: 12, FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 2},
+							Style: core.Style{FontSize: 12, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 2},
 						core.Show{When: func() bool { return dropStatus.Get() != "" },
 							Then: func(cx *core.Scope) core.Node {
 								return core.Text{ContentFunc: func() string { return dropStatus.Get() },
@@ -2136,7 +2136,7 @@ func (s *Session) newActivityForm(cx *core.Scope, dataRev *core.Signal[int],
 					}},
 				ui.Button{Text: locales.ActivitiesDropPick(cx), Variant: ui.ButtonSecondary,
 					Busy: dropBusy.Get, OnPress: pick, TestID: "activity-drop-pick",
-					Style: core.Style{FlexShrink: 0}},
+					Style: core.Style{FlexShrink: core.NoShrink}},
 			},
 		}
 		done := core.View{
@@ -2144,14 +2144,14 @@ func (s *Session) newActivityForm(cx *core.Scope, dataRev *core.Signal[int],
 			Children: []core.Node{
 				ui.Icon(lucide.FileText, 16, ui.ColorsOf(cx).Accent),
 				core.Text{ContentFunc: func() string { return dropDone.Get() },
-					Style: core.Style{FontSize: 13, FlexGrow: 1, FlexShrink: 1,
+					Style: core.Style{FontSize: 13, FlexGrow: 1,
 						MinWidth: core.Pt(0)}, MaxLines: 1},
 				core.Text{ContentFunc: func() string { return "· " + locales.ActivityDocRecognized(cx) },
-					Style:     core.Style{FontSize: 11, FlexShrink: 0},
+					Style:     core.Style{FontSize: 11, FlexShrink: core.NoShrink},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Accent)},
 				ui.Button{Text: locales.ActivityDocReupload(cx), Icon: lucide.RotateCcw,
 					Variant: ui.ButtonGhost, Size: ui.SizeSmall, TestID: "activity-drop-reset",
-					OnPress: func() { dropDone.Set("") }, Style: core.Style{FlexShrink: 0}},
+					OnPress: func() { dropDone.Set("") }, Style: core.Style{FlexShrink: core.NoShrink}},
 			},
 		}
 		dropzone = core.View{
@@ -2576,7 +2576,7 @@ func (s *Session) auditBody(cx *core.Scope, kind *core.Signal[string], since *co
 	}
 	filters := core.View{
 		Style: core.Style{Gap: 10, Padding: core.Symmetric(12, 16),
-			Borders: core.Edges{Bottom: 1}, FlexShrink: 0},
+			Borders: core.Edges{Bottom: 1}, FlexShrink: core.NoShrink},
 		StyleFunc: func() core.Style {
 			return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
 		},
@@ -2739,7 +2739,7 @@ func (s *Session) auditEventBody(cx *core.Scope, event store.AuditEvent,
 				core.Text{Content: s.auditEFName(rebind.OldEF) + " → " +
 					s.auditEFName(rebind.NewEF),
 					Style: core.Style{FontSize: typeBody, FontWeight: ui.Semibold,
-						FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}},
+						FlexGrow: 1, MinWidth: core.Pt(0)}},
 				ui.Button{Text: locales.AuditRebindActivityLabel(cx) + " #" + short,
 					Variant: ui.ButtonSecondary, Size: ui.SizeSmall,
 					TestID:  "audit-rebind-activity-" + event.ID,

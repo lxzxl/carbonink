@@ -129,7 +129,7 @@ func (s *Session) documentsScreen(cx *core.Scope, dataRev *core.Signal[int]) cor
 	})
 	return core.View{
 		TestID: "documents-drop",
-		Style:  core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style:  core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		OnFileDrop: func(uris []string) {
 			files := make([]core.File, 0, len(uris))
 			for _, uri := range uris {
@@ -229,10 +229,10 @@ func (s *Session) documentsBody(cx *core.Scope, dataRev *core.Signal[int],
 		})
 	}
 	top = append(top, core.Scroll{
-		Style:    core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style:    core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{core.View{Style: core.Style{Gap: 0}, Children: body}},
 	})
-	return core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+	return core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: top}
 }
 
@@ -344,19 +344,19 @@ func (s *Session) documentRow(cx *core.Scope, document store.Document, bottomBor
 	}, selected, bottomBorder,
 		core.View{TestID: "documents-status-" + document.ID,
 			Style: core.Style{Width: core.Pt(8), Height: core.Pt(8), CornerRadius: radiusMark,
-				FlexShrink: 0},
+				FlexShrink: core.NoShrink},
 			StyleFunc: func() core.Style {
 				return core.Style{Background: s.documentStatusColor(cx, document.ID)}
 			}},
-		core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+		core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 			Children: []core.Node{
 				core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6},
 					Children: []core.Node{
 						core.Text{Content: document.Filename,
 							Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium,
-								FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+								FlexGrow: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
 						core.Text{Content: statusText,
-							Style:     core.Style{FontSize: typeMicro, FlexShrink: 0},
+							Style:     core.Style{FontSize: typeMicro, FlexShrink: core.NoShrink},
 							StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 					}},
 				core.Text{Content: meta, Style: core.Style{FontSize: typeCaption},
@@ -515,7 +515,7 @@ func (s *Session) documentPreviewDialog(cx *core.Scope, preview *documentPreview
 					Style: core.Style{FontSize: 12}, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)}
 			}
 			return core.Scroll{
-				Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+				Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 					MaxHeight: core.Pt(560), AlignItems: core.AlignCenter},
 				Children: []core.Node{core.Image{
 					TestID:     "documents-preview-image",
@@ -1219,14 +1219,14 @@ func (s *Session) documentDetailBody(cx *core.Scope, detail *documentDetail) cor
 }
 
 func documentDetailField(cx *core.Scope, label string, value string, monospace bool) core.Node {
-	style := core.Style{FontSize: typeCaption, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0),
+	style := core.Style{FontSize: typeCaption, FlexGrow: 1, MinWidth: core.Pt(0),
 		TextAlign: core.TextAlignEnd}
 	if monospace {
 		style.FontFamily = core.FontMonospace
 		style.FontSize = typeMicro
 	}
 	return core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 12}, Children: []core.Node{
-		core.Text{Content: label, Style: core.Style{FontSize: typeMicro, Width: core.Pt(112), FlexShrink: 0}, MaxLines: 1,
+		core.Text{Content: label, Style: core.Style{FontSize: typeMicro, Width: core.Pt(112), FlexShrink: core.NoShrink}, MaxLines: 1,
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 		core.Text{Content: value, Style: style, MaxLines: 2},
 	}}

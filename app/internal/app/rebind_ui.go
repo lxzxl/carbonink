@@ -264,12 +264,11 @@ func (p *rebindPanel) pickerSection(cx *core.Scope) core.Node {
 				Label:    dataEFName(cx, factor),
 				TestID:   "rebind-ef-" + strconv.Itoa(index),
 				Style:    core.Style{AlignItems: core.AlignStart, Padding: core.Symmetric(7, 8)},
-				Children: []core.Node{core.View{Style: core.Style{Gap: 2, FlexGrow: 1,
-					FlexShrink: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
+				Children: []core.Node{core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
 					core.Text{Content: dataEFName(cx, factor),
-						Style: core.Style{FontSize: 13, FlexShrink: 1, MinWidth: core.Pt(0)}},
+						Style: core.Style{FontSize: 13, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}},
 					core.Text{Content: dataEFDetail(factor),
-						Style:     core.Style{FontSize: 11, FlexShrink: 1, MinWidth: core.Pt(0)},
+						Style:     core.Style{FontSize: 11, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 						StyleFunc: ui.Colored(colors.Muted)},
 				}}},
 			})

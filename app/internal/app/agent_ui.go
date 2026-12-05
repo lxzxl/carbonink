@@ -199,13 +199,13 @@ func (s *Session) agentIntegrationCard(cx *core.Scope) core.Node {
 		skillBody := []core.Node{
 			core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 				Wrap: core.Wrap, Gap: 12}, Children: []core.Node{
-				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 					Children: []core.Node{
 						core.Text{Content: skillText, Style: core.Style{FontSize: typeBody,
 							FontWeight: ui.Medium}, MaxLines: 2},
 						core.Text{Content: skillDetail,
 							Style: core.Style{FontSize: typeCaption, FontFamily: core.FontMonospace,
-								FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1,
+								FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1,
 							StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 					}},
 				core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
@@ -238,14 +238,14 @@ func (s *Session) agentIntegrationCard(cx *core.Scope) core.Node {
 					Style:     core.Style{FontSize: typeMicro, FontWeight: ui.Medium},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 				core.Text{Content: entry.Command, Style: core.Style{FontSize: typeCaption,
-					FontFamily: core.FontMonospace, FlexShrink: 1, MinWidth: core.Pt(0)},
+					FontFamily: core.FontMonospace, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 					MaxLines: 1},
 				core.Text{Content: locales.SettingsMcpScriptLabel(cx),
 					Style:     core.Style{FontSize: typeMicro, FontWeight: ui.Medium, Padding: core.Edges{Top: 6}},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 				core.Text{Content: strings.Join(entry.Args, " "),
 					Style: core.Style{FontSize: typeCaption, FontFamily: core.FontMonospace,
-						FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+						FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1},
 			},
 		}
 
@@ -262,7 +262,7 @@ func (s *Session) agentIntegrationCard(cx *core.Scope) core.Node {
 			return core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 				Wrap: core.Wrap, Gap: 12, Padding: core.Symmetric(12, 16)},
 				Children: []core.Node{
-					core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1,
+					core.View{Style: core.Style{Gap: 2, FlexGrow: 1,
 						MinWidth: core.Pt(0)}, Children: infoChildren},
 					action,
 				}}

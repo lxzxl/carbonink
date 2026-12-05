@@ -77,7 +77,7 @@ func (s *Session) settingsScreen(cx *core.Scope, dataRev *core.Signal[int]) core
 					return colors.Muted()
 				}),
 				core.Text{ContentFunc: func() string { return section.title(cx) },
-					Style: core.Style{FontSize: typeBody, FlexGrow: 1, FlexShrink: 1,
+					Style: core.Style{FontSize: typeBody, FlexGrow: 1,
 						MinWidth: core.Pt(0)},
 					StyleFunc: func() core.Style {
 						colors := ui.ColorsOf(cx)
@@ -113,11 +113,11 @@ func (s *Session) settingsScreen(cx *core.Scope, dataRev *core.Signal[int]) core
 	})
 
 	return core.View{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 			Direction: core.Row},
 		Children: []core.Node{
 			core.View{TestID: "settings-rail",
-				Style: core.Style{Width: core.Pt(200), FlexShrink: 0, Padding: core.Symmetric(16, 8),
+				Style: core.Style{Width: core.Pt(200), FlexShrink: core.NoShrink, Padding: core.Symmetric(16, 8),
 					Gap: 2, Borders: core.Edges{Right: 1}},
 				StyleFunc: func() core.Style {
 					return core.Style{Background: ui.ColorsOf(cx).Background(),
@@ -128,7 +128,7 @@ func (s *Session) settingsScreen(cx *core.Scope, dataRev *core.Signal[int]) core
 					Children: []core.Node{core.View{Style: core.Style{Gap: 2}, Children: rail}},
 				}}},
 			core.View{TestID: "settings-scroll",
-				Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0),
+				Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(0),
 					MinHeight: core.Pt(0)},
 				Children: []core.Node{core.Scroll{
 					Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
@@ -448,7 +448,7 @@ func (s *Session) updatesCard(cx *core.Scope) core.Node {
 						Label:    locales.UpdaterAutomaticLabel(cx),
 						TestID:   "settings-update-automatic",
 					},
-					core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
+					core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
 						core.Text{ContentFunc: func() string { return locales.UpdaterAutomaticLabel(cx) },
 							Style: core.Style{FontSize: typeBody}},
 						core.Text{ContentFunc: func() string { return locales.UpdaterAutomaticHint(cx) },

@@ -226,7 +226,7 @@ func (s *Session) batchCard(cx *core.Scope) core.Node {
 		if b.failed > 0 {
 			text += " · " + strconv.Itoa(b.failed) + " × " + locales.DocumentsBatchReasonError(cx)
 		}
-		dotStyle := core.Style{Width: core.Pt(6), Height: core.Pt(6), CornerRadius: radiusMark, FlexShrink: 0}
+		dotStyle := core.Style{Width: core.Pt(6), Height: core.Pt(6), CornerRadius: radiusMark, FlexShrink: core.NoShrink}
 		if !ui.ReduceMotion(cx) {
 			dotStyle.Animation = core.KeyframeAnimation{
 				Keyframes:  core.KeyframesPulse,
@@ -265,7 +265,7 @@ func (s *Session) batchCard(cx *core.Scope) core.Node {
 					return core.Style{Background: ui.ColorsOf(cx).Accent()}
 				}},
 				core.Text{Content: text, Style: core.Style{FontSize: typeCaption,
-					FontVariant: core.FontTabularNums, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+					FontVariant: core.FontTabularNums, FlexGrow: 1, MinWidth: core.Pt(0)},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 2},
 				ui.Button{Text: locales.DocumentsBatchCancel(cx), Variant: ui.ButtonSecondary,
 					OnPress: func() {
@@ -303,7 +303,7 @@ func (s *Session) batchCard(cx *core.Scope) core.Node {
 		}
 		count := strconv.Itoa(len(docs))
 		return core.View{Style: style, StyleFunc: bannerFunc, Children: []core.Node{
-			core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 				Children: []core.Node{
 					core.Text{Content: locales.DocumentsBatchHint(cx, count),
 						Style:    core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},

@@ -113,12 +113,10 @@ func enterFadeView(cx *core.Scope, dur time.Duration, offsetY float64, node core
 	motion := core.NewMotion(cx, &spec)
 	return core.View{
 		Style: core.Style{
-			FlexGrow:   1,
-			FlexShrink: 1,
-			MinHeight:  core.Pt(0),
-			MinWidth:   core.Pt(0),
-			Animated:   motion.Style(),
-		},
+			FlexGrow:  1,
+			MinHeight: core.Pt(0),
+			MinWidth:  core.Pt(0),
+			Animated:  motion.Style()},
 		Children: []core.Node{node},
 	}
 }

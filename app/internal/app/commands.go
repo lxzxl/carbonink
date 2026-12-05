@@ -82,7 +82,7 @@ func (s *Session) commandDialog(cx *core.Scope, open *core.Signal[bool], nav *sc
 					Label:       locales.CommandSearch(cx),
 					AutoFocus:   true,
 					TestID:      "command-palette-list",
-					Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+					Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 						Height: core.Pt(height)},
 					OnCancel: func() { open.Set(false) },
 					OnSelect: func(id string) {

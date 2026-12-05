@@ -356,12 +356,12 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 			case current.FromLedgerImport:
 				children = append(children, ui.Icon(lucide.FileSpreadsheet, 12, ui.ColorsOf(cx).Muted),
 					core.Text{Content: locales.ActivitiesFromLedgerImport(cx),
-						Style:     core.Style{FontSize: 11, FlexShrink: 1, MinWidth: core.Pt(0)},
+						Style:     core.Style{FontSize: 11, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1})
 			default:
 				children = append(children, ui.Icon(lucide.PenLine, 12, ui.ColorsOf(cx).Muted),
 					core.Text{Content: locales.ActivitiesSourceManual(cx),
-						Style:     core.Style{FontSize: 11, FlexShrink: 1, MinWidth: core.Pt(0)},
+						Style:     core.Style{FontSize: 11, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1})
 			}
 			return core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 4},
@@ -378,29 +378,29 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 		}
 
 		children := []core.Node{
-			core.View{Style: core.Style{Gap: 3, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			core.View{Style: core.Style{Gap: 3, FlexGrow: 1, MinWidth: core.Pt(0)},
 				Children: []core.Node{
 					core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8},
 						Children: []core.Node{
 							core.Text{ContentFunc: text(func(a store.Activity) string { return a.Source }),
 								Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium,
-									FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+									FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1},
 							appBadge{TextFunc: text(func(a store.Activity) string { return dataScopeLabel(cx, a.Scope) }),
 								Variant: ui.BadgeNeutral},
 							core.Text{ContentFunc: text(func(a store.Activity) string { return dataActivityDate(a) }),
 								Style: core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums,
-									FlexShrink: 0},
+									FlexShrink: core.NoShrink},
 								StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 						}},
 					core.Text{ContentFunc: text(func(a store.Activity) string {
 						return a.EFFactorCode + " (" + a.EFSource + " · " + strconv.Itoa(a.EFYear) +
 							" · " + a.EFGeography + ")"
 					}), Style: core.Style{FontSize: typeCaption, FontFamily: core.FontMonospace,
-						FlexShrink: 1, MinWidth: core.Pt(0)},
+						FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 					provenance(cx),
 				}},
-			core.View{Style: core.Style{AlignItems: core.AlignEnd, Gap: 2, FlexShrink: 0,
+			core.View{Style: core.Style{AlignItems: core.AlignEnd, Gap: 2, FlexShrink: core.NoShrink,
 				MinWidth: core.Pt(136)},
 				Children: []core.Node{
 					core.Text{ContentFunc: text(func(a store.Activity) string {
@@ -415,7 +415,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 				}},
 			core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 2,
-				FlexShrink: 0}, Children: []core.Node{
+				FlexShrink: core.NoShrink}, Children: []core.Node{
 				ui.Button{Text: locales.LineageOpenButton(cx), Variant: ui.ButtonGhost, Size: ui.SizeSmall,
 					OnPress: func() {
 						rowAction(func() {
@@ -480,7 +480,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 		searchRow := core.View{
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Wrap: core.Wrap, Gap: 8},
 			Children: []core.Node{
-				core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(220)},
+				core.View{Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(220)},
 					Children: []core.Node{
 						searchField(cx, search.Get, locales.ActivitiesSearchPlaceholder(cx),
 							func(value string) {
@@ -489,7 +489,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 							}, "activities-search"),
 					}},
 				core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
-					FlexShrink: 0}, Children: selectionActions},
+					FlexShrink: core.NoShrink}, Children: selectionActions},
 			},
 		}
 		segments := make([]segment, 0, len(scopeOptions))
@@ -501,7 +501,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 		}
 		rightControls := core.View{Style: core.Style{Direction: core.Row,
 			AlignItems: core.AlignCenter, Wrap: core.Wrap, Gap: 8,
-			AutoMargin: core.SideLeft, FlexShrink: 0}, Children: []core.Node{
+			AutoMargin: core.SideLeft, FlexShrink: core.NoShrink}, Children: []core.Node{
 			core.Show{When: func() bool { return len(s.periods) > 1 },
 				Then: func(cx *core.Scope) core.Node {
 					return appSelect[string]{Options: periodOptions, Value: period.Get,
@@ -560,7 +560,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 		},
 		Empty:         listEmpty,
 		EstimatedSize: 80,
-		Style:         core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style:         core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		StyleFunc:     func() core.Style { return core.Style{FocusVisible: ui.FocusRing(cx, 2)} },
 		ListStyle:     core.Style{Padding: core.All(0)},
 		ItemStyle: core.Style{
@@ -578,7 +578,7 @@ func (s *Session) activitiesScreen(cx *core.Scope, dataRev *core.Signal[int],
 		},
 	}
 	listFrame := core.View{
-		Style:     core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0), Overflow: core.Hidden},
+		Style:     core.Style{FlexGrow: 1, MinHeight: core.Pt(0), Overflow: core.Hidden},
 		StyleFunc: cardSurface(cx),
 		Children:  []core.Node{list},
 	}
@@ -601,13 +601,13 @@ func activityProvenanceLink(cx *core.Scope, icon func() *core.SVG, label, testID
 		TestID: testID, Label: label,
 		OnPress: func(core.PressEvent) { onPress() },
 		Style: core.Style{Group: "activity-provenance", Direction: core.Row,
-			AlignItems: core.AlignCenter, Gap: 4, FlexShrink: 1, MinWidth: core.Pt(0),
+			AlignItems: core.AlignCenter, Gap: 4, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0),
 			CornerRadius: 4},
 		StyleFunc: func() core.Style { return core.Style{FocusVisible: ui.FocusRing(cx, 2)} },
 		Children: []core.Node{
 			ui.Icon(icon, 12, ui.ColorsOf(cx).Muted),
 			core.Text{Content: label, MaxLines: 1,
-				Style: core.Style{FontSize: 11, FlexShrink: 1, MinWidth: core.Pt(0),
+				Style: core.Style{FontSize: 11, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0),
 					GroupStyle: &core.GroupStyle{Name: "activity-provenance",
 						Hover: &core.Style{TextDecoration: core.TextDecorationUnderline}}},
 				StyleFunc: ui.Colored(accentInk(cx))},

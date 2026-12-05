@@ -261,7 +261,7 @@ func catalogList(cx *core.Scope, c *sourceCatalog) core.Node {
 				Label:  primary,
 				TestID: "source-catalog-item-" + preset.ID,
 			},
-			core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 				Children: []core.Node{
 					core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6},
 						Children: []core.Node{

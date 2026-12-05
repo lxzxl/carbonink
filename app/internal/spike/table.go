@@ -139,7 +139,7 @@ func activitiesScreen(cx *core.Scope) core.Node {
 				Stripe: func() bool { return true },
 				Sort:   sortBy.Get,
 				StyleFunc: func() core.Style {
-					return core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0), CornerRadius: 8,
+					return core.Style{FlexGrow: 1, MinHeight: core.Pt(0), CornerRadius: 8,
 						BorderWidth: 1, BorderColor: ui.ColorsOf(cx).Border(), Background: ui.ColorsOf(cx).Surface()}
 				},
 				StylesFunc: tableStyles(cx),

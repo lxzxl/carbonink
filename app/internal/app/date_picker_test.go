@@ -59,8 +59,8 @@ func TestActivityFormDatePickers(t *testing.T) {
 	ui.WaitFor("id:activity-end >> text:2025-12-31", 2*time.Second)
 
 	ui.Press("id:activity-start")
-	ui.WaitFor("label:2025-01-15", 2*time.Second)
-	ui.Press("label:2025-01-15")
+	ui.WaitFor("label:Wednesday, January 15, 2025", 2*time.Second)
+	ui.Press("label:Wednesday, January 15, 2025")
 	ui.WaitFor("id:activity-start >> text:2025-01-15", 2*time.Second)
 
 	ui.Press("id:activity-cancel")
@@ -115,8 +115,8 @@ func TestAuditFilterDatePickers(t *testing.T) {
 	}
 
 	ui.Press("id:audit-since")
-	ui.WaitFor("label:"+midDate, 2*time.Second)
-	ui.Press("label:" + midDate)
+	ui.WaitFor("label:Saturday, January 10, 2026", 2*time.Second)
+	ui.Press("label:Saturday, January 10, 2026")
 	ui.WaitFor("id:audit-since >> text:"+midDate, 2*time.Second)
 	ui.WaitForGone("id:audit-row-early", 2*time.Second)
 	ui.WaitFor("id:audit-row-late", 2*time.Second)
@@ -145,8 +145,8 @@ func TestQuestionnaireWizardDueDatePicker(t *testing.T) {
 	const pickDate = "2026-01-15"
 
 	ui.Press("id:questionnaires-wizard-due")
-	ui.WaitFor("label:"+pickDate, 2*time.Second)
-	ui.Press("label:" + pickDate)
+	ui.WaitFor("label:Thursday, January 15, 2026", 2*time.Second)
+	ui.Press("label:Thursday, January 15, 2026")
 	ui.WaitFor("id:questionnaires-wizard-due >> text:"+pickDate, 2*time.Second)
 
 	ui.Press("label:Clear")

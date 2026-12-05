@@ -231,18 +231,18 @@ func (s *Session) questionnairesScreen(cx *core.Scope, dataRev *core.Signal[int]
 			core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 				Wrap: core.Wrap, Gap: 4}, Children: filterItems},
 		}}
-		scroll := core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1,
+		scroll := core.Scroll{Style: core.Style{FlexGrow: 1,
 			MinHeight: core.Pt(0)}, Children: []core.Node{core.View{
 			Style: core.Style{Gap: 0}, Children: content}}}
 		children := []core.Node{scroll}
 		if allOutbound > 0 {
 			children = []core.Node{filtersNode, scroll}
 		}
-		return core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		return core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: children}
 	})
 
-	left := core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+	left := core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{
 			listPaneHeader(cx, locales.NavDisclosureFilings, nil,
 				ui.Button{Text: locales.QuestionnairesNewButton(cx), Icon: lucide.Plus,
@@ -262,7 +262,7 @@ func (s *Session) questionnairesScreen(cx *core.Scope, dataRev *core.Signal[int]
 				}},
 			list,
 		}}
-	return core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+	return core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{
 			splitPage(cx, 32, left, core.Dynamic(func(cx *core.Scope) core.Node {
 				return detail.dialog(cx, s, dataRev)
@@ -337,14 +337,14 @@ func questionnaireListRow(cx *core.Scope, q store.Questionnaire, selected func()
 		meta += "\n" + locales.QuestionnairesDueDate(cx, q.DueDate)
 	}
 	return dataClickableRowSelected(cx, "questionnaires-row-"+q.ID, onPress, selected,
-		core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+		core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 			Children: []core.Node{
 				core.Text{Content: q.CustomerName, Style: core.Style{FontSize: typeBody,
-					FontWeight: ui.Medium, FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+					FontWeight: ui.Medium, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1},
 				core.Text{Content: meta,
-					Style: core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},
+					Style:     core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},
 					StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
-					MaxLines: 3},
+					MaxLines:  3},
 			}},
 	)
 }
@@ -1097,7 +1097,7 @@ func (d *questionnaireDetail) dialog(cx *core.Scope, s *Session,
 					core.View{
 						Style: core.Style{MinWidth: core.Pt(48), Padding: core.Symmetric(2, 6),
 							CornerRadius: radiusMark, AlignItems: core.AlignCenter,
-							JustifyContent: core.JustifyCenter, FlexShrink: 0},
+							JustifyContent: core.JustifyCenter, FlexShrink: core.NoShrink},
 						StyleFunc: ui.Filled(ui.ColorsOf(cx).Inset),
 						Children: []core.Node{
 							core.Text{Content: firstNonEmpty(q.Position, "—"),
@@ -1106,7 +1106,7 @@ func (d *questionnaireDetail) dialog(cx *core.Scope, s *Session,
 								StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 						},
 					},
-					core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1,
+					core.View{Style: core.Style{Gap: 2, FlexGrow: 1,
 						MinWidth: core.Pt(0)}, Children: []core.Node{
 						core.Text{Content: firstNonEmpty(q.RawText, q.NormalizedText),
 							Style: core.Style{FontSize: typeCaption, FontWeight: ui.Medium}, MaxLines: 2},
@@ -1114,9 +1114,9 @@ func (d *questionnaireDetail) dialog(cx *core.Scope, s *Session,
 							StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 					}},
 					core.Text{Content: questionnaireKindLabel(cx, q.QuestionKind),
-						Style: core.Style{FontSize: typeMicro, FlexShrink: 0},
+						Style:     core.Style{FontSize: typeMicro, FlexShrink: core.NoShrink},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
-						MaxLines: 1},
+						MaxLines:  1},
 					badge,
 				}})
 		}
@@ -1301,10 +1301,10 @@ func (d *questionnaireDetail) agentTraceDrawer(cx *core.Scope) core.Node {
 				}
 				if step.DurationMs > 0 {
 					headerChildren = append(headerChildren, core.Text{
-						Content: strconv.FormatInt(step.DurationMs, 10) + " ms",
-						Style: core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},
+						Content:   strconv.FormatInt(step.DurationMs, 10) + " ms",
+						Style:     core.Style{FontSize: typeCaption, FontVariant: core.FontTabularNums},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
-						MaxLines: 1,
+						MaxLines:  1,
 					})
 				}
 				if step.Error {
@@ -1319,13 +1319,13 @@ func (d *questionnaireDetail) agentTraceDrawer(cx *core.Scope) core.Node {
 				if step.Args != "" {
 					rows = append(rows, core.Text{Content: step.Args,
 						Style: core.Style{FontSize: typeCaption, FontFamily: core.FontMonospace,
-							FlexShrink: 1, MinWidth: core.Pt(0)},
+							FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 						StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 3})
 				}
 				if step.Result != "" {
 					rows = append(rows, core.Text{Content: step.Result,
 						Style: core.Style{FontSize: typeCaption, FontFamily: core.FontMonospace,
-							FlexShrink: 1, MinWidth: core.Pt(0)},
+							FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 						MaxLines: 4})
 				}
 				stepNodes = append(stepNodes, core.View{

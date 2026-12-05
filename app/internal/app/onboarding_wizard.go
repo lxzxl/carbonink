@@ -303,12 +303,12 @@ func (s *Session) onboardingRoot(cx *core.Scope) core.Node {
 
 	return core.View{
 		TestID: "onboarding",
-		Style:  core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style:  core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		StyleFunc: func() core.Style {
 			return core.Style{Background: ui.ColorsOf(cx).Background()}
 		},
 		Children: []core.Node{core.Scroll{
-			Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+			Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: []core.Node{core.View{
 				Style: core.Style{FlexGrow: 1, AlignItems: core.AlignCenter,
 					JustifyContent: core.JustifyCenter, Padding: core.All(24)},
@@ -427,7 +427,7 @@ func (w *onboardingWizard) body(cx *core.Scope, finish, finishAI func()) core.No
 }
 
 func onboardingField(cx *core.Scope, label string, input core.Node) core.Node {
-	return core.View{Style: core.Style{Gap: 6, FlexGrow: 1, FlexShrink: 1,
+	return core.View{Style: core.Style{Gap: 6, FlexGrow: 1,
 		MinWidth: core.Pt(0)}, Children: []core.Node{
 		core.Text{Content: label, Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium}},
 		input,
@@ -524,7 +524,7 @@ func (w *onboardingWizard) yearBody(cx *core.Scope) core.Node {
 			Children: chips},
 		core.View{Style: core.Style{Gap: 6, Width: core.Pt(140)}, Children: []core.Node{
 			core.Text{Content: locales.OnboardingStepYearTitle(cx),
-				Style: core.Style{FontSize: typeCaption, FontWeight: ui.Medium},
+				Style:     core.Style{FontSize: typeCaption, FontWeight: ui.Medium},
 				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted)},
 			ui.Input{Value: w.year.Get, OnChange: w.year.Set, TestID: "onboarding-year",
 				Style: core.Style{Height: core.Pt(32), FontVariant: core.FontTabularNums}},
@@ -570,7 +570,7 @@ func (w *onboardingWizard) boundaryBody(cx *core.Scope) core.Node {
 				return st
 			},
 			Children: []core.Node{
-				core.View{Style: core.Style{Gap: 4, FlexGrow: 1, FlexShrink: 1,
+				core.View{Style: core.Style{Gap: 4, FlexGrow: 1,
 					MinWidth: core.Pt(0)}, Children: []core.Node{
 					core.Text{Content: title, Style: core.Style{FontSize: typeBody,
 						FontWeight: ui.Medium}},

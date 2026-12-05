@@ -24,7 +24,7 @@ const (
 // its blocks.
 func appPage(children ...core.Node) core.Node {
 	return core.Scroll{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{core.View{
 			Style: core.Style{Padding: core.All(pagePadding), Gap: pageGap,
 				Width: core.Pct(100), MaxWidth: core.Pt(pageMaxWidth), AlignSelf: core.AlignCenter},
@@ -37,10 +37,10 @@ func appPage(children ...core.Node) core.Node {
 // scroll, still centered and capped like every other page.
 func appFixedPage(children ...core.Node) core.Node {
 	return core.View{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 			AlignItems: core.AlignCenter},
 		Children: []core.Node{core.View{
-			Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+			Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 				Width: core.Pct(100), MaxWidth: core.Pt(pageMaxWidth),
 				Padding: core.All(pagePadding), Gap: 16},
 			Children: children,
@@ -51,12 +51,11 @@ func appFixedPage(children ...core.Node) core.Node {
 // pageHeading is the route title: 20 pt semibold, actions flush right.
 func pageHeading(cx *core.Scope, title func(*core.Scope) string, actions ...core.Node) core.Node {
 	children := []core.Node{core.Text{ContentFunc: func() string { return title(cx) },
-		Style: core.Style{FontSize: typePageTitle, FontWeight: ui.Semibold, FlexGrow: 1,
-			FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1}}
+		Style: core.Style{FontSize: typePageTitle, FontWeight: ui.Semibold, FlexGrow: 1, MinWidth: core.Pt(0)}, MaxLines: 1}}
 	if len(actions) > 0 {
 		children = append(children, core.View{
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
-				FlexShrink: 0, Gap: 8},
+				FlexShrink: core.NoShrink, Gap: 8},
 			Children: actions,
 		})
 	}
@@ -77,7 +76,7 @@ func pageHeadingWithDetail(cx *core.Scope, title, detail func(*core.Scope) strin
 	return core.View{Style: core.Style{Gap: 4}, Children: []core.Node{
 		head,
 		core.Text{ContentFunc: func() string { return detail(cx) },
-			Style:     core.Style{FontSize: typeBody, FlexShrink: 1, MinWidth: core.Pt(0)},
+			Style:     core.Style{FontSize: typeBody, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 			StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 3},
 	}}
 }
@@ -86,15 +85,15 @@ func pageHeadingWithDetail(cx *core.Scope, title, detail func(*core.Scope) strin
 // share of the content area; the detail pane takes the rest.
 func splitPage(cx *core.Scope, width float32, list, detail core.Node) core.Node {
 	return core.View{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0), Direction: core.Row},
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0), Direction: core.Row},
 		Children: []core.Node{
-			core.View{Style: core.Style{FlexBasis: core.Pct(width), FlexGrow: 0, FlexShrink: 0,
+			core.View{Style: core.Style{FlexBasis: core.Pct(width), FlexGrow: 0, FlexShrink: core.NoShrink,
 				MinWidth: core.Pt(260), MinHeight: core.Pt(0), Borders: core.Edges{Right: 1}},
 				StyleFunc: func() core.Style {
 					return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
 				},
 				Children: []core.Node{list}},
-			core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0),
+			core.View{Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(0),
 				MinHeight: core.Pt(0)}, Children: []core.Node{detail}},
 		},
 	}
@@ -110,14 +109,14 @@ func listPaneHeader(cx *core.Scope, title, detail func(*core.Scope) string,
 			Style: core.Style{FontSize: typeCaption}, StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
 			MaxLines: 2})
 	}
-	row := []core.Node{core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1,
+	row := []core.Node{core.View{Style: core.Style{Gap: 2, FlexGrow: 1,
 		MinWidth: core.Pt(0)}, Children: head}}
 	if len(actions) > 0 {
 		row = append(row, core.View{Style: core.Style{Direction: core.Row,
 			AlignItems: core.AlignCenter, Gap: 8}, Children: actions})
 	}
 	return core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
-		Gap: 12, Padding: core.Symmetric(12, 16), FlexShrink: 0,
+		Gap: 12, Padding: core.Symmetric(12, 16), FlexShrink: core.NoShrink,
 		Borders: core.Edges{Bottom: 1}}, StyleFunc: func() core.Style {
 		return core.Style{Background: ui.ColorsOf(cx).Background(),
 			BorderColor: ui.ColorsOf(cx).Line()}
@@ -153,17 +152,17 @@ func detailEmptyIcon(cx *core.Scope, icon func() *core.SVG,
 func detailPaneShell(cx *core.Scope, testID, title string, actions, body, footer []core.Node) core.Node {
 	header := []core.Node{
 		core.Text{Content: title, Style: core.Style{FontSize: typeSectionTitle,
-			FontWeight: ui.Semibold, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			FontWeight: ui.Semibold, FlexGrow: 1, MinWidth: core.Pt(0)},
 			MaxLines: 2},
 	}
 	header = append(header, actions...)
 	children := []core.Node{
 		core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 			Gap: 8, Padding: core.Symmetric(12, 16), Borders: core.Edges{Bottom: 1},
-			FlexShrink: 0}, StyleFunc: func() core.Style {
+			FlexShrink: core.NoShrink}, StyleFunc: func() core.Style {
 			return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
 		}, Children: header},
-		enterFadeView(cx, durMicro, 0, core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		enterFadeView(cx, durMicro, 0, core.Scroll{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: []core.Node{core.View{Style: core.Style{Width: core.Pct(100),
 				MaxWidth: core.Pt(880), Padding: core.Symmetric(20, 24), Gap: 16},
 				Children: body}}}),
@@ -172,14 +171,14 @@ func detailPaneShell(cx *core.Scope, testID, title string, actions, body, footer
 		children = append(children, core.View{
 			Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Wrap: core.Wrap,
 				JustifyContent: core.JustifyEnd, Gap: 8, Padding: core.Symmetric(12, 16),
-				FlexShrink: 0, Borders: core.Edges{Top: 1}},
+				FlexShrink: core.NoShrink, Borders: core.Edges{Top: 1}},
 			StyleFunc: func() core.Style {
 				return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
 			}, Children: footer})
 	}
 	return core.View{
 		TestID:   testID,
-		Style:    core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style:    core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: children,
 	}
 }
@@ -291,7 +290,7 @@ type appBadge struct {
 func (b appBadge) Render(cx *core.Scope) core.Node {
 	return core.View{
 		TestID: b.TestID,
-		Style:  core.Style{FlexShrink: 0},
+		Style:  core.Style{FlexShrink: core.NoShrink},
 		Children: []core.Node{ui.Badge{
 			Text:        b.Text,
 			TextFunc:    b.TextFunc,
@@ -322,7 +321,7 @@ func filterChip(cx *core.Scope, dense bool, testID, label string, count func() i
 			onPress()
 		},
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 4,
-			Padding: core.Symmetric(padY, padX), CornerRadius: radiusItem, FlexShrink: 0,
+			Padding: core.Symmetric(padY, padX), CornerRadius: radiusItem, FlexShrink: core.NoShrink,
 			Transition: microTransition},
 		StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
@@ -438,7 +437,7 @@ func settingsSectionHeading(cx *core.Scope, title, detail func(*core.Scope) stri
 // hairline draws a 1 pt internal divider colored with Line().
 func hairline(cx *core.Scope) core.Node {
 	return core.View{
-		Style:     core.Style{Height: core.Pt(1), FlexShrink: 0, AlignSelf: core.AlignStretch},
+		Style:     core.Style{Height: core.Pt(1), FlexShrink: core.NoShrink, AlignSelf: core.AlignStretch},
 		StyleFunc: ui.Filled(ui.ColorsOf(cx).Line),
 	}
 }
@@ -453,7 +452,7 @@ func settingsColumns(cx *core.Scope, gap core.Points, children ...core.Node) cor
 				if cx.Env().Window().Width < 1120 {
 					return core.Style{}
 				}
-				return core.Style{FlexGrow: 1, FlexShrink: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(0)}
+				return core.Style{FlexGrow: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(0)}
 			},
 			Children: []core.Node{child},
 		})
@@ -486,7 +485,7 @@ func settingsCardWithActions(cx *core.Scope, icon func() *core.SVG,
 			ui.Icon(icon, 16, ui.ColorsOf(cx).Text),
 			core.Text{ContentFunc: func() string { return title(cx) },
 				Style: core.Style{FontSize: typeSectionTitle, FontWeight: ui.Semibold,
-					FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 2},
+					FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 2},
 		}},
 	}
 	if detail != nil {
@@ -517,7 +516,7 @@ func settingsDangerCard(cx *core.Scope, icon func() *core.SVG,
 			ui.Icon(icon, 16, ui.ColorsOf(cx).Danger),
 			core.Text{ContentFunc: func() string { return title(cx) },
 				Style: core.Style{FontSize: typeSectionTitle, FontWeight: ui.Semibold,
-					FlexShrink: 1, MinWidth: core.Pt(0)},
+					FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
 				StyleFunc: ui.Colored(ui.ColorsOf(cx).Danger), MaxLines: 2},
 		}},
 	}

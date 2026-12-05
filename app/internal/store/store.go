@@ -340,4 +340,6 @@ func applyOne(ctx context.Context, conn *sql.Conn, m migration) error {
 	return rows.Err()
 }
 
-func now() string { return time.Now().UTC().Format(time.RFC3339Nano) }
+// now formats UTC timestamps with fixed-width nanoseconds so SQLite TEXT sorting
+// matches chronological order when trailing fractional digits are zero.
+func now() string { return time.Now().UTC().Format("2006-01-02T15:04:05.000000000Z") }

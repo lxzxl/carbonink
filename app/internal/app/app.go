@@ -49,19 +49,19 @@ const (
 type Session struct {
 	// scope is the app root scope; background work posts UI updates here so
 	// they survive the screen that started them.
-	scope          *core.Scope
-	workspace      workspace.Workspace
-	workspaces     *workspace.Manager
-	db             *store.Store
-	organization   *store.Organization
-	sites          []store.Site
-	periods        []store.ReportingPeriod
-	sources        []store.EmissionSource
-	summary        store.Summary
-	totals         store.ReportTotals
-	activities     []store.Activity
-	documents      []store.Document
-	documentTotal  int
+	scope           *core.Scope
+	workspace       workspace.Workspace
+	workspaces      *workspace.Manager
+	db              *store.Store
+	organization    *store.Organization
+	sites           []store.Site
+	periods         []store.ReportingPeriod
+	sources         []store.EmissionSource
+	summary         store.Summary
+	totals          store.ReportTotals
+	activities      []store.Activity
+	documents       []store.Document
+	documentTotal   int
 	questionnaires  []store.Questionnaire
 	suppliers       []store.Customer
 	customTemplates []store.InboundTemplate
@@ -456,7 +456,7 @@ func (s *Session) view(cx *core.Scope) core.Node {
 		},
 		Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8,
 			Height: core.Pt(ui.ButtonHeight), Padding: core.Edges{Left: 10, Right: 6},
-			CornerRadius: radiusItem, BorderWidth: 1, FlexShrink: 0,
+			CornerRadius: radiusItem, BorderWidth: 1, FlexShrink: core.NoShrink,
 			Transition: microTransition},
 		StyleFunc: func() core.Style {
 			colors := ui.ColorsOf(cx)
@@ -490,19 +490,29 @@ func (s *Session) view(cx *core.Scope) core.Node {
 
 	content := []core.Node{
 		core.Show{When: func() bool { return nav.Get() == ScreenActivities },
-			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.activitiesScreen(cx, dataRev, nav)) }},
+			Then: func(cx *core.Scope) core.Node {
+				return enterFadeView(cx, durMicro, 4, s.activitiesScreen(cx, dataRev, nav))
+			}},
 		core.Show{When: func() bool { return nav.Get() == ScreenDashboard },
-			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.dashboardScreen(cx, dataRev, nav)) }},
+			Then: func(cx *core.Scope) core.Node {
+				return enterFadeView(cx, durMicro, 4, s.dashboardScreen(cx, dataRev, nav))
+			}},
 		core.Show{When: func() bool { return nav.Get() == ScreenSources },
 			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.sourcesScreen(cx, dataRev)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenDocuments },
 			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.documentsScreen(cx, dataRev)) }},
 		core.Show{When: func() bool { return nav.Get() == ScreenQuestionnaires },
-			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.questionnairesScreen(cx, dataRev)) }},
+			Then: func(cx *core.Scope) core.Node {
+				return enterFadeView(cx, durMicro, 4, s.questionnairesScreen(cx, dataRev))
+			}},
 		core.Show{When: func() bool { return nav.Get() == ScreenSupplierDisclosures },
-			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.supplierDisclosuresScreen(cx, dataRev)) }},
+			Then: func(cx *core.Scope) core.Node {
+				return enterFadeView(cx, durMicro, 4, s.supplierDisclosuresScreen(cx, dataRev))
+			}},
 		core.Show{When: func() bool { return nav.Get() == ScreenReports },
-			Then: func(cx *core.Scope) core.Node { return enterFadeView(cx, durMicro, 4, s.reportsScreen(cx, dataRev, nav)) }},
+			Then: func(cx *core.Scope) core.Node {
+				return enterFadeView(cx, durMicro, 4, s.reportsScreen(cx, dataRev, nav))
+			}},
 		core.Show{When: func() bool { return nav.Get() == ScreenAudit },
 			Then: func(cx *core.Scope) core.Node {
 				return enterFadeView(cx, durMicro, 4, s.auditScreen(cx, dataRev, func(id string) {
@@ -533,7 +543,7 @@ func (s *Session) view(cx *core.Scope) core.Node {
 			core.View{Style: core.Style{Padding: core.Symmetric(4, 8)},
 				Children: []core.Node{brandHeader(cx, subtitle)}},
 			core.Scroll{
-				Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+				Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 				Children: []core.Node{
 					core.View{Style: core.Style{Gap: 2, Padding: core.Edges{Left: 8, Right: 8, Bottom: 8}},
 						Children: items},
@@ -558,7 +568,7 @@ func (s *Session) view(cx *core.Scope) core.Node {
 			ui.Button{Variant: ui.ButtonGhost, Icon: lucide.PanelLeft, Side: 28, IconSize: 15,
 				Label: locales.SidebarToggle(cx), TestID: "sidebar-toggle",
 				OnPress: func() { open.Set(!open.Get()) }},
-			core.View{Style: core.Style{Width: core.Pt(1), Height: core.Pt(18), FlexShrink: 0},
+			core.View{Style: core.Style{Width: core.Pt(1), Height: core.Pt(18), FlexShrink: core.NoShrink},
 				StyleFunc: ui.Filled(ui.ColorsOf(cx).Line)},
 			ui.Button{Variant: ui.ButtonGhost, Icon: lucide.ArrowLeft, Side: 28, IconSize: 15,
 				Label: locales.TopbarBack(cx), TestID: "nav-back",
@@ -570,7 +580,7 @@ func (s *Session) view(cx *core.Scope) core.Node {
 		Actions: []core.Node{commandTrigger},
 		Content: []core.Node{
 			core.View{
-				Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0),
+				Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0),
 					Borders: core.Edges{Top: 1}},
 				StyleFunc: func() core.Style {
 					return core.Style{BorderColor: ui.ColorsOf(cx).Line()}
@@ -595,7 +605,7 @@ func navButton(cx *core.Scope, sc screenInfo, badge int, selected func() bool, o
 		}),
 		core.Text{
 			ContentFunc: func() string { return sc.Title(cx) },
-			Style:       core.Style{FontSize: typeBody, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			Style:       core.Style{FontSize: typeBody, FlexGrow: 1, MinWidth: core.Pt(0)},
 			StyleFunc: func() core.Style {
 				if selected() {
 					return core.Style{FontWeight: ui.Medium, Color: ui.ColorsOf(cx).Text()}
@@ -651,7 +661,7 @@ func brandHeader(cx *core.Scope, subtitle func() string) core.Node {
 				CornerRadius: radiusItem, AlignItems: core.AlignCenter, JustifyContent: core.JustifyCenter},
 				StyleFunc: ui.Filled(accentTint(cx)),
 				Children:  []core.Node{ui.Icon(lucide.Leaf, 16, ui.ColorsOf(cx).Accent)}},
-			core.View{Style: core.Style{Gap: 1, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			core.View{Style: core.Style{Gap: 1, FlexGrow: 1, MinWidth: core.Pt(0)},
 				Children: []core.Node{
 					core.Text{ContentFunc: func() string { return locales.AppName(cx) },
 						Style: core.Style{FontSize: typeSectionTitle, FontWeight: ui.Semibold}, MaxLines: 1},
@@ -734,7 +744,7 @@ func (s *Session) mcpStatusDot(cx *core.Scope) core.Node {
 			return locales.SidebarMcpLabelPending(cx)
 		},
 		Style: core.Style{Width: core.Pt(8), Height: core.Pt(8),
-			CornerRadius: radiusMark, FlexShrink: 0, Transition: stateTransition},
+			CornerRadius: radiusMark, FlexShrink: core.NoShrink, Transition: stateTransition},
 		StyleFunc: func() core.Style {
 			if isConfigured() {
 				return core.Style{Background: ui.ColorsOf(cx).Accent()}

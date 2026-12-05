@@ -35,11 +35,11 @@ func (s *Session) inboundTemplateByKind(kind string) inbound.Template {
 }
 
 type templateQuestionDraft struct {
-	tier         *core.Signal[string]
-	kind         *core.Signal[string]
-	unit         *core.Signal[string]
-	rawZH        *core.Signal[string]
-	rawEN        *core.Signal[string]
+	tier  *core.Signal[string]
+	kind  *core.Signal[string]
+	unit  *core.Signal[string]
+	rawZH *core.Signal[string]
+	rawEN *core.Signal[string]
 }
 
 type supplierTemplatesEditor struct {
@@ -168,7 +168,7 @@ func (e *supplierTemplatesEditor) listDialog(cx *core.Scope, s *Session, dataRev
 				return core.Style{Background: colors.Surface(), BorderColor: colors.Line()}
 			},
 			Children: []core.Node{
-				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+				core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 					Children: []core.Node{
 						core.Text{Content: supplierTemplateLabel(cx.Env().Locale(), tmpl),
 							Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium}, MaxLines: 1},
@@ -178,7 +178,7 @@ func (e *supplierTemplatesEditor) listDialog(cx *core.Scope, s *Session, dataRev
 					}},
 				appBadge{Text: locales.SupplierTemplatesBuiltInBadge(cx), Variant: ui.BadgeNeutral},
 				ui.Button{Text: locales.SupplierTemplatesDuplicate(cx), Variant: ui.ButtonSecondary,
-					Size: ui.SizeSmall,
+					Size:    ui.SizeSmall,
 					OnPress: func() { e.startFromTemplate(tmpl, true) },
 					TestID:  "supplier-templates-duplicate-" + tmpl.Kind},
 			},
@@ -201,7 +201,7 @@ func (e *supplierTemplatesEditor) listDialog(cx *core.Scope, s *Session, dataRev
 					return core.Style{Background: colors.Surface(), BorderColor: colors.Line()}
 				},
 				Children: []core.Node{
-					core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+					core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 						Children: []core.Node{
 							core.Text{Content: supplierTemplateLabel(cx.Env().Locale(), tmpl),
 								Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium}, MaxLines: 1},
@@ -210,7 +210,7 @@ func (e *supplierTemplatesEditor) listDialog(cx *core.Scope, s *Session, dataRev
 								StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted), MaxLines: 1},
 						}},
 					ui.Button{Text: locales.SupplierTemplatesEdit(cx), Variant: ui.ButtonSecondary,
-						Size: ui.SizeSmall,
+						Size:    ui.SizeSmall,
 						OnPress: func() { e.startFromTemplate(tmpl, false) },
 						TestID:  "supplier-templates-edit-" + id},
 					ui.Button{Text: locales.SupplierTemplatesDelete(cx), Variant: ui.ButtonOutline,

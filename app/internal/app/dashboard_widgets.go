@@ -169,7 +169,7 @@ func (s *Session) readinessHomeCard(cx *core.Scope, nav *screenNav) core.Node {
 		Style:     core.Style{Padding: core.All(16), AlignSelf: core.AlignStretch},
 		StyleFunc: cardSurface(cx),
 		Children: []core.Node{dataHeaderRow(cx,
-			core.View{Style: core.Style{Gap: 4, FlexShrink: 1,
+			core.View{Style: core.Style{Gap: 4, FlexShrink: core.Shrink(1),
 				MinWidth: core.Pt(0)}, Children: []core.Node{
 				core.Text{Content: locales.ReadinessHomeCardTitle(cx),
 					Style: core.Style{FontSize: typeSectionTitle, FontWeight: ui.Semibold}},
@@ -309,10 +309,10 @@ func (s *Session) recentActivitiesCard(cx *core.Scope, activities []store.Activi
 				Padding: core.Symmetric(8, 0), Borders: borders},
 			StyleFunc: func() core.Style { return core.Style{BorderColor: ui.ColorsOf(cx).Line()} },
 			Children: []core.Node{
-				core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
+				core.View{Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(0)}, Children: []core.Node{
 					core.Text{Content: activity.Source,
 						Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium,
-							FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+							FlexGrow: 1, MinWidth: core.Pt(0)},
 						MaxLines: 1},
 				}},
 				core.Text{Content: activityEndDate(activity),
@@ -322,7 +322,7 @@ func (s *Session) recentActivitiesCard(cx *core.Scope, activities []store.Activi
 				core.Text{Content: commaFloat(activity.CO2eKg) + " " + locales.UnitKgCo2e(cx),
 					Style: core.Style{FontSize: typeBody, FontWeight: ui.Medium,
 						FontVariant: core.FontTabularNums, TextAlign: core.TextAlignEnd,
-						FlexShrink: 0}, MaxLines: 1},
+						FlexShrink: core.NoShrink}, MaxLines: 1},
 			},
 		})
 	}

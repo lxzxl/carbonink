@@ -102,7 +102,7 @@ func Shell(cx *core.Scope) core.Node {
 			}},
 		},
 		Content: []core.Node{
-			core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+			core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 				Children: content},
 		},
 		TestID: "shell",
@@ -112,7 +112,7 @@ func Shell(cx *core.Scope) core.Node {
 // panel is the common body of an experiment: a scrolling column of sections.
 func panel(cx *core.Scope, children ...core.Node) core.Node {
 	return core.Scroll{
-		Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{core.View{
 			Style:    core.Style{Padding: core.All(16), Gap: 12, MaxWidth: core.Pt(980), AlignSelf: core.AlignStretch},
 			Children: children,

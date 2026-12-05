@@ -269,18 +269,18 @@ func (s *Session) supplierDisclosuresScreen(cx *core.Scope, dataRev *core.Signal
 			core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter,
 				Wrap: core.Wrap, Gap: 4}, Children: filterItems},
 		}}
-		scroll := core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1,
+		scroll := core.Scroll{Style: core.Style{FlexGrow: 1,
 			MinHeight: core.Pt(0)}, Children: []core.Node{core.View{
 			Style: core.Style{Gap: 0}, Children: content}}}
 		children := []core.Node{scroll}
 		if allInbound > 0 {
 			children = []core.Node{filtersNode, scroll}
 		}
-		return core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+		return core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 			Children: children}
 	})
 
-	left := core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+	left := core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{
 			listPaneHeader(cx, locales.NavSupplierDisclosures, nil,
 				ui.Button{Text: locales.SupplierTemplatesButton(cx), Icon: lucide.SlidersHorizontal,
@@ -302,7 +302,7 @@ func (s *Session) supplierDisclosuresScreen(cx *core.Scope, dataRev *core.Signal
 				}},
 			list,
 		}}
-	return core.View{Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinHeight: core.Pt(0)},
+	return core.View{Style: core.Style{FlexGrow: 1, MinHeight: core.Pt(0)},
 		Children: []core.Node{
 			splitPage(cx, 32, left, detail.dialog(cx, s, dataRev)),
 			wizard.dialog(cx, s, dataRev, func(count int) {
@@ -333,10 +333,10 @@ func supplierDisclosureRow(cx *core.Scope, q store.Questionnaire, overdue bool,
 		}
 	}
 	return dataClickableRowSelected(cx, "supplier-disclosures-row-"+q.ID, onPress, selected,
-		core.View{Style: core.Style{Gap: 2, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+		core.View{Style: core.Style{Gap: 2, FlexGrow: 1, MinWidth: core.Pt(0)},
 			Children: []core.Node{
 				core.Text{Content: q.CustomerName, Style: core.Style{FontSize: 14,
-					FontWeight: ui.Medium, FlexShrink: 1, MinWidth: core.Pt(0)}, MaxLines: 1},
+					FontWeight: ui.Medium, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}, MaxLines: 1},
 				core.Text{Content: meta, Style: core.Style{FontSize: 12},
 					StyleFunc: func() core.Style { return core.Style{Color: metaColor()} },
 					MaxLines:  2},
@@ -1134,7 +1134,7 @@ func (d *supplierDetail) reviewDialog(cx *core.Scope, s *Session,
 			qtyLabel := locales.SupplierDisclosuresReviewQuantityUnit(cx, unit)
 			controls := []core.Node{
 				core.View{
-					Style: core.Style{FlexGrow: 1, FlexShrink: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(160)},
+					Style: core.Style{FlexGrow: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(160)},
 					Children: []core.Node{
 						dataField(cx, locales.SupplierDisclosuresReviewTier(cx),
 							appSelect[string]{Options: tierOptions, Value: d.tierOverride.Get,
@@ -1144,7 +1144,7 @@ func (d *supplierDetail) reviewDialog(cx *core.Scope, s *Session,
 					},
 				},
 				core.View{
-					Style: core.Style{FlexGrow: 1, FlexShrink: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(140)},
+					Style: core.Style{FlexGrow: 1, FlexBasis: core.Pt(0), MinWidth: core.Pt(140)},
 					Children: []core.Node{
 						dataField(cx, qtyLabel,
 							ui.Input{Value: d.tier1Quantity.Get,
@@ -1241,7 +1241,7 @@ func (d *supplierDetail) reviewDialog(cx *core.Scope, s *Session,
 						d.reviewRev.Set(d.reviewRev.Get() + 1)
 					}, strconv.Itoa(d.year.Get())))
 			}
-			return core.Scroll{Style: core.Style{FlexGrow: 1, FlexShrink: 1,
+			return core.Scroll{Style: core.Style{FlexGrow: 1,
 				MinHeight: core.Pt(0), MaxHeight: core.Pt(320)},
 				Children: []core.Node{core.View{Style: core.Style{Gap: 4}, Children: nodes}}}
 		}),
@@ -1388,7 +1388,7 @@ func supplierReviewRow(cx *core.Scope, index int, tmpl inbound.Template, answer 
 		Children: []core.Node{
 			ui.Checkbox{Checked: func() bool { return accepted[answer.QuestionID] },
 				OnChange: onToggle, TestID: "supplier-disclosures-review-accept-" + answer.Position},
-			core.View{Style: core.Style{Gap: 1, FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(0)},
+			core.View{Style: core.Style{Gap: 1, FlexGrow: 1, MinWidth: core.Pt(0)},
 				Children: []core.Node{
 					core.Text{Content: text, Style: core.Style{FontSize: 12}, MaxLines: 2},
 					core.Text{Content: value, Style: core.Style{FontSize: 12,
