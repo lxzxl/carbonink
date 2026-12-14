@@ -66,6 +66,7 @@ func TestSupplierDisclosureLifecycle(t *testing.T) {
 	ui.Type("id:supplier-disclosures-wizard-email", "buyer@fresh.example")
 	ui.Press("id:supplier-disclosures-wizard-submit")
 	ui.WaitFor("text:Draft created with 10 questions.", 10*time.Second)
+	ui.WaitForGone("id:supplier-disclosures-wizard-dialog", 5*time.Second)
 	ui.WaitFor("text:Fresh Steel", 5*time.Second)
 
 	ui.Press("text:Fresh Steel")
@@ -199,6 +200,7 @@ func TestSupplierDisclosureMultiTemplateTier3AndInference(t *testing.T) {
 	ui.Press("id:supplier-disclosures-wizard-template-1")
 	ui.Press("id:supplier-disclosures-wizard-submit")
 	ui.WaitFor("text:Draft created with 10 questions.", 10*time.Second)
+	ui.WaitForGone("id:supplier-disclosures-wizard-dialog", 5*time.Second)
 
 	ui.Press("text:Swift Freight")
 	ui.WaitFor("id:supplier-disclosures-detail-dialog", 3*time.Second)
@@ -244,6 +246,7 @@ func TestSupplierDisclosureMultiTemplateTier3AndInference(t *testing.T) {
 	ui.Type("id:supplier-disclosures-wizard-name", "Inferred Steel")
 	ui.Press("id:supplier-disclosures-wizard-submit")
 	ui.WaitFor("text:Draft created with 10 questions.", 10*time.Second)
+	ui.WaitForGone("id:supplier-disclosures-wizard-dialog", 5*time.Second)
 
 	ui.Press("text:Inferred Steel")
 	ui.WaitFor("id:supplier-disclosures-detail-dialog", 3*time.Second)
@@ -331,6 +334,8 @@ func TestSupplierDisclosureCustomTemplateEditor(t *testing.T) {
 	ui.Press("id:supplier-template-q-remove-11")
 	ui.WaitForGone("id:supplier-template-question-11", 3*time.Second)
 	ui.Press("id:supplier-template-save")
+	ui.WaitForGone("id:supplier-template-save", 5*time.Second)
+	ui.WaitFor("id:supplier-templates-close", 5*time.Second)
 
 	ui.WaitFor("text:Packaging Custom Disclosure", 5*time.Second)
 	ui.Press("id:supplier-templates-close")
@@ -344,4 +349,5 @@ func TestSupplierDisclosureCustomTemplateEditor(t *testing.T) {
 	ui.Press("id:supplier-disclosures-wizard-template-4")
 	ui.Press("id:supplier-disclosures-wizard-submit")
 	ui.WaitFor("text:Draft created with 11 questions.", 10*time.Second)
+	ui.WaitForGone("id:supplier-disclosures-wizard-dialog", 5*time.Second)
 }
