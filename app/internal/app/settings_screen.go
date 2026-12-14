@@ -393,7 +393,7 @@ func (s *Session) updatesCard(cx *core.Scope) core.Node {
 		available.Set("")
 		url.Set("")
 		restartReady.Set(false)
-		cx.CheckForUpdates(false, func(update core.UpdateCheck) {
+		cx.CheckForUpdates(core.UpdateRequest{}, func(update core.UpdateCheck) {
 			busy.Set(false)
 			if update.Err != nil {
 				status.Set(locales.UpdaterStatusError(cx, update.Err.Error()))

@@ -33,6 +33,8 @@ func In(locale string) Messages { return Messages{lang: Catalog.Match(locale)} }
 // For returns the messages in the language the app shows under cx
 // (i18n.Language), their times as the user reads them; a binding that
 // says them follows both as they change.
+//
+//go:noinline
 func For(cx *core.Scope) Messages {
 	msgs := In(i18n.Language(cx))
 	msgs.hc = cx.Env().LocaleSettings().HourCycle
@@ -40,8 +42,8 @@ func For(cx *core.Scope) Messages {
 }
 
 // Parameters names the parameters of each message that has some, by
-// its method, for the TSX declarations of the messages
-// (tsx.RegisterMessages).
+// its method, for code that calls the messages by name, such as a
+// binding that declares them to another language.
 var Parameters = map[string][]string{
 	"ActivitiesCount":                           {"count"},
 	"ActivitiesCountOne":                        {"count"},
@@ -3346,5781 +3348,195 @@ var keyOfText = [numTexts]string{
 }
 
 // textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts(""+
-	"Add Activity"+
-	"Failed to create activity"+
-	"Activity recorded"+
-	"Drop a bill or receipt here, or choose a PDF — CarbonInk reads it and fills this form."+
-	"Only PDF documents can be read here."+
-	"Choose PDF"+
-	"This document type cannot prefill an activity."+
-	"Reading the document…"+
-	"No activity data yet."+
-	"Record the consumption behind each source — a meter reading, a fuel receipt, a trip. Drop in a PDF and the fields get filled in for you."+
-	"Activity data hangs off an emission source, and this organization has none yet. Set one up and you can start recording consumption here."+
-	"Set up emission sources"+
-	"Add an emission source first"+
-	"No activity data yet"+
-	"Clear filters"+
-	"No matching activities"+
-	"Amount"+
-	"Emission factor"+
-	"Loading emission factors…"+
-	"No matching emission factors. Try a different source category."+
-	"Pick an emission source above to load EF candidates."+
-	"Selected"+
-	"Fuel (optional)"+
-	"Only needed for cross-family unit conversion (e.g. kg gasoline ↔ L)."+
-	"— None —"+
-	"No reporting periods yet. Finish onboarding first."+
-	"No sources yet. Add one in the Sources page first."+
-	"Notes (optional)"+
-	"End date"+
-	"Start date"+
-	"Reporting period"+
-	"Select a reporting period…"+
-	"Emission source"+
-	"Select a source…"+
-	"Record activity"+
-	"Recording…"+
-	"Unit"+
-	"e.g. kWh, L, kg, t, km"+
-	"Ledger import"+
-	"From supplier disclosure"+
-	"Failed to load activities"+
-	"All periods"+
-	"The model did not return a recommendation; the full list below still applies."+
-	"Could not rank factors; the full list below still applies."+
-	"Recommended factors"+
-	"Ranking the closest factors…"+
-	"Search source, unit, or EF"+
-	"CO₂e low → high"+
-	"CO₂e high → low"+
-	"Oldest first"+
-	"Most recent"+
-	"Source name"+
-	"Entered manually"+
-	"Activity data from the active workspace."+
-	"Amount"+
-	"CO2e"+
-	"Emission factor"+
-	"Date"+
-	"Source"+
-	"Activities"+
-	"Cancel"+
-	"Upload + recognition canceled"+
-	"Fill in the form below manually."+
-	"AI recognition failed"+
-	"usually 30–60 s"+
-	"The AI provider is slow or unreachable. Check Settings → AI provider and retry, or fill the form manually."+
-	"AI recognition timed out"+
-	"Recognizing"+
-	"Upload a receipt / bill to auto-fill"+
-	"Form filled from the uploaded document. Please verify before saving."+
-	"Recognized"+
-	"Re-upload"+
-	"Drop a PDF or click to select · AI extracts fields into the form"+
-	"Uploading"+
-	"Back"+
-	"Batch import"+
-	"Cancel"+
-	"Done"+
-	"Import a ledger spreadsheet: map columns, resolve sources, confirm one emission factor per group."+
-	"Nothing importable — check mapping, sources and groups."+
-	"Choose a reporting period first."+
-	"The staged import expired — pick the file again."+
-	"Every group must be confirmed or skipped first."+
-	"Rows that will be skipped"+
-	"Could not archive the source file"+
-	"The source file is archived and attached to every imported row."+
-	"Import failed"+
-	"Amount"+
-	"Description"+
-	"Notes"+
-	"End date"+
-	"Start date"+
-	"Source name"+
-	"Unit"+
-	"Confirm EF"+
-	"This EF's unit family differs from the group's — bind a fuel below or pick another EF."+
-	"Choose EF"+
-	"Skip group"+
-	"Confirmed"+
-	"Pending"+
-	"Skipped"+
-	"Rows with the same description, unit and source form one group — one decision covers them all."+
-	"Confirm emission factors by group"+
-	"Import"+
-	"amount must be a positive number"+
-	"amount missing"+
-	"amount deviates >10x from the group median"+
-	"row failed to save — see detail"+
-	"unrecognized date"+
-	"start date after end date"+
-	"description missing"+
-	"a matching row already exists in this period"+
-	"duplicate within the file, first at row"+
-	"dates outside the selected period"+
-	"source name missing"+
-	"unit incompatible with the chosen EF"+
-	"unit missing"+
-	"Auto-detected from your headers — adjust if needed."+
-	"Column mapping"+
-	"Next"+
-	"One import lands in one period; rows without dates inherit its bounds."+
-	"Reporting period"+
-	"Select period"+
-	"Choose file"+
-	"Could not read the file"+
-	"xlsx / csv ledger, one activity row per line"+
-	"Re-pick"+
-	"Required"+
-	"source file archived"+
-	"Import complete"+
-	"Review warnings"+
-	"Create source"+
-	"Category (optional)"+
-	"Failed to create source"+
-	"Scope"+
-	"Site"+
-	"Source created"+
-	"Matched existing"+
-	"Choose emission source"+
-	"Unresolved"+
-	"Each distinct source name must point at an emission source; unresolved names' rows are skipped."+
-	"Map ledger sources"+
-	"Batch import activity data"+
-	"— Not mapped —"+
-	"Warnings (won't block)"+
-	"Not now"+
-	"Install Skill & Configure MCP"+
-	"Open AI Agent Settings"+
-	"Connect CarbonInk to your AI agent"+
-	"Thinking process"+
-	"Close"+
-	"Error"+
-	"Agent loop"+
-	"Single-shot fallback"+
-	"No intermediate tool calls were needed."+
-	"Agent thinking process"+
-	"Draft"+
-	"Export to Excel"+
-	"Could not export the workbook"+
-	"Exporting…"+
-	"Finalized"+
-	"Finalized. Unfinalize to edit."+
-	"Generate answer"+
-	"Generate all unanswered"+
-	"All questions already answered."+
-	"Generating…"+
-	"Last generation failed"+
-	"The model found no inventory data that answers this question"+
-	"Generating…"+
-	"No inventory data for this year — manual answer required."+
-	"Not yet generated"+
-	"Save"+
-	"Save & finalize"+
-	"Source"+
-	"Reused from previous questionnaire"+
-	"Unfinalize"+
-	"Unit"+
-	"Value"+
-	"CarbonInk"+
-	"Local GHG accounting"+
-	"CarbonInk"+
-	"Events are recorded as you confirm extractions, finalize answers, or rebind emission factors."+
-	"No audit events yet"+
-	"Activity data created"+
-	"Activity data deleted"+
-	"Activity data updated"+
-	"Rebind emission factor"+
-	"Evidence attached"+
-	"Evidence removed"+
-	"Export CSV"+
-	"Audit export failed"+
-	"All kinds"+
-	"Event kind"+
-	"Use YYYY-MM-DD"+
-	"Reset filters"+
-	"Since"+
-	"Until"+
-	"Audit log"+
-	"Hide raw payload"+
-	"Load older"+
-	"Malformed payload"+
-	"Audit log"+
-	"Activity"+
-	"Select an event to see its details."+
-	"Show raw payload"+
-	"Oldest first"+
-	"Most recent"+
-	"Track changes to your inventory."+
-	"Cancel"+
-	"Open Documents"+
-	"Open Settings"+
-	"Amount"+
-	"kg CO2e"+
-	"Date"+
-	"Scope"+
-	"Site"+
-	"Source"+
-	"Unit"+
-	"Actions"+
-	"Export activities as CSV"+
-	"Files"+
-	"Go to"+
-	"↑↓ Navigate · ↵ Select · Esc Close"+
-	"Search…"+
-	"Reveal data directory"+
-	"Reveal workspace database"+
-	"Search commands"+
-	"No emission data yet."+
-	"Inventory Dashboard"+
-	"Monthly emissions"+
-	"Once activities are recorded, monthly totals appear here."+
-	"Recent activities"+
-	"No activities yet"+
-	"Scope 1"+
-	"Scope 2"+
-	"Scope 3"+
-	"Attach the consumption you measured — kWh, litres, tonne-kilometres — to a source. CO2e is computed from the bound emission factor, so the numbers stay traceable."+
-	"Add activity data"+
-	"Record activity data"+
-	"Once activity data is in, export the ISO 14064-1 inventory report, the Excel appendix and an evidence-backed deliverable bundle."+
-	"Go to reports"+
-	"Generate the report"+
-	"A source is a thing you account for — a site meter, a boiler, a vehicle fleet. The catalog ships presets that already carry the right scope, category and emission factor."+
-	"Browse the catalog"+
-	"Set up emission sources"+
-	"Done"+
-	"Three steps from an empty workspace to a defensible inventory."+
-	"Start here"+
-	"Total CO2e"+
-	"Apportioned by days across each activity's date range."+
-	"You haven't set up your organization yet. The onboarding wizard will guide you next."+
-	"Welcome to CarbonInk"+
-	"View all"+
-	"Activity rows"+
-	"Activity deleted"+
-	"Add activity"+
-	"Add period"+
-	"Add site"+
-	"Add source"+
-	"Cancel"+
-	"Create"+
-	"Could not create."+
-	"Creating…"+
-	"Delete activity"+
-	"The ledger row will be removed. The audit log keeps its append-only record."+
-	"Delete this activity?"+
-	"Could not delete."+
-	"Edit activity"+
-	"Edit profile"+
-	"Edit emission source"+
-	"New activity"+
-	"New reporting period"+
-	"New site"+
-	"New emission source"+
-	"No reporting periods yet."+
-	"No sites yet."+
-	"CarbonInk needs an organization, one site, and a reporting year before it can record emissions."+
-	"Set up your workspace"+
-	"Open activities"+
-	"Organization"+
-	"Organization profile"+
-	"Workspace ready"+
-	"Reporting periods"+
-	"This field is required."+
-	"Save"+
-	"Could not save."+
-	"Saving…"+
-	"Site name"+
-	"Sites"+
-	"Emission sources"+
-	"What the inventory records emissions against — by site, scope, and category."+
-	"Select a date…"+
-	"Carbonink needs an AI provider to read documents. Set one up in Settings — you'll need an API key from your provider (OpenAI / Anthropic / Azure / DeepSeek, or any OpenAI-compatible endpoint)."+
-	"Open Settings"+
-	"AI provider not configured"+
-	"Documents"+
-	"A batch recognition is already running"+
-	"Cancel"+
-	"Failed documents"+
-	"could not auto-classify — open it and pick a stage"+
-	"recognition error"+
-	"Details"+
-	"Copied"+
-	"Copy text"+
-	"Linked activities"+
-	"No activities are linked to this file yet."+
-	"Type"+
-	"Could not load document details"+
-	"File details"+
-	"SHA-256"+
-	"Size"+
-	"Extracted text"+
-	"No text layer found."+
-	"Could not extract text"+
-	"Extracting text…"+
-	"Text extraction is available for PDFs."+
-	"Uploaded by"+
-	"No documents yet. Drop a PDF above to get started."+
-	"Upload bills, invoices, or evidence to keep them with this workspace."+
-	"No documents yet"+
-	"Extracting…"+
-	"Recognizing image (longer wait)…"+
-	"Extraction ready for review"+
-	"Extraction failed"+
-	"Extracted fields"+
-	"Reads the PDF text with the selected stage and stages the result for review."+
-	"This PDF has no readable pages."+
-	"Set up an AI provider in Settings first."+
-	"Check the fields below before adding them to your activity data."+
-	"Run again"+
-	"Run extraction"+
-	"Extracting..."+
-	"Extraction started"+
-	"AI extraction"+
-	"Clear filters"+
-	"No matching documents"+
-	"All statuses"+
-	"Failed to load documents"+
-	"Next"+
-	"Could not open the file"+
-	"Open"+
-	"Document upload + extraction lands in Phase 1b Task 14."+
-	"Previous"+
-	"Preview"+
-	"Close"+
-	"Document preview"+
-	"Could not render the preview"+
-	"Rendering…"+
-	"Open in document detail"+
-	"This extraction has been added to your activity data. To edit or delete it, go to the Activities page."+
-	"Already confirmed"+
-	"Back to documents"+
-	"Could not identify document type. Please pick the stage manually."+
-	"Analyzing document type…"+
-	"Confidence"+
-	"High"+
-	"Low"+
-	"Medium"+
-	"Confirm → Add as activity"+
-	"Failed to confirm extraction"+
-	"Extraction confirmed"+
-	"Discard"+
-	"Discard this extraction? This can't be undone."+
-	"Failed to discard extraction"+
-	"Extraction discarded"+
-	"Extracting fields…"+
-	"Account"+
-	"Energy (kWh)"+
-	"Total (CNY)"+
-	"Arrival"+
-	"Category"+
-	"Departure"+
-	"Destination"+
-	"Distance (km)"+
-	"Flight / train no."+
-	"Fuel category"+
-	"Fuel type (as printed)"+
-	"Invoice no."+
-	"Item description"+
-	"License plate"+
-	"Transport mode"+
-	"Fueling date"+
-	"Origin"+
-	"Passenger"+
-	"Period end"+
-	"Period start"+
-	"Quantity (kg)"+
-	"Supplier"+
-	"Ticket no."+
-	"Tracking no."+
-	"Class"+
-	"Unit price (CNY/L)"+
-	"Vehicle class"+
-	"Plate"+
-	"Volume (L)"+
-	"Volume (m³)"+
-	"Weight (kg)"+
-	"Fuel category couldn't be classified — please override manually before Confirm."+
-	"Failed to load document"+
-	"No extraction yet for this document."+
-	"Could not parse the extraction output."+
-	"Loading PDF preview…"+
-	"PDF preview unavailable."+
-	"Previous extraction was discarded. Re-running will call the LLM again — consider switching model or providing a clearer PDF first."+
-	"Provider"+
-	"Item category couldn't be classified — please override manually before Confirm."+
-	"This will discard the current extraction and re-run the LLM with the selected stage."+
-	"Confirm re-extraction"+
-	"Re-extraction failed"+
-	"Document type"+
-	"Re-extraction started"+
-	"SHA"+
-	"Stage"+
-	"Switch stage and re-extract"+
-	"Go to Activities →"+
-	"View in activities list →"+
-	"Search by filename"+
-	"Select a document to see its details."+
-	"Filename A→Z"+
-	"Oldest first"+
-	"Most recent"+
-	"Electricity bill"+
-	"Freight invoice"+
-	"Fuel receipt"+
-	"Vision input not yet supported for this stage"+
-	"Purchase invoice"+
-	"Travel receipt"+
-	"No extractions"+
-	"Confirmed"+
-	"Discarded"+
-	"Needs review"+
-	"Not classified"+
-	"Bills, invoices, and other evidence kept with this workspace."+
-	"File"+
-	"Hash"+
-	"Status"+
-	"Uploaded"+
-	"Upload"+
-	"Hide upload"+
-	"Done"+
-	"Upload failed"+
-	"Drop one or more PDFs here, or click to browse"+
-	"No supported files were selected"+
-	"Only PDF files are supported."+
-	"Document type"+
-	"Document uploaded"+
-	"PDF, XLSX, PNG, JPEG or WebP · up to 50 MB each"+
-	"Uploading…"+
-	"Selected model can't read images"+
-	"Cancel"+
-	"Choose a spreadsheet, map its columns, review validation, then import."+
-	"Library name is empty or too long (max 50 characters)"+
-	"Nothing to import — no valid rows under the current mapping"+
-	"The staged file expired — please choose the file again"+
-	"Rows with errors (skipped on import)"+
-	"Import failed"+
-	"Biogenic CO2 factor"+
-	"Category"+
-	"CH4 (kg per unit)"+
-	"Citation URL"+
-	"CO2e (kg per unit)"+
-	"Description (English)"+
-	"Description (Chinese)"+
-	"Factor code"+
-	"Geography"+
-	"GWP basis (AR5/AR6)"+
-	"HFCs (kg per unit)"+
-	"Input unit"+
-	"N2O (kg per unit)"+
-	"Name (English)"+
-	"Name (Chinese)"+
-	"NF3 (kg per unit)"+
-	"Notes"+
-	"PFCs (kg per unit)"+
-	"Scope"+
-	"SF6 (kg per unit)"+
-	"Year"+
-	"The file is empty"+
-	"The file could not be read"+
-	"File exceeds the 20MB limit"+
-	"More than 50,000 data rows"+
-	"Unsupported file type — use .xlsx or .csv"+
-	"Not a valid .xlsx workbook"+
-	"Import"+
-	"no category — this factor won't participate in AI matching"+
-	"CO2e value is missing"+
-	"duplicate factor (same code, year and geography as an earlier row)"+
-	"GWP basis must be AR5 or AR6"+
-	"name is missing (fill the Chinese or English name)"+
-	"scope must be 1, 2 or 3"+
-	"scope is missing"+
-	"unit is missing"+
-	"unit not in the built-in unit list — unit conversion won't apply"+
-	"not a valid number"+
-	"year must be an integer between 1990 and 2100"+
-	"year is missing"+
-	"Columns were auto-detected from the header row; adjust anything that's wrong. Fields marked * are required."+
-	"Column mapping"+
-	"Library name"+
-	"e.g. ecoinvent 3.10 or Internal ledger"+
-	"Choose file…"+
-	"Could not read the file"+
-	".xlsx or .csv, up to 20MB / 50,000 rows. The first non-empty row must be the header."+
-	"Choose another"+
-	"Replace library"+
-	"Required"+
-	"Preview of valid rows"+
-	"Import EF library"+
-	"Not mapped"+
-	"Version"+
-	"Defaults to today's date"+
-	"Warnings (imported anyway)"+
-	"This library has no factors."+
-	"No factors match this search."+
-	"Load more"+
-	"Loading…"+
-	"Browse factors"+
-	"Search name or factor code"+
-	"Delete library"+
-	"Could not delete library"+
-	"No imported libraries yet. Import one to see it listed here."+
-	"Bring your own factors — purchased datasets, industry libraries, or internal ledgers — from an .xlsx or .csv file. Imported factors appear alongside the built-in catalog in every picker and in AI matching; each import records its source file, version and row count. Factors already pinned to activity data keep their frozen snapshot even if the library is later replaced or deleted."+
-	"Import an emission-factor library"+
-	"Import library"+
-	"Imported libraries"+
-	"Download template"+
-	"Could not save template"+
-	"Template saved"+
-	"All candidates"+
-	"Analyzing..."+
-	"No emission factors match this source's scope/category."+
-	"Reason:"+
-	"Recommended for this document"+
-	"Loading..."+
-	"No recommendations."+
-	"Browse"+
-	"Recommended"+
-	"Imported library"+
-	"Add evidence"+
-	"Failed to attach evidence"+
-	"Adding…"+
-	"No evidence attached yet"+
-	"Evidence image preview"+
-	"No preview for this file type"+
-	"Remove evidence"+
-	"Failed to remove evidence"+
-	"Anthracite coal"+
-	"Diesel"+
-	"Gasoline"+
-	"LPG"+
-	"Natural gas"+
-	"Save keeps a draft you can keep editing. Save & finalize locks the answer, makes the fields read-only and records it in the audit trail — the button then becomes Unfinalize if you need to reopen it."+
-	"Save vs. finalize"+
-	"The bottom bar acts on the whole questionnaire: generate every unanswered question, export to Excel or PDF, and finalize all answers at once."+
-	"Whole-questionnaire actions"+
-	"Every question in the workbook gets a card. Generate an answer and the AI answers from this reporting year's activity data, showing the source it used under the field."+
-	"One card per question"+
-	"Back"+
-	"Got it"+
-	"Confirm turns the extraction into an activity-data row, pins an emission factor to it and computes the emissions. Discard drops this extraction; the file itself stays."+
-	"What confirming does"+
-	"CarbonInk first classifies the file — utility bill, fuel receipt, freight note, travel, questionnaire — then extracts with that stage's field template. The stage decides which fields you see below."+
-	"Extraction stage"+
-	"If the classification missed — a fuel receipt read as a utility bill — switch to the right stage here and re-extract. The previous extraction is discarded."+
-	"Wrong stage?"+
-	"Next"+
-	"Every outbound questionnaire is listed here. Filter by status, sort by due date, and select a row to open its answers."+
-	"Track by status and due date"+
-	"Import the .xlsx a customer sent you here. CarbonInk parses the workbook into one card per question — you review and finalize the answers on those cards, then export back into the same workbook."+
-	"Start from a customer questionnaire"+
-	"Confirming recomputes this activity in place and writes an audit event that keeps the old factor and the old emissions. Reports already exported to disk are untouched — the new figure appears the next time you generate one."+
-	"After rebinding"+
-	"This activity pinned one emission-factor version when it was computed. Later library updates never silently change it — that is what keeps a finished report reproducible."+
-	"The current factor is a pinned snapshot"+
-	"Rebind when the library publishes a newer year, when the geography was wrong, or when the original match was not the right entry. Pick a factor and preview the recomputation before you commit."+
-	"When to rebind"+
-	"Bundles the report, its detail tables and the evidence files into one ZIP to hand to the client, with a manifest listing every file."+
-	"Deliverable bundle"+
-	"One click writes both: the PDF for delivery and the Excel appendix with the detail tables an auditor can check against."+
-	"Export PDF and Excel"+
-	"Totals are grouped the ISO 14064-1 way: Scope 1 direct emissions, Scope 2 purchased electricity and heat, Scope 3 other value-chain emissions. The grouping comes from each activity's emission source, not from anything chosen at export time."+
-	"How Scope 1 / 2 / 3 are grouped"+
-	"Skip"+
-	"Imported from CarbonInk 1.x"+
-	"Not filled in"+
-	"Back"+
-	"Back to detail"+
-	"← Back to disclosures"+
-	"Clear filters"+
-	"Create draft"+
-	"Create failed"+
-	"After creation you land on the detail page; the next step is exporting the blank xlsx and emailing it to the supplier."+
-	"Creating…"+
-	"Delete"+
-	"Delete"+
-	" This disclosure was ingested — its generated activity rows will also be removed from the Scope 3 inventory."+
-	"This cannot be undone."+
-	"Delete supplier disclosure?"+
-	"Disclosure deleted."+
-	"Deleting…"+
-	"Draft (awaiting export)"+
-	"Ingested"+
-	"Received (awaiting review)"+
-	"Sent to supplier"+
-	"Export blank xlsx"+
-	"Exporting…"+
-	"All statuses"+
-	"Overdue"+
-	"→ Go to questionnaire detail"+
-	"Metadata"+
-	"Tier 1 — per-unit product carbon footprint"+
-	"Tier 2 — allocated emissions"+
-	"Next: click \"Export blank xlsx\" (bottom right) and email the file to the supplier. When they send the filled file back, return here and import it."+
-	"Ingested. The supplier's reported emissions are now in your Scope 3 inventory — see the Activities page."+
-	"The supplier's reply is parsed and awaiting review. Click \"Review and ingest\" to open the review page and write confirmed rows into the activity ledger. If the supplier sends a corrected file, \"Re-import filled xlsx\" replaces the previous parse."+
-	"Sent to the supplier. Once their reply arrives, click \"Import filled xlsx\" (bottom right) to load the email attachment."+
-	"Import failed"+
-	"Import filled xlsx"+
-	"Importing…"+
-	"Confirm and ingest"+
-	"Will ingest: "+
-	"Fill in \"Purchased quantity (kg)\" above first"+
-	"Supplier data is insufficient (needs a Tier 1 per-unit PCF, or all three Tier 2 answers)"+
-	"Accept at least one answer"+
-	"Failed to load preview"+
-	"If the returned file is lost, go back to the detail page, click \"Re-export\", and ask the supplier to fill it in again."+
-	"Loading preview…"+
-	"No data."+
-	"The accepted answers don't add up to a Tier 1 or Tier 2 path. Check your selections."+
-	"No activity rows created"+
-	"Not enough data"+
-	"Path: "+
-	"Supplier: "+
-	"The supplier filled both bases; Tier 1 is preselected per the GHG Protocol preference — switch if needed."+
-	"Ingest basis"+
-	"Ingesting…"+
-	"No supplier disclosures yet. Click \"+ New disclosure\" (top right) to start collecting Scope 3 Cat 1 data from upstream suppliers."+
-	"No disclosures match the current filters."+
-	"Supplier disclosures"+
-	"Select at least one question."+
-	"New disclosure"+
-	"Send a Scope 3 Cat 1 disclosure questionnaire to an upstream supplier. When they return the filled xlsx, it converts into your Scope 3 inventory automatically."+
-	"Select a reporting period first"+
-	"Select a supplier first"+
-	"New supplier disclosure"+
-	"No activity row"+
-	"Disclosure not found."+
-	" · current"+
-	"Reporting period"+
-	"Select a reporting period"+
-	"Supplier legal name"+
-	"Supplier reporting period"+
-	"GHG inventory status"+
-	" · required metadata"+
-	"Product carbon footprint (kgCO2e/kg)"+
-	"Total annual Scope 1+2 emissions (kgCO2e)"+
-	"Allocation method"+
-	"Emissions attributed to our purchases (kgCO2e)"+
-	"Included questions"+
-	"Re-export"+
-	"Re-import filled xlsx"+
-	"Send reminder"+
-	"This supplier has no email on file. After saving, your mail client opens with a reminder draft."+
-	"Add supplier email"+
-	"Edit email"+
-	"Supplier email"+
-	"Save & compose"+
-	"Please fill in the xlsx attached to our earlier email and reply with the completed file. If anything is unclear, just reply to this email."+
-	"Review and ingest"+
-	"Search supplier name…"+
-	"Select a supplier disclosure on the left to view details."+
-	"By due date"+
-	"Oldest first"+
-	"By question count"+
-	"Newest first"+
-	"By supplier name"+
-	"Draft"+
-	"Ingested"+
-	"Received"+
-	"Sent"+
-	"Create and select"+
-	"Supplier"+
-	"Supplier legal name"+
-	"New"+
-	"Select a supplier"+
-	"No questions configured. Go back to \"New\" and reselect the template."+
-	"Metadata"+
-	"*required"+
-	"Supplier filled: "+
-	"Cat 1 Supplier Disclosure (v1.0) — 7 questions"+
-	"Template"+
-	"v2.0 ships only the Cat 1 template. Other categories (Cat 4 transport, Cat 5 waste, …) arrive in later versions."+
-	"Needs supplier PCF"+
-	"Purchased quantity this period (kg)"+
-	"On the Tier 1 path, the activity row's emissions = supplier per-unit PCF × the total weight you purchased from them this period."+
-	"e.g. 10000"+
-	"Per-unit product carbon footprint"+
-	"Needs attributed emissions"+
-	"Allocated emissions"+
-	"View linked activities"+
-	"Will create an activity row"+
-	"This record is an outbound customer questionnaire — it does not live here."+
-	"AI suggested"+
-	"entered manually"+
-	"mapped from inventory"+
-	"Upstream inventory data"+
-	"Close lineage panel"+
-	"Data lineage"+
-	"No audit events for this record yet"+
-	"Failed to load lineage"+
-	"Not yet cited by any answer or frozen report"+
-	"Activity data"+
-	"Answer"+
-	"Answers citing this row"+
-	"Downstream"+
-	"Emission factor (pinned snapshot)"+
-	"Question"+
-	"Frozen snapshots"+
-	"Lineage"+
-	"Show in activities"+
-	"Lineage chain"+
-	"Evidence"+
-	"Audit history"+
-	"Source document"+
-	"Supplier disclosure"+
-	"Manual entry"+
-	"Entered by hand — attach evidence below to back it up"+
-	"Loading…"+
-	"Activities"+
-	"Dashboard"+
-	"Disclosure filings"+
-	"Disclosures"+
-	"Documents"+
-	"All documents"+
-	"Inputs"+
-	"Inventory"+
-	"Overview"+
-	"All questionnaires"+
-	"Reports"+
-	"Inputs"+
-	"Overview"+
-	"Inventory"+
-	"More"+
-	"System"+
-	"Settings"+
-	"Sources"+
-	"Supplier disclosures"+
-	"System"+
-	"Back"+
-	"Could not complete onboarding."+
-	"Creating organization…"+
-	"Finish"+
-	"At least one language is required."+
-	"Next"+
-	"Add a company name, a site name, and a reporting year between 2020 and 2030 to finish."+
-	"* Required"+
-	"CarbonInk needs an AI provider to parse documents and answer questionnaires. You can configure this later in Settings; skipping is fine for now."+
-	"I have an API key (configure in Settings after onboarding)"+
-	"Skip for now (configure later in Settings)"+
-	"Document extraction and questionnaire auto-answer rely on an LLM provider. You can skip and configure later."+
-	"AI provider"+
-	"Per GHG Protocol Corporate Standard. Choose how you account for organizational boundaries."+
-	"Equity Share — emissions allocated by ownership share of joint ventures."+
-	"Financial Control — emissions from operations over which you have financial control."+
-	"Operational Control — emissions from facilities you operate, regardless of ownership."+
-	"Per GHG Protocol — how do you account for emissions from facilities you don't fully own?"+
-	"Organizational boundary"+
-	"Country"+
-	"Industry"+
-	"Select industry…"+
-	"English name"+
-	"At least one of Chinese / English name is required."+
-	"Chinese name"+
-	"Tell us about your organization. This sets the boundary for the inventory report."+
-	"Company info"+
-	"Address"+
-	"A site is a physical location (factory, office, warehouse). You'll add more later."+
-	"Country code"+
-	"Site name (English)"+
-	"Site name (中文)"+
-	"A site is a physical location: factory, office, warehouse. You'll add more after onboarding."+
-	"Add your first site"+
-	"Default is the current year. Select the fiscal year you'll be calculating emissions for."+
-	"Choose the fiscal year you're calculating emissions for. You can add additional years later."+
-	"Reporting year"+
-	"Onboarding"+
-	"Annual"+
-	"Monthly"+
-	"Quarterly"+
-	"This screen lands in Phase 2."+
-	"Higher latency from CN"+
-	"Global endpoint; expect higher latency from China."+
-	"Typically faster from CN"+
-	"Low latency from China. Strong Chinese. Pay-per-token, low cost."+
-	"Higher latency from CN"+
-	"Global endpoint; expect higher latency from China."+
-	"Export PDF"+
-	"Cancel"+
-	"Export"+
-	"Export questionnaire as PDF"+
-	"Pick the export language."+
-	"English"+
-	"Language"+
-	"Chinese (zh-CN)"+
-	"Generating PDF..."+
-	"Due date"+
-	"Generated"+
-	"DRAFT"+
-	"Finalized"+
-	"Source"+
-	"Table of contents"+
-	"(Unanswered)"+
-	"Unspecified"+
-	"Could not save the answer"+
-	"Answer saved"+
-	"Phase 2.2b will generate answers here."+
-	"← Disclosure filings"+
-	"Short answer"+
-	"Close"+
-	"Record electricity, fuel, freight, etc. for that year first so the AI has a basis to draft answers from."+
-	"Add activity data →"+
-	"Type"+
-	"Narrative"+
-	"Disclosure filing not found"+
-	"Numeric"+
-	"Cell"+
-	"Question"+
-	"Pick a question to edit its answer."+
-	"Unit"+
-	"No disclosure filings yet"+
-	"A disclosure filing starts from a customer's .xlsx worksheet: import it, review the answers, then export the finished workbook."+
-	"Clear filters"+
-	"No matching disclosure filings"+
-	"All statuses"+
-	"Finalize answers"+
-	"New disclosure filing"+
-	"Search customer name"+
-	"Select a disclosure filing to inspect and answer its questions."+
-	"Customer A→Z"+
-	"Due date"+
-	"Oldest first"+
-	"Question count"+
-	"Most recent"+
-	"Answering"+
-	"Exported"+
-	"Finalized"+
-	"Draft"+
-	"Parsing"+
-	"Filings you send to customers, answered from this inventory."+
-	"Customer"+
-	"Due date"+
-	"Questions"+
-	"Status"+
-	"Reporting year"+
-	"Customer name"+
-	"Due date (optional)"+
-	"Parsing failed"+
-	"Click or drop a .xlsx file here"+
-	"Customer name and .xlsx file are required"+
-	"Parsing questionnaire…"+
-	"New disclosure filing"+
-	"Upload .xlsx and parse"+
-	"Reporting year"+
-	"Uses your configured AI provider to look for classification problems no rule can express."+
-	"No AI provider configured — the deterministic checks above still ran."+
-	"Nothing to flag"+
-	"Emission source has no data"+
-	"Activity dated outside its reporting period"+
-	"Question has no answer"+
-	"An expected emission source may be missing"+
-	"Year-over-year comparison has nothing to anchor to."+
-	"No base year set"+
-	"Delivered figure no longer matches the ledger"+
-	"Supplier disclosure is overdue"+
-	"Unit does not match the emission factor"+
-	"Amount far from comparable rows"+
-	"Possible duplicate row"+
-	"Mixed GWP bases in one period"+
-	"Source classification looks inconsistent with its name"+
-	"Rows with no attached evidence"+
-	"Row has no audit trail"+
-	"Factor vintage is far from the reporting year"+
-	"Factor library no longer exists"+
-	"Deterministic checks over this reporting period. No AI provider required."+
-	"Dismiss"+
-	"Review this period"+
-	"Readiness review"+
-	"Create a reporting period before running a readiness review."+
-	"Open"+
-	"Re-run"+
-	"Deeper review (AI)"+
-	"Reviewing…"+
-	"Run review"+
-	"Reviewing…"+
-	"Blocker"+
-	"For information"+
-	"Warning"+
-	"Readiness review"+
-	"Rebind"+
-	"Cancel"+
-	"Confirm rebind"+
-	"Current emissions"+
-	"Current"+
-	"Rebind emission factor"+
-	"New emissions"+
-	"Pick a new emission factor"+
-	"Preview"+
-	"Redo"+
-	"Redone"+
-	"Could not redo the last action."+
-	"Cancel"+
-	"Confirm and export (PDF + Excel)"+
-	"Export deliverable bundle (ZIP)"+
-	"Export PDF"+
-	"Export Excel appendix"+
-	"Generate report"+
-	"Report generation canceled."+
-	"ISO 14064-1 inventory report"+
-	"Report type"+
-	"TCFD climate disclosure (four pillars)"+
-	"English"+
-	"Language"+
-	"Chinese (zh-CN)"+
-	"Inventory reports"+
-	"Generate ISO 14064-1-style reports."+
-	"Reports"+
-	"New report"+
-	"No activity data for this reporting period."+
-	"No reporting periods yet."+
-	"No LLM provider configured. Open Settings."+
-	"Reporting period"+
-	"Governance"+
-	"Metrics and targets"+
-	"Risk management"+
-	"Strategy"+
-	"Preview"+
-	"Generate a report to preview it here."+
-	"Assembling inventory data..."+
-	"Writing organizational boundary..."+
-	"Writing significant changes..."+
-	"Writing emissions summary..."+
-	"Finalizing..."+
-	"Writing methodology..."+
-	"Writing notable observations..."+
-	"Writing reporting boundary..."+
-	"Regenerate"+
-	"Regenerating will discard unsaved edits. Continue?"+
-	"Organizational boundary"+
-	"Significant changes"+
-	"Emissions summary"+
-	"Methodology"+
-	"Notable observations"+
-	"Reporting boundary"+
-	"Set organization profile in Settings first."+
-	"Required"+
-	"AMap API error. Check the address format and try again."+
-	"AMap API key not configured. Open Settings to set it up."+
-	"AMap rate limit reached. Try again later."+
-	"AMap could not find a route between these locations."+
-	"Look up distance"+
-	"Looking up…"+
-	"App ID"+
-	"App"+
-	"Chromium"+
-	"Copied to clipboard"+
-	"Copy"+
-	"Development"+
-	"Electron"+
-	"Node"+
-	"NSGo"+
-	"Open data folder"+
-	"Could not open the data folder."+
-	"Reveals the app's data folder (sqlite database, attachments, settings)."+
-	"Open log folder"+
-	"Could not open the log folder."+
-	"Daily log files for support. Last 14 days are kept."+
-	"Could not open the support address."+
-	"Open website"+
-	"Could not open the website."+
-	"Platform"+
-	"Runtime"+
-	"support@carbonink.xyz"+
-	"Support"+
-	"Data folder"+
-	"Version"+
-	"Website"+
-	"carbonink.xyz"+
-	"Working…"+
-	"Claude Code"+
-	"Claude Desktop"+
-	"Configure"+
-	"Configured"+
-	"Cursor"+
-	"Give Claude Code, Codex, Cursor, and Claude Desktop access to this workspace through the CarbonInk MCP server. Writes still go through CarbonInk's own store, EF pinning, and audit trail."+
-	"Install skill"+
-	"Not configured"+
-	"Not detected"+
-	"Pi: install pi-mcporter — it discovers the carbonink server from ~/.claude.json."+
-	"Remove"+
-	"Restart the agent host (or start a new session) after changing these."+
-	"Agent skill"+
-	"Agent skill installed."+
-	"Installed"+
-	"Not installed"+
-	"Agent skill removed."+
-	"Update available"+
-	"Agent integration"+
-	"Update"+
-	"Clear AI cache"+
-	"Failed to clear AI cache"+
-	"Clearing…"+
-	"Keeps repeat AI answers (EF matches, readiness) so re-runs don't re-pay. Safe to clear any time."+
-	"AI cache"+
-	"Used for document extraction. The API key is kept in the system keychain, never in the workspace file."+
-	"Used by \"Look up distance\" on freight and travel rows. Get a free key at https://lbs.amap.com/dev/ (100,000 requests/day). Stored in this workspace, not the keychain."+
-	"AMap routing key"+
-	"API key (optional)"+
-	"AMap web-service key"+
-	"AMap key saved"+
-	"API key"+
-	"Leave empty to keep the saved key"+
-	"Replace"+
-	"Saved"+
-	"This system has no secure store, so the key cannot be saved here."+
-	"Appearance"+
-	"Base year"+
-	"(not selected)"+
-	"Equity share"+
-	"Financial control"+
-	"Consolidation approach"+
-	"Operational control"+
-	"Cancel"+
-	"When CarbonInk launches, it makes a daily backup to the app's auto-backup folder. The last 7 are kept."+
-	"Auto-backup"+
-	"Open auto-backup folder"+
-	"Could not open the auto-backup folder."+
-	"Could not save the auto-backup setting."+
-	"Auto-backup enabled"+
-	"Backups are a single .carbonink-backup file (a SQLite database). Attachments (PDFs) are NOT included in v1 — they can be re-uploaded after restoring."+
-	"Data & storage"+
-	"Cached LLM responses (already-confirmed extractions) accumulate over time. Clearing them is safe — it does not affect activities, reports, or any user data."+
-	"Clear LLM cache"+
-	"No cached LLM responses."+
-	"Cache"+
-	"Database size"+
-	"Data directory"+
-	"Export backup"+
-	"Backup failed"+
-	"Backup saved"+
-	"Import backup"+
-	"Importing will REPLACE all current data with the backup. The app will restart. Continue?"+
-	"Restore failed"+
-	"Backup restored — restarting…"+
-	"Deletes everything — organization, sites, activities, documents, extractions, audit log. The app will restart and run the onboarding wizard."+
-	"Reset all data"+
-	"Reset and restart"+
-	"Type RESET to confirm"+
-	"Reset all data"+
-	"Resetting — restarting…"+
-	"Language & theme"+
-	"Guidance & cache"+
-	"Short walkthroughs that play once, the first time you open a screen."+
-	"Guided tours"+
-	"Off"+
-	"On"+
-	"Replay all tours"+
-	"Guided tours will play again the next time you open each screen."+
-	"English"+
-	"Affects the entire app — sidebar, dialogs, exports. Reports keep their author-locale."+
-	"Display language"+
-	"简体中文"+
-	"Dark"+
-	"Follow the system, force light, or force dark."+
-	"Appearance"+
-	"Light"+
-	"System"+
-	"About"+
-	"Data"+
-	"General"+
-	"Integrations"+
-	"Organization"+
-	"During batch ledger import, a row is flagged as a suspected outlier when its amount is more than N× away from its group's median (both directions). Applies to this workspace only; warnings never block the import."+
-	"Batch-import anomaly detection"+
-	"Enter a number between 2 and 1000"+
-	"Outlier multiplier (2–1000)"+
-	"Save threshold"+
-	"Outlier multiplier saved"+
-	"Language"+
-	"中文"+
-	"English"+
-	"System"+
-	"Failed to load settings"+
-	"Configure"+
-	"Reconfigure"+
-	"Remove"+
-	"—"+
-	"View setup guide"+
-	"Server binary"+
-	"Claude Code"+
-	"Claude Desktop"+
-	"Cursor"+
-	"Pi"+
-	"Failed to write config"+
-	"Config file is not valid JSON"+
-	"Enable MCP integration"+
-	"When off, the buttons below are disabled. Already-configured clients keep working until you click Remove."+
-	"Pi doesn't ship a native mcpServers config yet. Use the pi-mcporter bridge extension:"+
-	"1. Install the bridge extension in Pi:"+
-	"2. Restart Pi. The carbonink MCP server will be auto-detected."+
-	"Connect CarbonInk to Pi"+
-	"Failed to remove config"+
-	"Server script"+
-	"Configured ✓"+
-	"Config file is not valid JSON — open and fix manually"+
-	"Configured but path is stale — click Reconfigure"+
-	"Detected, not configured"+
-	"Not detected"+
-	"The Skill above tells agents WHEN to query CarbonInk. The MCP configuration below tells them HOW (which server, what tools)."+
-	"Step 2 · Configure MCP Clients"+
-	"MCP integration"+
-	"A CarbonInk 1.x data folder was found. Its workspaces are imported the first time the new app starts."+
-	"The 1.x files are copied, never moved. Backups and attachments are copied too, and the originals stay where they are."+
-	"Current data folder"+
-	"Imported from CarbonInk 1.x — this workspace now lives in the new data folder."+
-	"CarbonInk 1.x data folder"+
-	"No CarbonInk 1.x data folder was found on this computer."+
-	"The AI provider setting was imported from 1.x. Re-enter the API key in AI provider above to keep using document extraction."+
-	"Reveal current folder"+
-	"Reveal 1.x folder"+
-	"Migration from CarbonInk 1.x"+
-	"Image"+
-	"Reasoning"+
-	"Custom id: not in the bundled catalog. Test the connection before saving."+
-	"Fetch latest"+
-	"Enter an API key first (or save one), then fetch."+
-	"Model list updated."+
-	"Fetching…"+
-	"Select a model…"+
-	"Search models…"+
-	"List may be outdated."+
-	"Suggested models"+
-	"Settings categories"+
-	"Company identity"+
-	"Save identity"+
-	"Organization Profile (ISO 14064-1)"+
-	"Used by the inventory report."+
-	"Reporting profile"+
-	"Save reporting profile"+
-	"No matches"+
-	"Override base URL (advanced)"+
-	"Custom (OpenAI-compatible)"+
-	"All providers"+
-	"Recommended"+
-	"Get an account"+
-	"Global endpoint; expect higher latency from China. Strong long-form writing."+
-	"Any OpenAI-compatible endpoint. Models are typed by hand."+
-	"Low latency from China. Strong Chinese. Pay-per-token, low cost."+
-	"Global endpoint via Google AI Studio; expect higher latency from China."+
-	"China-hosted Kimi models with good Chinese support."+
-	"Global endpoint; expect higher latency from China."+
-	"Model"+
-	"Provider"+
-	"Select a provider…"+
-	"Search providers…"+
-	"Shown on the ISO 14064-1 and TCFD report covers. Stored per workspace — set each client's own logo. PNG/JPEG, up to 512 KB."+
-	"Remove"+
-	"Report logo removed"+
-	"Report logo"+
-	"Unsupported image — use PNG or JPEG"+
-	"Choose logo"+
-	"Replace"+
-	"Report logo saved"+
-	"Image too large — 512 KB max"+
-	"Save profile"+
-	"Organization profile updated."+
-	"Responsible person — name"+
-	"Responsible person — role"+
-	"Save"+
-	"Failed to save settings"+
-	"Settings saved"+
-	"Saving…"+
-	"About"+
-	"Version, runtime info, and support links."+
-	"AI provider"+
-	"Configure the LLM provider and API key. Document extraction, questionnaire auto-answer, and report narrative all rely on this."+
-	"AMap routing"+
-	"Used by the distance lookup on travel + freight activities (optional)."+
-	"Data"+
-	"Backup, restore, reset, and cache cleanup."+
-	"EF libraries"+
-	"Import and manage your own emission-factor libraries"+
-	"General"+
-	"Language, display, and other preferences that apply across the whole app."+
-	"MCP server"+
-	"Integrate CarbonInk into Claude Desktop — query sources and activities directly from chat."+
-	"Organization"+
-	"Metadata required by the ISO 14064-1 report: boundary, responsible person, base year."+
-	"Software updates"+
-	"View current version and download new releases."+
-	"Workspaces"+
-	"One database file per client"+
-	"Install"+
-	"Remove"+
-	"Update"+
-	"Skill operation failed"+
-	"Claude Code (~/.claude/skills/)"+
-	"Claude Desktop (Claude/skills/)"+
-	"Codex (~/.codex/skills/)"+
-	"Cursor (~/.cursor/skills/)"+
-	"Pi (~/.pi/agent/skills/)"+
-	"Launch agent session"+
-	"Launch host"+
-	"Detecting…"+
-	"no agent hosts detected (only ~/.agents/skills/)"+
-	"Skill removed."+
-	"Not installed"+
-	"Installed — update available"+
-	"Lets AI agents know when to query your CarbonInk data. One copy goes to ~/.agents/skills/; symlinks are created for each detected agent host."+
-	"Step 1 · Install Agent Skill"+
-	"Skill updated."+
-	"Test connection"+
-	"Connection failed"+
-	"Connection successful"+
-	"Testing…"+
-	"Dark"+
-	"Light"+
-	"System"+
-	"Settings"+
-	"The window frame is saved when you quit."+
-	"Workspace"+
-	"MCP"+
-	"MCP · Not built"+
-	"MCP · Not configured"+
-	"Toggle sidebar"+
-	"Sort"+
-	"Active"+
-	"Cancel"+
-	"Update failed"+
-	"Save"+
-	"Source updated"+
-	"Edit emission source"+
-	"No"+
-	"Yes"+
-	"Add Source"+
-	"Cancel"+
-	"Add"+
-	"Add failed"+
-	"Added to your sources"+
-	"Added"+
-	"Batch add failed"+
-	"Adding…"+
-	"Add from catalog"+
-	"All categories"+
-	"Clear selection"+
-	"Catalog is empty."+
-	"Load more"+
-	"No matching emission sources"+
-	"Create a site first."+
-	"Scope 1 — Direct emissions"+
-	"Scope 1"+
-	"Scope 2 — Energy indirect emissions"+
-	"Scope 2"+
-	"Scope 3 — Other indirect emissions"+
-	"Scope 3"+
-	"All"+
-	"Search by name, category, or source"+
-	"Emission source catalog"+
-	"Failed to create source"+
-	"Emission sources are the skeleton of the inventory — every activity row hangs off one. Start from the catalog to get scope, category and emission factor filled in for you, or define one by hand."+
-	"No emission sources yet"+
-	"Clear filters"+
-	"No matching sources"+
-	"Category (optional)"+
-	"Custom value…"+
-	"No matching category"+
-	"Current value"+
-	"Downstream (3.9–3.15)"+
-	"Upstream (3.1–3.8)"+
-	"GHG Protocol category. Determines which emission factors are suggested."+
-	"Not set"+
-	"Non-standard"+
-	"Select a category…"+
-	"Search categories…"+
-	"Name"+
-	"Scope"+
-	"Scope 1 — direct emissions"+
-	"Scope 2 — purchased energy"+
-	"Scope 3 — value chain"+
-	"Site"+
-	"Create source"+
-	"Creating…"+
-	"Inactive"+
-	"Failed to load sources"+
-	"Search by name, category, or GHG path"+
-	"Not used yet"+
-	"Active"+
-	"Category"+
-	"Name"+
-	"Scope"+
-	"Close"+
-	"Delete disclosure"+
-	"Delete this disclosure? Inventory rows ingested from it are removed too."+
-	"Cancel"+
-	"Delete"+
-	"Contact email"+
-	"Add an email before sending a reminder."+
-	"Save email"+
-	"Could not save the email"+
-	"Email saved"+
-	"Export blank XLSX"+
-	"Generating workbook..."+
-	"Finalized"+
-	"Import filled XLSX"+
-	"Choose file"+
-	"Reading the supplier file..."+
-	"No usable tier in this reply — nothing was ingested."+
-	"Open mail client"+
-	"Remind supplier"+
-	"The reminder opens your default mail client with a pre-filled message."+
-	"Review import"+
-	"Supplier disclosure"+
-	"(Unanswered)"+
-	"No supplier disclosures yet. Click \"+ New disclosure\" (top right) to start collecting Scope 3 data from upstream suppliers."+
-	"Send a supplier a questionnaire, then track what comes back. Inbound answers can become ledger rows."+
-	"File is too large."+
-	"This workbook is not a CarbonInk disclosure template."+
-	"This workbook was issued for a different reporting year."+
-	"This workbook belongs to a different disclosure."+
-	"New disclosure"+
-	"Supplier disclosures overdue"+
-	"Overdue"+
-	"Accept filled"+
-	"Cancel"+
-	"Emission factor (Tier 3)"+
-	"No compatible emission factor found"+
-	"Choose a compatible emission factor for Tier 3."+
-	"Check the values, then ingest the accepted rows. Unchecked rows stay in the disclosure only."+
-	"Ingest into inventory"+
-	"Writing inventory rows..."+
-	"Purchased quantity (kg)"+
-	"Required for Tier 1"+
-	"Enter a valid quantity."+
-	"Tier 1 needs the purchased quantity."+
-	"Tier to ingest"+
-	"Auto (Tier 1 > 2 > 3)"+
-	"Tier 1 — product PCF"+
-	"Tier 3 — activity data"+
-	"Tier 2 — allocated emissions"+
-	"Review supplier reply"+
-	"Search supplier name…"+
-	"Select a supplier disclosure to inspect responses and status."+
-	"All statuses"+
-	"Draft"+
-	"Status"+
-	"Ingested"+
-	"Received"+
-	"Sent"+
-	"Data requests you send suppliers, and what comes back."+
-	"Contact email"+
-	"Could not create the disclosure"+
-	"Or add a supplier"+
-	"Supplier name"+
-	"Questions to include"+
-	"Choose a supplier or enter a name, and include at least one question."+
-	"Create draft"+
-	"Supplier"+
-	"Select a supplier"+
-	"Template"+
-	"New supplier disclosure"+
-	"Reporting year"+
-	"Supplier email (optional, used for reminders)"+
-	"Back"+
-	"Scope 3 category"+
-	"Template deleted."+
-	"Edit custom template"+
-	"New custom template"+
-	"Name (English)"+
-	"Name (Chinese)"+
-	"Add question"+
-	"Question prompt (English)"+
-	"Kind"+
-	"Remove"+
-	"Tier"+
-	"Expected unit (optional)"+
-	"Question prompt (Chinese)"+
-	"Questions"+
-	"Save template"+
-	"Template saved."+
-	"Metadata"+
-	"Tier 1 (PCF)"+
-	"Tier 3 (Activity)"+
-	"Tier 2 (Allocated)"+
-	"Built-in"+
-	"Built-in templates"+
-	"Templates"+
-	"Close"+
-	"No custom templates yet. Duplicate a built-in template or create one from scratch."+
-	"Custom templates"+
-	"Delete"+
-	"Duplicate"+
-	"Edit"+
-	"New template"+
-	"Supplier disclosure templates"+
-	"Go back"+
-	"Detail"+
-	"Go forward"+
-	"Undo"+
-	"Undone"+
-	"Could not undo the last action."+
-	"kg CO2e"+
-	"Check for updates automatically in the background."+
-	"Automatic update checks"+
-	"Update checks are disabled in this build."+
-	"Development builds do not check for updates."+
-	"Automatic updates are unavailable in this environment."+
-	"Check for Updates"+
-	"Open Download Page"+
-	"carbonink.xyz/download"+
-	"Restart & Update"+
-	"Software Updates"+
-	"Keep CarbonInk up to date for the latest features and fixes."+
-	"Checking for updates..."+
-	"No update check performed yet."+
-	"You are running the latest version."+
-	"An update is ready. Restart CarbonInk to finish installing."+
-	"Update check opened in the system updater."+
-	"Active workspace"+
-	"Active"+
-	"Each workspace is its own local database file — client data stays physically separate. Switching reloads the app."+
-	"New workspace"+
-	"New workspace name (e.g. client name)"+
-	"Workspace created — press Switch to open it"+
-	"Delete"+
-	"Cannot delete — switch to another workspace first"+
-	"Workspace removed — database file archived"+
-	"Client workspaces"+
-	"Name must be 1–60 characters"+
-	"Rename"+
-	"Cancel"+
-	"Save"+
-	"Switch"+
-	"Switch failed",
+var textsEn = i18n.NewTexts("Add ActivityFailed to create activityActivity recordedDrop a bill or receipt here, or choose a PDF — CarbonInk reads it and fills this form.Only PDF documents can be read here.Choose PDFThis document type cannot prefill an activity.Reading the document…No activity data yet.Record the consumption behind each source — a meter reading, a fuel receipt, a trip. Drop in a PDF and the fields get filled in for you.Activity data hangs off an emission source, and this organization has none yet. Set one up and you can start recording consumption here.Set up emission sourcesAdd an emission source firstNo activity data yetClear filtersNo matching activitiesAmountEmission factorLoading emission factors…No matching emission factors. Try a different source category.Pick an emission source above to load EF candidates.SelectedFuel (optional)Only needed for cross-family unit conversion (e.g. kg gasoline ↔ L).— None —No reporting periods yet. Finish onboarding first.No sources yet. Add one in the Sources page first.Notes (optional)End dateStart dateReporting periodSelect a reporting period…Emission sourceSelect a source…Record activityRecording…Unite.g. kWh, L, kg, t, kmLedger importFrom supplier disclosureFailed to load activitiesAll periodsThe model did not return a recommendation; the full list below still applies.Could not rank factors; the full list below still applies.Recommended factorsRanking the closest factors…Search source, unit, or EFCO₂e low → highCO₂e high → lowOldest firstMost recentSource nameEntered manuallyActivity data from the active workspace.AmountCO2eEmission factorDateSourceActivitiesCancelUpload + recognition canceledFill in the form below manually.AI recognition failedusually 30–60 sThe AI provider is slow or unreachable. Check Settings → AI provider and retry, or fill the form manually.AI recognition timed outRecognizingUpload a receipt / bill to auto-fillForm filled from the uploaded document. Please verify before saving.RecognizedRe-uploadDrop a PDF or click to select · AI extracts fields into the formUploadingBackBatch importCancelDoneImport a ledger spreadsheet: map columns, resolve sources, confirm one emission factor per group.Nothing importable — check mapping, sources and groups.Choose a reporting period first.The staged import expired — pick the file again.Every group must be confirmed or skipped first.Rows that will be skippedCould not archive the source fileThe source file is archived and attached to every imported row.Import failedAmountDescriptionNotesEnd dateStart dateSource nameUnitConfirm EFThis EF's unit family differs from the group's — bind a fuel below or pick another EF.Choose EFSkip groupConfirmedPendingSkippedRows with the same description, unit and source form one group — one decision covers them all.Confirm emission factors by groupImportamount must be a positive numberamount missingamount deviates >10x from the group medianrow failed to save — see detailunrecognized datestart date after end datedescription missinga matching row already exists in this periodduplicate within the file, first at rowdates outside the selected periodsource name missingunit incompatible with the chosen EFunit missingAuto-detected from your headers — adjust if needed.Column mappingNextOne import lands in one period; rows without dates inherit its bounds.Reporting periodSelect periodChoose fileCould not read the filexlsx / csv ledger, one activity row per lineRe-pickRequiredsource file archivedImport completeReview warningsCreate sourceCategory (optional)Failed to create sourceScopeSiteSource createdMatched existingChoose emission sourceUnresolvedEach distinct source name must point at an emission source; unresolved names' rows are skipped.Map ledger sourcesBatch import activity data— Not mapped —Warnings (won't block)Not nowInstall Skill & Configure MCPOpen AI Agent SettingsConnect CarbonInk to your AI agentThinking processCloseErrorAgent loopSingle-shot fallbackNo intermediate tool calls were needed.Agent thinking processDraftExport to ExcelCould not export the workbookExporting…FinalizedFinalized. Unfinalize to edit.Generate answerGenerate all unansweredAll questions already answered.Generating…Last generation failedThe model found no inventory data that answers this questionGenerating…No inventory data for this year — manual answer required.Not yet generatedSaveSave & finalizeSourceReused from previous questionnaireUnfinalizeUnitValueCarbonInkLocal GHG accountingCarbonInkEvents are recorded as you confirm extractions, finalize answers, or rebind emission factors.No audit events yetActivity data createdActivity data deletedActivity data updatedRebind emission factorEvidence attachedEvidence removedExport CSVAudit export failedAll kindsEvent kindUse YYYY-MM-DDReset filtersSinceUntilAudit logHide raw payloadLoad olderMalformed payloadAudit logActivitySelect an event to see its details.Show raw payloadOldest firstMost recentTrack changes to your inventory.CancelOpen DocumentsOpen SettingsAmountkg CO2eDateScopeSiteSourceUnitActionsExport activities as CSVFilesGo to↑↓ Navigate · ↵ Select · Esc CloseSearch…Reveal data directoryReveal workspace databaseSearch commandsNo emission data yet.Inventory DashboardMonthly emissionsOnce activities are recorded, monthly totals appear here.Recent activitiesNo activities yetScope 1Scope 2Scope 3Attach the consumption you measured — kWh, litres, tonne-kilometres — to a source. CO2e is computed from the bound emission factor, so the numbers stay traceable.Add activity dataRecord activity dataOnce activity data is in, export the ISO 14064-1 inventory report, the Excel appendix and an evidence-backed deliverable bundle.Go to reportsGenerate the reportA source is a thing you account for — a site meter, a boiler, a vehicle fleet. The catalog ships presets that already carry the right scope, category and emission factor.Browse the catalogSet up emission sourcesDoneThree steps from an empty workspace to a defensible inventory.Start hereTotal CO2eApportioned by days across each activity's date range.You haven't set up your organization yet. The onboarding wizard will guide you next.Welcome to CarbonInkView allActivity rowsActivity deletedAdd activityAdd periodAdd siteAdd sourceCancelCreateCould not create.Creating…Delete activityThe ledger row will be removed. The audit log keeps its append-only record.Delete this activity?Could not delete.Edit activityEdit profileEdit emission sourceNew activityNew reporting periodNew siteNew emission sourceNo reporting periods yet.No sites yet.CarbonInk needs an organization, one site, and a reporting year before it can record emissions.Set up your workspaceOpen activitiesOrganizationOrganization profileWorkspace readyReporting periodsThis field is required.SaveCould not save.Saving…Site nameSitesEmission sourcesWhat the inventory records emissions against — by site, scope, and category.Select a date…Carbonink needs an AI provider to read documents. Set one up in Settings — you'll need an API key from your provider (OpenAI / Anthropic / Azure / DeepSeek, or any OpenAI-compatible endpoint).Open SettingsAI provider not configuredDocumentsA batch recognition is already runningCancelFailed documentscould not auto-classify — open it and pick a stagerecognition errorDetailsCopiedCopy textLinked activitiesNo activities are linked to this file yet.TypeCould not load document detailsFile detailsSHA-256SizeExtracted textNo text layer found.Could not extract textExtracting text…Text extraction is available for PDFs.Uploaded byNo documents yet. Drop a PDF above to get started.Upload bills, invoices, or evidence to keep them with this workspace.No documents yetExtracting…Recognizing image (longer wait)…Extraction ready for reviewExtraction failedExtracted fieldsReads the PDF text with the selected stage and stages the result for review.This PDF has no readable pages.Set up an AI provider in Settings first.Check the fields below before adding them to your activity data.Run againRun extractionExtracting...Extraction startedAI extractionClear filtersNo matching documentsAll statusesFailed to load documentsNextCould not open the fileOpenDocument upload + extraction lands in Phase 1b Task 14.PreviousPreviewCloseDocument previewCould not render the previewRendering…Open in document detailThis extraction has been added to your activity data. To edit or delete it, go to the Activities page.Already confirmedBack to documentsCould not identify document type. Please pick the stage manually.Analyzing document type…ConfidenceHighLowMediumConfirm → Add as activityFailed to confirm extractionExtraction confirmedDiscardDiscard this extraction? This can't be undone.Failed to discard extractionExtraction discardedExtracting fields…AccountEnergy (kWh)Total (CNY)ArrivalCategoryDepartureDestinationDistance (km)Flight / train no.Fuel categoryFuel type (as printed)Invoice no.Item descriptionLicense plateTransport modeFueling dateOriginPassengerPeriod endPeriod startQuantity (kg)SupplierTicket no.Tracking no.ClassUnit price (CNY/L)Vehicle classPlateVolume (L)Volume (m³)Weight (kg)Fuel category couldn't be classified — please override manually before Confirm.Failed to load documentNo extraction yet for this document.Could not parse the extraction output.Loading PDF preview…PDF preview unavailable.Previous extraction was discarded. Re-running will call the LLM again — consider switching model or providing a clearer PDF first.ProviderItem category couldn't be classified — please override manually before Confirm.This will discard the current extraction and re-run the LLM with the selected stage.Confirm re-extractionRe-extraction failedDocument typeRe-extraction startedSHAStageSwitch stage and re-extractGo to Activities →View in activities list →Search by filenameSelect a document to see its details.Filename A→ZOldest firstMost recentElectricity billFreight invoiceFuel receiptVision input not yet supported for this stagePurchase invoiceTravel receiptNo extractionsConfirmedDiscardedNeeds reviewNot classifiedBills, invoices, and other evidence kept with this workspace.FileHashStatusUploadedUploadHide uploadDoneUpload failedDrop one or more PDFs here, or click to browseNo supported files were selectedOnly PDF files are supported.Document typeDocument uploadedPDF, XLSX, PNG, JPEG or WebP · up to 50 MB eachUploading…Selected model can't read imagesCancelChoose a spreadsheet, map its columns, review validation, then import.Library name is empty or too long (max 50 characters)Nothing to import — no valid rows under the current mappingThe staged file expired — please choose the file againRows with errors (skipped on import)Import failedBiogenic CO2 factorCategoryCH4 (kg per unit)Citation URLCO2e (kg per unit)Description (English)Description (Chinese)Factor codeGeographyGWP basis (AR5/AR6)HFCs (kg per unit)Input unitN2O (kg per unit)Name (English)Name (Chinese)NF3 (kg per unit)NotesPFCs (kg per unit)ScopeSF6 (kg per unit)YearThe file is emptyThe file could not be readFile exceeds the 20MB limitMore than 50,000 data rowsUnsupported file type — use .xlsx or .csvNot a valid .xlsx workbookImportno category — this factor won't participate in AI matchingCO2e value is missingduplicate factor (same code, year and geography as an earlier row)GWP basis must be AR5 or AR6name is missing (fill the Chinese or English name)scope must be 1, 2 or 3scope is missingunit is missingunit not in the built-in unit list — unit conversion won't applynot a valid numberyear must be an integer between 1990 and 2100year is missingColumns were auto-detected from the header row; adjust anything that's wrong. Fields marked * are required.Column mappingLibrary namee.g. ecoinvent 3.10 or Internal ledgerChoose file…Could not read the file.xlsx or .csv, up to 20MB / 50,000 rows. The first non-empty row must be the header.Choose anotherReplace libraryRequiredPreview of valid rowsImport EF libraryNot mappedVersionDefaults to today's dateWarnings (imported anyway)This library has no factors.No factors match this search.Load moreLoading…Browse factorsSearch name or factor codeDelete libraryCould not delete libraryNo imported libraries yet. Import one to see it listed here.Bring your own factors — purchased datasets, industry libraries, or internal ledgers — from an .xlsx or .csv file. Imported factors appear alongside the built-in catalog in every picker and in AI matching; each import records its source file, version and row count. Factors already pinned to activity data keep their frozen snapshot even if the library is later replaced or deleted.Import an emission-factor libraryImport libraryImported librariesDownload templateCould not save templateTemplate savedAll candidatesAnalyzing...No emission factors match this source's scope/category.Reason:Recommended for this documentLoading...No recommendations.BrowseRecommendedImported libraryAdd evidenceFailed to attach evidenceAdding…No evidence attached yetEvidence image previewNo preview for this file typeRemove evidenceFailed to remove evidenceAnthracite coalDieselGasolineLPGNatural gasSave keeps a draft you can keep editing. Save & finalize locks the answer, makes the fields read-only and records it in the audit trail — the button then becomes Unfinalize if you need to reopen it.Save vs. finalizeThe bottom bar acts on the whole questionnaire: generate every unanswered question, export to Excel or PDF, and finalize all answers at once.Whole-questionnaire actionsEvery question in the workbook gets a card. Generate an answer and the AI answers from this reporting year's activity data, showing the source it used under the field.One card per questionBackGot itConfirm turns the extraction into an activity-data row, pins an emission factor to it and computes the emissions. Discard drops this extraction; the file itself stays.What confirming doesCarbonInk first classifies the file — utility bill, fuel receipt, freight note, travel, questionnaire — then extracts with that stage's field template. The stage decides which fields you see below.Extraction stageIf the classification missed — a fuel receipt read as a utility bill — switch to the right stage here and re-extract. The previous extraction is discarded.Wrong stage?NextEvery outbound questionnaire is listed here. Filter by status, sort by due date, and select a row to open its answers.Track by status and due dateImport the .xlsx a customer sent you here. CarbonInk parses the workbook into one card per question — you review and finalize the answers on those cards, then export back into the same workbook.Start from a customer questionnaireConfirming recomputes this activity in place and writes an audit event that keeps the old factor and the old emissions. Reports already exported to disk are untouched — the new figure appears the next time you generate one.After rebindingThis activity pinned one emission-factor version when it was computed. Later library updates never silently change it — that is what keeps a finished report reproducible.The current factor is a pinned snapshotRebind when the library publishes a newer year, when the geography was wrong, or when the original match was not the right entry. Pick a factor and preview the recomputation before you commit.When to rebindBundles the report, its detail tables and the evidence files into one ZIP to hand to the client, with a manifest listing every file.Deliverable bundleOne click writes both: the PDF for delivery and the Excel appendix with the detail tables an auditor can check against.Export PDF and ExcelTotals are grouped the ISO 14064-1 way: Scope 1 direct emissions, Scope 2 purchased electricity and heat, Scope 3 other value-chain emissions. The grouping comes from each activity's emission source, not from anything chosen at export time.How Scope 1 / 2 / 3 are groupedSkipImported from CarbonInk 1.xNot filled inBackBack to detail← Back to disclosuresClear filtersCreate draftCreate failedAfter creation you land on the detail page; the next step is exporting the blank xlsx and emailing it to the supplier.Creating…DeleteDelete This disclosure was ingested — its generated activity rows will also be removed from the Scope 3 inventory.This cannot be undone.Delete supplier disclosure?Disclosure deleted.Deleting…Draft (awaiting export)IngestedReceived (awaiting review)Sent to supplierExport blank xlsxExporting…All statusesOverdue→ Go to questionnaire detailMetadataTier 1 — per-unit product carbon footprintTier 2 — allocated emissionsNext: click \"Export blank xlsx\" (bottom right) and email the file to the supplier. When they send the filled file back, return here and import it.Ingested. The supplier's reported emissions are now in your Scope 3 inventory — see the Activities page.The supplier's reply is parsed and awaiting review. Click \"Review and ingest\" to open the review page and write confirmed rows into the activity ledger. If the supplier sends a corrected file, \"Re-import filled xlsx\" replaces the previous parse.Sent to the supplier. Once their reply arrives, click \"Import filled xlsx\" (bottom right) to load the email attachment.Import failedImport filled xlsxImporting…Confirm and ingestWill ingest: Fill in \"Purchased quantity (kg)\" above firstSupplier data is insufficient (needs a Tier 1 per-unit PCF, or all three Tier 2 answers)Accept at least one answerFailed to load previewIf the returned file is lost, go back to the detail page, click \"Re-export\", and ask the supplier to fill it in again.Loading preview…No data.The accepted answers don't add up to a Tier 1 or Tier 2 path. Check your selections.No activity rows createdNot enough dataPath: Supplier: The supplier filled both bases; Tier 1 is preselected per the GHG Protocol preference — switch if needed.Ingest basisIngesting…No supplier disclosures yet. Click \"+ New disclosure\" (top right) to start collecting Scope 3 Cat 1 data from upstream suppliers.No disclosures match the current filters.Supplier disclosuresSelect at least one question.New disclosureSend a Scope 3 Cat 1 disclosure questionnaire to an upstream supplier. When they return the filled xlsx, it converts into your Scope 3 inventory automatically.Select a reporting period firstSelect a supplier firstNew supplier disclosureNo activity rowDisclosure not found. · currentReporting periodSelect a reporting periodSupplier legal nameSupplier reporting periodGHG inventory status · required metadataProduct carbon footprint (kgCO2e/kg)Total annual Scope 1+2 emissions (kgCO2e)Allocation methodEmissions attributed to our purchases (kgCO2e)Included questionsRe-exportRe-import filled xlsxSend reminderThis supplier has no email on file. After saving, your mail client opens with a reminder draft.Add supplier emailEdit emailSupplier emailSave & composePlease fill in the xlsx attached to our earlier email and reply with the completed file. If anything is unclear, just reply to this email.Review and ingestSearch supplier name…Select a supplier disclosure on the left to view details.By due dateOldest firstBy question countNewest firstBy supplier nameDraftIngestedReceivedSentCreate and selectSupplierSupplier legal nameNewSelect a supplierNo questions configured. Go back to \"New\" and reselect the template.Metadata*requiredSupplier filled: Cat 1 Supplier Disclosure (v1.0) — 7 questionsTemplatev2.0 ships only the Cat 1 template. Other categories (Cat 4 transport, Cat 5 waste, …) arrive in later versions.Needs supplier PCFPurchased quantity this period (kg)On the Tier 1 path, the activity row's emissions = supplier per-unit PCF × the total weight you purchased from them this period.e.g. 10000Per-unit product carbon footprintNeeds attributed emissionsAllocated emissionsView linked activitiesWill create an activity rowThis record is an outbound customer questionnaire — it does not live here.AI suggestedentered manuallymapped from inventoryUpstream inventory dataClose lineage panelData lineageNo audit events for this record yetFailed to load lineageNot yet cited by any answer or frozen reportActivity dataAnswerAnswers citing this rowDownstreamEmission factor (pinned snapshot)QuestionFrozen snapshotsLineageShow in activitiesLineage chainEvidenceAudit historySource documentSupplier disclosureManual entryEntered by hand — attach evidence below to back it upLoading…ActivitiesDashboardDisclosure filingsDisclosuresDocumentsAll documentsInputsInventoryOverviewAll questionnairesReportsInputsOverviewInventoryMoreSystemSettingsSourcesSupplier disclosuresSystemBackCould not complete onboarding.Creating organization…FinishAt least one language is required.NextAdd a company name, a site name, and a reporting year between 2020 and 2030 to finish.* RequiredCarbonInk needs an AI provider to parse documents and answer questionnaires. You can configure this later in Settings; skipping is fine for now.I have an API key (configure in Settings after onboarding)Skip for now (configure later in Settings)Document extraction and questionnaire auto-answer rely on an LLM provider. You can skip and configure later.AI providerPer GHG Protocol Corporate Standard. Choose how you account for organizational boundaries.Equity Share — emissions allocated by ownership share of joint ventures.Financial Control — emissions from operations over which you have financial control.Operational Control — emissions from facilities you operate, regardless of ownership.Per GHG Protocol — how do you account for emissions from facilities you don't fully own?Organizational boundaryCountryIndustrySelect industry…English nameAt least one of Chinese / English name is required.Chinese nameTell us about your organization. This sets the boundary for the inventory report.Company infoAddressA site is a physical location (factory, office, warehouse). You'll add more later.Country codeSite name (English)Site name (中文)A site is a physical location: factory, office, warehouse. You'll add more after onboarding.Add your first siteDefault is the current year. Select the fiscal year you'll be calculating emissions for.Choose the fiscal year you're calculating emissions for. You can add additional years later.Reporting yearOnboardingAnnualMonthlyQuarterlyThis screen lands in Phase 2.Higher latency from CNGlobal endpoint; expect higher latency from China.Typically faster from CNLow latency from China. Strong Chinese. Pay-per-token, low cost.Higher latency from CNGlobal endpoint; expect higher latency from China.Export PDFCancelExportExport questionnaire as PDFPick the export language.EnglishLanguageChinese (zh-CN)Generating PDF...Due dateGeneratedDRAFTFinalizedSourceTable of contents(Unanswered)UnspecifiedCould not save the answerAnswer savedPhase 2.2b will generate answers here.← Disclosure filingsShort answerCloseRecord electricity, fuel, freight, etc. for that year first so the AI has a basis to draft answers from.Add activity data →TypeNarrativeDisclosure filing not foundNumericCellQuestionPick a question to edit its answer.UnitNo disclosure filings yetA disclosure filing starts from a customer's .xlsx worksheet: import it, review the answers, then export the finished workbook.Clear filtersNo matching disclosure filingsAll statusesFinalize answersNew disclosure filingSearch customer nameSelect a disclosure filing to inspect and answer its questions.Customer A→ZDue dateOldest firstQuestion countMost recentAnsweringExportedFinalizedDraftParsingFilings you send to customers, answered from this inventory.CustomerDue dateQuestionsStatusReporting yearCustomer nameDue date (optional)Parsing failedClick or drop a .xlsx file hereCustomer name and .xlsx file are requiredParsing questionnaire…New disclosure filingUpload .xlsx and parseReporting yearUses your configured AI provider to look for classification problems no rule can express.No AI provider configured — the deterministic checks above still ran.Nothing to flagEmission source has no dataActivity dated outside its reporting periodQuestion has no answerAn expected emission source may be missingYear-over-year comparison has nothing to anchor to.No base year setDelivered figure no longer matches the ledgerSupplier disclosure is overdueUnit does not match the emission factorAmount far from comparable rowsPossible duplicate rowMixed GWP bases in one periodSource classification looks inconsistent with its nameRows with no attached evidenceRow has no audit trailFactor vintage is far from the reporting yearFactor library no longer existsDeterministic checks over this reporting period. No AI provider required.DismissReview this periodReadiness reviewCreate a reporting period before running a readiness review.OpenRe-runDeeper review (AI)Reviewing…Run reviewReviewing…BlockerFor informationWarningReadiness reviewRebindCancelConfirm rebindCurrent emissionsCurrentRebind emission factorNew emissionsPick a new emission factorPreviewRedoRedoneCould not redo the last action.CancelConfirm and export (PDF + Excel)Export deliverable bundle (ZIP)Export PDFExport Excel appendixGenerate reportReport generation canceled.ISO 14064-1 inventory reportReport typeTCFD climate disclosure (four pillars)EnglishLanguageChinese (zh-CN)Inventory reportsGenerate ISO 14064-1-style reports.ReportsNew reportNo activity data for this reporting period.No reporting periods yet.No LLM provider configured. Open Settings.Reporting periodGovernanceMetrics and targetsRisk managementStrategyPreviewGenerate a report to preview it here.Assembling inventory data...Writing organizational boundary...Writing significant changes...Writing emissions summary...Finalizing...Writing methodology...Writing notable observations...Writing reporting boundary...RegenerateRegenerating will discard unsaved edits. Continue?Organizational boundarySignificant changesEmissions summaryMethodologyNotable observationsReporting boundarySet organization profile in Settings first.RequiredAMap API error. Check the address format and try again.AMap API key not configured. Open Settings to set it up.AMap rate limit reached. Try again later.AMap could not find a route between these locations.Look up distanceLooking up…App IDAppChromiumCopied to clipboardCopyDevelopmentElectronNodeNSGoOpen data folderCould not open the data folder.Reveals the app's data folder (sqlite database, attachments, settings).Open log folderCould not open the log folder.Daily log files for support. Last 14 days are kept.Could not open the support address.Open websiteCould not open the website.PlatformRuntimesupport@carbonink.xyzSupportData folderVersionWebsitecarbonink.xyzWorking…Claude CodeClaude DesktopConfigureConfiguredCursorGive Claude Code, Codex, Cursor, and Claude Desktop access to this workspace through the CarbonInk MCP server. Writes still go through CarbonInk's own store, EF pinning, and audit trail.Install skillNot configuredNot detectedPi: install pi-mcporter — it discovers the carbonink server from ~/.claude.json.RemoveRestart the agent host (or start a new session) after changing these.Agent skillAgent skill installed.InstalledNot installedAgent skill removed.Update availableAgent integrationUpdateClear AI cacheFailed to clear AI cacheClearing…Keeps repeat AI answers (EF matches, readiness) so re-runs don't re-pay. Safe to clear any time.AI cacheUsed for document extraction. The API key is kept in the system keychain, never in the workspace file.Used by \"Look up distance\" on freight and travel rows. Get a free key at https://lbs.amap.com/dev/ (100,000 requests/day). Stored in this workspace, not the keychain.AMap routing keyAPI key (optional)AMap web-service keyAMap key savedAPI keyLeave empty to keep the saved keyReplaceSavedThis system has no secure store, so the key cannot be saved here.AppearanceBase year(not selected)Equity shareFinancial controlConsolidation approachOperational controlCancelWhen CarbonInk launches, it makes a daily backup to the app's auto-backup folder. The last 7 are kept.Auto-backupOpen auto-backup folderCould not open the auto-backup folder.Could not save the auto-backup setting.Auto-backup enabledBackups are a single .carbonink-backup file (a SQLite database). Attachments (PDFs) are NOT included in v1 — they can be re-uploaded after restoring.Data & storageCached LLM responses (already-confirmed extractions) accumulate over time. Clearing them is safe — it does not affect activities, reports, or any user data.Clear LLM cacheNo cached LLM responses.CacheDatabase sizeData directoryExport backupBackup failedBackup savedImport backupImporting will REPLACE all current data with the backup. The app will restart. Continue?Restore failedBackup restored — restarting…Deletes everything — organization, sites, activities, documents, extractions, audit log. The app will restart and run the onboarding wizard.Reset all dataReset and restartType RESET to confirmReset all dataResetting — restarting…Language & themeGuidance & cacheShort walkthroughs that play once, the first time you open a screen.Guided toursOffOnReplay all toursGuided tours will play again the next time you open each screen.EnglishAffects the entire app — sidebar, dialogs, exports. Reports keep their author-locale.Display language简体中文DarkFollow the system, force light, or force dark.AppearanceLightSystemAboutDataGeneralIntegrationsOrganizationDuring batch ledger import, a row is flagged as a suspected outlier when its amount is more than N× away from its group's median (both directions). Applies to this workspace only; warnings never block the import.Batch-import anomaly detectionEnter a number between 2 and 1000Outlier multiplier (2–1000)Save thresholdOutlier multiplier savedLanguage中文EnglishSystemFailed to load settingsConfigureReconfigureRemove—View setup guideServer binaryClaude CodeClaude DesktopCursorPiFailed to write configConfig file is not valid JSONEnable MCP integrationWhen off, the buttons below are disabled. Already-configured clients keep working until you click Remove.Pi doesn't ship a native mcpServers config yet. Use the pi-mcporter bridge extension:1. Install the bridge extension in Pi:2. Restart Pi. The carbonink MCP server will be auto-detected.Connect CarbonInk to PiFailed to remove configServer scriptConfigured ✓Config file is not valid JSON — open and fix manuallyConfigured but path is stale — click ReconfigureDetected, not configuredNot detectedThe Skill above tells agents WHEN to query CarbonInk. The MCP configuration below tells them HOW (which server, what tools).Step 2 · Configure MCP ClientsMCP integrationA CarbonInk 1.x data folder was found. Its workspaces are imported the first time the new app starts.The 1.x files are copied, never moved. Backups and attachments are copied too, and the originals stay where they are.Current data folderImported from CarbonInk 1.x — this workspace now lives in the new data folder.CarbonInk 1.x data folderNo CarbonInk 1.x data folder was found on this computer.The AI provider setting was imported from 1.x. Re-enter the API key in AI provider above to keep using document extraction.Reveal current folderReveal 1.x folderMigration from CarbonInk 1.xImageReasoningCustom id: not in the bundled catalog. Test the connection before saving.Fetch latestEnter an API key first (or save one), then fetch.Model list updated.Fetching…Select a model…Search models…List may be outdated.Suggested modelsSettings categoriesCompany identitySave identityOrganization Profile (ISO 14064-1)Used by the inventory report.Reporting profileSave reporting profileNo matchesOverride base URL (advanced)Custom (OpenAI-compatible)All providersRecommendedGet an accountGlobal endpoint; expect higher latency from China. Strong long-form writing.Any OpenAI-compatible endpoint. Models are typed by hand.Low latency from China. Strong Chinese. Pay-per-token, low cost.Global endpoint via Google AI Studio; expect higher latency from China.China-hosted Kimi models with good Chinese support.Global endpoint; expect higher latency from China.ModelProviderSelect a provider…Search providers…Shown on the ISO 14064-1 and TCFD report covers. Stored per workspace — set each client's own logo. PNG/JPEG, up to 512 KB.RemoveReport logo removedReport logoUnsupported image — use PNG or JPEGChoose logoReplaceReport logo savedImage too large — 512 KB maxSave profileOrganization profile updated.Responsible person — nameResponsible person — roleSaveFailed to save settingsSettings savedSaving…AboutVersion, runtime info, and support links.AI providerConfigure the LLM provider and API key. Document extraction, questionnaire auto-answer, and report narrative all rely on this.AMap routingUsed by the distance lookup on travel + freight activities (optional).DataBackup, restore, reset, and cache cleanup.EF librariesImport and manage your own emission-factor librariesGeneralLanguage, display, and other preferences that apply across the whole app.MCP serverIntegrate CarbonInk into Claude Desktop — query sources and activities directly from chat.OrganizationMetadata required by the ISO 14064-1 report: boundary, responsible person, base year.Software updatesView current version and download new releases.WorkspacesOne database file per clientInstallRemoveUpdateSkill operation failedClaude Code (~/.claude/skills/)Claude Desktop (Claude/skills/)Codex (~/.codex/skills/)Cursor (~/.cursor/skills/)Pi (~/.pi/agent/skills/)Launch agent sessionLaunch hostDetecting…no agent hosts detected (only ~/.agents/skills/)Skill removed.Not installedInstalled — update availableLets AI agents know when to query your CarbonInk data. One copy goes to ~/.agents/skills/; symlinks are created for each detected agent host.Step 1 · Install Agent SkillSkill updated.Test connectionConnection failedConnection successfulTesting…DarkLightSystemSettingsThe window frame is saved when you quit.WorkspaceMCPMCP · Not builtMCP · Not configuredToggle sidebarSortActiveCancelUpdate failedSaveSource updatedEdit emission sourceNoYesAdd SourceCancelAddAdd failedAdded to your sourcesAddedBatch add failedAdding…Add from catalogAll categoriesClear selectionCatalog is empty.Load moreNo matching emission sourcesCreate a site first.Scope 1 — Direct emissionsScope 1Scope 2 — Energy indirect emissionsScope 2Scope 3 — Other indirect emissionsScope 3AllSearch by name, category, or sourceEmission source catalogFailed to create sourceEmission sources are the skeleton of the inventory — every activity row hangs off one. Start from the catalog to get scope, category and emission factor filled in for you, or define one by hand.No emission sources yetClear filtersNo matching sourcesCategory (optional)Custom value…No matching categoryCurrent valueDownstream (3.9–3.15)Upstream (3.1–3.8)GHG Protocol category. Determines which emission factors are suggested.Not setNon-standardSelect a category…Search categories…NameScopeScope 1 — direct emissionsScope 2 — purchased energyScope 3 — value chainSiteCreate sourceCreating…InactiveFailed to load sourcesSearch by name, category, or GHG pathNot used yetActiveCategoryNameScopeCloseDelete disclosureDelete this disclosure? Inventory rows ingested from it are removed too.CancelDeleteContact emailAdd an email before sending a reminder.Save emailCould not save the emailEmail savedExport blank XLSXGenerating workbook...FinalizedImport filled XLSXChoose fileReading the supplier file...No usable tier in this reply — nothing was ingested.Open mail clientRemind supplierThe reminder opens your default mail client with a pre-filled message.Review importSupplier disclosure(Unanswered)No supplier disclosures yet. Click \"+ New disclosure\" (top right) to start collecting Scope 3 data from upstream suppliers.Send a supplier a questionnaire, then track what comes back. Inbound answers can become ledger rows.File is too large.This workbook is not a CarbonInk disclosure template.This workbook was issued for a different reporting year.This workbook belongs to a different disclosure.New disclosureSupplier disclosures overdueOverdueAccept filledCancelEmission factor (Tier 3)No compatible emission factor foundChoose a compatible emission factor for Tier 3.Check the values, then ingest the accepted rows. Unchecked rows stay in the disclosure only.Ingest into inventoryWriting inventory rows...Purchased quantity (kg)Required for Tier 1Enter a valid quantity.Tier 1 needs the purchased quantity.Tier to ingestAuto (Tier 1 > 2 > 3)Tier 1 — product PCFTier 3 — activity dataTier 2 — allocated emissionsReview supplier replySearch supplier name…Select a supplier disclosure to inspect responses and status.All statusesDraftStatusIngestedReceivedSentData requests you send suppliers, and what comes back.Contact emailCould not create the disclosureOr add a supplierSupplier nameQuestions to includeChoose a supplier or enter a name, and include at least one question.Create draftSupplierSelect a supplierTemplateNew supplier disclosureReporting yearSupplier email (optional, used for reminders)BackScope 3 categoryTemplate deleted.Edit custom templateNew custom templateName (English)Name (Chinese)Add questionQuestion prompt (English)KindRemoveTierExpected unit (optional)Question prompt (Chinese)QuestionsSave templateTemplate saved.MetadataTier 1 (PCF)Tier 3 (Activity)Tier 2 (Allocated)Built-inBuilt-in templatesTemplatesCloseNo custom templates yet. Duplicate a built-in template or create one from scratch.Custom templatesDeleteDuplicateEditNew templateSupplier disclosure templatesGo backDetailGo forwardUndoUndoneCould not undo the last action.kg CO2eCheck for updates automatically in the background.Automatic update checksUpdate checks are disabled in this build.Development builds do not check for updates.Automatic updates are unavailable in this environment.Check for UpdatesOpen Download Pagecarbonink.xyz/downloadRestart & UpdateSoftware UpdatesKeep CarbonInk up to date for the latest features and fixes.Checking for updates...No update check performed yet.You are running the latest version.An update is ready. Restart CarbonInk to finish installing.Update check opened in the system updater.Active workspaceActiveEach workspace is its own local database file — client data stays physically separate. Switching reloads the app.New workspaceNew workspace name (e.g. client name)Workspace created — press Switch to open itDeleteCannot delete — switch to another workspace firstWorkspace removed — database file archivedClient workspacesName must be 1–60 charactersRenameCancelSaveSwitchSwitch failed",
 	[]uint16{
-		12,
-		25,
-		17,
-		88,
-		36,
-		10,
-		46,
-		23,
-		21,
-		138,
-		136,
-		23,
-		28,
-		20,
-		13,
-		22,
-		6,
-		15,
-		27,
-		62,
-		52,
-		8,
-		15,
-		70,
-		12,
-		50,
-		50,
-		16,
-		8,
-		10,
-		16,
-		28,
-		15,
-		18,
-		15,
-		12,
-		4,
-		22,
-		13,
-		24,
-		25,
-		11,
-		77,
-		58,
-		19,
-		30,
-		26,
-		19,
-		19,
-		12,
-		11,
-		11,
-		16,
-		40,
-		6,
-		4,
-		15,
-		4,
-		6,
-		10,
-		6,
-		29,
-		32,
-		21,
-		17,
-		108,
-		24,
-		11,
-		36,
-		68,
-		10,
-		9,
-		65,
-		9,
-		4,
-		12,
-		6,
-		4,
-		97,
-		57,
-		32,
-		50,
-		47,
-		25,
-		33,
-		63,
-		13,
-		6,
-		11,
-		5,
-		8,
-		10,
-		11,
-		4,
-		10,
-		88,
-		9,
-		10,
-		9,
-		7,
-		7,
-		96,
-		33,
-		6,
-		32,
-		14,
-		42,
-		33,
-		17,
-		25,
-		19,
-		44,
-		39,
-		33,
-		19,
-		36,
-		12,
-		53,
-		14,
-		4,
-		70,
-		16,
-		13,
-		11,
-		23,
-		44,
-		7,
-		8,
-		20,
-		15,
-		15,
-		13,
-		19,
-		23,
-		5,
-		4,
-		14,
-		16,
-		22,
-		10,
-		95,
-		18,
-		26,
-		18,
-		22,
-		7,
-		29,
-		22,
-		34,
-		16,
-		5,
-		5,
-		10,
-		20,
-		39,
-		22,
-		5,
-		15,
-		29,
-		12,
-		9,
-		30,
-		15,
-		23,
-		31,
-		13,
-		22,
-		60,
-		13,
-		59,
-		17,
-		4,
-		15,
-		6,
-		34,
-		10,
-		4,
-		5,
-		9,
-		20,
-		9,
-		93,
-		19,
-		21,
-		21,
-		21,
-		22,
-		17,
-		16,
-		10,
-		19,
-		9,
-		10,
-		14,
-		13,
-		5,
-		5,
-		9,
-		16,
-		10,
-		17,
-		9,
-		8,
-		35,
-		16,
-		12,
-		11,
-		32,
-		6,
-		14,
-		13,
-		6,
-		7,
-		4,
-		5,
-		4,
-		6,
-		4,
-		7,
-		24,
-		5,
-		5,
-		42,
-		9,
-		21,
-		25,
-		15,
-		21,
-		19,
-		17,
-		57,
-		17,
-		17,
-		7,
-		7,
-		7,
-		166,
-		17,
-		20,
-		128,
-		13,
-		19,
-		172,
-		18,
-		23,
-		4,
-		62,
-		10,
-		10,
-		54,
-		84,
-		20,
-		8,
-		13,
-		16,
-		12,
-		10,
-		8,
-		10,
-		6,
-		6,
-		17,
-		11,
-		15,
-		75,
-		21,
-		17,
-		13,
-		12,
-		20,
-		12,
-		20,
-		8,
-		19,
-		25,
-		13,
-		95,
-		21,
-		15,
-		12,
-		20,
-		15,
-		17,
-		23,
-		4,
-		15,
-		9,
-		9,
-		5,
-		16,
-		78,
-		16,
-		194,
-		13,
-		26,
-		9,
-		38,
-		6,
-		16,
-		52,
-		17,
-		7,
-		6,
-		9,
-		17,
-		42,
-		4,
-		31,
-		12,
-		7,
-		4,
-		14,
-		20,
-		22,
-		18,
-		38,
-		11,
-		50,
-		69,
-		16,
-		13,
-		34,
-		27,
-		17,
-		16,
-		76,
-		31,
-		40,
-		64,
-		9,
-		14,
-		13,
-		18,
-		13,
-		13,
-		21,
-		12,
-		24,
-		4,
-		23,
-		4,
-		55,
-		8,
-		7,
-		5,
-		16,
-		28,
-		12,
-		23,
-		102,
-		17,
-		17,
-		65,
-		26,
-		10,
-		4,
-		3,
-		6,
-		27,
-		28,
-		20,
-		7,
-		46,
-		28,
-		20,
-		20,
-		7,
-		12,
-		11,
-		7,
-		8,
-		9,
-		11,
-		13,
-		18,
-		13,
-		22,
-		11,
-		16,
-		13,
-		14,
-		12,
-		6,
-		9,
-		10,
-		12,
-		13,
-		8,
-		10,
-		12,
-		5,
-		18,
-		13,
-		5,
-		10,
-		12,
-		11,
-		81,
-		23,
-		36,
-		38,
-		22,
-		24,
-		132,
-		8,
-		81,
-		84,
-		21,
-		20,
-		13,
-		21,
-		3,
-		5,
-		27,
-		20,
-		27,
-		18,
-		37,
-		14,
-		12,
-		11,
-		16,
-		15,
-		12,
-		45,
-		16,
-		14,
-		14,
-		9,
-		9,
-		12,
-		14,
-		61,
-		4,
-		4,
-		6,
-		8,
-		6,
-		11,
-		4,
-		13,
-		46,
-		32,
-		29,
-		13,
-		17,
-		48,
-		12,
-		32,
-		6,
-		70,
-		53,
-		61,
-		56,
-		36,
-		13,
-		19,
-		8,
-		17,
-		12,
-		18,
-		21,
-		21,
-		11,
-		9,
-		19,
-		18,
-		10,
-		17,
-		14,
-		14,
-		17,
-		5,
-		18,
-		5,
-		17,
-		4,
-		17,
-		26,
-		27,
-		26,
-		43,
-		26,
-		6,
-		60,
-		21,
-		66,
-		28,
-		50,
-		23,
-		16,
-		15,
-		66,
-		18,
-		45,
-		15,
-		107,
-		14,
-		12,
-		38,
-		14,
-		23,
-		84,
-		14,
-		15,
-		8,
-		21,
-		17,
-		10,
-		7,
-		24,
-		26,
-		28,
-		29,
-		9,
-		10,
-		14,
-		26,
-		14,
-		24,
-		60,
-		386,
-		33,
-		14,
-		18,
-		17,
-		23,
-		14,
-		14,
-		12,
-		55,
-		7,
-		29,
-		10,
-		19,
-		6,
-		11,
-		16,
-		12,
-		25,
-		9,
-		24,
-		22,
-		29,
-		15,
-		25,
-		15,
-		6,
-		8,
-		3,
-		11,
-		200,
-		17,
-		141,
-		27,
-		167,
-		21,
-		4,
-		6,
-		167,
-		20,
-		201,
-		16,
-		159,
-		12,
-		4,
-		118,
-		28,
-		196,
-		35,
-		225,
-		15,
-		172,
-		39,
-		192,
-		14,
-		132,
-		18,
-		119,
-		20,
-		240,
-		31,
-		4,
-		27,
-		13,
-		4,
-		14,
-		23,
-		13,
-		12,
-		13,
-		118,
-		11,
-		6,
-		6,
-		110,
-		22,
-		27,
-		19,
-		11,
-		23,
-		8,
-		26,
-		16,
-		17,
-		12,
-		12,
-		7,
-		30,
-		8,
-		44,
-		30,
-		146,
-		106,
-		245,
-		119,
-		13,
-		18,
-		12,
-		18,
-		13,
-		45,
-		88,
-		26,
-		22,
-		118,
-		18,
-		8,
-		84,
-		24,
-		15,
-		6,
-		10,
-		107,
-		12,
-		12,
-		129,
-		41,
-		20,
-		29,
-		14,
-		159,
-		31,
-		23,
-		23,
-		15,
-		21,
-		11,
-		16,
-		25,
-		19,
-		25,
-		20,
-		21,
-		36,
-		41,
-		17,
-		46,
-		18,
-		9,
-		21,
-		13,
-		95,
-		18,
-		10,
-		14,
-		14,
-		138,
-		17,
-		23,
-		57,
-		11,
-		12,
-		17,
-		12,
-		16,
-		5,
-		8,
-		8,
-		4,
-		17,
-		8,
-		19,
-		3,
-		17,
-		68,
-		8,
-		9,
-		17,
-		48,
-		8,
-		114,
-		18,
-		35,
-		129,
-		10,
-		33,
-		26,
-		19,
-		22,
-		27,
-		76,
-		12,
-		16,
-		21,
-		23,
-		19,
-		12,
-		35,
-		22,
-		44,
-		13,
-		6,
-		23,
-		10,
-		33,
-		8,
-		16,
-		7,
-		18,
-		13,
-		8,
-		13,
-		15,
-		19,
-		12,
-		55,
-		10,
-		10,
-		9,
-		18,
-		11,
-		9,
-		13,
-		6,
-		9,
-		8,
-		18,
-		7,
-		6,
-		8,
-		9,
-		4,
-		6,
-		8,
-		7,
-		20,
-		6,
-		4,
-		30,
-		24,
-		6,
-		34,
-		4,
-		86,
-		10,
-		144,
-		58,
-		42,
-		108,
-		11,
-		90,
-		74,
-		86,
-		87,
-		90,
-		23,
-		7,
-		8,
-		18,
-		12,
-		51,
-		12,
-		81,
-		12,
-		7,
-		82,
-		12,
-		19,
-		18,
-		92,
-		19,
-		88,
-		92,
-		14,
-		10,
-		6,
-		7,
-		9,
-		29,
-		22,
-		50,
-		24,
-		64,
-		22,
-		50,
-		10,
-		6,
-		6,
-		27,
-		25,
-		7,
-		8,
-		15,
-		17,
-		8,
-		9,
-		5,
-		9,
-		6,
-		17,
-		12,
-		11,
-		25,
-		12,
-		38,
-		22,
-		12,
-		5,
-		104,
-		21,
-		4,
-		9,
-		27,
-		7,
-		4,
-		8,
-		35,
-		4,
-		25,
-		127,
-		13,
-		30,
-		12,
-		16,
-		21,
-		20,
-		63,
-		14,
-		8,
-		12,
-		14,
-		11,
-		9,
-		8,
-		9,
-		5,
-		7,
-		60,
-		8,
-		8,
-		9,
-		6,
-		14,
-		13,
-		19,
-		14,
-		31,
-		41,
-		24,
-		21,
-		22,
-		14,
-		89,
-		71,
-		15,
-		27,
-		43,
-		22,
-		42,
-		51,
-		16,
-		45,
-		30,
-		39,
-		31,
-		22,
-		29,
-		54,
-		30,
-		22,
-		45,
-		31,
-		73,
-		7,
-		18,
-		16,
-		60,
-		4,
-		6,
-		18,
-		12,
-		10,
-		12,
-		7,
-		15,
-		7,
-		16,
-		6,
-		6,
-		14,
-		17,
-		7,
-		22,
-		13,
-		26,
-		7,
-		4,
-		6,
-		31,
-		6,
-		32,
-		31,
-		10,
-		21,
-		15,
-		27,
-		28,
-		11,
-		38,
-		7,
-		8,
-		15,
-		17,
-		35,
-		7,
-		10,
-		43,
-		25,
-		42,
-		16,
-		10,
-		19,
-		15,
-		8,
-		7,
-		37,
-		28,
-		34,
-		30,
-		28,
-		13,
-		22,
-		31,
-		29,
-		10,
-		50,
-		23,
-		19,
-		17,
-		11,
-		20,
-		18,
-		43,
-		8,
-		55,
-		56,
-		41,
-		52,
-		16,
-		13,
-		6,
-		3,
-		8,
-		19,
-		4,
-		11,
-		8,
-		4,
-		4,
-		16,
-		31,
-		71,
-		15,
-		30,
-		51,
-		35,
-		12,
-		27,
-		8,
-		7,
-		21,
-		7,
-		11,
-		7,
-		7,
-		13,
-		10,
-		11,
-		14,
-		9,
-		10,
-		6,
-		186,
-		13,
-		14,
-		12,
-		82,
-		6,
-		69,
-		11,
-		22,
-		9,
-		13,
-		20,
-		16,
-		17,
-		6,
-		14,
-		24,
-		11,
-		96,
-		8,
-		102,
-		166,
-		16,
-		18,
-		20,
-		14,
-		7,
-		33,
-		7,
-		5,
-		65,
-		10,
-		9,
-		14,
-		12,
-		17,
-		22,
-		19,
-		6,
-		102,
-		11,
-		23,
-		38,
-		39,
-		19,
-		151,
-		14,
-		158,
-		15,
-		24,
-		5,
-		13,
-		14,
-		13,
-		13,
-		12,
-		13,
-		88,
-		14,
-		33,
-		142,
-		14,
-		17,
-		21,
-		14,
-		27,
-		16,
-		16,
-		68,
-		12,
-		3,
-		2,
-		16,
-		64,
-		7,
-		87,
-		16,
-		12,
-		4,
-		46,
-		10,
-		5,
-		6,
-		5,
-		4,
-		7,
-		12,
-		12,
-		213,
-		30,
-		33,
-		29,
-		14,
-		24,
-		8,
-		6,
-		7,
-		6,
-		23,
-		9,
-		11,
-		6,
-		3,
-		16,
-		13,
-		11,
-		14,
-		6,
-		2,
-		22,
-		29,
-		22,
-		105,
-		85,
-		38,
-		62,
-		23,
-		23,
-		13,
-		14,
-		55,
-		50,
-		24,
-		12,
-		124,
-		31,
-		15,
-		101,
-		117,
-		19,
-		80,
-		25,
-		56,
-		123,
-		21,
-		17,
-		28,
-		5,
-		9,
-		73,
-		12,
-		49,
-		19,
-		11,
-		17,
-		16,
-		21,
-		16,
-		19,
-		16,
-		13,
-		34,
-		29,
-		17,
-		22,
-		10,
-		28,
-		26,
-		13,
-		11,
-		14,
-		76,
-		57,
-		64,
-		71,
-		51,
-		50,
-		5,
-		8,
-		20,
-		19,
-		125,
-		6,
-		19,
-		11,
-		37,
-		11,
-		7,
-		17,
-		30,
-		12,
-		29,
-		27,
-		27,
-		4,
-		23,
-		14,
-		9,
-		5,
-		41,
-		11,
-		126,
-		12,
-		70,
-		4,
-		42,
-		12,
-		52,
-		7,
-		73,
-		10,
-		92,
-		12,
-		85,
-		16,
-		47,
-		10,
-		28,
-		7,
-		6,
-		6,
-		22,
-		31,
-		31,
-		24,
-		26,
-		24,
-		20,
-		11,
-		12,
-		48,
-		14,
-		13,
-		30,
-		141,
-		29,
-		14,
-		15,
-		17,
-		21,
-		10,
-		4,
-		5,
-		6,
-		8,
-		40,
-		9,
-		3,
-		16,
-		21,
-		14,
-		4,
-		6,
-		6,
-		13,
-		4,
-		14,
-		20,
-		2,
-		3,
-		10,
-		6,
-		3,
-		10,
-		21,
-		5,
-		16,
-		9,
-		16,
-		14,
-		15,
-		17,
-		9,
-		28,
-		20,
-		28,
-		7,
-		37,
-		7,
-		36,
-		7,
-		3,
-		35,
-		23,
-		23,
-		196,
-		23,
-		13,
-		19,
-		19,
-		15,
-		20,
-		13,
-		23,
-		20,
-		71,
-		7,
-		12,
-		20,
-		20,
-		4,
-		5,
-		28,
-		28,
-		23,
-		4,
-		13,
-		11,
-		8,
-		22,
-		37,
-		12,
-		6,
-		8,
-		4,
-		5,
-		5,
-		17,
-		72,
-		6,
-		6,
-		13,
-		39,
-		10,
-		24,
-		11,
-		17,
-		22,
-		9,
-		18,
-		11,
-		28,
-		54,
-		16,
-		15,
-		70,
-		13,
-		19,
-		12,
-		123,
-		100,
-		18,
-		53,
-		56,
-		48,
-		14,
-		28,
-		7,
-		13,
-		6,
-		24,
-		35,
-		47,
-		92,
-		21,
-		25,
-		23,
-		19,
-		23,
-		36,
-		14,
-		21,
-		22,
-		24,
-		30,
-		21,
-		23,
-		61,
-		12,
-		5,
-		6,
-		8,
-		8,
-		4,
-		54,
-		13,
-		31,
-		17,
-		13,
-		20,
-		69,
-		12,
-		8,
-		17,
-		8,
-		23,
-		14,
-		45,
-		4,
-		16,
-		17,
-		20,
-		19,
-		14,
-		14,
-		12,
-		25,
-		4,
-		6,
-		4,
-		24,
-		25,
-		9,
-		13,
-		15,
-		8,
-		12,
-		17,
-		18,
-		8,
-		18,
-		9,
-		5,
-		82,
-		16,
-		6,
-		9,
-		4,
-		12,
-		29,
-		7,
-		6,
-		10,
-		4,
-		6,
-		31,
-		7,
-		50,
-		23,
-		41,
-		44,
-		54,
-		17,
-		18,
-		22,
-		16,
-		16,
-		60,
-		23,
-		30,
-		35,
-		59,
-		42,
-		16,
-		6,
-		115,
-		13,
-		37,
-		45,
-		6,
-		51,
-		44,
-		17,
-		30,
-		6,
-		6,
-		4,
-		6,
-		13,
+		12, 25, 17, 88, 36, 10, 46, 23, 21, 138, 136, 23, 28, 20, 13, 22,
+		6, 15, 27, 62, 52, 8, 15, 70, 12, 50, 50, 16, 8, 10, 16, 28,
+		15, 18, 15, 12, 4, 22, 13, 24, 25, 11, 77, 58, 19, 30, 26, 19,
+		19, 12, 11, 11, 16, 40, 6, 4, 15, 4, 6, 10, 6, 29, 32, 21,
+		17, 108, 24, 11, 36, 68, 10, 9, 65, 9, 4, 12, 6, 4, 97, 57,
+		32, 50, 47, 25, 33, 63, 13, 6, 11, 5, 8, 10, 11, 4, 10, 88,
+		9, 10, 9, 7, 7, 96, 33, 6, 32, 14, 42, 33, 17, 25, 19, 44,
+		39, 33, 19, 36, 12, 53, 14, 4, 70, 16, 13, 11, 23, 44, 7, 8,
+		20, 15, 15, 13, 19, 23, 5, 4, 14, 16, 22, 10, 95, 18, 26, 18,
+		22, 7, 29, 22, 34, 16, 5, 5, 10, 20, 39, 22, 5, 15, 29, 12,
+		9, 30, 15, 23, 31, 13, 22, 60, 13, 59, 17, 4, 15, 6, 34, 10,
+		4, 5, 9, 20, 9, 93, 19, 21, 21, 21, 22, 17, 16, 10, 19, 9,
+		10, 14, 13, 5, 5, 9, 16, 10, 17, 9, 8, 35, 16, 12, 11, 32,
+		6, 14, 13, 6, 7, 4, 5, 4, 6, 4, 7, 24, 5, 5, 42, 9,
+		21, 25, 15, 21, 19, 17, 57, 17, 17, 7, 7, 7, 166, 17, 20, 128,
+		13, 19, 172, 18, 23, 4, 62, 10, 10, 54, 84, 20, 8, 13, 16, 12,
+		10, 8, 10, 6, 6, 17, 11, 15, 75, 21, 17, 13, 12, 20, 12, 20,
+		8, 19, 25, 13, 95, 21, 15, 12, 20, 15, 17, 23, 4, 15, 9, 9,
+		5, 16, 78, 16, 194, 13, 26, 9, 38, 6, 16, 52, 17, 7, 6, 9,
+		17, 42, 4, 31, 12, 7, 4, 14, 20, 22, 18, 38, 11, 50, 69, 16,
+		13, 34, 27, 17, 16, 76, 31, 40, 64, 9, 14, 13, 18, 13, 13, 21,
+		12, 24, 4, 23, 4, 55, 8, 7, 5, 16, 28, 12, 23, 102, 17, 17,
+		65, 26, 10, 4, 3, 6, 27, 28, 20, 7, 46, 28, 20, 20, 7, 12,
+		11, 7, 8, 9, 11, 13, 18, 13, 22, 11, 16, 13, 14, 12, 6, 9,
+		10, 12, 13, 8, 10, 12, 5, 18, 13, 5, 10, 12, 11, 81, 23, 36,
+		38, 22, 24, 132, 8, 81, 84, 21, 20, 13, 21, 3, 5, 27, 20, 27,
+		18, 37, 14, 12, 11, 16, 15, 12, 45, 16, 14, 14, 9, 9, 12, 14,
+		61, 4, 4, 6, 8, 6, 11, 4, 13, 46, 32, 29, 13, 17, 48, 12,
+		32, 6, 70, 53, 61, 56, 36, 13, 19, 8, 17, 12, 18, 21, 21, 11,
+		9, 19, 18, 10, 17, 14, 14, 17, 5, 18, 5, 17, 4, 17, 26, 27,
+		26, 43, 26, 6, 60, 21, 66, 28, 50, 23, 16, 15, 66, 18, 45, 15,
+		107, 14, 12, 38, 14, 23, 84, 14, 15, 8, 21, 17, 10, 7, 24, 26,
+		28, 29, 9, 10, 14, 26, 14, 24, 60, 386, 33, 14, 18, 17, 23, 14,
+		14, 12, 55, 7, 29, 10, 19, 6, 11, 16, 12, 25, 9, 24, 22, 29,
+		15, 25, 15, 6, 8, 3, 11, 200, 17, 141, 27, 167, 21, 4, 6, 167,
+		20, 201, 16, 159, 12, 4, 118, 28, 196, 35, 225, 15, 172, 39, 192, 14,
+		132, 18, 119, 20, 240, 31, 4, 27, 13, 4, 14, 23, 13, 12, 13, 118,
+		11, 6, 6, 110, 22, 27, 19, 11, 23, 8, 26, 16, 17, 12, 12, 7,
+		30, 8, 44, 30, 146, 106, 245, 119, 13, 18, 12, 18, 13, 45, 88, 26,
+		22, 118, 18, 8, 84, 24, 15, 6, 10, 107, 12, 12, 129, 41, 20, 29,
+		14, 159, 31, 23, 23, 15, 21, 11, 16, 25, 19, 25, 20, 21, 36, 41,
+		17, 46, 18, 9, 21, 13, 95, 18, 10, 14, 14, 138, 17, 23, 57, 11,
+		12, 17, 12, 16, 5, 8, 8, 4, 17, 8, 19, 3, 17, 68, 8, 9,
+		17, 48, 8, 114, 18, 35, 129, 10, 33, 26, 19, 22, 27, 76, 12, 16,
+		21, 23, 19, 12, 35, 22, 44, 13, 6, 23, 10, 33, 8, 16, 7, 18,
+		13, 8, 13, 15, 19, 12, 55, 10, 10, 9, 18, 11, 9, 13, 6, 9,
+		8, 18, 7, 6, 8, 9, 4, 6, 8, 7, 20, 6, 4, 30, 24, 6,
+		34, 4, 86, 10, 144, 58, 42, 108, 11, 90, 74, 86, 87, 90, 23, 7,
+		8, 18, 12, 51, 12, 81, 12, 7, 82, 12, 19, 18, 92, 19, 88, 92,
+		14, 10, 6, 7, 9, 29, 22, 50, 24, 64, 22, 50, 10, 6, 6, 27,
+		25, 7, 8, 15, 17, 8, 9, 5, 9, 6, 17, 12, 11, 25, 12, 38,
+		22, 12, 5, 104, 21, 4, 9, 27, 7, 4, 8, 35, 4, 25, 127, 13,
+		30, 12, 16, 21, 20, 63, 14, 8, 12, 14, 11, 9, 8, 9, 5, 7,
+		60, 8, 8, 9, 6, 14, 13, 19, 14, 31, 41, 24, 21, 22, 14, 89,
+		71, 15, 27, 43, 22, 42, 51, 16, 45, 30, 39, 31, 22, 29, 54, 30,
+		22, 45, 31, 73, 7, 18, 16, 60, 4, 6, 18, 12, 10, 12, 7, 15,
+		7, 16, 6, 6, 14, 17, 7, 22, 13, 26, 7, 4, 6, 31, 6, 32,
+		31, 10, 21, 15, 27, 28, 11, 38, 7, 8, 15, 17, 35, 7, 10, 43,
+		25, 42, 16, 10, 19, 15, 8, 7, 37, 28, 34, 30, 28, 13, 22, 31,
+		29, 10, 50, 23, 19, 17, 11, 20, 18, 43, 8, 55, 56, 41, 52, 16,
+		13, 6, 3, 8, 19, 4, 11, 8, 4, 4, 16, 31, 71, 15, 30, 51,
+		35, 12, 27, 8, 7, 21, 7, 11, 7, 7, 13, 10, 11, 14, 9, 10,
+		6, 186, 13, 14, 12, 82, 6, 69, 11, 22, 9, 13, 20, 16, 17, 6,
+		14, 24, 11, 96, 8, 102, 166, 16, 18, 20, 14, 7, 33, 7, 5, 65,
+		10, 9, 14, 12, 17, 22, 19, 6, 102, 11, 23, 38, 39, 19, 151, 14,
+		158, 15, 24, 5, 13, 14, 13, 13, 12, 13, 88, 14, 33, 142, 14, 17,
+		21, 14, 27, 16, 16, 68, 12, 3, 2, 16, 64, 7, 87, 16, 12, 4,
+		46, 10, 5, 6, 5, 4, 7, 12, 12, 213, 30, 33, 29, 14, 24, 8,
+		6, 7, 6, 23, 9, 11, 6, 3, 16, 13, 11, 14, 6, 2, 22, 29,
+		22, 105, 85, 38, 62, 23, 23, 13, 14, 55, 50, 24, 12, 124, 31, 15,
+		101, 117, 19, 80, 25, 56, 123, 21, 17, 28, 5, 9, 73, 12, 49, 19,
+		11, 17, 16, 21, 16, 19, 16, 13, 34, 29, 17, 22, 10, 28, 26, 13,
+		11, 14, 76, 57, 64, 71, 51, 50, 5, 8, 20, 19, 125, 6, 19, 11,
+		37, 11, 7, 17, 30, 12, 29, 27, 27, 4, 23, 14, 9, 5, 41, 11,
+		126, 12, 70, 4, 42, 12, 52, 7, 73, 10, 92, 12, 85, 16, 47, 10,
+		28, 7, 6, 6, 22, 31, 31, 24, 26, 24, 20, 11, 12, 48, 14, 13,
+		30, 141, 29, 14, 15, 17, 21, 10, 4, 5, 6, 8, 40, 9, 3, 16,
+		21, 14, 4, 6, 6, 13, 4, 14, 20, 2, 3, 10, 6, 3, 10, 21,
+		5, 16, 9, 16, 14, 15, 17, 9, 28, 20, 28, 7, 37, 7, 36, 7,
+		3, 35, 23, 23, 196, 23, 13, 19, 19, 15, 20, 13, 23, 20, 71, 7,
+		12, 20, 20, 4, 5, 28, 28, 23, 4, 13, 11, 8, 22, 37, 12, 6,
+		8, 4, 5, 5, 17, 72, 6, 6, 13, 39, 10, 24, 11, 17, 22, 9,
+		18, 11, 28, 54, 16, 15, 70, 13, 19, 12, 123, 100, 18, 53, 56, 48,
+		14, 28, 7, 13, 6, 24, 35, 47, 92, 21, 25, 23, 19, 23, 36, 14,
+		21, 22, 24, 30, 21, 23, 61, 12, 5, 6, 8, 8, 4, 54, 13, 31,
+		17, 13, 20, 69, 12, 8, 17, 8, 23, 14, 45, 4, 16, 17, 20, 19,
+		14, 14, 12, 25, 4, 6, 4, 24, 25, 9, 13, 15, 8, 12, 17, 18,
+		8, 18, 9, 5, 82, 16, 6, 9, 4, 12, 29, 7, 6, 10, 4, 6,
+		31, 7, 50, 23, 41, 44, 54, 17, 18, 22, 16, 16, 60, 23, 30, 35,
+		59, 42, 16, 6, 115, 13, 37, 45, 6, 51, 44, 17, 30, 6, 6, 4,
+		6, 13,
 	})
 
 // textsZhCN are the messages without arguments in zh-CN.
-var textsZhCN = i18n.NewTexts(""+
-	"添加活动数据"+
-	"创建活动数据失败"+
-	"活动数据已记录"+
-	"把账单或票据拖到这里，或选择一个 PDF；CarbonInk 会自动识别并填入表单。"+
-	"这里只支持读取 PDF 文件。"+
-	"选择 PDF"+
-	"这类单据不能用来预填活动数据。"+
-	"正在读取单据…"+
-	"还没有活动数据。"+
-	"记录每个排放源背后的实际用量——一次抄表、一张加油发票、一趟差旅。上传 PDF 还能自动填好表单。"+
-	"活动数据要挂在排放源下面，而当前组织还没有任何排放源。建好第一个之后，就可以在这里录入用量了。"+
-	"去建立排放源"+
-	"请先建立排放源"+
-	"还没有活动数据"+
-	"清除筛选"+
-	"未找到匹配的活动"+
-	"数量"+
-	"排放因子"+
-	"正在加载排放因子…"+
-	"没有匹配的排放因子。试试换一个分类。"+
-	"请先在上方选择一个排放源，再加载候选因子。"+
-	"已选"+
-	"燃料（可选）"+
-	"仅在跨单位族换算时需要（例如 kg 汽油 ↔ L）。"+
-	"— 不选 —"+
-	"还没有报告期。请先完成引导。"+
-	"还没有排放源。请先在「排放源」页面创建。"+
-	"备注（可选）"+
-	"结束日期"+
-	"开始日期"+
-	"报告期"+
-	"选择报告期…"+
-	"排放源"+
-	"选择排放源…"+
-	"记录活动"+
-	"正在记录…"+
-	"单位"+
-	"例如 kWh、L、kg、t、度、公里"+
-	"台账导入"+
-	"来自供应商披露"+
-	"加载活动数据失败"+
-	"全部报告期"+
-	"模型没有返回推荐；仍可从下方完整列表选择。"+
-	"推荐排序失败；仍可从下方完整列表选择。"+
-	"推荐排放因子"+
-	"正在排序最接近的因子…"+
-	"搜索排放源、单位或 EF"+
-	"CO₂e 少到多"+
-	"CO₂e 多到少"+
-	"最早活动"+
-	"最近活动"+
-	"排放源名称"+
-	"手工录入"+
-	"当前账套中的活动数据。"+
-	"数量"+
-	"CO2e"+
-	"排放因子"+
-	"日期"+
-	"排放源"+
-	"活动数据"+
-	"取消"+
-	"已取消上传识别"+
-	"你可以手动填写下方表单。"+
-	"AI 识别失败"+
-	"通常 30-60 秒"+
-	"AI 服务响应太慢或不可达。请检查 Settings 里的 provider 配置后重试，或手动填写表单。"+
-	"AI 识别超时"+
-	"正在识别"+
-	"上传发票/账单自动填写"+
-	"已根据上传的文档自动填写。请核对各字段后保存。"+
-	"已识别"+
-	"重新上传"+
-	"拖入 PDF 或点击选择文件 · AI 自动识别后填入表单"+
-	"上传中"+
-	"上一步"+
-	"批量导入"+
-	"取消"+
-	"完成"+
-	"导入台账表格：映射列、落位排放源、按组确认排放因子。"+
-	"没有可导入的行——检查列映射、源落位与分组确认。"+
-	"请先选择报告期。"+
-	"导入会话已失效，请重新选择文件。"+
-	"还有分组未确认或未跳过。"+
-	"将被跳过的行"+
-	"无法归档源文件"+
-	"源文件会归档，并附加到每一条导入的活动数据。"+
-	"导入失败"+
-	"数量"+
-	"描述"+
-	"备注"+
-	"结束日期"+
-	"开始日期"+
-	"排放源名称"+
-	"单位"+
-	"确认因子"+
-	"该因子的单位与本组不同族——在下方绑定燃料，或换一个因子。"+
-	"选择因子"+
-	"跳过该组"+
-	"已确认"+
-	"待确认"+
-	"已跳过"+
-	"描述、单位、排放源相同的行归为一组，确认一次即整组生效。"+
-	"按组确认排放因子"+
-	"导入"+
-	"数量须为正数"+
-	"缺数量"+
-	"数量偏离组内中位数超 10 倍"+
-	"该行保存失败——见详情"+
-	"日期无法识别"+
-	"开始日期晚于结束日期"+
-	"缺描述"+
-	"库内同期已有相同的行"+
-	"与文件内已有行重复，首现于第"+
-	"日期落在所选报告期之外"+
-	"缺排放源名称"+
-	"单位与所选因子量纲不符"+
-	"缺单位"+
-	"已按表头自动识别，可手动调整。"+
-	"列映射"+
-	"下一步"+
-	"一次导入落一个报告期；没有日期的行沿用报告期起止。"+
-	"报告期"+
-	"选择报告期"+
-	"选择文件"+
-	"文件读取失败"+
-	"xlsx / csv 台账，一行一条活动数据"+
-	"重新选择"+
-	"必填"+
-	"源文件已归档"+
-	"导入完成"+
-	"复核警告"+
-	"新建排放源"+
-	"类别（可选）"+
-	"创建排放源失败"+
-	"范围"+
-	"站点"+
-	"排放源已创建"+
-	"已匹配现有源"+
-	"选择排放源"+
-	"未落位"+
-	"每个源名称要对应一个排放源；未落位的行会被跳过。"+
-	"排放源落位"+
-	"批量导入活动数据"+
-	"— 未映射 —"+
-	"警告（不阻断导入）"+
-	"暂不"+
-	"一键安装 Skill 并配置 MCP"+
-	"前往 AI Agent 设置"+
-	"将碳墨接入你的 AI Agent"+
-	"思考过程"+
-	"收起"+
-	"错误"+
-	"多轮 Agent"+
-	"单发兜底"+
-	"本次生成未调用中间工具。"+
-	"Agent 思考过程"+
-	"草稿"+
-	"导出 Excel"+
-	"导出 Excel 失败"+
-	"导出中…"+
-	"已定稿"+
-	"已定稿。如需修改请先撤销定稿。"+
-	"生成答案"+
-	"批量生成未答"+
-	"所有题目均已回答。"+
-	"生成中…"+
-	"上次生成失败"+
-	"模型判断现有库存数据无法回答该题"+
-	"生成中…"+
-	"本年度无库存数据，需手动填写。"+
-	"尚未生成"+
-	"保存"+
-	"保存并定稿"+
-	"来源"+
-	"沿用上次问卷答案"+
-	"撤销定稿"+
-	"单位"+
-	"数值"+
-	"碳墨"+
-	"本地碳核算"+
-	"碳墨"+
-	"在你确认抽取、定稿答案或重新镶嵌排放因子时会自动记录事件。"+
-	"暂无审计事件"+
-	"创建活动数据"+
-	"删除活动数据"+
-	"更新活动数据"+
-	"重新镶嵌排放因子"+
-	"挂载证据"+
-	"移除证据"+
-	"导出 CSV"+
-	"审计导出失败"+
-	"全部类型"+
-	"事件类型"+
-	"请使用 YYYY-MM-DD"+
-	"重置筛选"+
-	"起始日期"+
-	"截止日期"+
-	"审计日志"+
-	"隐藏原始数据"+
-	"加载更早"+
-	"数据格式异常"+
-	"审计日志"+
-	"活动"+
-	"选择一个事件查看详情。"+
-	"显示原始数据"+
-	"最早事件"+
-	"最近事件"+
-	"查看清单的变更历史。"+
-	"取消"+
-	"打开文档"+
-	"打开设置"+
-	"数量"+
-	"kg CO2e"+
-	"日期"+
-	"范围"+
-	"场所"+
-	"排放源"+
-	"单位"+
-	"操作"+
-	"导出活动数据 CSV"+
-	"文件"+
-	"前往"+
-	"↑↓ 移动 · ↵ 选择 · Esc 关闭"+
-	"搜索…"+
-	"打开数据目录"+
-	"打开账套数据库"+
-	"搜索命令"+
-	"目前没有排放数据。"+
-	"排放清单仪表盘"+
-	"月度排放趋势"+
-	"录入活动数据后，按月汇总会显示在这里。"+
-	"最近活动"+
-	"暂无活动数据"+
-	"范围 1"+
-	"范围 2"+
-	"范围 3"+
-	"把实测的用量挂到排放源上——用电量、加油升数、货运吨公里。排放量由绑定的排放因子算出，每个数都能溯源。"+
-	"添加活动数据"+
-	"记录活动数据"+
-	"活动数据齐了，就能导出 ISO 14064-1 盘查报告、Excel 附录，以及带证据文件的交付包。"+
-	"前往报告"+
-	"生成盘查报告"+
-	"排放源就是你要盘查的对象——一块厂区电表、一台锅炉、一支公务车队。目录里的预置模板已经带好了范围、分类和排放因子。"+
-	"浏览排放源目录"+
-	"建立排放源"+
-	"已完成"+
-	"三步，把空工作区变成一份可核查的排放清单。"+
-	"从这里开始"+
-	"总 CO2e"+
-	"按活动日期区间天数分摊到各月。"+
-	"你还没有设置组织。下一步引导向导会带你完成。"+
-	"欢迎使用 碳墨"+
-	"查看全部"+
-	"活动数据"+
-	"活动数据已删除"+
-	"新增活动数据"+
-	"新增报告期"+
-	"新增场址"+
-	"新增排放源"+
-	"取消"+
-	"创建"+
-	"创建失败。"+
-	"创建中…"+
-	"删除活动数据"+
-	"该台账行将被删除；审计日志会保留其只追加记录。"+
-	"删除这条活动数据？"+
-	"删除失败。"+
-	"编辑活动数据"+
-	"编辑资料"+
-	"编辑排放源"+
-	"新增活动数据"+
-	"新增报告期"+
-	"新增场址"+
-	"新增排放源"+
-	"尚未添加报告期。"+
-	"尚未添加场址。"+
-	"CarbonInk 需要先建立组织、第一个场址和报告年度，才能记录排放。"+
-	"设置工作区"+
-	"打开活动数据"+
-	"组织"+
-	"组织资料"+
-	"工作区已就绪"+
-	"报告期"+
-	"此字段为必填项。"+
-	"保存"+
-	"保存失败。"+
-	"保存中…"+
-	"场址名称"+
-	"场址"+
-	"排放源"+
-	"清单按场地、范围与类别记录排放的对象。"+
-	"选择日期…"+
-	"碳墨 需要一个 AI 服务来读取文档内容。请在 Settings 中配置——你需要一个 provider 的 API key（OpenAI / Anthropic / Azure / DeepSeek 或任何 OpenAI 兼容端点）。"+
-	"打开 Settings"+
-	"尚未配置 AI 服务"+
-	"文档列表"+
-	"已有批量识别在进行中"+
-	"取消"+
-	"识别失败的文档"+
-	"无法自动识别类型——打开文档手动选择"+
-	"识别出错"+
-	"详情"+
-	"已复制"+
-	"复制文本"+
-	"关联活动"+
-	"这个文件还没有关联活动。"+
-	"类型"+
-	"无法加载文档详情"+
-	"文件信息"+
-	"SHA-256"+
-	"大小"+
-	"提取文本"+
-	"没有找到文本层。"+
-	"无法提取文本"+
-	"正在提取文本…"+
-	"仅 PDF 支持文本提取。"+
-	"上传者"+
-	"还没有文档。把 PDF 拖到上方开始。"+
-	"上传账单、发票或凭证，把它们保存在当前工作区。"+
-	"还没有文档"+
-	"正在抽取…"+
-	"正在识别图像（需要更长时间）…"+
-	"抽取完成，待审核"+
-	"抽取失败"+
-	"抽取字段"+
-	"用所选阶段读取 PDF 文本，并把结果暂存为待审核记录。"+
-	"这个 PDF 没有可读取的页面。"+
-	"请先在设置中配置 AI 服务商。"+
-	"把结果加入活动数据前，请先核对下面的字段。"+
-	"重新抽取"+
-	"开始抽取"+
-	"抽取中..."+
-	"已开始抽取"+
-	"AI 抽取"+
-	"清除筛选"+
-	"未找到匹配的文档"+
-	"全部状态"+
-	"加载文档失败"+
-	"下一份"+
-	"无法打开文件"+
-	"打开"+
-	"文档上传和抽取功能在 Phase 1b Task 14 落地。"+
-	"上一份"+
-	"预览"+
-	"关闭"+
-	"文档预览"+
-	"无法渲染预览"+
-	"正在渲染…"+
-	"打开文档详情页"+
-	"这条抽取已经记入活动数据。如需修改或删除，请到「活动数据」页面操作。"+
-	"已确认"+
-	"返回文档列表"+
-	"无法识别单据类型，请手动选择 stage。"+
-	"正在分析单据类型…"+
-	"置信度"+
-	"高"+
-	"低"+
-	"中"+
-	"确认 → 记为活动数据"+
-	"确认失败"+
-	"已确认"+
-	"丢弃"+
-	"确定丢弃这条抽取？不可撤销。"+
-	"丢弃失败"+
-	"已丢弃"+
-	"正在抽取字段…"+
-	"户号"+
-	"用电量（kWh）"+
-	"总金额（元）"+
-	"到达时间"+
-	"类别"+
-	"出发时间"+
-	"目的地"+
-	"距离（km）"+
-	"航班/车次"+
-	"燃料大类"+
-	"燃料品种（票面）"+
-	"发票号"+
-	"货物名称"+
-	"车牌号"+
-	"运输方式"+
-	"加油日期"+
-	"起运地"+
-	"乘客"+
-	"计费终止"+
-	"计费起始"+
-	"数量（kg）"+
-	"供电公司"+
-	"票号"+
-	"运单/箱号"+
-	"舱位/席别"+
-	"单价（元/L）"+
-	"车型/箱型"+
-	"车牌"+
-	"加油量（L）"+
-	"体积（m³）"+
-	"重量（kg）"+
-	"无法自动分类燃料大类——请在确认前手动调整。"+
-	"加载文档失败"+
-	"这份文档还没有抽取结果。"+
-	"无法解析抽取结果。"+
-	"正在加载 PDF 预览…"+
-	"无法预览 PDF。"+
-	"上次抽取已被丢弃。重新抽取会再调一次 LLM —— 如果之前结果不准，建议先换模型或换张更清晰的 PDF。"+
-	"提供方"+
-	"无法自动分类货物类别——请在确认前手动调整。"+
-	"确认后将丢弃当前抽取结果，并以所选类型重新调用 LLM。"+
-	"确认重抽"+
-	"重抽失败"+
-	"文档类型"+
-	"已开始重新抽取"+
-	"SHA"+
-	"Stage"+
-	"切换类型重抽"+
-	"前往活动数据 →"+
-	"在活动列表中查看 →"+
-	"搜索文件名"+
-	"选择一个文档查看详情。"+
-	"文件名 A→Z"+
-	"最早上传"+
-	"最近上传"+
-	"电费账单"+
-	"货运发票"+
-	"加油发票"+
-	"此 stage 暂不支持图像输入"+
-	"采购发票"+
-	"差旅票据"+
-	"无抽取"+
-	"已确认"+
-	"已丢弃"+
-	"待审核"+
-	"未分类"+
-	"与当前账套一起保存的账单、发票与证据文件。"+
-	"文件"+
-	"Hash"+
-	"状态"+
-	"上传时间"+
-	"上传文档"+
-	"收起上传"+
-	"完成"+
-	"上传失败"+
-	"把 PDF 拖到这里（可多选），或点击选择文件"+
-	"没有选择受支持的文件"+
-	"只支持 PDF 文件。"+
-	"单据类型"+
-	"文档已上传"+
-	"PDF、XLSX、PNG、JPEG 或 WebP · 单个文件最大 50 MB"+
-	"上传中…"+
-	"当前模型不支持读取图片"+
-	"取消"+
-	"选择表格文件，核对列映射与校验结果后导入。"+
-	"库名称为空或过长（最多 50 字符）"+
-	"当前映射下没有有效行，无法导入"+
-	"暂存文件已失效，请重新选择文件"+
-	"错误行（导入时跳过）"+
-	"导入失败"+
-	"生物源 CO2 因子"+
-	"类别"+
-	"CH4（kg/单位）"+
-	"引用链接"+
-	"CO2e（kg/单位）"+
-	"英文描述"+
-	"中文描述"+
-	"因子编码"+
-	"地区"+
-	"GWP 基准（AR5/AR6）"+
-	"HFCs（kg/单位）"+
-	"计量单位"+
-	"N2O（kg/单位）"+
-	"英文名称"+
-	"中文名称"+
-	"NF3（kg/单位）"+
-	"备注"+
-	"PFCs（kg/单位）"+
-	"范围 (Scope)"+
-	"SF6（kg/单位）"+
-	"年份"+
-	"文件为空"+
-	"文件无法读取"+
-	"文件超过 20MB 上限"+
-	"数据超过 50,000 行"+
-	"不支持的文件类型，请用 .xlsx 或 .csv"+
-	"不是有效的 .xlsx 工作簿"+
-	"导入"+
-	"未填类别，该因子不参与 AI 匹配"+
-	"缺少 CO2e 数值"+
-	"重复因子（与前面行的编码、年份、地区相同）"+
-	"GWP 基准须为 AR5 或 AR6"+
-	"缺少名称（中文或英文名至少填一个）"+
-	"范围须为 1、2 或 3"+
-	"缺少范围"+
-	"缺少单位"+
-	"单位不在内置单位表中，单位换算不适用"+
-	"数值无效"+
-	"年份须为 1990–2100 之间的整数"+
-	"缺少年份"+
-	"已按表头自动识别，如有错误请调整；带 * 为必填字段。"+
-	"列映射"+
-	"库名称"+
-	"如 ecoinvent 3.10、内部台账"+
-	"选择文件…"+
-	"文件读取失败"+
-	"支持 .xlsx / .csv，不超过 20MB、50,000 行；第一个非空行须为表头。"+
-	"重新选择"+
-	"替换导入"+
-	"必填"+
-	"有效行预览"+
-	"导入排放因子库"+
-	"未映射"+
-	"版本"+
-	"留空则用今天日期"+
-	"提醒（仍会导入）"+
-	"该库内没有因子。"+
-	"没有匹配的因子。"+
-	"加载更多"+
-	"加载中…"+
-	"浏览因子"+
-	"搜索名称或因子编码"+
-	"删除库"+
-	"删除失败"+
-	"还没有导入过因子库。导入后会在这里列出。"+
-	"把自购数据集、行业因子库或内部台账整理为 .xlsx / .csv 后导入。导入的因子与内置目录并列出现在所有选择器与 AI 匹配中；每次导入记录来源文件、版本与条数。已绑定活动数据的因子有固定快照，之后替换或删除库都不影响既有数字。"+
-	"导入排放因子库"+
-	"导入因子库"+
-	"已导入的库"+
-	"下载模板"+
-	"模板保存失败"+
-	"模板已保存"+
-	"全部候选"+
-	"正在分析..."+
-	"未找到与该排放源范围/类别匹配的排放因子。"+
-	"原因："+
-	"为本单据推荐"+
-	"加载中..."+
-	"暂无推荐。"+
-	"浏览"+
-	"推荐"+
-	"自有因子库"+
-	"添加证据"+
-	"证据添加失败"+
-	"添加中…"+
-	"暂无证据附件"+
-	"证据图片预览"+
-	"此文件类型不支持预览"+
-	"移除证据"+
-	"证据移除失败"+
-	"无烟煤"+
-	"柴油"+
-	"汽油"+
-	"液化石油气"+
-	"天然气"+
-	"「保存」只留草稿，随时可改；「保存并定稿」锁定这条答案、字段转为只读，并记入审计轨迹——按钮随后变成「撤销定稿」，需要时可以退回草稿。"+
-	"保存 与 保存并定稿"+
-	"底部动作条作用于整份问卷：批量生成未答题目、导出 Excel 或 PDF、以及一次性确认全部答案。"+
-	"整份问卷的动作"+
-	"问卷里的每个问题都是一张卡片。点「生成答案」，AI 会用这个报告年度的活动数据作答，并在字段下方标出所用的数据来源。"+
-	"每题一张卡片"+
-	"上一步"+
-	"知道了"+
-	"「确认」把抽取结果写成一条活动数据，钉住排放因子并完成计算；「放弃」只丢弃这次抽取，文件本身保留。"+
-	"确认之后会发生什么"+
-	"系统先判断这份文件属于哪一类（电费单、燃油发票、货运单、差旅、问卷），再用对应阶段的字段模板抽取。阶段决定了下方显示哪些字段。"+
-	"抽取阶段"+
-	"如果阶段判错（例如把燃油发票当成电费单），在这里换成正确的阶段重抽，原来那次抽取会被作废。"+
-	"分类判错了？"+
-	"下一步"+
-	"左侧列出全部外发问卷，可按状态筛选、按到期日排序。选中一行即进入答题界面。"+
-	"按状态与到期日追踪"+
-	"客户发来的 .xlsx 问卷从这里导入。上传后系统会把表格解析成逐题卡片，你在卡片里核对、生成、定稿答案，最后导回同一张表。"+
-	"从客户问卷开始"+
-	"确认后这条活动数据就地重算，并写入一条审计事件，其中保留旧因子与旧排放值。已经导出到磁盘的报告文件不受影响，新数值要等下次生成报告才会出现。"+
-	"换绑之后"+
-	"这条活动数据在计算时钉住了某一个版本的排放因子，之后因子库更新也不会悄悄改动它——这正是报告可以复算的前提。"+
-	"当前因子是钉住的快照"+
-	"换绑用于这几种情况：因子库发布了更新年份、地域选错了、或者当初匹配到的并不是合适的条目。选中新因子后可以先看重算预览。"+
-	"什么时候该换"+
-	"把报告、明细表与证据文件打成一个 ZIP 交给客户，附带列明每个文件的清单。"+
-	"交付包"+
-	"一次写出两份：PDF 用于交付，Excel 附录保留可逐条核对的明细表。"+
-	"导出 PDF 与 Excel"+
-	"报告按 ISO 14064-1 的范围汇总：范围一是直接排放，范围二是外购电力与热力，范围三是其他价值链间接排放。分到哪一组取决于活动数据所属排放源的设定，不是导出时才决定的。"+
-	"Scope 1 / 2 / 3 怎么分组"+
-	"跳过"+
-	"已从 CarbonInk 1.x 导入"+
-	"未填写"+
-	"返回"+
-	"返回详情"+
-	"← 返回披露列表"+
-	"清除筛选"+
-	"创建草稿"+
-	"创建失败"+
-	"创建后跳转到详情页，下一步是导出空白 xlsx 邮件发给供应商。"+
-	"创建中..."+
-	"删除"+
-	"确认删除"+
-	" 该披露已入库，其生成的活动数据也会一并从 Scope 3 库存中移除。"+
-	"此操作不可撤销。"+
-	"删除供应商披露？"+
-	"已删除披露。"+
-	"删除中..."+
-	"草稿（待导出）"+
-	"已入库"+
-	"已收回（待审核）"+
-	"已发送供应商"+
-	"导出空白 xlsx"+
-	"导出中..."+
-	"全部状态"+
-	"逾期"+
-	"→ 转到披露填报详情"+
-	"元数据 / Metadata"+
-	"Tier 1 — 单位产品碳足迹"+
-	"Tier 2 — 分配排放"+
-	"下一步：点击右下角「导出空白 xlsx」，将文件邮件发给供应商。供应商填写后邮件回传，再回到本页面导入。"+
-	"已入库。供应商回传的排放数据已写入 Scope 3 库存，可在「活动数据」页面查看。"+
-	"供应商回传已解析，等待人工审核。点击「审核并入库」进入审核页面，确认无误后写入活动数据库。如供应商发来修正版，可点「重新导入回填表」覆盖上次解析结果。"+
-	"已发送给供应商。等待回传后，点击右下角「导入回填表」上传供应商邮件附件。"+
-	"导入失败"+
-	"导入回填表"+
-	"导入中..."+
-	"确认并入库"+
-	"预计入库："+
-	"请先在上方填写「本期采购数量 (kg)」"+
-	"供应商未提供足够数据（需要 Tier 1 单位碳足迹，或 Tier 2 三项齐全）"+
-	"请至少勾选一项答案"+
-	"加载预览失败"+
-	"如果回收文件丢失，请回到详情页点击「重新导出」并请供应商重新填写。"+
-	"加载预览中…"+
-	"没有数据。"+
-	"所选的答案不足以构成 Tier 1 或 Tier 2 路径。请检查所选项。"+
-	"未生成活动行"+
-	"无足够数据"+
-	"路径："+
-	"供应商："+
-	"供应商两种口径都填了，默认按 GHG Protocol 优先 Tier 1，可切换。"+
-	"入库口径"+
-	"入库中..."+
-	"尚无供应商披露。点击右上「+ 新建披露」开始向上游供应商收集 Scope 3 Cat 1 数据。"+
-	"没有符合筛选条件的披露。"+
-	"供应商披露"+
-	"至少选择一题。"+
-	"新建披露"+
-	"向上游供应商发送 Scope 3 Cat 1 披露问卷。供应商填写后回传 xlsx，系统自动转换为本企业 Scope 3 库存数据。"+
-	"请先选择报告期"+
-	"请先选择供应商"+
-	"新建供应商披露 / Supplier Disclosure"+
-	"不产生活动行"+
-	"披露不存在。"+
-	" · 当前"+
-	"报告期 / Reporting period"+
-	"选择报告期"+
-	"供应商法定名称"+
-	"供应商报告期"+
-	"GHG 清单状态"+
-	" · 必填元数据"+
-	"单位产品碳足迹 (kgCO2e/kg)"+
-	"Scope 1+2 年度排放总量 (kgCO2e)"+
-	"分配方法"+
-	"归因于我方采购的排放量 (kgCO2e)"+
-	"包含的题目 / Included questions"+
-	"重新导出"+
-	"重新导入回填表"+
-	"催办邮件"+
-	"该供应商尚无邮箱。保存后将打开系统邮件客户端，生成催办邮件草稿。"+
-	"填写供应商邮箱"+
-	"修改邮箱"+
-	"供应商邮箱"+
-	"保存并撰写"+
-	"烦请尽快填写此前邮件所附 xlsx 并回传；如有疑问，直接回复本邮件即可。"+
-	"审核并入库"+
-	"搜索供应商名称…"+
-	"从左侧选择一份供应商披露查看详情。"+
-	"按截止日期"+
-	"最早创建"+
-	"按题目数"+
-	"最近创建"+
-	"按供应商名"+
-	"草稿"+
-	"已入库"+
-	"已回收"+
-	"已发送"+
-	"创建并选择"+
-	"供应商 / Supplier"+
-	"供应商法定名称 / Supplier legal name"+
-	"新建"+
-	"选择供应商"+
-	"尚未配置题目。请回到「新建」重选模板。"+
-	"元数据"+
-	"*必填"+
-	"供应商填写："+
-	"Cat 1 Supplier Disclosure (v1.0) — 7 题"+
-	"模板 / Template"+
-	"v2.0 仅提供 Cat 1 模板。其他类目（Cat 4 运输、Cat 5 废弃物等）将在后续版本加入。"+
-	"需供应商 PCF"+
-	"本期采购数量 / Purchased quantity (kg)"+
-	"Tier 1 路径下，活动数据排放量 = 供应商单位 PCF × 您本期向其采购的总重量。"+
-	"例如：10000"+
-	"单位产品碳足迹"+
-	"需归因排放量"+
-	"分配排放"+
-	"查看关联活动数据"+
-	"将创建活动行"+
-	"这条记录是「客户披露填报」，不在此处。"+
-	"AI 建议"+
-	"手工填写"+
-	"映射自台账"+
-	"上游台账数据"+
-	"关闭溯源面板"+
-	"数据溯源"+
-	"该记录暂无审计事件"+
-	"溯源信息加载失败"+
-	"尚未被任何答案或冻结报告引用"+
-	"活动数据"+
-	"答案"+
-	"引用此行的答案"+
-	"下游引用"+
-	"排放因子（固定快照）"+
-	"问题"+
-	"冻结快照"+
-	"溯源"+
-	"在活动数据中查看"+
-	"血缘链"+
-	"证据附件"+
-	"审计历史"+
-	"来源单据"+
-	"供应商披露"+
-	"手工录入"+
-	"手工填写的数据——可在下方挂载佐证材料"+
-	"加载中…"+
-	"活动数据"+
-	"仪表盘"+
-	"披露填报"+
-	"披露"+
-	"文档"+
-	"全部文档"+
-	"输入"+
-	"清单"+
-	"概览"+
-	"全部问卷"+
-	"报告"+
-	"输入资料"+
-	"概览"+
-	"排放清单"+
-	"其他"+
-	"系统"+
-	"设置"+
-	"排放源"+
-	"供应商披露"+
-	"系统"+
-	"返回"+
-	"完成新手引导失败。"+
-	"正在创建组织…"+
-	"完成"+
-	"至少填写一种语言的名称。"+
-	"下一步"+
-	"填写公司名称、Site 名称，并确认 2020–2030 之间的报告年度后才能完成。"+
-	"* 必填"+
-	"碳墨 需要 AI 提供方解析文档和回答问卷。可以稍后在设置里配置；现在跳过也可以。"+
-	"我有 API key（向导完成后到设置里填）"+
-	"稍后在设置里配置"+
-	"文档抽取和问卷自动作答依赖 LLM 服务。可以先跳过、稍后再配置。"+
-	"AI 提供方"+
-	"依据 GHG Protocol Corporate Standard，选择组织边界核算方式。"+
-	"股权比例 — 按对合资公司持股比例分配排放。"+
-	"财务控制 — 核算你拥有财务控制权的运营设施排放。"+
-	"经营控制 — 算自己运营的设施排放，无论是否持股。多数小厂适用。"+
-	"依据 GHG Protocol — 你如何核算\"非完全所有\"设施的排放？"+
-	"组织边界"+
-	"国家"+
-	"行业"+
-	"请选择行业…"+
-	"英文名"+
-	"中文名或英文名至少填一个。"+
-	"中文名"+
-	"告诉我们公司的基本情况，决定排放清单的核算边界。"+
-	"公司基本信息"+
-	"地址"+
-	"Site 是物理地点（工厂、办公楼、仓库）。后面可以加更多。"+
-	"国家代码"+
-	"Site 名称（English）"+
-	"Site 名称（中文）"+
-	"厂区是物理位置：工厂、办公室、仓库等。引导结束后可以继续添加。"+
-	"添加第一个 Site"+
-	"默认本年。选择你要核算排放的财年。"+
-	"选择本次核算的财年。后续可以添加其他年份。"+
-	"报告年度"+
-	"引导设置"+
-	"年度"+
-	"月度"+
-	"季度"+
-	"该页面将在 Phase 2 完成。"+
-	"从中国大陆连接延迟较高"+
-	"全球 endpoint，从中国访问延迟较高。"+
-	"从中国大陆连接通常更快"+
-	"从中国延迟低，中文能力强，按 token 计费，价格较低。"+
-	"从中国大陆连接延迟较高"+
-	"全球 endpoint，从中国访问延迟较高。"+
-	"导出 PDF"+
-	"取消"+
-	"导出"+
-	"导出问卷为 PDF"+
-	"选择导出语言。"+
-	"英语"+
-	"语言"+
-	"中文 (zh-CN)"+
-	"正在生成 PDF..."+
-	"截止日期"+
-	"生成时间"+
-	"草稿"+
-	"已定稿"+
-	"来源"+
-	"目录"+
-	"(未答)"+
-	"未指定"+
-	"保存答案失败"+
-	"答案已保存"+
-	"Phase 2.2b 将在此处生成答案。"+
-	"← 返回披露填报列表"+
-	"短答"+
-	"关闭"+
-	"需要先在活动数据中录入该年度的电、油、运费等记录，AI 才能生成有依据的答案。"+
-	"去录入活动数据 →"+
-	"题型"+
-	"叙述"+
-	"披露填报不存在"+
-	"数值"+
-	"单元格"+
-	"题目"+
-	"选择一道题，编辑它的答案。"+
-	"单位"+
-	"还没有披露填报"+
-	"披露填报从客户发来的 .xlsx 工作表开始：导入、逐题核对答案，再导出完成的工作表。"+
-	"清除筛选"+
-	"未找到匹配的披露填报"+
-	"全部状态"+
-	"确认全部答案"+
-	"新建披露填报"+
-	"搜索客户名称"+
-	"选择一份披露填报以查看并作答问题。"+
-	"客户 A→Z"+
-	"截止日期"+
-	"最早创建"+
-	"问题数量"+
-	"最近创建"+
-	"答题中"+
-	"已导出"+
-	"已定稿"+
-	"草稿"+
-	"解析中"+
-	"发给客户、用本清单作答的披露填报。"+
-	"客户"+
-	"截止日期"+
-	"题目数"+
-	"状态"+
-	"报告年度"+
-	"客户名称"+
-	"截止日期（可选）"+
-	"解析失败"+
-	"点击选择或拖入 .xlsx 文件"+
-	"客户名称与 .xlsx 文件必填"+
-	"正在解析问卷…"+
-	"新建披露填报"+
-	"上传 Excel 并解析"+
-	"报告年度"+
-	"调用你配置的 AI 供应商，寻找规则无法表达的分类问题。"+
-	"尚未配置 AI 供应商 —— 上方的确定性检查已照常完成。"+
-	"没有发现问题"+
-	"排放源全期无数据"+
-	"活动数据落在报告期之外"+
-	"问题尚未作答"+
-	"可能缺少某个应有的排放源"+
-	"同比对比没有可锚定的基准。"+
-	"尚未设定基准年"+
-	"已交付的数字与当前账本不一致"+
-	"供应商披露已逾期"+
-	"单位与排放因子量纲不符"+
-	"数量明显偏离同类行"+
-	"疑似重复行"+
-	"同一报告期混用了 GWP 口径"+
-	"排放源的分类与其名称不一致"+
-	"无凭证支撑的行"+
-	"该行没有审计轨迹"+
-	"因子年份与报告年份相差较远"+
-	"所属因子库已被删除"+
-	"对本报告期做一遍确定性检查，无需配置 AI 供应商。"+
-	"忽略"+
-	"体检当前报告期"+
-	"盘查体检"+
-	"请先建立报告期，再运行盘查体检。"+
-	"查看"+
-	"重新体检"+
-	"深度复核（AI）"+
-	"复核中…"+
-	"开始体检"+
-	"体检中…"+
-	"阻断"+
-	"提示"+
-	"警告"+
-	"盘查体检"+
-	"重新镶嵌"+
-	"取消"+
-	"确认重新镶嵌"+
-	"当前排放"+
-	"当前"+
-	"重新镶嵌排放因子"+
-	"新排放"+
-	"选择新的排放因子"+
-	"预览"+
-	"重做"+
-	"已重做"+
-	"重做失败。"+
-	"取消"+
-	"确认导出 (PDF + Excel)"+
-	"导出交付包 (ZIP)"+
-	"导出 PDF"+
-	"导出 Excel 附录"+
-	"生成报告"+
-	"已取消生成报告。"+
-	"ISO 14064-1 盘查报告"+
-	"报告类型"+
-	"TCFD 气候披露（四支柱）"+
-	"英语"+
-	"语言"+
-	"中文 (zh-CN)"+
-	"盘查报告"+
-	"生成 ISO 14064-1 风格的报告。"+
-	"报告"+
-	"新建报告"+
-	"该报告期暂无活动数据。"+
-	"暂无报告期。"+
-	"未配置 LLM 提供商，请打开设置。"+
-	"报告期"+
-	"治理"+
-	"指标与目标"+
-	"风险管理"+
-	"战略"+
-	"预览"+
-	"生成报告后可在此预览。"+
-	"正在装配清单数据..."+
-	"正在撰写组织边界..."+
-	"正在撰写重大变动..."+
-	"正在撰写排放概要..."+
-	"正在收尾..."+
-	"正在撰写方法学..."+
-	"正在撰写观察发现..."+
-	"正在撰写报告范围..."+
-	"重新生成"+
-	"重新生成会丢弃未保存的修改，是否继续？"+
-	"组织边界"+
-	"重大变动"+
-	"排放概要"+
-	"方法学"+
-	"观察发现"+
-	"报告范围"+
-	"请先在设置中填写组织档案。"+
-	"必填"+
-	"高德接口出错，请检查地址格式后重试。"+
-	"尚未配置高德 Key，请到设置中填写。"+
-	"高德接口调用额度已用完，请稍后再试。"+
-	"高德未能找到这两个地点之间的路线。"+
-	"查询距离"+
-	"查询中…"+
-	"应用 ID"+
-	"应用"+
-	"Chromium"+
-	"已复制到剪贴板"+
-	"复制"+
-	"开发版"+
-	"Electron"+
-	"Node"+
-	"NSGo"+
-	"打开数据目录"+
-	"无法打开数据目录。"+
-	"在文件管理器里显示 app 的数据目录（SQLite 数据库、附件、设置）。"+
-	"打开日志目录"+
-	"无法打开日志目录。"+
-	"按天滚动的日志文件，留存 14 天，便于客服排错。"+
-	"无法打开技术支持邮箱。"+
-	"打开官网"+
-	"无法打开官网。"+
-	"平台"+
-	"运行时"+
-	"support@carbonink.xyz"+
-	"技术支持"+
-	"数据目录"+
-	"版本"+
-	"官网"+
-	"carbonink.xyz"+
-	"正在处理…"+
-	"Claude Code"+
-	"Claude Desktop"+
-	"配置"+
-	"已配置"+
-	"Cursor"+
-	"让 Claude Code、Codex、Cursor 和 Claude Desktop 通过 CarbonInk MCP 服务器访问当前账套。写入仍经过 CarbonInk 的存储、排放因子镶嵌与审计记录。"+
-	"安装技能"+
-	"未配置"+
-	"未检测到"+
-	"Pi：请安装 pi-mcporter——它会从 ~/.claude.json 发现 carbonink 服务器。"+
-	"移除"+
-	"修改后请重启 agent 宿主或开启新会话。"+
-	"Agent 技能"+
-	"Agent 技能已安装。"+
-	"已安装"+
-	"未安装"+
-	"Agent 技能已移除。"+
-	"有更新可用"+
-	"Agent 集成"+
-	"更新"+
-	"清空 AI 缓存"+
-	"清空 AI 缓存失败"+
-	"正在清空…"+
-	"保存重复的 AI 结果（EF 匹配、readiness），重复运行时不再重复计费，可随时清空。"+
-	"AI 缓存"+
-	"用于文档抽取。API 密钥保存在系统钥匙串中，不会写入工作区文件。"+
-	"用于货运与差旅记录的「查询距离」。可在 https://lbs.amap.com/dev/ 免费申请（每日 10 万次）。Key 保存在当前账套，不写入系统钥匙串。"+
-	"高德（AMap）路由 Key"+
-	"API Key（可选）"+
-	"高德 Web 服务 Key"+
-	"高德 Key 已保存"+
-	"API 密钥"+
-	"留空则保留已保存的密钥"+
-	"替换"+
-	"已保存"+
-	"当前系统没有安全存储，无法在此保存密钥。"+
-	"外观"+
-	"基准年"+
-	"（未选）"+
-	"股权法"+
-	"财务控制法"+
-	"合并方法"+
-	"运营控制法"+
-	"取消"+
-	"每次启动 CarbonInk 会写入一份每日备份到自动备份目录，最近 7 份保留。"+
-	"自动备份"+
-	"打开自动备份目录"+
-	"无法打开自动备份目录。"+
-	"保存自动备份设置失败。"+
-	"启用自动备份"+
-	"备份是单个 .carbonink-backup 文件（SQLite 数据库）。v1 不包含附件（PDF 等）— 还原后可以重新上传。"+
-	"数据与存储"+
-	"已确认的抽取记录会保留 LLM 原始响应。清理这些缓存是安全的，不会影响活动、报告或任何用户数据。"+
-	"清理 LLM 缓存"+
-	"无 LLM 缓存。"+
-	"缓存"+
-	"数据库大小"+
-	"数据目录"+
-	"导出备份"+
-	"导出失败"+
-	"已保存备份"+
-	"导入备份"+
-	"导入会覆盖当前所有数据，应用将重启。继续吗？"+
-	"还原失败"+
-	"已还原备份，正在重启…"+
-	"删除全部数据 — 组织、厂区、活动、文档、抽取记录、审计日志。应用将重启并进入引导流程。"+
-	"重置所有数据"+
-	"重置并重启"+
-	"输入 RESET 确认"+
-	"重置所有数据"+
-	"正在重置 — 重启中…"+
-	"语言与主题"+
-	"引导与缓存"+
-	"首次进入某个界面时播放一次的分步说明。"+
-	"引导提示"+
-	"关"+
-	"开"+
-	"重新播放全部引导"+
-	"下次进入各个界面时会重新播放引导。"+
-	"English"+
-	"影响整个 app — 侧栏、对话框、导出。报告会保持创建时所用的语言。"+
-	"界面语言"+
-	"简体中文"+
-	"深色"+
-	"跟随系统、强制浅色，或强制深色。"+
-	"外观"+
-	"浅色"+
-	"跟随系统"+
-	"关于"+
-	"数据"+
-	"通用"+
-	"集成"+
-	"组织"+
-	"批量导入台账时，某行数量偏离组内中位数超过 N 倍（双向）即标记为疑似离群。仅对当前账套生效；警告不会阻断导入。"+
-	"批量导入异常检测"+
-	"请输入 2 到 1000 之间的数字"+
-	"离群倍数（2–1000）"+
-	"保存阈值"+
-	"离群倍数已保存"+
-	"语言"+
-	"中文"+
-	"English"+
-	"跟随系统"+
-	"加载设置失败"+
-	"配置"+
-	"重新配置"+
-	"移除"+
-	"—"+
-	"查看接入指南"+
-	"服务器可执行文件"+
-	"Claude Code"+
-	"Claude Desktop"+
-	"Cursor"+
-	"Pi"+
-	"写入配置失败"+
-	"配置文件不是合法 JSON"+
-	"启用 MCP 集成"+
-	"关闭后下方按钮被禁用。已配置的客户端仍可使用，直到你点击「移除」。"+
-	"Pi 暂未提供原生 mcpServers 配置。请用 pi-mcporter 桥接扩展："+
-	"1. 在 Pi 里安装桥接扩展："+
-	"2. 重启 Pi，carbonink MCP server 会自动被检测到。"+
-	"把 CarbonInk 接入 Pi"+
-	"移除配置失败"+
-	"服务器脚本"+
-	"已配置 ✓"+
-	"配置文件不是合法 JSON — 请手动打开修复"+
-	"已配置但路径过期 — 请点「重新配置」"+
-	"已检测到，未配置"+
-	"未检测到"+
-	"上方的 Skill 告诉 agent 何时该查询碳墨；下方的 MCP 配置告诉它如何查（用哪个 server、有哪些工具）。"+
-	"步骤 2 · 配置 MCP 客户端"+
-	"MCP 集成"+
-	"检测到 CarbonInk 1.x 数据目录，新版首次启动时已自动导入其中的账套。"+
-	"1.x 的文件是复制而不是移动，自动备份和附件一并复制，原文件仍保留在原处。"+
-	"当前数据目录"+
-	"已从 CarbonInk 1.x 导入——这个账套现在存放在新的数据目录中。"+
-	"CarbonInk 1.x 数据目录"+
-	"这台电脑上没有找到 CarbonInk 1.x 数据目录。"+
-	"已从 1.x 导入 AI 提供商设置。请在上方 AI 提供商中重新输入 API 密钥，以便继续使用文档提取。"+
-	"打开当前目录"+
-	"打开 1.x 目录"+
-	"从 CarbonInk 1.x 迁移"+
-	"图像"+
-	"推理"+
-	"自定义 id：不在内置目录中，保存前请先测试连接。"+
-	"获取最新"+
-	"请先输入（或保存）API key，再获取。"+
-	"模型列表已更新。"+
-	"获取中…"+
-	"请选择模型…"+
-	"搜索模型…"+
-	"列表可能已过时。"+
-	"推荐模型"+
-	"设置分类"+
-	"公司身份"+
-	"保存基本信息"+
-	"组织档案（ISO 14064-1）"+
-	"用于盘查报告。"+
-	"报告档案"+
-	"保存报告档案"+
-	"无匹配结果"+
-	"覆盖 base URL（高级）"+
-	"自定义（OpenAI 兼容）"+
-	"全部服务商"+
-	"推荐"+
-	"去官网注册"+
-	"全球节点，从中国访问延迟较高；长文写作强。"+
-	"任意 OpenAI 兼容端点，模型 ID 手动填写。"+
-	"国内低延迟，中文强，按 token 计费，成本低。"+
-	"通过 Google AI Studio 访问全球节点，从中国访问延迟较高。"+
-	"国内托管的 Kimi 模型，中文支持好。"+
-	"全球节点，从中国访问延迟较高。"+
-	"模型"+
-	"服务商"+
-	"请选择服务商…"+
-	"搜索服务商…"+
-	"显示在 ISO 14064-1 与 TCFD 报告封面。按账套存储——可为每个客户设置各自的 logo。PNG/JPEG，最大 512 KB。"+
-	"移除"+
-	"报告 Logo 已移除"+
-	"报告 Logo"+
-	"不支持的图片格式——请用 PNG 或 JPEG"+
-	"选择 Logo"+
-	"更换"+
-	"报告 Logo 已保存"+
-	"图片过大——最大 512 KB"+
-	"保存档案"+
-	"组织档案已更新。"+
-	"责任人 — 姓名"+
-	"责任人 — 职务"+
-	"保存"+
-	"保存设置失败"+
-	"设置已保存"+
-	"保存中…"+
-	"关于"+
-	"版本信息、运行时与支持链接。"+
-	"AI 服务"+
-	"配置 LLM provider 与 API key。文档抽取、问卷自动作答、报告叙述都依赖此服务。"+
-	"AMap 路由"+
-	"用于差旅与货运记录的距离查询（可选）。"+
-	"数据"+
-	"备份、还原、重置、缓存清理。"+
-	"因子库"+
-	"导入并管理自有排放因子库"+
-	"通用"+
-	"界面语言、显示，以及作用于整个 app 的偏好。"+
-	"MCP 服务"+
-	"把 碳墨 集成进 Claude Desktop —— 在对话中直接查询排放源与活动。"+
-	"组织资料"+
-	"ISO 14064-1 报告必需的元数据：组织边界、责任人、基准年。"+
-	"软件更新"+
-	"查看当前版本与下载新版本。"+
-	"账套"+
-	"一个客户一个数据库文件"+
-	"安装"+
-	"移除"+
-	"更新"+
-	"Skill 操作失败"+
-	"Claude Code（~/.claude/skills/）"+
-	"Claude Desktop（Claude/skills/）"+
-	"Codex（~/.codex/skills/）"+
-	"Cursor（~/.cursor/skills/）"+
-	"Pi（~/.pi/agent/skills/）"+
-	"打开 Agent 会话（预加载 Skill）"+
-	"启动宿主"+
-	"检测中…"+
-	"未检测到 agent host（仅 ~/.agents/skills/）"+
-	"Skill 已移除。"+
-	"未安装"+
-	"已安装 — 可更新"+
-	"让 AI agent 知道何时该查询你的碳墨数据。会复制到 ~/.agents/skills/，并为检测到的每个 agent host 创建 symlink。"+
-	"步骤 1 · 安装 Agent Skill"+
-	"Skill 已更新。"+
-	"测试连接"+
-	"连接失败"+
-	"连接成功"+
-	"测试中…"+
-	"深色"+
-	"浅色"+
-	"跟随系统"+
-	"设置"+
-	"退出时会保存窗口位置与大小。"+
-	"账套"+
-	"MCP"+
-	"MCP·未构建"+
-	"MCP·待配置"+
-	"切换侧栏"+
-	"排序"+
-	"启用"+
-	"取消"+
-	"更新失败"+
-	"保存"+
-	"排放源已更新"+
-	"编辑排放源"+
-	"否"+
-	"是"+
-	"添加排放源"+
-	"取消"+
-	"添加"+
-	"添加失败"+
-	"已加入组织排放源"+
-	"已添加"+
-	"批量添加失败"+
-	"添加中…"+
-	"从目录添加"+
-	"全部类别"+
-	"取消全选"+
-	"目录暂无内容。"+
-	"加载更多"+
-	"未找到匹配的排放源"+
-	"请先创建一个 Site。"+
-	"范围 1 — 直接排放"+
-	"范围 1"+
-	"范围 2 — 能源间接排放"+
-	"范围 2"+
-	"范围 3 — 其他间接排放"+
-	"范围 3"+
-	"全部"+
-	"搜索名称、类别或来源"+
-	"排放源目录"+
-	"创建排放源失败"+
-	"排放源是清单的骨架——每一条活动数据都要挂在某个排放源下。从目录添加可以直接带出范围、分类和排放因子，也可以自己手动定义。"+
-	"还没有排放源"+
-	"清除筛选"+
-	"未找到匹配的排放源"+
-	"分类（可选）"+
-	"自定义值…"+
-	"未找到匹配的分类"+
-	"当前值"+
-	"下游（3.9–3.15）"+
-	"上游（3.1–3.8）"+
-	"GHG Protocol 类别，决定推荐哪些排放因子。"+
-	"不设置"+
-	"非标准"+
-	"选择分类…"+
-	"搜索分类…"+
-	"名称"+
-	"范围"+
-	"范围 1 — 直接排放"+
-	"范围 2 — 外购能源"+
-	"范围 3 — 价值链"+
-	"Site"+
-	"创建排放源"+
-	"正在创建…"+
-	"已停用"+
-	"加载排放源失败"+
-	"搜索名称、类别或 GHG 路径"+
-	"尚未使用"+
-	"启用"+
-	"分类"+
-	"名称"+
-	"范围"+
-	"关闭"+
-	"删除披露"+
-	"删除该披露？由其入库的清单行也会一并删除。"+
-	"取消"+
-	"删除"+
-	"联系邮箱"+
-	"请先填写邮箱再发送催办。"+
-	"保存邮箱"+
-	"无法保存邮箱"+
-	"邮箱已保存"+
-	"导出空白 Excel"+
-	"正在生成工作簿…"+
-	"已定稿"+
-	"导入已填 Excel"+
-	"选择文件"+
-	"正在读取供应商文件…"+
-	"该填报没有可入库的层级，未写入清单。"+
-	"打开邮件客户端"+
-	"催办供应商"+
-	"催办将在系统默认邮件客户端中打开一封预填好的邮件。"+
-	"审核导入"+
-	"供应商披露"+
-	"（未答）"+
-	"尚无供应商披露。点击右上「+ 新建披露」开始向上游供应商收集 Scope 3 数据。"+
-	"向供应商发出问卷，再跟踪回收情况；回收的答案可以直接转成活动数据。"+
-	"文件过大。"+
-	"该工作簿不是 CarbonInk 披露模板。"+
-	"该工作簿对应其他报告年度。"+
-	"该工作簿属于另一份披露。"+
-	"新建披露"+
-	"供应商披露逾期"+
-	"已逾期"+
-	"接受已填项"+
-	"取消"+
-	"排放因子（Tier 3）"+
-	"未找到单位兼容的排放因子"+
-	"请为 Tier 3 选择单位兼容的排放因子。"+
-	"请核对数值后入库。未勾选的行只保留在披露中。"+
-	"入库"+
-	"正在写入清单…"+
-	"采购数量（kg）"+
-	"Tier 1 必填"+
-	"请输入有效数量。"+
-	"Tier 1 需要填写采购/活动数量。"+
-	"入库层级"+
-	"自动（优先 Tier 1 > 2 > 3）"+
-	"Tier 1 — 产品碳足迹"+
-	"Tier 3 — 活动数据"+
-	"Tier 2 — 分配排放"+
-	"审核供应商填报"+
-	"搜索供应商名称…"+
-	"选择一份供应商披露以查看回复与状态。"+
-	"全部状态"+
-	"草稿"+
-	"状态"+
-	"已入库"+
-	"已收回"+
-	"已发送"+
-	"发给供应商的数据请求，以及回收的结果。"+
-	"联系邮箱"+
-	"无法创建披露"+
-	"或新增供应商"+
-	"供应商名称"+
-	"包含的问题"+
-	"请选择供应商或填写名称，并至少包含一个问题。"+
-	"创建草稿"+
-	"供应商"+
-	"选择供应商"+
-	"披露模板"+
-	"新建供应商披露"+
-	"报告年度"+
-	"供应商邮箱（可选，用于催办）"+
-	"返回"+
-	"Scope 3 类别"+
-	"模板已删除。"+
-	"编辑自定义模板"+
-	"新建自定义模板"+
-	"模板名称（英文）"+
-	"模板名称（中文）"+
-	"添加题目"+
-	"题目描述（英文）"+
-	"题型"+
-	"移除"+
-	"层级"+
-	"期望单位（可选）"+
-	"题目描述（中文）"+
-	"题目列表"+
-	"保存模板"+
-	"模板已保存。"+
-	"基础信息"+
-	"Tier 1（单位碳足迹）"+
-	"Tier 3（活动数据）"+
-	"Tier 2（分配排放）"+
-	"内置"+
-	"内置模板"+
-	"管理模板"+
-	"关闭"+
-	"尚无自定义模板。可复制内置模板修改，或新建空白模板。"+
-	"自定义模板"+
-	"删除"+
-	"复制并自定义"+
-	"编辑"+
-	"新建模板"+
-	"供应商披露模板"+
-	"后退"+
-	"详情"+
-	"前进"+
-	"撤销"+
-	"已撤销"+
-	"撤销失败。"+
-	"kg CO2e"+
-	"在后台自动检查软件更新。"+
-	"自动检查更新"+
-	"此构建已关闭更新检查。"+
-	"开发构建不检查更新。"+
-	"当前环境不支持自动更新。"+
-	"检查更新"+
-	"打开下载页"+
-	"carbonink.xyz/zh/download"+
-	"重启并更新"+
-	"软件更新"+
-	"保持 碳墨 为最新版本，获取最新功能和修复。"+
-	"正在检查更新..."+
-	"尚未检查更新。"+
-	"当前已是最新版本。"+
-	"更新已就绪，重启 碳墨 即可完成安装。"+
-	"已在系统更新窗口中显示检查结果。"+
-	"当前账套"+
-	"当前"+
-	"每个账套是一个独立的本地数据库文件，客户数据物理隔离。切换后应用会重新加载。"+
-	"新建账套"+
-	"新账套名称（如：客户名）"+
-	"账套已创建，点「切换」开始使用"+
-	"删除"+
-	"无法删除——请先切换到其他账套"+
-	"账套已删除，数据文件已归档"+
-	"客户账套"+
-	"名称不能为空且不超过 60 字"+
-	"重命名"+
-	"取消"+
-	"保存"+
-	"切换"+
-	"切换失败",
+var textsZhCN = i18n.NewTexts("添加活动数据创建活动数据失败活动数据已记录把账单或票据拖到这里，或选择一个 PDF；CarbonInk 会自动识别并填入表单。这里只支持读取 PDF 文件。选择 PDF这类单据不能用来预填活动数据。正在读取单据…还没有活动数据。记录每个排放源背后的实际用量——一次抄表、一张加油发票、一趟差旅。上传 PDF 还能自动填好表单。活动数据要挂在排放源下面，而当前组织还没有任何排放源。建好第一个之后，就可以在这里录入用量了。去建立排放源请先建立排放源还没有活动数据清除筛选未找到匹配的活动数量排放因子正在加载排放因子…没有匹配的排放因子。试试换一个分类。请先在上方选择一个排放源，再加载候选因子。已选燃料（可选）仅在跨单位族换算时需要（例如 kg 汽油 ↔ L）。— 不选 —还没有报告期。请先完成引导。还没有排放源。请先在「排放源」页面创建。备注（可选）结束日期开始日期报告期选择报告期…排放源选择排放源…记录活动正在记录…单位例如 kWh、L、kg、t、度、公里台账导入来自供应商披露加载活动数据失败全部报告期模型没有返回推荐；仍可从下方完整列表选择。推荐排序失败；仍可从下方完整列表选择。推荐排放因子正在排序最接近的因子…搜索排放源、单位或 EFCO₂e 少到多CO₂e 多到少最早活动最近活动排放源名称手工录入当前账套中的活动数据。数量CO2e排放因子日期排放源活动数据取消已取消上传识别你可以手动填写下方表单。AI 识别失败通常 30-60 秒AI 服务响应太慢或不可达。请检查 Settings 里的 provider 配置后重试，或手动填写表单。AI 识别超时正在识别上传发票/账单自动填写已根据上传的文档自动填写。请核对各字段后保存。已识别重新上传拖入 PDF 或点击选择文件 · AI 自动识别后填入表单上传中上一步批量导入取消完成导入台账表格：映射列、落位排放源、按组确认排放因子。没有可导入的行——检查列映射、源落位与分组确认。请先选择报告期。导入会话已失效，请重新选择文件。还有分组未确认或未跳过。将被跳过的行无法归档源文件源文件会归档，并附加到每一条导入的活动数据。导入失败数量描述备注结束日期开始日期排放源名称单位确认因子该因子的单位与本组不同族——在下方绑定燃料，或换一个因子。选择因子跳过该组已确认待确认已跳过描述、单位、排放源相同的行归为一组，确认一次即整组生效。按组确认排放因子导入数量须为正数缺数量数量偏离组内中位数超 10 倍该行保存失败——见详情日期无法识别开始日期晚于结束日期缺描述库内同期已有相同的行与文件内已有行重复，首现于第日期落在所选报告期之外缺排放源名称单位与所选因子量纲不符缺单位已按表头自动识别，可手动调整。列映射下一步一次导入落一个报告期；没有日期的行沿用报告期起止。报告期选择报告期选择文件文件读取失败xlsx / csv 台账，一行一条活动数据重新选择必填源文件已归档导入完成复核警告新建排放源类别（可选）创建排放源失败范围站点排放源已创建已匹配现有源选择排放源未落位每个源名称要对应一个排放源；未落位的行会被跳过。排放源落位批量导入活动数据— 未映射 —警告（不阻断导入）暂不一键安装 Skill 并配置 MCP前往 AI Agent 设置将碳墨接入你的 AI Agent思考过程收起错误多轮 Agent单发兜底本次生成未调用中间工具。Agent 思考过程草稿导出 Excel导出 Excel 失败导出中…已定稿已定稿。如需修改请先撤销定稿。生成答案批量生成未答所有题目均已回答。生成中…上次生成失败模型判断现有库存数据无法回答该题生成中…本年度无库存数据，需手动填写。尚未生成保存保存并定稿来源沿用上次问卷答案撤销定稿单位数值碳墨本地碳核算碳墨在你确认抽取、定稿答案或重新镶嵌排放因子时会自动记录事件。暂无审计事件创建活动数据删除活动数据更新活动数据重新镶嵌排放因子挂载证据移除证据导出 CSV审计导出失败全部类型事件类型请使用 YYYY-MM-DD重置筛选起始日期截止日期审计日志隐藏原始数据加载更早数据格式异常审计日志活动选择一个事件查看详情。显示原始数据最早事件最近事件查看清单的变更历史。取消打开文档打开设置数量kg CO2e日期范围场所排放源单位操作导出活动数据 CSV文件前往↑↓ 移动 · ↵ 选择 · Esc 关闭搜索…打开数据目录打开账套数据库搜索命令目前没有排放数据。排放清单仪表盘月度排放趋势录入活动数据后，按月汇总会显示在这里。最近活动暂无活动数据范围 1范围 2范围 3把实测的用量挂到排放源上——用电量、加油升数、货运吨公里。排放量由绑定的排放因子算出，每个数都能溯源。添加活动数据记录活动数据活动数据齐了，就能导出 ISO 14064-1 盘查报告、Excel 附录，以及带证据文件的交付包。前往报告生成盘查报告排放源就是你要盘查的对象——一块厂区电表、一台锅炉、一支公务车队。目录里的预置模板已经带好了范围、分类和排放因子。浏览排放源目录建立排放源已完成三步，把空工作区变成一份可核查的排放清单。从这里开始总 CO2e按活动日期区间天数分摊到各月。你还没有设置组织。下一步引导向导会带你完成。欢迎使用 碳墨查看全部活动数据活动数据已删除新增活动数据新增报告期新增场址新增排放源取消创建创建失败。创建中…删除活动数据该台账行将被删除；审计日志会保留其只追加记录。删除这条活动数据？删除失败。编辑活动数据编辑资料编辑排放源新增活动数据新增报告期新增场址新增排放源尚未添加报告期。尚未添加场址。CarbonInk 需要先建立组织、第一个场址和报告年度，才能记录排放。设置工作区打开活动数据组织组织资料工作区已就绪报告期此字段为必填项。保存保存失败。保存中…场址名称场址排放源清单按场地、范围与类别记录排放的对象。选择日期…碳墨 需要一个 AI 服务来读取文档内容。请在 Settings 中配置——你需要一个 provider 的 API key（OpenAI / Anthropic / Azure / DeepSeek 或任何 OpenAI 兼容端点）。打开 Settings尚未配置 AI 服务文档列表已有批量识别在进行中取消识别失败的文档无法自动识别类型——打开文档手动选择识别出错详情已复制复制文本关联活动这个文件还没有关联活动。类型无法加载文档详情文件信息SHA-256大小提取文本没有找到文本层。无法提取文本正在提取文本…仅 PDF 支持文本提取。上传者还没有文档。把 PDF 拖到上方开始。上传账单、发票或凭证，把它们保存在当前工作区。还没有文档正在抽取…正在识别图像（需要更长时间）…抽取完成，待审核抽取失败抽取字段用所选阶段读取 PDF 文本，并把结果暂存为待审核记录。这个 PDF 没有可读取的页面。请先在设置中配置 AI 服务商。把结果加入活动数据前，请先核对下面的字段。重新抽取开始抽取抽取中...已开始抽取AI 抽取清除筛选未找到匹配的文档全部状态加载文档失败下一份无法打开文件打开文档上传和抽取功能在 Phase 1b Task 14 落地。上一份预览关闭文档预览无法渲染预览正在渲染…打开文档详情页这条抽取已经记入活动数据。如需修改或删除，请到「活动数据」页面操作。已确认返回文档列表无法识别单据类型，请手动选择 stage。正在分析单据类型…置信度高低中确认 → 记为活动数据确认失败已确认丢弃确定丢弃这条抽取？不可撤销。丢弃失败已丢弃正在抽取字段…户号用电量（kWh）总金额（元）到达时间类别出发时间目的地距离（km）航班/车次燃料大类燃料品种（票面）发票号货物名称车牌号运输方式加油日期起运地乘客计费终止计费起始数量（kg）供电公司票号运单/箱号舱位/席别单价（元/L）车型/箱型车牌加油量（L）体积（m³）重量（kg）无法自动分类燃料大类——请在确认前手动调整。加载文档失败这份文档还没有抽取结果。无法解析抽取结果。正在加载 PDF 预览…无法预览 PDF。上次抽取已被丢弃。重新抽取会再调一次 LLM —— 如果之前结果不准，建议先换模型或换张更清晰的 PDF。提供方无法自动分类货物类别——请在确认前手动调整。确认后将丢弃当前抽取结果，并以所选类型重新调用 LLM。确认重抽重抽失败文档类型已开始重新抽取SHAStage切换类型重抽前往活动数据 →在活动列表中查看 →搜索文件名选择一个文档查看详情。文件名 A→Z最早上传最近上传电费账单货运发票加油发票此 stage 暂不支持图像输入采购发票差旅票据无抽取已确认已丢弃待审核未分类与当前账套一起保存的账单、发票与证据文件。文件Hash状态上传时间上传文档收起上传完成上传失败把 PDF 拖到这里（可多选），或点击选择文件没有选择受支持的文件只支持 PDF 文件。单据类型文档已上传PDF、XLSX、PNG、JPEG 或 WebP · 单个文件最大 50 MB上传中…当前模型不支持读取图片取消选择表格文件，核对列映射与校验结果后导入。库名称为空或过长（最多 50 字符）当前映射下没有有效行，无法导入暂存文件已失效，请重新选择文件错误行（导入时跳过）导入失败生物源 CO2 因子类别CH4（kg/单位）引用链接CO2e（kg/单位）英文描述中文描述因子编码地区GWP 基准（AR5/AR6）HFCs（kg/单位）计量单位N2O（kg/单位）英文名称中文名称NF3（kg/单位）备注PFCs（kg/单位）范围 (Scope)SF6（kg/单位）年份文件为空文件无法读取文件超过 20MB 上限数据超过 50,000 行不支持的文件类型，请用 .xlsx 或 .csv不是有效的 .xlsx 工作簿导入未填类别，该因子不参与 AI 匹配缺少 CO2e 数值重复因子（与前面行的编码、年份、地区相同）GWP 基准须为 AR5 或 AR6缺少名称（中文或英文名至少填一个）范围须为 1、2 或 3缺少范围缺少单位单位不在内置单位表中，单位换算不适用数值无效年份须为 1990–2100 之间的整数缺少年份已按表头自动识别，如有错误请调整；带 * 为必填字段。列映射库名称如 ecoinvent 3.10、内部台账选择文件…文件读取失败支持 .xlsx / .csv，不超过 20MB、50,000 行；第一个非空行须为表头。重新选择替换导入必填有效行预览导入排放因子库未映射版本留空则用今天日期提醒（仍会导入）该库内没有因子。没有匹配的因子。加载更多加载中…浏览因子搜索名称或因子编码删除库删除失败还没有导入过因子库。导入后会在这里列出。把自购数据集、行业因子库或内部台账整理为 .xlsx / .csv 后导入。导入的因子与内置目录并列出现在所有选择器与 AI 匹配中；每次导入记录来源文件、版本与条数。已绑定活动数据的因子有固定快照，之后替换或删除库都不影响既有数字。导入排放因子库导入因子库已导入的库下载模板模板保存失败模板已保存全部候选正在分析...未找到与该排放源范围/类别匹配的排放因子。原因：为本单据推荐加载中...暂无推荐。浏览推荐自有因子库添加证据证据添加失败添加中…暂无证据附件证据图片预览此文件类型不支持预览移除证据证据移除失败无烟煤柴油汽油液化石油气天然气「保存」只留草稿，随时可改；「保存并定稿」锁定这条答案、字段转为只读，并记入审计轨迹——按钮随后变成「撤销定稿」，需要时可以退回草稿。保存 与 保存并定稿底部动作条作用于整份问卷：批量生成未答题目、导出 Excel 或 PDF、以及一次性确认全部答案。整份问卷的动作问卷里的每个问题都是一张卡片。点「生成答案」，AI 会用这个报告年度的活动数据作答，并在字段下方标出所用的数据来源。每题一张卡片上一步知道了「确认」把抽取结果写成一条活动数据，钉住排放因子并完成计算；「放弃」只丢弃这次抽取，文件本身保留。确认之后会发生什么系统先判断这份文件属于哪一类（电费单、燃油发票、货运单、差旅、问卷），再用对应阶段的字段模板抽取。阶段决定了下方显示哪些字段。抽取阶段如果阶段判错（例如把燃油发票当成电费单），在这里换成正确的阶段重抽，原来那次抽取会被作废。分类判错了？下一步左侧列出全部外发问卷，可按状态筛选、按到期日排序。选中一行即进入答题界面。按状态与到期日追踪客户发来的 .xlsx 问卷从这里导入。上传后系统会把表格解析成逐题卡片，你在卡片里核对、生成、定稿答案，最后导回同一张表。从客户问卷开始确认后这条活动数据就地重算，并写入一条审计事件，其中保留旧因子与旧排放值。已经导出到磁盘的报告文件不受影响，新数值要等下次生成报告才会出现。换绑之后这条活动数据在计算时钉住了某一个版本的排放因子，之后因子库更新也不会悄悄改动它——这正是报告可以复算的前提。当前因子是钉住的快照换绑用于这几种情况：因子库发布了更新年份、地域选错了、或者当初匹配到的并不是合适的条目。选中新因子后可以先看重算预览。什么时候该换把报告、明细表与证据文件打成一个 ZIP 交给客户，附带列明每个文件的清单。交付包一次写出两份：PDF 用于交付，Excel 附录保留可逐条核对的明细表。导出 PDF 与 Excel报告按 ISO 14064-1 的范围汇总：范围一是直接排放，范围二是外购电力与热力，范围三是其他价值链间接排放。分到哪一组取决于活动数据所属排放源的设定，不是导出时才决定的。Scope 1 / 2 / 3 怎么分组跳过已从 CarbonInk 1.x 导入未填写返回返回详情← 返回披露列表清除筛选创建草稿创建失败创建后跳转到详情页，下一步是导出空白 xlsx 邮件发给供应商。创建中...删除确认删除 该披露已入库，其生成的活动数据也会一并从 Scope 3 库存中移除。此操作不可撤销。删除供应商披露？已删除披露。删除中...草稿（待导出）已入库已收回（待审核）已发送供应商导出空白 xlsx导出中...全部状态逾期→ 转到披露填报详情元数据 / MetadataTier 1 — 单位产品碳足迹Tier 2 — 分配排放下一步：点击右下角「导出空白 xlsx」，将文件邮件发给供应商。供应商填写后邮件回传，再回到本页面导入。已入库。供应商回传的排放数据已写入 Scope 3 库存，可在「活动数据」页面查看。供应商回传已解析，等待人工审核。点击「审核并入库」进入审核页面，确认无误后写入活动数据库。如供应商发来修正版，可点「重新导入回填表」覆盖上次解析结果。已发送给供应商。等待回传后，点击右下角「导入回填表」上传供应商邮件附件。导入失败导入回填表导入中...确认并入库预计入库：请先在上方填写「本期采购数量 (kg)」供应商未提供足够数据（需要 Tier 1 单位碳足迹，或 Tier 2 三项齐全）请至少勾选一项答案加载预览失败如果回收文件丢失，请回到详情页点击「重新导出」并请供应商重新填写。加载预览中…没有数据。所选的答案不足以构成 Tier 1 或 Tier 2 路径。请检查所选项。未生成活动行无足够数据路径：供应商：供应商两种口径都填了，默认按 GHG Protocol 优先 Tier 1，可切换。入库口径入库中...尚无供应商披露。点击右上「+ 新建披露」开始向上游供应商收集 Scope 3 Cat 1 数据。没有符合筛选条件的披露。供应商披露至少选择一题。新建披露向上游供应商发送 Scope 3 Cat 1 披露问卷。供应商填写后回传 xlsx，系统自动转换为本企业 Scope 3 库存数据。请先选择报告期请先选择供应商新建供应商披露 / Supplier Disclosure不产生活动行披露不存在。 · 当前报告期 / Reporting period选择报告期供应商法定名称供应商报告期GHG 清单状态 · 必填元数据单位产品碳足迹 (kgCO2e/kg)Scope 1+2 年度排放总量 (kgCO2e)分配方法归因于我方采购的排放量 (kgCO2e)包含的题目 / Included questions重新导出重新导入回填表催办邮件该供应商尚无邮箱。保存后将打开系统邮件客户端，生成催办邮件草稿。填写供应商邮箱修改邮箱供应商邮箱保存并撰写烦请尽快填写此前邮件所附 xlsx 并回传；如有疑问，直接回复本邮件即可。审核并入库搜索供应商名称…从左侧选择一份供应商披露查看详情。按截止日期最早创建按题目数最近创建按供应商名草稿已入库已回收已发送创建并选择供应商 / Supplier供应商法定名称 / Supplier legal name新建选择供应商尚未配置题目。请回到「新建」重选模板。元数据*必填供应商填写：Cat 1 Supplier Disclosure (v1.0) — 7 题模板 / Templatev2.0 仅提供 Cat 1 模板。其他类目（Cat 4 运输、Cat 5 废弃物等）将在后续版本加入。需供应商 PCF本期采购数量 / Purchased quantity (kg)Tier 1 路径下，活动数据排放量 = 供应商单位 PCF × 您本期向其采购的总重量。例如：10000单位产品碳足迹需归因排放量分配排放查看关联活动数据将创建活动行这条记录是「客户披露填报」，不在此处。AI 建议手工填写映射自台账上游台账数据关闭溯源面板数据溯源该记录暂无审计事件溯源信息加载失败尚未被任何答案或冻结报告引用活动数据答案引用此行的答案下游引用排放因子（固定快照）问题冻结快照溯源在活动数据中查看血缘链证据附件审计历史来源单据供应商披露手工录入手工填写的数据——可在下方挂载佐证材料加载中…活动数据仪表盘披露填报披露文档全部文档输入清单概览全部问卷报告输入资料概览排放清单其他系统设置排放源供应商披露系统返回完成新手引导失败。正在创建组织…完成至少填写一种语言的名称。下一步填写公司名称、Site 名称，并确认 2020–2030 之间的报告年度后才能完成。* 必填碳墨 需要 AI 提供方解析文档和回答问卷。可以稍后在设置里配置；现在跳过也可以。我有 API key（向导完成后到设置里填）稍后在设置里配置文档抽取和问卷自动作答依赖 LLM 服务。可以先跳过、稍后再配置。AI 提供方依据 GHG Protocol Corporate Standard，选择组织边界核算方式。股权比例 — 按对合资公司持股比例分配排放。财务控制 — 核算你拥有财务控制权的运营设施排放。经营控制 — 算自己运营的设施排放，无论是否持股。多数小厂适用。依据 GHG Protocol — 你如何核算\"非完全所有\"设施的排放？组织边界国家行业请选择行业…英文名中文名或英文名至少填一个。中文名告诉我们公司的基本情况，决定排放清单的核算边界。公司基本信息地址Site 是物理地点（工厂、办公楼、仓库）。后面可以加更多。国家代码Site 名称（English）Site 名称（中文）厂区是物理位置：工厂、办公室、仓库等。引导结束后可以继续添加。添加第一个 Site默认本年。选择你要核算排放的财年。选择本次核算的财年。后续可以添加其他年份。报告年度引导设置年度月度季度该页面将在 Phase 2 完成。从中国大陆连接延迟较高全球 endpoint，从中国访问延迟较高。从中国大陆连接通常更快从中国延迟低，中文能力强，按 token 计费，价格较低。从中国大陆连接延迟较高全球 endpoint，从中国访问延迟较高。导出 PDF取消导出导出问卷为 PDF选择导出语言。英语语言中文 (zh-CN)正在生成 PDF...截止日期生成时间草稿已定稿来源目录(未答)未指定保存答案失败答案已保存Phase 2.2b 将在此处生成答案。← 返回披露填报列表短答关闭需要先在活动数据中录入该年度的电、油、运费等记录，AI 才能生成有依据的答案。去录入活动数据 →题型叙述披露填报不存在数值单元格题目选择一道题，编辑它的答案。单位还没有披露填报披露填报从客户发来的 .xlsx 工作表开始：导入、逐题核对答案，再导出完成的工作表。清除筛选未找到匹配的披露填报全部状态确认全部答案新建披露填报搜索客户名称选择一份披露填报以查看并作答问题。客户 A→Z截止日期最早创建问题数量最近创建答题中已导出已定稿草稿解析中发给客户、用本清单作答的披露填报。客户截止日期题目数状态报告年度客户名称截止日期（可选）解析失败点击选择或拖入 .xlsx 文件客户名称与 .xlsx 文件必填正在解析问卷…新建披露填报上传 Excel 并解析报告年度调用你配置的 AI 供应商，寻找规则无法表达的分类问题。尚未配置 AI 供应商 —— 上方的确定性检查已照常完成。没有发现问题排放源全期无数据活动数据落在报告期之外问题尚未作答可能缺少某个应有的排放源同比对比没有可锚定的基准。尚未设定基准年已交付的数字与当前账本不一致供应商披露已逾期单位与排放因子量纲不符数量明显偏离同类行疑似重复行同一报告期混用了 GWP 口径排放源的分类与其名称不一致无凭证支撑的行该行没有审计轨迹因子年份与报告年份相差较远所属因子库已被删除对本报告期做一遍确定性检查，无需配置 AI 供应商。忽略体检当前报告期盘查体检请先建立报告期，再运行盘查体检。查看重新体检深度复核（AI）复核中…开始体检体检中…阻断提示警告盘查体检重新镶嵌取消确认重新镶嵌当前排放当前重新镶嵌排放因子新排放选择新的排放因子预览重做已重做重做失败。取消确认导出 (PDF + Excel)导出交付包 (ZIP)导出 PDF导出 Excel 附录生成报告已取消生成报告。ISO 14064-1 盘查报告报告类型TCFD 气候披露（四支柱）英语语言中文 (zh-CN)盘查报告生成 ISO 14064-1 风格的报告。报告新建报告该报告期暂无活动数据。暂无报告期。未配置 LLM 提供商，请打开设置。报告期治理指标与目标风险管理战略预览生成报告后可在此预览。正在装配清单数据...正在撰写组织边界...正在撰写重大变动...正在撰写排放概要...正在收尾...正在撰写方法学...正在撰写观察发现...正在撰写报告范围...重新生成重新生成会丢弃未保存的修改，是否继续？组织边界重大变动排放概要方法学观察发现报告范围请先在设置中填写组织档案。必填高德接口出错，请检查地址格式后重试。尚未配置高德 Key，请到设置中填写。高德接口调用额度已用完，请稍后再试。高德未能找到这两个地点之间的路线。查询距离查询中…应用 ID应用Chromium已复制到剪贴板复制开发版ElectronNodeNSGo打开数据目录无法打开数据目录。在文件管理器里显示 app 的数据目录（SQLite 数据库、附件、设置）。打开日志目录无法打开日志目录。按天滚动的日志文件，留存 14 天，便于客服排错。无法打开技术支持邮箱。打开官网无法打开官网。平台运行时support@carbonink.xyz技术支持数据目录版本官网carbonink.xyz正在处理…Claude CodeClaude Desktop配置已配置Cursor让 Claude Code、Codex、Cursor 和 Claude Desktop 通过 CarbonInk MCP 服务器访问当前账套。写入仍经过 CarbonInk 的存储、排放因子镶嵌与审计记录。安装技能未配置未检测到Pi：请安装 pi-mcporter——它会从 ~/.claude.json 发现 carbonink 服务器。移除修改后请重启 agent 宿主或开启新会话。Agent 技能Agent 技能已安装。已安装未安装Agent 技能已移除。有更新可用Agent 集成更新清空 AI 缓存清空 AI 缓存失败正在清空…保存重复的 AI 结果（EF 匹配、readiness），重复运行时不再重复计费，可随时清空。AI 缓存用于文档抽取。API 密钥保存在系统钥匙串中，不会写入工作区文件。用于货运与差旅记录的「查询距离」。可在 https://lbs.amap.com/dev/ 免费申请（每日 10 万次）。Key 保存在当前账套，不写入系统钥匙串。高德（AMap）路由 KeyAPI Key（可选）高德 Web 服务 Key高德 Key 已保存API 密钥留空则保留已保存的密钥替换已保存当前系统没有安全存储，无法在此保存密钥。外观基准年（未选）股权法财务控制法合并方法运营控制法取消每次启动 CarbonInk 会写入一份每日备份到自动备份目录，最近 7 份保留。自动备份打开自动备份目录无法打开自动备份目录。保存自动备份设置失败。启用自动备份备份是单个 .carbonink-backup 文件（SQLite 数据库）。v1 不包含附件（PDF 等）— 还原后可以重新上传。数据与存储已确认的抽取记录会保留 LLM 原始响应。清理这些缓存是安全的，不会影响活动、报告或任何用户数据。清理 LLM 缓存无 LLM 缓存。缓存数据库大小数据目录导出备份导出失败已保存备份导入备份导入会覆盖当前所有数据，应用将重启。继续吗？还原失败已还原备份，正在重启…删除全部数据 — 组织、厂区、活动、文档、抽取记录、审计日志。应用将重启并进入引导流程。重置所有数据重置并重启输入 RESET 确认重置所有数据正在重置 — 重启中…语言与主题引导与缓存首次进入某个界面时播放一次的分步说明。引导提示关开重新播放全部引导下次进入各个界面时会重新播放引导。English影响整个 app — 侧栏、对话框、导出。报告会保持创建时所用的语言。界面语言简体中文深色跟随系统、强制浅色，或强制深色。外观浅色跟随系统关于数据通用集成组织批量导入台账时，某行数量偏离组内中位数超过 N 倍（双向）即标记为疑似离群。仅对当前账套生效；警告不会阻断导入。批量导入异常检测请输入 2 到 1000 之间的数字离群倍数（2–1000）保存阈值离群倍数已保存语言中文English跟随系统加载设置失败配置重新配置移除—查看接入指南服务器可执行文件Claude CodeClaude DesktopCursorPi写入配置失败配置文件不是合法 JSON启用 MCP 集成关闭后下方按钮被禁用。已配置的客户端仍可使用，直到你点击「移除」。Pi 暂未提供原生 mcpServers 配置。请用 pi-mcporter 桥接扩展：1. 在 Pi 里安装桥接扩展：2. 重启 Pi，carbonink MCP server 会自动被检测到。把 CarbonInk 接入 Pi移除配置失败服务器脚本已配置 ✓配置文件不是合法 JSON — 请手动打开修复已配置但路径过期 — 请点「重新配置」已检测到，未配置未检测到上方的 Skill 告诉 agent 何时该查询碳墨；下方的 MCP 配置告诉它如何查（用哪个 server、有哪些工具）。步骤 2 · 配置 MCP 客户端MCP 集成检测到 CarbonInk 1.x 数据目录，新版首次启动时已自动导入其中的账套。1.x 的文件是复制而不是移动，自动备份和附件一并复制，原文件仍保留在原处。当前数据目录已从 CarbonInk 1.x 导入——这个账套现在存放在新的数据目录中。CarbonInk 1.x 数据目录这台电脑上没有找到 CarbonInk 1.x 数据目录。已从 1.x 导入 AI 提供商设置。请在上方 AI 提供商中重新输入 API 密钥，以便继续使用文档提取。打开当前目录打开 1.x 目录从 CarbonInk 1.x 迁移图像推理自定义 id：不在内置目录中，保存前请先测试连接。获取最新请先输入（或保存）API key，再获取。模型列表已更新。获取中…请选择模型…搜索模型…列表可能已过时。推荐模型设置分类公司身份保存基本信息组织档案（ISO 14064-1）用于盘查报告。报告档案保存报告档案无匹配结果覆盖 base URL（高级）自定义（OpenAI 兼容）全部服务商推荐去官网注册全球节点，从中国访问延迟较高；长文写作强。任意 OpenAI 兼容端点，模型 ID 手动填写。国内低延迟，中文强，按 token 计费，成本低。通过 Google AI Studio 访问全球节点，从中国访问延迟较高。国内托管的 Kimi 模型，中文支持好。全球节点，从中国访问延迟较高。模型服务商请选择服务商…搜索服务商…显示在 ISO 14064-1 与 TCFD 报告封面。按账套存储——可为每个客户设置各自的 logo。PNG/JPEG，最大 512 KB。移除报告 Logo 已移除报告 Logo不支持的图片格式——请用 PNG 或 JPEG选择 Logo更换报告 Logo 已保存图片过大——最大 512 KB保存档案组织档案已更新。责任人 — 姓名责任人 — 职务保存保存设置失败设置已保存保存中…关于版本信息、运行时与支持链接。AI 服务配置 LLM provider 与 API key。文档抽取、问卷自动作答、报告叙述都依赖此服务。AMap 路由用于差旅与货运记录的距离查询（可选）。数据备份、还原、重置、缓存清理。因子库导入并管理自有排放因子库通用界面语言、显示，以及作用于整个 app 的偏好。MCP 服务把 碳墨 集成进 Claude Desktop —— 在对话中直接查询排放源与活动。组织资料ISO 14064-1 报告必需的元数据：组织边界、责任人、基准年。软件更新查看当前版本与下载新版本。账套一个客户一个数据库文件安装移除更新Skill 操作失败Claude Code（~/.claude/skills/）Claude Desktop（Claude/skills/）Codex（~/.codex/skills/）Cursor（~/.cursor/skills/）Pi（~/.pi/agent/skills/）打开 Agent 会话（预加载 Skill）启动宿主检测中…未检测到 agent host（仅 ~/.agents/skills/）Skill 已移除。未安装已安装 — 可更新让 AI agent 知道何时该查询你的碳墨数据。会复制到 ~/.agents/skills/，并为检测到的每个 agent host 创建 symlink。步骤 1 · 安装 Agent SkillSkill 已更新。测试连接连接失败连接成功测试中…深色浅色跟随系统设置退出时会保存窗口位置与大小。账套MCPMCP·未构建MCP·待配置切换侧栏排序启用取消更新失败保存排放源已更新编辑排放源否是添加排放源取消添加添加失败已加入组织排放源已添加批量添加失败添加中…从目录添加全部类别取消全选目录暂无内容。加载更多未找到匹配的排放源请先创建一个 Site。范围 1 — 直接排放范围 1范围 2 — 能源间接排放范围 2范围 3 — 其他间接排放范围 3全部搜索名称、类别或来源排放源目录创建排放源失败排放源是清单的骨架——每一条活动数据都要挂在某个排放源下。从目录添加可以直接带出范围、分类和排放因子，也可以自己手动定义。还没有排放源清除筛选未找到匹配的排放源分类（可选）自定义值…未找到匹配的分类当前值下游（3.9–3.15）上游（3.1–3.8）GHG Protocol 类别，决定推荐哪些排放因子。不设置非标准选择分类…搜索分类…名称范围范围 1 — 直接排放范围 2 — 外购能源范围 3 — 价值链Site创建排放源正在创建…已停用加载排放源失败搜索名称、类别或 GHG 路径尚未使用启用分类名称范围关闭删除披露删除该披露？由其入库的清单行也会一并删除。取消删除联系邮箱请先填写邮箱再发送催办。保存邮箱无法保存邮箱邮箱已保存导出空白 Excel正在生成工作簿…已定稿导入已填 Excel选择文件正在读取供应商文件…该填报没有可入库的层级，未写入清单。打开邮件客户端催办供应商催办将在系统默认邮件客户端中打开一封预填好的邮件。审核导入供应商披露（未答）尚无供应商披露。点击右上「+ 新建披露」开始向上游供应商收集 Scope 3 数据。向供应商发出问卷，再跟踪回收情况；回收的答案可以直接转成活动数据。文件过大。该工作簿不是 CarbonInk 披露模板。该工作簿对应其他报告年度。该工作簿属于另一份披露。新建披露供应商披露逾期已逾期接受已填项取消排放因子（Tier 3）未找到单位兼容的排放因子请为 Tier 3 选择单位兼容的排放因子。请核对数值后入库。未勾选的行只保留在披露中。入库正在写入清单…采购数量（kg）Tier 1 必填请输入有效数量。Tier 1 需要填写采购/活动数量。入库层级自动（优先 Tier 1 > 2 > 3）Tier 1 — 产品碳足迹Tier 3 — 活动数据Tier 2 — 分配排放审核供应商填报搜索供应商名称…选择一份供应商披露以查看回复与状态。全部状态草稿状态已入库已收回已发送发给供应商的数据请求，以及回收的结果。联系邮箱无法创建披露或新增供应商供应商名称包含的问题请选择供应商或填写名称，并至少包含一个问题。创建草稿供应商选择供应商披露模板新建供应商披露报告年度供应商邮箱（可选，用于催办）返回Scope 3 类别模板已删除。编辑自定义模板新建自定义模板模板名称（英文）模板名称（中文）添加题目题目描述（英文）题型移除层级期望单位（可选）题目描述（中文）题目列表保存模板模板已保存。基础信息Tier 1（单位碳足迹）Tier 3（活动数据）Tier 2（分配排放）内置内置模板管理模板关闭尚无自定义模板。可复制内置模板修改，或新建空白模板。自定义模板删除复制并自定义编辑新建模板供应商披露模板后退详情前进撤销已撤销撤销失败。kg CO2e在后台自动检查软件更新。自动检查更新此构建已关闭更新检查。开发构建不检查更新。当前环境不支持自动更新。检查更新打开下载页carbonink.xyz/zh/download重启并更新软件更新保持 碳墨 为最新版本，获取最新功能和修复。正在检查更新...尚未检查更新。当前已是最新版本。更新已就绪，重启 碳墨 即可完成安装。已在系统更新窗口中显示检查结果。当前账套当前每个账套是一个独立的本地数据库文件，客户数据物理隔离。切换后应用会重新加载。新建账套新账套名称（如：客户名）账套已创建，点「切换」开始使用删除无法删除——请先切换到其他账套账套已删除，数据文件已归档客户账套名称不能为空且不超过 60 字重命名取消保存切换切换失败",
 	[]uint16{
-		18,
-		24,
-		21,
-		98,
-		35,
-		10,
-		45,
-		21,
-		24,
-		137,
-		141,
-		18,
-		21,
-		21,
-		12,
-		24,
-		6,
-		12,
-		27,
-		54,
-		63,
-		6,
-		18,
-		64,
-		14,
-		42,
-		60,
-		18,
-		12,
-		12,
-		9,
-		18,
-		9,
-		18,
-		12,
-		15,
-		6,
-		38,
-		12,
-		21,
-		24,
-		15,
-		63,
-		57,
-		18,
-		33,
-		30,
-		16,
-		16,
-		12,
-		12,
-		15,
-		12,
-		33,
-		6,
-		4,
-		12,
-		6,
-		9,
-		12,
-		6,
-		21,
-		36,
-		15,
-		16,
-		113,
-		15,
-		12,
-		31,
-		69,
-		9,
-		12,
-		66,
-		9,
-		9,
-		12,
-		6,
-		6,
-		78,
-		72,
-		24,
-		48,
-		36,
-		18,
-		21,
-		66,
-		12,
-		6,
-		6,
-		6,
-		12,
-		12,
-		15,
-		6,
-		12,
-		87,
-		12,
-		12,
-		9,
-		9,
-		9,
-		84,
-		24,
-		6,
-		18,
-		9,
-		37,
-		33,
-		18,
-		30,
-		9,
-		30,
-		42,
-		33,
-		18,
-		33,
-		9,
-		45,
-		9,
-		9,
-		75,
-		9,
-		15,
-		12,
-		18,
-		44,
-		12,
-		6,
-		18,
-		12,
-		12,
-		15,
-		18,
-		21,
-		6,
-		6,
-		18,
-		18,
-		15,
-		9,
-		72,
-		15,
-		24,
-		17,
-		27,
-		6,
-		32,
-		22,
-		30,
-		12,
-		6,
-		6,
-		12,
-		12,
-		36,
-		18,
-		6,
-		12,
-		19,
-		12,
-		9,
-		45,
-		12,
-		18,
-		27,
-		12,
-		18,
-		48,
-		12,
-		45,
-		12,
-		6,
-		15,
-		6,
-		24,
-		12,
-		6,
-		6,
-		6,
-		15,
-		6,
-		87,
-		18,
-		18,
-		18,
-		18,
-		24,
-		12,
-		12,
-		10,
-		18,
-		12,
-		12,
-		20,
-		12,
-		12,
-		12,
-		12,
-		18,
-		12,
-		18,
-		12,
-		6,
-		33,
-		18,
-		12,
-		12,
-		30,
-		6,
-		12,
-		12,
-		6,
-		7,
-		6,
-		6,
-		6,
-		9,
-		6,
-		6,
-		22,
-		6,
-		6,
-		41,
-		9,
-		18,
-		21,
-		12,
-		27,
-		21,
-		18,
-		57,
-		12,
-		18,
-		8,
-		8,
-		8,
-		153,
-		18,
-		18,
-		112,
-		12,
-		18,
-		171,
-		21,
-		15,
-		9,
-		63,
-		15,
-		8,
-		45,
-		66,
-		19,
-		12,
-		12,
-		21,
-		18,
-		15,
-		12,
-		15,
-		6,
-		6,
-		15,
-		12,
-		18,
-		69,
-		27,
-		15,
-		18,
-		12,
-		15,
-		18,
-		15,
-		12,
-		15,
-		24,
-		21,
-		88,
-		15,
-		18,
-		6,
-		12,
-		18,
-		9,
-		24,
-		6,
-		15,
-		12,
-		12,
-		6,
-		9,
-		57,
-		15,
-		196,
-		15,
-		22,
-		12,
-		30,
-		6,
-		21,
-		54,
-		12,
-		6,
-		9,
-		12,
-		12,
-		36,
-		6,
-		24,
-		12,
-		7,
-		6,
-		12,
-		24,
-		18,
-		21,
-		29,
-		9,
-		47,
-		69,
-		15,
-		15,
-		45,
-		24,
-		12,
-		12,
-		74,
-		38,
-		40,
-		63,
-		12,
-		12,
-		12,
-		15,
-		9,
-		12,
-		24,
-		12,
-		18,
-		9,
-		18,
-		6,
-		57,
-		9,
-		6,
-		6,
-		12,
-		18,
-		15,
-		21,
-		102,
-		9,
-		18,
-		51,
-		27,
-		9,
-		3,
-		3,
-		3,
-		29,
-		12,
-		9,
-		6,
-		42,
-		12,
-		9,
-		21,
-		6,
-		18,
-		18,
-		12,
-		6,
-		12,
-		9,
-		14,
-		13,
-		12,
-		24,
-		9,
-		12,
-		9,
-		12,
-		12,
-		9,
-		6,
-		12,
-		12,
-		14,
-		12,
-		6,
-		13,
-		13,
-		17,
-		13,
-		6,
-		16,
-		15,
-		14,
-		66,
-		18,
-		36,
-		27,
-		26,
-		19,
-		139,
-		9,
-		66,
-		76,
-		12,
-		12,
-		12,
-		21,
-		3,
-		5,
-		18,
-		22,
-		28,
-		15,
-		33,
-		15,
-		12,
-		12,
-		12,
-		12,
-		12,
-		34,
-		12,
-		12,
-		9,
-		9,
-		9,
-		9,
-		9,
-		63,
-		6,
-		4,
-		6,
-		12,
-		12,
-		12,
-		6,
-		12,
-		59,
-		30,
-		23,
-		12,
-		15,
-		60,
-		12,
-		33,
-		6,
-		63,
-		46,
-		45,
-		45,
-		30,
-		12,
-		20,
-		6,
-		18,
-		12,
-		19,
-		12,
-		12,
-		12,
-		6,
-		23,
-		19,
-		12,
-		18,
-		12,
-		12,
-		18,
-		6,
-		19,
-		14,
-		18,
-		6,
-		12,
-		18,
-		24,
-		23,
-		48,
-		31,
-		6,
-		43,
-		18,
-		63,
-		28,
-		51,
-		24,
-		12,
-		12,
-		54,
-		12,
-		40,
-		12,
-		75,
-		9,
-		9,
-		33,
-		15,
-		18,
-		85,
-		12,
-		12,
-		6,
-		15,
-		21,
-		9,
-		6,
-		24,
-		24,
-		24,
-		24,
-		12,
-		12,
-		12,
-		27,
-		9,
-		12,
-		60,
-		315,
-		21,
-		15,
-		15,
-		12,
-		18,
-		15,
-		12,
-		15,
-		61,
-		9,
-		18,
-		12,
-		15,
-		6,
-		6,
-		15,
-		12,
-		18,
-		12,
-		18,
-		18,
-		30,
-		12,
-		18,
-		9,
-		6,
-		6,
-		15,
-		9,
-		201,
-		26,
-		125,
-		21,
-		168,
-		18,
-		9,
-		9,
-		147,
-		27,
-		189,
-		12,
-		135,
-		18,
-		9,
-		111,
-		27,
-		172,
-		21,
-		210,
-		12,
-		162,
-		30,
-		177,
-		18,
-		104,
-		9,
-		88,
-		20,
-		238,
-		28,
-		6,
-		27,
-		9,
-		6,
-		12,
-		22,
-		12,
-		12,
-		12,
-		84,
-		12,
-		6,
-		12,
-		88,
-		24,
-		24,
-		18,
-		12,
-		21,
-		9,
-		24,
-		18,
-		17,
-		12,
-		12,
-		6,
-		28,
-		20,
-		32,
-		23,
-		146,
-		108,
-		225,
-		108,
-		12,
-		15,
-		12,
-		15,
-		15,
-		50,
-		91,
-		27,
-		18,
-		99,
-		18,
-		15,
-		79,
-		18,
-		15,
-		9,
-		12,
-		84,
-		12,
-		12,
-		110,
-		36,
-		15,
-		21,
-		12,
-		140,
-		21,
-		21,
-		43,
-		18,
-		18,
-		10,
-		28,
-		15,
-		21,
-		18,
-		16,
-		19,
-		33,
-		37,
-		12,
-		42,
-		36,
-		12,
-		21,
-		12,
-		96,
-		21,
-		12,
-		15,
-		15,
-		99,
-		15,
-		24,
-		51,
-		15,
-		12,
-		12,
-		12,
-		15,
-		6,
-		9,
-		9,
-		9,
-		15,
-		20,
-		43,
-		6,
-		15,
-		57,
-		9,
-		7,
-		18,
-		42,
-		17,
-		108,
-		16,
-		44,
-		102,
-		14,
-		21,
-		18,
-		12,
-		24,
-		18,
-		57,
-		9,
-		12,
-		15,
-		18,
-		18,
-		12,
-		27,
-		24,
-		42,
-		12,
-		6,
-		21,
-		12,
-		30,
-		6,
-		12,
-		6,
-		24,
-		9,
-		12,
-		12,
-		12,
-		15,
-		12,
-		57,
-		12,
-		12,
-		9,
-		12,
-		6,
-		6,
-		12,
-		6,
-		6,
-		6,
-		12,
-		6,
-		12,
-		6,
-		12,
-		6,
-		6,
-		6,
-		9,
-		15,
-		6,
-		6,
-		27,
-		21,
-		6,
-		36,
-		9,
-		96,
-		8,
-		113,
-		50,
-		24,
-		89,
-		12,
-		74,
-		62,
-		71,
-		92,
-		74,
-		12,
-		6,
-		6,
-		18,
-		9,
-		39,
-		9,
-		72,
-		18,
-		6,
-		80,
-		12,
-		24,
-		23,
-		93,
-		20,
-		51,
-		63,
-		12,
-		12,
-		6,
-		6,
-		6,
-		33,
-		33,
-		48,
-		33,
-		73,
-		33,
-		48,
-		10,
-		6,
-		6,
-		19,
-		21,
-		6,
-		6,
-		14,
-		19,
-		12,
-		12,
-		6,
-		9,
-		6,
-		6,
-		8,
-		9,
-		18,
-		15,
-		38,
-		28,
-		6,
-		6,
-		111,
-		25,
-		6,
-		6,
-		21,
-		6,
-		9,
-		6,
-		39,
-		6,
-		21,
-		115,
-		12,
-		30,
-		12,
-		18,
-		18,
-		18,
-		51,
-		12,
-		12,
-		12,
-		12,
-		12,
-		9,
-		9,
-		9,
-		6,
-		9,
-		51,
-		6,
-		12,
-		9,
-		6,
-		12,
-		12,
-		24,
-		12,
-		34,
-		34,
-		21,
-		18,
-		22,
-		12,
-		76,
-		75,
-		18,
-		24,
-		33,
-		18,
-		36,
-		39,
-		21,
-		42,
-		24,
-		33,
-		27,
-		15,
-		35,
-		39,
-		21,
-		24,
-		39,
-		27,
-		70,
-		6,
-		21,
-		12,
-		48,
-		6,
-		12,
-		20,
-		12,
-		12,
-		12,
-		6,
-		6,
-		6,
-		12,
-		12,
-		6,
-		18,
-		12,
-		6,
-		24,
-		9,
-		24,
-		6,
-		6,
-		9,
-		15,
-		6,
-		26,
-		21,
-		10,
-		19,
-		12,
-		24,
-		24,
-		12,
-		32,
-		6,
-		6,
-		14,
-		12,
-		37,
-		6,
-		12,
-		33,
-		18,
-		44,
-		9,
-		6,
-		15,
-		12,
-		6,
-		6,
-		33,
-		27,
-		27,
-		27,
-		27,
-		15,
-		24,
-		27,
-		27,
-		12,
-		57,
-		12,
-		12,
-		12,
-		9,
-		12,
-		12,
-		39,
-		6,
-		54,
-		49,
-		54,
-		51,
-		12,
-		12,
-		9,
-		6,
-		8,
-		21,
-		6,
-		9,
-		8,
-		4,
-		4,
-		18,
-		27,
-		90,
-		18,
-		27,
-		67,
-		33,
-		12,
-		21,
-		6,
-		9,
-		21,
-		12,
-		12,
-		6,
-		6,
-		13,
-		15,
-		11,
-		14,
-		6,
-		9,
-		6,
-		177,
-		12,
-		9,
-		12,
-		86,
-		6,
-		52,
-		12,
-		24,
-		9,
-		9,
-		24,
-		15,
-		12,
-		6,
-		16,
-		22,
-		15,
-		109,
-		9,
-		91,
-		176,
-		26,
-		19,
-		21,
-		20,
-		10,
-		33,
-		6,
-		9,
-		60,
-		6,
-		9,
-		12,
-		9,
-		15,
-		12,
-		15,
-		6,
-		95,
-		12,
-		24,
-		33,
-		33,
-		18,
-		130,
-		15,
-		137,
-		17,
-		17,
-		6,
-		15,
-		12,
-		12,
-		12,
-		15,
-		12,
-		66,
-		12,
-		33,
-		128,
-		18,
-		15,
-		19,
-		18,
-		29,
-		15,
-		15,
-		57,
-		12,
-		3,
-		3,
-		24,
-		51,
-		7,
-		93,
-		12,
-		12,
-		6,
-		48,
-		6,
-		6,
-		12,
-		6,
-		6,
-		6,
-		6,
-		6,
-		162,
-		24,
-		36,
-		26,
-		12,
-		21,
-		6,
-		6,
-		7,
-		12,
-		18,
-		6,
-		12,
-		6,
-		3,
-		18,
-		24,
-		11,
-		14,
-		6,
-		2,
-		18,
-		29,
-		17,
-		99,
-		76,
-		34,
-		60,
-		23,
-		18,
-		15,
-		13,
-		55,
-		53,
-		24,
-		12,
-		134,
-		32,
-		10,
-		93,
-		106,
-		18,
-		84,
-		26,
-		57,
-		126,
-		18,
-		17,
-		24,
-		6,
-		6,
-		69,
-		12,
-		49,
-		24,
-		12,
-		18,
-		15,
-		24,
-		12,
-		12,
-		12,
-		18,
-		29,
-		21,
-		12,
-		18,
-		15,
-		27,
-		28,
-		15,
-		6,
-		15,
-		63,
-		54,
-		61,
-		75,
-		48,
-		45,
-		6,
-		9,
-		21,
-		18,
-		135,
-		6,
-		21,
-		11,
-		49,
-		11,
-		6,
-		21,
-		31,
-		12,
-		24,
-		20,
-		20,
-		6,
-		18,
-		15,
-		12,
-		6,
-		42,
-		9,
-		103,
-		11,
-		57,
-		6,
-		42,
-		9,
-		36,
-		6,
-		62,
-		10,
-		88,
-		12,
-		78,
-		12,
-		39,
-		6,
-		33,
-		6,
-		6,
-		6,
-		18,
-		34,
-		34,
-		27,
-		29,
-		27,
-		40,
-		12,
-		12,
-		50,
-		18,
-		9,
-		23,
-		141,
-		30,
-		18,
-		12,
-		12,
-		12,
-		12,
-		6,
-		6,
-		12,
-		6,
-		42,
-		6,
-		3,
-		14,
-		14,
-		12,
-		6,
-		6,
-		6,
-		12,
-		6,
-		18,
-		15,
-		3,
-		3,
-		15,
-		6,
-		6,
-		12,
-		24,
-		9,
-		18,
-		12,
-		15,
-		12,
-		12,
-		21,
-		12,
-		27,
-		26,
-		25,
-		8,
-		31,
-		8,
-		31,
-		8,
-		6,
-		30,
-		15,
-		21,
-		183,
-		18,
-		12,
-		27,
-		18,
-		15,
-		24,
-		9,
-		22,
-		21,
-		55,
-		9,
-		9,
-		15,
-		15,
-		6,
-		6,
-		25,
-		25,
-		22,
-		4,
-		15,
-		15,
-		9,
-		21,
-		35,
-		12,
-		6,
-		6,
-		6,
-		6,
-		6,
-		12,
-		63,
-		6,
-		6,
-		12,
-		36,
-		12,
-		18,
-		15,
-		18,
-		24,
-		9,
-		18,
-		12,
-		30,
-		54,
-		21,
-		15,
-		75,
-		12,
-		15,
-		12,
-		104,
-		99,
-		15,
-		44,
-		39,
-		36,
-		12,
-		21,
-		9,
-		15,
-		6,
-		24,
-		36,
-		50,
-		66,
-		6,
-		21,
-		20,
-		13,
-		24,
-		41,
-		12,
-		33,
-		26,
-		23,
-		23,
-		21,
-		24,
-		54,
-		12,
-		6,
-		6,
-		9,
-		9,
-		9,
-		57,
-		12,
-		18,
-		18,
-		15,
-		15,
-		66,
-		12,
-		9,
-		15,
-		12,
-		21,
-		12,
-		42,
-		6,
-		14,
-		18,
-		21,
-		21,
-		24,
-		24,
-		12,
-		24,
-		6,
-		6,
-		6,
-		24,
-		24,
-		12,
-		12,
-		18,
-		12,
-		27,
-		24,
-		24,
-		6,
-		12,
-		12,
-		6,
-		78,
-		15,
-		6,
-		18,
-		6,
-		12,
-		21,
-		6,
-		6,
-		6,
-		6,
-		9,
-		15,
-		7,
-		36,
-		18,
-		33,
-		30,
-		36,
-		12,
-		15,
-		25,
-		15,
-		12,
-		62,
-		21,
-		21,
-		27,
-		53,
-		48,
-		12,
-		6,
-		114,
-		12,
-		36,
-		45,
-		6,
-		45,
-		39,
-		12,
-		37,
-		9,
-		6,
-		6,
-		6,
-		12,
+		18, 24, 21, 98, 35, 10, 45, 21, 24, 137, 141, 18, 21, 21, 12, 24,
+		6, 12, 27, 54, 63, 6, 18, 64, 14, 42, 60, 18, 12, 12, 9, 18,
+		9, 18, 12, 15, 6, 38, 12, 21, 24, 15, 63, 57, 18, 33, 30, 16,
+		16, 12, 12, 15, 12, 33, 6, 4, 12, 6, 9, 12, 6, 21, 36, 15,
+		16, 113, 15, 12, 31, 69, 9, 12, 66, 9, 9, 12, 6, 6, 78, 72,
+		24, 48, 36, 18, 21, 66, 12, 6, 6, 6, 12, 12, 15, 6, 12, 87,
+		12, 12, 9, 9, 9, 84, 24, 6, 18, 9, 37, 33, 18, 30, 9, 30,
+		42, 33, 18, 33, 9, 45, 9, 9, 75, 9, 15, 12, 18, 44, 12, 6,
+		18, 12, 12, 15, 18, 21, 6, 6, 18, 18, 15, 9, 72, 15, 24, 17,
+		27, 6, 32, 22, 30, 12, 6, 6, 12, 12, 36, 18, 6, 12, 19, 12,
+		9, 45, 12, 18, 27, 12, 18, 48, 12, 45, 12, 6, 15, 6, 24, 12,
+		6, 6, 6, 15, 6, 87, 18, 18, 18, 18, 24, 12, 12, 10, 18, 12,
+		12, 20, 12, 12, 12, 12, 18, 12, 18, 12, 6, 33, 18, 12, 12, 30,
+		6, 12, 12, 6, 7, 6, 6, 6, 9, 6, 6, 22, 6, 6, 41, 9,
+		18, 21, 12, 27, 21, 18, 57, 12, 18, 8, 8, 8, 153, 18, 18, 112,
+		12, 18, 171, 21, 15, 9, 63, 15, 8, 45, 66, 19, 12, 12, 21, 18,
+		15, 12, 15, 6, 6, 15, 12, 18, 69, 27, 15, 18, 12, 15, 18, 15,
+		12, 15, 24, 21, 88, 15, 18, 6, 12, 18, 9, 24, 6, 15, 12, 12,
+		6, 9, 57, 15, 196, 15, 22, 12, 30, 6, 21, 54, 12, 6, 9, 12,
+		12, 36, 6, 24, 12, 7, 6, 12, 24, 18, 21, 29, 9, 47, 69, 15,
+		15, 45, 24, 12, 12, 74, 38, 40, 63, 12, 12, 12, 15, 9, 12, 24,
+		12, 18, 9, 18, 6, 57, 9, 6, 6, 12, 18, 15, 21, 102, 9, 18,
+		51, 27, 9, 3, 3, 3, 29, 12, 9, 6, 42, 12, 9, 21, 6, 18,
+		18, 12, 6, 12, 9, 14, 13, 12, 24, 9, 12, 9, 12, 12, 9, 6,
+		12, 12, 14, 12, 6, 13, 13, 17, 13, 6, 16, 15, 14, 66, 18, 36,
+		27, 26, 19, 139, 9, 66, 76, 12, 12, 12, 21, 3, 5, 18, 22, 28,
+		15, 33, 15, 12, 12, 12, 12, 12, 34, 12, 12, 9, 9, 9, 9, 9,
+		63, 6, 4, 6, 12, 12, 12, 6, 12, 59, 30, 23, 12, 15, 60, 12,
+		33, 6, 63, 46, 45, 45, 30, 12, 20, 6, 18, 12, 19, 12, 12, 12,
+		6, 23, 19, 12, 18, 12, 12, 18, 6, 19, 14, 18, 6, 12, 18, 24,
+		23, 48, 31, 6, 43, 18, 63, 28, 51, 24, 12, 12, 54, 12, 40, 12,
+		75, 9, 9, 33, 15, 18, 85, 12, 12, 6, 15, 21, 9, 6, 24, 24,
+		24, 24, 12, 12, 12, 27, 9, 12, 60, 315, 21, 15, 15, 12, 18, 15,
+		12, 15, 61, 9, 18, 12, 15, 6, 6, 15, 12, 18, 12, 18, 18, 30,
+		12, 18, 9, 6, 6, 15, 9, 201, 26, 125, 21, 168, 18, 9, 9, 147,
+		27, 189, 12, 135, 18, 9, 111, 27, 172, 21, 210, 12, 162, 30, 177, 18,
+		104, 9, 88, 20, 238, 28, 6, 27, 9, 6, 12, 22, 12, 12, 12, 84,
+		12, 6, 12, 88, 24, 24, 18, 12, 21, 9, 24, 18, 17, 12, 12, 6,
+		28, 20, 32, 23, 146, 108, 225, 108, 12, 15, 12, 15, 15, 50, 91, 27,
+		18, 99, 18, 15, 79, 18, 15, 9, 12, 84, 12, 12, 110, 36, 15, 21,
+		12, 140, 21, 21, 43, 18, 18, 10, 28, 15, 21, 18, 16, 19, 33, 37,
+		12, 42, 36, 12, 21, 12, 96, 21, 12, 15, 15, 99, 15, 24, 51, 15,
+		12, 12, 12, 15, 6, 9, 9, 9, 15, 20, 43, 6, 15, 57, 9, 7,
+		18, 42, 17, 108, 16, 44, 102, 14, 21, 18, 12, 24, 18, 57, 9, 12,
+		15, 18, 18, 12, 27, 24, 42, 12, 6, 21, 12, 30, 6, 12, 6, 24,
+		9, 12, 12, 12, 15, 12, 57, 12, 12, 9, 12, 6, 6, 12, 6, 6,
+		6, 12, 6, 12, 6, 12, 6, 6, 6, 9, 15, 6, 6, 27, 21, 6,
+		36, 9, 96, 8, 113, 50, 24, 89, 12, 74, 62, 71, 92, 74, 12, 6,
+		6, 18, 9, 39, 9, 72, 18, 6, 80, 12, 24, 23, 93, 20, 51, 63,
+		12, 12, 6, 6, 6, 33, 33, 48, 33, 73, 33, 48, 10, 6, 6, 19,
+		21, 6, 6, 14, 19, 12, 12, 6, 9, 6, 6, 8, 9, 18, 15, 38,
+		28, 6, 6, 111, 25, 6, 6, 21, 6, 9, 6, 39, 6, 21, 115, 12,
+		30, 12, 18, 18, 18, 51, 12, 12, 12, 12, 12, 9, 9, 9, 6, 9,
+		51, 6, 12, 9, 6, 12, 12, 24, 12, 34, 34, 21, 18, 22, 12, 76,
+		75, 18, 24, 33, 18, 36, 39, 21, 42, 24, 33, 27, 15, 35, 39, 21,
+		24, 39, 27, 70, 6, 21, 12, 48, 6, 12, 20, 12, 12, 12, 6, 6,
+		6, 12, 12, 6, 18, 12, 6, 24, 9, 24, 6, 6, 9, 15, 6, 26,
+		21, 10, 19, 12, 24, 24, 12, 32, 6, 6, 14, 12, 37, 6, 12, 33,
+		18, 44, 9, 6, 15, 12, 6, 6, 33, 27, 27, 27, 27, 15, 24, 27,
+		27, 12, 57, 12, 12, 12, 9, 12, 12, 39, 6, 54, 49, 54, 51, 12,
+		12, 9, 6, 8, 21, 6, 9, 8, 4, 4, 18, 27, 90, 18, 27, 67,
+		33, 12, 21, 6, 9, 21, 12, 12, 6, 6, 13, 15, 11, 14, 6, 9,
+		6, 177, 12, 9, 12, 86, 6, 52, 12, 24, 9, 9, 24, 15, 12, 6,
+		16, 22, 15, 109, 9, 91, 176, 26, 19, 21, 20, 10, 33, 6, 9, 60,
+		6, 9, 12, 9, 15, 12, 15, 6, 95, 12, 24, 33, 33, 18, 130, 15,
+		137, 17, 17, 6, 15, 12, 12, 12, 15, 12, 66, 12, 33, 128, 18, 15,
+		19, 18, 29, 15, 15, 57, 12, 3, 3, 24, 51, 7, 93, 12, 12, 6,
+		48, 6, 6, 12, 6, 6, 6, 6, 6, 162, 24, 36, 26, 12, 21, 6,
+		6, 7, 12, 18, 6, 12, 6, 3, 18, 24, 11, 14, 6, 2, 18, 29,
+		17, 99, 76, 34, 60, 23, 18, 15, 13, 55, 53, 24, 12, 134, 32, 10,
+		93, 106, 18, 84, 26, 57, 126, 18, 17, 24, 6, 6, 69, 12, 49, 24,
+		12, 18, 15, 24, 12, 12, 12, 18, 29, 21, 12, 18, 15, 27, 28, 15,
+		6, 15, 63, 54, 61, 75, 48, 45, 6, 9, 21, 18, 135, 6, 21, 11,
+		49, 11, 6, 21, 31, 12, 24, 20, 20, 6, 18, 15, 12, 6, 42, 9,
+		103, 11, 57, 6, 42, 9, 36, 6, 62, 10, 88, 12, 78, 12, 39, 6,
+		33, 6, 6, 6, 18, 34, 34, 27, 29, 27, 40, 12, 12, 50, 18, 9,
+		23, 141, 30, 18, 12, 12, 12, 12, 6, 6, 12, 6, 42, 6, 3, 14,
+		14, 12, 6, 6, 6, 12, 6, 18, 15, 3, 3, 15, 6, 6, 12, 24,
+		9, 18, 12, 15, 12, 12, 21, 12, 27, 26, 25, 8, 31, 8, 31, 8,
+		6, 30, 15, 21, 183, 18, 12, 27, 18, 15, 24, 9, 22, 21, 55, 9,
+		9, 15, 15, 6, 6, 25, 25, 22, 4, 15, 15, 9, 21, 35, 12, 6,
+		6, 6, 6, 6, 12, 63, 6, 6, 12, 36, 12, 18, 15, 18, 24, 9,
+		18, 12, 30, 54, 21, 15, 75, 12, 15, 12, 104, 99, 15, 44, 39, 36,
+		12, 21, 9, 15, 6, 24, 36, 50, 66, 6, 21, 20, 13, 24, 41, 12,
+		33, 26, 23, 23, 21, 24, 54, 12, 6, 6, 9, 9, 9, 57, 12, 18,
+		18, 15, 15, 66, 12, 9, 15, 12, 21, 12, 42, 6, 14, 18, 21, 21,
+		24, 24, 12, 24, 6, 6, 6, 24, 24, 12, 12, 18, 12, 27, 24, 24,
+		6, 12, 12, 6, 78, 15, 6, 18, 6, 12, 21, 6, 6, 6, 6, 9,
+		15, 7, 36, 18, 33, 30, 36, 12, 15, 25, 15, 12, 62, 21, 21, 27,
+		53, 48, 12, 6, 114, 12, 36, 45, 6, 45, 39, 12, 37, 9, 6, 6,
+		6, 12,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -9141,6 +3557,8 @@ var suppliedTexts = map[string]*[numTexts]string{}
 
 // text says the message without arguments at i in the language of msgs,
 // else of the languages it falls back to, else of the source.
+//
+//go:noinline
 func (msgs Messages) text(i int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, textsEn.At(i))
@@ -9158,6 +3576,14 @@ func (msgs Messages) text(i int) string {
 			}
 		}
 	}
+}
+
+// textFor says the message without arguments at i in the language the app
+// shows under cx.
+//
+//go:noinline
+func textFor(cx *core.Scope, i int) string {
+	return In(i18n.Language(cx)).text(i)
 }
 
 // Supply adds the messages t has in lang to the catalog, over its own.
@@ -9786,7 +4212,7 @@ func (msgs Messages) arg(s string) string {
 
 // ActivitiesAddButton says "Add Activity"
 // in the language the app shows under cx.
-func ActivitiesAddButton(cx *core.Scope) string { return For(cx).ActivitiesAddButton() }
+func ActivitiesAddButton(cx *core.Scope) string { return textFor(cx, textActivitiesAddButton) }
 
 // ActivitiesAddButton is the package's ActivitiesAddButton in the language of msgs.
 func (msgs Messages) ActivitiesAddButton() string { return msgs.text(textActivitiesAddButton) }
@@ -9839,14 +4265,14 @@ func (msgs Messages) ActivitiesCountOne(count int) string {
 
 // ActivitiesCreateFailed says "Failed to create activity"
 // in the language the app shows under cx.
-func ActivitiesCreateFailed(cx *core.Scope) string { return For(cx).ActivitiesCreateFailed() }
+func ActivitiesCreateFailed(cx *core.Scope) string { return textFor(cx, textActivitiesCreateFailed) }
 
 // ActivitiesCreateFailed is the package's ActivitiesCreateFailed in the language of msgs.
 func (msgs Messages) ActivitiesCreateFailed() string { return msgs.text(textActivitiesCreateFailed) }
 
 // ActivitiesCreateSuccess says "Activity recorded"
 // in the language the app shows under cx.
-func ActivitiesCreateSuccess(cx *core.Scope) string { return For(cx).ActivitiesCreateSuccess() }
+func ActivitiesCreateSuccess(cx *core.Scope) string { return textFor(cx, textActivitiesCreateSuccess) }
 
 // ActivitiesCreateSuccess is the package's ActivitiesCreateSuccess in the language of msgs.
 func (msgs Messages) ActivitiesCreateSuccess() string { return msgs.text(textActivitiesCreateSuccess) }
@@ -9877,28 +4303,30 @@ func (msgs Messages) ActivitiesDropDone(filename string) string {
 
 // ActivitiesDropHint says "Drop a bill or receipt here, or choose a PDF — CarbonInk reads it and fills this form."
 // in the language the app shows under cx.
-func ActivitiesDropHint(cx *core.Scope) string { return For(cx).ActivitiesDropHint() }
+func ActivitiesDropHint(cx *core.Scope) string { return textFor(cx, textActivitiesDropHint) }
 
 // ActivitiesDropHint is the package's ActivitiesDropHint in the language of msgs.
 func (msgs Messages) ActivitiesDropHint() string { return msgs.text(textActivitiesDropHint) }
 
 // ActivitiesDropPdfOnly says "Only PDF documents can be read here."
 // in the language the app shows under cx.
-func ActivitiesDropPdfOnly(cx *core.Scope) string { return For(cx).ActivitiesDropPdfOnly() }
+func ActivitiesDropPdfOnly(cx *core.Scope) string { return textFor(cx, textActivitiesDropPdfOnly) }
 
 // ActivitiesDropPdfOnly is the package's ActivitiesDropPdfOnly in the language of msgs.
 func (msgs Messages) ActivitiesDropPdfOnly() string { return msgs.text(textActivitiesDropPdfOnly) }
 
 // ActivitiesDropPick says "Choose PDF"
 // in the language the app shows under cx.
-func ActivitiesDropPick(cx *core.Scope) string { return For(cx).ActivitiesDropPick() }
+func ActivitiesDropPick(cx *core.Scope) string { return textFor(cx, textActivitiesDropPick) }
 
 // ActivitiesDropPick is the package's ActivitiesDropPick in the language of msgs.
 func (msgs Messages) ActivitiesDropPick() string { return msgs.text(textActivitiesDropPick) }
 
 // ActivitiesDropUnsupported says "This document type cannot prefill an activity."
 // in the language the app shows under cx.
-func ActivitiesDropUnsupported(cx *core.Scope) string { return For(cx).ActivitiesDropUnsupported() }
+func ActivitiesDropUnsupported(cx *core.Scope) string {
+	return textFor(cx, textActivitiesDropUnsupported)
+}
 
 // ActivitiesDropUnsupported is the package's ActivitiesDropUnsupported in the language of msgs.
 func (msgs Messages) ActivitiesDropUnsupported() string {
@@ -9907,21 +4335,21 @@ func (msgs Messages) ActivitiesDropUnsupported() string {
 
 // ActivitiesDropWorking says "Reading the document…"
 // in the language the app shows under cx.
-func ActivitiesDropWorking(cx *core.Scope) string { return For(cx).ActivitiesDropWorking() }
+func ActivitiesDropWorking(cx *core.Scope) string { return textFor(cx, textActivitiesDropWorking) }
 
 // ActivitiesDropWorking is the package's ActivitiesDropWorking in the language of msgs.
 func (msgs Messages) ActivitiesDropWorking() string { return msgs.text(textActivitiesDropWorking) }
 
 // ActivitiesEmpty says "No activity data yet."
 // in the language the app shows under cx.
-func ActivitiesEmpty(cx *core.Scope) string { return For(cx).ActivitiesEmpty() }
+func ActivitiesEmpty(cx *core.Scope) string { return textFor(cx, textActivitiesEmpty) }
 
 // ActivitiesEmpty is the package's ActivitiesEmpty in the language of msgs.
 func (msgs Messages) ActivitiesEmpty() string { return msgs.text(textActivitiesEmpty) }
 
 // ActivitiesEmptyBody says "Record the consumption behind each source — a meter reading, a fuel receipt, a trip. Drop in a PDF and the fields get filled in for you."
 // in the language the app shows under cx.
-func ActivitiesEmptyBody(cx *core.Scope) string { return For(cx).ActivitiesEmptyBody() }
+func ActivitiesEmptyBody(cx *core.Scope) string { return textFor(cx, textActivitiesEmptyBody) }
 
 // ActivitiesEmptyBody is the package's ActivitiesEmptyBody in the language of msgs.
 func (msgs Messages) ActivitiesEmptyBody() string { return msgs.text(textActivitiesEmptyBody) }
@@ -9929,7 +4357,7 @@ func (msgs Messages) ActivitiesEmptyBody() string { return msgs.text(textActivit
 // ActivitiesEmptyNoSourcesBody says "Activity data hangs off an emission source, and this organization has none yet. Set one up and you can start recording consumption here."
 // in the language the app shows under cx.
 func ActivitiesEmptyNoSourcesBody(cx *core.Scope) string {
-	return For(cx).ActivitiesEmptyNoSourcesBody()
+	return textFor(cx, textActivitiesEmptyNoSourcesBody)
 }
 
 // ActivitiesEmptyNoSourcesBody is the package's ActivitiesEmptyNoSourcesBody in the language of msgs.
@@ -9939,7 +4367,9 @@ func (msgs Messages) ActivitiesEmptyNoSourcesBody() string {
 
 // ActivitiesEmptyNoSourcesCta says "Set up emission sources"
 // in the language the app shows under cx.
-func ActivitiesEmptyNoSourcesCta(cx *core.Scope) string { return For(cx).ActivitiesEmptyNoSourcesCta() }
+func ActivitiesEmptyNoSourcesCta(cx *core.Scope) string {
+	return textFor(cx, textActivitiesEmptyNoSourcesCta)
+}
 
 // ActivitiesEmptyNoSourcesCta is the package's ActivitiesEmptyNoSourcesCta in the language of msgs.
 func (msgs Messages) ActivitiesEmptyNoSourcesCta() string {
@@ -9949,7 +4379,7 @@ func (msgs Messages) ActivitiesEmptyNoSourcesCta() string {
 // ActivitiesEmptyNoSourcesTitle says "Add an emission source first"
 // in the language the app shows under cx.
 func ActivitiesEmptyNoSourcesTitle(cx *core.Scope) string {
-	return For(cx).ActivitiesEmptyNoSourcesTitle()
+	return textFor(cx, textActivitiesEmptyNoSourcesTitle)
 }
 
 // ActivitiesEmptyNoSourcesTitle is the package's ActivitiesEmptyNoSourcesTitle in the language of msgs.
@@ -9959,49 +4389,49 @@ func (msgs Messages) ActivitiesEmptyNoSourcesTitle() string {
 
 // ActivitiesEmptyTitle says "No activity data yet"
 // in the language the app shows under cx.
-func ActivitiesEmptyTitle(cx *core.Scope) string { return For(cx).ActivitiesEmptyTitle() }
+func ActivitiesEmptyTitle(cx *core.Scope) string { return textFor(cx, textActivitiesEmptyTitle) }
 
 // ActivitiesEmptyTitle is the package's ActivitiesEmptyTitle in the language of msgs.
 func (msgs Messages) ActivitiesEmptyTitle() string { return msgs.text(textActivitiesEmptyTitle) }
 
 // ActivitiesFilterClear says "Clear filters"
 // in the language the app shows under cx.
-func ActivitiesFilterClear(cx *core.Scope) string { return For(cx).ActivitiesFilterClear() }
+func ActivitiesFilterClear(cx *core.Scope) string { return textFor(cx, textActivitiesFilterClear) }
 
 // ActivitiesFilterClear is the package's ActivitiesFilterClear in the language of msgs.
 func (msgs Messages) ActivitiesFilterClear() string { return msgs.text(textActivitiesFilterClear) }
 
 // ActivitiesFilterEmpty says "No matching activities"
 // in the language the app shows under cx.
-func ActivitiesFilterEmpty(cx *core.Scope) string { return For(cx).ActivitiesFilterEmpty() }
+func ActivitiesFilterEmpty(cx *core.Scope) string { return textFor(cx, textActivitiesFilterEmpty) }
 
 // ActivitiesFilterEmpty is the package's ActivitiesFilterEmpty in the language of msgs.
 func (msgs Messages) ActivitiesFilterEmpty() string { return msgs.text(textActivitiesFilterEmpty) }
 
 // ActivitiesFormAmount says "Amount"
 // in the language the app shows under cx.
-func ActivitiesFormAmount(cx *core.Scope) string { return For(cx).ActivitiesFormAmount() }
+func ActivitiesFormAmount(cx *core.Scope) string { return textFor(cx, textActivitiesFormAmount) }
 
 // ActivitiesFormAmount is the package's ActivitiesFormAmount in the language of msgs.
 func (msgs Messages) ActivitiesFormAmount() string { return msgs.text(textActivitiesFormAmount) }
 
 // ActivitiesFormEf says "Emission factor"
 // in the language the app shows under cx.
-func ActivitiesFormEf(cx *core.Scope) string { return For(cx).ActivitiesFormEf() }
+func ActivitiesFormEf(cx *core.Scope) string { return textFor(cx, textActivitiesFormEf) }
 
 // ActivitiesFormEf is the package's ActivitiesFormEf in the language of msgs.
 func (msgs Messages) ActivitiesFormEf() string { return msgs.text(textActivitiesFormEf) }
 
 // ActivitiesFormEfLoading says "Loading emission factors…"
 // in the language the app shows under cx.
-func ActivitiesFormEfLoading(cx *core.Scope) string { return For(cx).ActivitiesFormEfLoading() }
+func ActivitiesFormEfLoading(cx *core.Scope) string { return textFor(cx, textActivitiesFormEfLoading) }
 
 // ActivitiesFormEfLoading is the package's ActivitiesFormEfLoading in the language of msgs.
 func (msgs Messages) ActivitiesFormEfLoading() string { return msgs.text(textActivitiesFormEfLoading) }
 
 // ActivitiesFormEfNone says "No matching emission factors. Try a different source category."
 // in the language the app shows under cx.
-func ActivitiesFormEfNone(cx *core.Scope) string { return For(cx).ActivitiesFormEfNone() }
+func ActivitiesFormEfNone(cx *core.Scope) string { return textFor(cx, textActivitiesFormEfNone) }
 
 // ActivitiesFormEfNone is the package's ActivitiesFormEfNone in the language of msgs.
 func (msgs Messages) ActivitiesFormEfNone() string { return msgs.text(textActivitiesFormEfNone) }
@@ -10009,7 +4439,7 @@ func (msgs Messages) ActivitiesFormEfNone() string { return msgs.text(textActivi
 // ActivitiesFormEfPickSourceFirst says "Pick an emission source above to load EF candidates."
 // in the language the app shows under cx.
 func ActivitiesFormEfPickSourceFirst(cx *core.Scope) string {
-	return For(cx).ActivitiesFormEfPickSourceFirst()
+	return textFor(cx, textActivitiesFormEfPickSourceFirst)
 }
 
 // ActivitiesFormEfPickSourceFirst is the package's ActivitiesFormEfPickSourceFirst in the language of msgs.
@@ -10019,7 +4449,9 @@ func (msgs Messages) ActivitiesFormEfPickSourceFirst() string {
 
 // ActivitiesFormEfSelected says "Selected"
 // in the language the app shows under cx.
-func ActivitiesFormEfSelected(cx *core.Scope) string { return For(cx).ActivitiesFormEfSelected() }
+func ActivitiesFormEfSelected(cx *core.Scope) string {
+	return textFor(cx, textActivitiesFormEfSelected)
+}
 
 // ActivitiesFormEfSelected is the package's ActivitiesFormEfSelected in the language of msgs.
 func (msgs Messages) ActivitiesFormEfSelected() string {
@@ -10028,49 +4460,51 @@ func (msgs Messages) ActivitiesFormEfSelected() string {
 
 // ActivitiesFormFuel says "Fuel (optional)"
 // in the language the app shows under cx.
-func ActivitiesFormFuel(cx *core.Scope) string { return For(cx).ActivitiesFormFuel() }
+func ActivitiesFormFuel(cx *core.Scope) string { return textFor(cx, textActivitiesFormFuel) }
 
 // ActivitiesFormFuel is the package's ActivitiesFormFuel in the language of msgs.
 func (msgs Messages) ActivitiesFormFuel() string { return msgs.text(textActivitiesFormFuel) }
 
 // ActivitiesFormFuelHint says "Only needed for cross-family unit conversion (e.g. kg gasoline ↔ L)."
 // in the language the app shows under cx.
-func ActivitiesFormFuelHint(cx *core.Scope) string { return For(cx).ActivitiesFormFuelHint() }
+func ActivitiesFormFuelHint(cx *core.Scope) string { return textFor(cx, textActivitiesFormFuelHint) }
 
 // ActivitiesFormFuelHint is the package's ActivitiesFormFuelHint in the language of msgs.
 func (msgs Messages) ActivitiesFormFuelHint() string { return msgs.text(textActivitiesFormFuelHint) }
 
 // ActivitiesFormFuelNone says "— None —"
 // in the language the app shows under cx.
-func ActivitiesFormFuelNone(cx *core.Scope) string { return For(cx).ActivitiesFormFuelNone() }
+func ActivitiesFormFuelNone(cx *core.Scope) string { return textFor(cx, textActivitiesFormFuelNone) }
 
 // ActivitiesFormFuelNone is the package's ActivitiesFormFuelNone in the language of msgs.
 func (msgs Messages) ActivitiesFormFuelNone() string { return msgs.text(textActivitiesFormFuelNone) }
 
 // ActivitiesFormNoPeriods says "No reporting periods yet. Finish onboarding first."
 // in the language the app shows under cx.
-func ActivitiesFormNoPeriods(cx *core.Scope) string { return For(cx).ActivitiesFormNoPeriods() }
+func ActivitiesFormNoPeriods(cx *core.Scope) string { return textFor(cx, textActivitiesFormNoPeriods) }
 
 // ActivitiesFormNoPeriods is the package's ActivitiesFormNoPeriods in the language of msgs.
 func (msgs Messages) ActivitiesFormNoPeriods() string { return msgs.text(textActivitiesFormNoPeriods) }
 
 // ActivitiesFormNoSources says "No sources yet. Add one in the Sources page first."
 // in the language the app shows under cx.
-func ActivitiesFormNoSources(cx *core.Scope) string { return For(cx).ActivitiesFormNoSources() }
+func ActivitiesFormNoSources(cx *core.Scope) string { return textFor(cx, textActivitiesFormNoSources) }
 
 // ActivitiesFormNoSources is the package's ActivitiesFormNoSources in the language of msgs.
 func (msgs Messages) ActivitiesFormNoSources() string { return msgs.text(textActivitiesFormNoSources) }
 
 // ActivitiesFormNotes says "Notes (optional)"
 // in the language the app shows under cx.
-func ActivitiesFormNotes(cx *core.Scope) string { return For(cx).ActivitiesFormNotes() }
+func ActivitiesFormNotes(cx *core.Scope) string { return textFor(cx, textActivitiesFormNotes) }
 
 // ActivitiesFormNotes is the package's ActivitiesFormNotes in the language of msgs.
 func (msgs Messages) ActivitiesFormNotes() string { return msgs.text(textActivitiesFormNotes) }
 
 // ActivitiesFormOccurredEnd says "End date"
 // in the language the app shows under cx.
-func ActivitiesFormOccurredEnd(cx *core.Scope) string { return For(cx).ActivitiesFormOccurredEnd() }
+func ActivitiesFormOccurredEnd(cx *core.Scope) string {
+	return textFor(cx, textActivitiesFormOccurredEnd)
+}
 
 // ActivitiesFormOccurredEnd is the package's ActivitiesFormOccurredEnd in the language of msgs.
 func (msgs Messages) ActivitiesFormOccurredEnd() string {
@@ -10079,7 +4513,9 @@ func (msgs Messages) ActivitiesFormOccurredEnd() string {
 
 // ActivitiesFormOccurredStart says "Start date"
 // in the language the app shows under cx.
-func ActivitiesFormOccurredStart(cx *core.Scope) string { return For(cx).ActivitiesFormOccurredStart() }
+func ActivitiesFormOccurredStart(cx *core.Scope) string {
+	return textFor(cx, textActivitiesFormOccurredStart)
+}
 
 // ActivitiesFormOccurredStart is the package's ActivitiesFormOccurredStart in the language of msgs.
 func (msgs Messages) ActivitiesFormOccurredStart() string {
@@ -10088,7 +4524,7 @@ func (msgs Messages) ActivitiesFormOccurredStart() string {
 
 // ActivitiesFormPeriod says "Reporting period"
 // in the language the app shows under cx.
-func ActivitiesFormPeriod(cx *core.Scope) string { return For(cx).ActivitiesFormPeriod() }
+func ActivitiesFormPeriod(cx *core.Scope) string { return textFor(cx, textActivitiesFormPeriod) }
 
 // ActivitiesFormPeriod is the package's ActivitiesFormPeriod in the language of msgs.
 func (msgs Messages) ActivitiesFormPeriod() string { return msgs.text(textActivitiesFormPeriod) }
@@ -10096,7 +4532,7 @@ func (msgs Messages) ActivitiesFormPeriod() string { return msgs.text(textActivi
 // ActivitiesFormPeriodPlaceholder says "Select a reporting period…"
 // in the language the app shows under cx.
 func ActivitiesFormPeriodPlaceholder(cx *core.Scope) string {
-	return For(cx).ActivitiesFormPeriodPlaceholder()
+	return textFor(cx, textActivitiesFormPeriodPlaceholder)
 }
 
 // ActivitiesFormPeriodPlaceholder is the package's ActivitiesFormPeriodPlaceholder in the language of msgs.
@@ -10106,7 +4542,7 @@ func (msgs Messages) ActivitiesFormPeriodPlaceholder() string {
 
 // ActivitiesFormSource says "Emission source"
 // in the language the app shows under cx.
-func ActivitiesFormSource(cx *core.Scope) string { return For(cx).ActivitiesFormSource() }
+func ActivitiesFormSource(cx *core.Scope) string { return textFor(cx, textActivitiesFormSource) }
 
 // ActivitiesFormSource is the package's ActivitiesFormSource in the language of msgs.
 func (msgs Messages) ActivitiesFormSource() string { return msgs.text(textActivitiesFormSource) }
@@ -10114,7 +4550,7 @@ func (msgs Messages) ActivitiesFormSource() string { return msgs.text(textActivi
 // ActivitiesFormSourcePlaceholder says "Select a source…"
 // in the language the app shows under cx.
 func ActivitiesFormSourcePlaceholder(cx *core.Scope) string {
-	return For(cx).ActivitiesFormSourcePlaceholder()
+	return textFor(cx, textActivitiesFormSourcePlaceholder)
 }
 
 // ActivitiesFormSourcePlaceholder is the package's ActivitiesFormSourcePlaceholder in the language of msgs.
@@ -10124,14 +4560,16 @@ func (msgs Messages) ActivitiesFormSourcePlaceholder() string {
 
 // ActivitiesFormSubmit says "Record activity"
 // in the language the app shows under cx.
-func ActivitiesFormSubmit(cx *core.Scope) string { return For(cx).ActivitiesFormSubmit() }
+func ActivitiesFormSubmit(cx *core.Scope) string { return textFor(cx, textActivitiesFormSubmit) }
 
 // ActivitiesFormSubmit is the package's ActivitiesFormSubmit in the language of msgs.
 func (msgs Messages) ActivitiesFormSubmit() string { return msgs.text(textActivitiesFormSubmit) }
 
 // ActivitiesFormSubmitting says "Recording…"
 // in the language the app shows under cx.
-func ActivitiesFormSubmitting(cx *core.Scope) string { return For(cx).ActivitiesFormSubmitting() }
+func ActivitiesFormSubmitting(cx *core.Scope) string {
+	return textFor(cx, textActivitiesFormSubmitting)
+}
 
 // ActivitiesFormSubmitting is the package's ActivitiesFormSubmitting in the language of msgs.
 func (msgs Messages) ActivitiesFormSubmitting() string {
@@ -10140,7 +4578,7 @@ func (msgs Messages) ActivitiesFormSubmitting() string {
 
 // ActivitiesFormUnit says "Unit"
 // in the language the app shows under cx.
-func ActivitiesFormUnit(cx *core.Scope) string { return For(cx).ActivitiesFormUnit() }
+func ActivitiesFormUnit(cx *core.Scope) string { return textFor(cx, textActivitiesFormUnit) }
 
 // ActivitiesFormUnit is the package's ActivitiesFormUnit in the language of msgs.
 func (msgs Messages) ActivitiesFormUnit() string { return msgs.text(textActivitiesFormUnit) }
@@ -10148,7 +4586,7 @@ func (msgs Messages) ActivitiesFormUnit() string { return msgs.text(textActiviti
 // ActivitiesFormUnitPlaceholder says "e.g. kWh, L, kg, t, km"
 // in the language the app shows under cx.
 func ActivitiesFormUnitPlaceholder(cx *core.Scope) string {
-	return For(cx).ActivitiesFormUnitPlaceholder()
+	return textFor(cx, textActivitiesFormUnitPlaceholder)
 }
 
 // ActivitiesFormUnitPlaceholder is the package's ActivitiesFormUnitPlaceholder in the language of msgs.
@@ -10182,7 +4620,9 @@ func (msgs Messages) ActivitiesFromDocument(filename string) string {
 
 // ActivitiesFromLedgerImport says "Ledger import"
 // in the language the app shows under cx.
-func ActivitiesFromLedgerImport(cx *core.Scope) string { return For(cx).ActivitiesFromLedgerImport() }
+func ActivitiesFromLedgerImport(cx *core.Scope) string {
+	return textFor(cx, textActivitiesFromLedgerImport)
+}
 
 // ActivitiesFromLedgerImport is the package's ActivitiesFromLedgerImport in the language of msgs.
 func (msgs Messages) ActivitiesFromLedgerImport() string {
@@ -10192,7 +4632,7 @@ func (msgs Messages) ActivitiesFromLedgerImport() string {
 // ActivitiesFromSupplierDisclosure says "From supplier disclosure"
 // in the language the app shows under cx.
 func ActivitiesFromSupplierDisclosure(cx *core.Scope) string {
-	return For(cx).ActivitiesFromSupplierDisclosure()
+	return textFor(cx, textActivitiesFromSupplierDisclosure)
 }
 
 // ActivitiesFromSupplierDisclosure is the package's ActivitiesFromSupplierDisclosure in the language of msgs.
@@ -10202,21 +4642,23 @@ func (msgs Messages) ActivitiesFromSupplierDisclosure() string {
 
 // ActivitiesLoadFailed says "Failed to load activities"
 // in the language the app shows under cx.
-func ActivitiesLoadFailed(cx *core.Scope) string { return For(cx).ActivitiesLoadFailed() }
+func ActivitiesLoadFailed(cx *core.Scope) string { return textFor(cx, textActivitiesLoadFailed) }
 
 // ActivitiesLoadFailed is the package's ActivitiesLoadFailed in the language of msgs.
 func (msgs Messages) ActivitiesLoadFailed() string { return msgs.text(textActivitiesLoadFailed) }
 
 // ActivitiesPeriodAll says "All periods"
 // in the language the app shows under cx.
-func ActivitiesPeriodAll(cx *core.Scope) string { return For(cx).ActivitiesPeriodAll() }
+func ActivitiesPeriodAll(cx *core.Scope) string { return textFor(cx, textActivitiesPeriodAll) }
 
 // ActivitiesPeriodAll is the package's ActivitiesPeriodAll in the language of msgs.
 func (msgs Messages) ActivitiesPeriodAll() string { return msgs.text(textActivitiesPeriodAll) }
 
 // ActivitiesRecommendEmpty says "The model did not return a recommendation; the full list below still applies."
 // in the language the app shows under cx.
-func ActivitiesRecommendEmpty(cx *core.Scope) string { return For(cx).ActivitiesRecommendEmpty() }
+func ActivitiesRecommendEmpty(cx *core.Scope) string {
+	return textFor(cx, textActivitiesRecommendEmpty)
+}
 
 // ActivitiesRecommendEmpty is the package's ActivitiesRecommendEmpty in the language of msgs.
 func (msgs Messages) ActivitiesRecommendEmpty() string {
@@ -10225,7 +4667,9 @@ func (msgs Messages) ActivitiesRecommendEmpty() string {
 
 // ActivitiesRecommendFailed says "Could not rank factors; the full list below still applies."
 // in the language the app shows under cx.
-func ActivitiesRecommendFailed(cx *core.Scope) string { return For(cx).ActivitiesRecommendFailed() }
+func ActivitiesRecommendFailed(cx *core.Scope) string {
+	return textFor(cx, textActivitiesRecommendFailed)
+}
 
 // ActivitiesRecommendFailed is the package's ActivitiesRecommendFailed in the language of msgs.
 func (msgs Messages) ActivitiesRecommendFailed() string {
@@ -10234,7 +4678,9 @@ func (msgs Messages) ActivitiesRecommendFailed() string {
 
 // ActivitiesRecommendHeading says "Recommended factors"
 // in the language the app shows under cx.
-func ActivitiesRecommendHeading(cx *core.Scope) string { return For(cx).ActivitiesRecommendHeading() }
+func ActivitiesRecommendHeading(cx *core.Scope) string {
+	return textFor(cx, textActivitiesRecommendHeading)
+}
 
 // ActivitiesRecommendHeading is the package's ActivitiesRecommendHeading in the language of msgs.
 func (msgs Messages) ActivitiesRecommendHeading() string {
@@ -10243,7 +4689,9 @@ func (msgs Messages) ActivitiesRecommendHeading() string {
 
 // ActivitiesRecommendLoading says "Ranking the closest factors…"
 // in the language the app shows under cx.
-func ActivitiesRecommendLoading(cx *core.Scope) string { return For(cx).ActivitiesRecommendLoading() }
+func ActivitiesRecommendLoading(cx *core.Scope) string {
+	return textFor(cx, textActivitiesRecommendLoading)
+}
 
 // ActivitiesRecommendLoading is the package's ActivitiesRecommendLoading in the language of msgs.
 func (msgs Messages) ActivitiesRecommendLoading() string {
@@ -10252,7 +4700,9 @@ func (msgs Messages) ActivitiesRecommendLoading() string {
 
 // ActivitiesSearchPlaceholder says "Search source, unit, or EF"
 // in the language the app shows under cx.
-func ActivitiesSearchPlaceholder(cx *core.Scope) string { return For(cx).ActivitiesSearchPlaceholder() }
+func ActivitiesSearchPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textActivitiesSearchPlaceholder)
+}
 
 // ActivitiesSearchPlaceholder is the package's ActivitiesSearchPlaceholder in the language of msgs.
 func (msgs Messages) ActivitiesSearchPlaceholder() string {
@@ -10261,105 +4711,105 @@ func (msgs Messages) ActivitiesSearchPlaceholder() string {
 
 // ActivitiesSortCo2eAsc says "CO₂e low → high"
 // in the language the app shows under cx.
-func ActivitiesSortCo2eAsc(cx *core.Scope) string { return For(cx).ActivitiesSortCo2eAsc() }
+func ActivitiesSortCo2eAsc(cx *core.Scope) string { return textFor(cx, textActivitiesSortCo2eAsc) }
 
 // ActivitiesSortCo2eAsc is the package's ActivitiesSortCo2eAsc in the language of msgs.
 func (msgs Messages) ActivitiesSortCo2eAsc() string { return msgs.text(textActivitiesSortCo2eAsc) }
 
 // ActivitiesSortCo2eDesc says "CO₂e high → low"
 // in the language the app shows under cx.
-func ActivitiesSortCo2eDesc(cx *core.Scope) string { return For(cx).ActivitiesSortCo2eDesc() }
+func ActivitiesSortCo2eDesc(cx *core.Scope) string { return textFor(cx, textActivitiesSortCo2eDesc) }
 
 // ActivitiesSortCo2eDesc is the package's ActivitiesSortCo2eDesc in the language of msgs.
 func (msgs Messages) ActivitiesSortCo2eDesc() string { return msgs.text(textActivitiesSortCo2eDesc) }
 
 // ActivitiesSortOldest says "Oldest first"
 // in the language the app shows under cx.
-func ActivitiesSortOldest(cx *core.Scope) string { return For(cx).ActivitiesSortOldest() }
+func ActivitiesSortOldest(cx *core.Scope) string { return textFor(cx, textActivitiesSortOldest) }
 
 // ActivitiesSortOldest is the package's ActivitiesSortOldest in the language of msgs.
 func (msgs Messages) ActivitiesSortOldest() string { return msgs.text(textActivitiesSortOldest) }
 
 // ActivitiesSortRecent says "Most recent"
 // in the language the app shows under cx.
-func ActivitiesSortRecent(cx *core.Scope) string { return For(cx).ActivitiesSortRecent() }
+func ActivitiesSortRecent(cx *core.Scope) string { return textFor(cx, textActivitiesSortRecent) }
 
 // ActivitiesSortRecent is the package's ActivitiesSortRecent in the language of msgs.
 func (msgs Messages) ActivitiesSortRecent() string { return msgs.text(textActivitiesSortRecent) }
 
 // ActivitiesSortSource says "Source name"
 // in the language the app shows under cx.
-func ActivitiesSortSource(cx *core.Scope) string { return For(cx).ActivitiesSortSource() }
+func ActivitiesSortSource(cx *core.Scope) string { return textFor(cx, textActivitiesSortSource) }
 
 // ActivitiesSortSource is the package's ActivitiesSortSource in the language of msgs.
 func (msgs Messages) ActivitiesSortSource() string { return msgs.text(textActivitiesSortSource) }
 
 // ActivitiesSourceManual says "Entered manually"
 // in the language the app shows under cx.
-func ActivitiesSourceManual(cx *core.Scope) string { return For(cx).ActivitiesSourceManual() }
+func ActivitiesSourceManual(cx *core.Scope) string { return textFor(cx, textActivitiesSourceManual) }
 
 // ActivitiesSourceManual is the package's ActivitiesSourceManual in the language of msgs.
 func (msgs Messages) ActivitiesSourceManual() string { return msgs.text(textActivitiesSourceManual) }
 
 // ActivitiesSubtitle says "Activity data from the active workspace."
 // in the language the app shows under cx.
-func ActivitiesSubtitle(cx *core.Scope) string { return For(cx).ActivitiesSubtitle() }
+func ActivitiesSubtitle(cx *core.Scope) string { return textFor(cx, textActivitiesSubtitle) }
 
 // ActivitiesSubtitle is the package's ActivitiesSubtitle in the language of msgs.
 func (msgs Messages) ActivitiesSubtitle() string { return msgs.text(textActivitiesSubtitle) }
 
 // ActivitiesTableAmount says "Amount"
 // in the language the app shows under cx.
-func ActivitiesTableAmount(cx *core.Scope) string { return For(cx).ActivitiesTableAmount() }
+func ActivitiesTableAmount(cx *core.Scope) string { return textFor(cx, textActivitiesTableAmount) }
 
 // ActivitiesTableAmount is the package's ActivitiesTableAmount in the language of msgs.
 func (msgs Messages) ActivitiesTableAmount() string { return msgs.text(textActivitiesTableAmount) }
 
 // ActivitiesTableCo2e says "CO2e"
 // in the language the app shows under cx.
-func ActivitiesTableCo2e(cx *core.Scope) string { return For(cx).ActivitiesTableCo2e() }
+func ActivitiesTableCo2e(cx *core.Scope) string { return textFor(cx, textActivitiesTableCo2e) }
 
 // ActivitiesTableCo2e is the package's ActivitiesTableCo2e in the language of msgs.
 func (msgs Messages) ActivitiesTableCo2e() string { return msgs.text(textActivitiesTableCo2e) }
 
 // ActivitiesTableEf says "Emission factor"
 // in the language the app shows under cx.
-func ActivitiesTableEf(cx *core.Scope) string { return For(cx).ActivitiesTableEf() }
+func ActivitiesTableEf(cx *core.Scope) string { return textFor(cx, textActivitiesTableEf) }
 
 // ActivitiesTableEf is the package's ActivitiesTableEf in the language of msgs.
 func (msgs Messages) ActivitiesTableEf() string { return msgs.text(textActivitiesTableEf) }
 
 // ActivitiesTableOccurred says "Date"
 // in the language the app shows under cx.
-func ActivitiesTableOccurred(cx *core.Scope) string { return For(cx).ActivitiesTableOccurred() }
+func ActivitiesTableOccurred(cx *core.Scope) string { return textFor(cx, textActivitiesTableOccurred) }
 
 // ActivitiesTableOccurred is the package's ActivitiesTableOccurred in the language of msgs.
 func (msgs Messages) ActivitiesTableOccurred() string { return msgs.text(textActivitiesTableOccurred) }
 
 // ActivitiesTableSource says "Source"
 // in the language the app shows under cx.
-func ActivitiesTableSource(cx *core.Scope) string { return For(cx).ActivitiesTableSource() }
+func ActivitiesTableSource(cx *core.Scope) string { return textFor(cx, textActivitiesTableSource) }
 
 // ActivitiesTableSource is the package's ActivitiesTableSource in the language of msgs.
 func (msgs Messages) ActivitiesTableSource() string { return msgs.text(textActivitiesTableSource) }
 
 // ActivitiesTitle says "Activities"
 // in the language the app shows under cx.
-func ActivitiesTitle(cx *core.Scope) string { return For(cx).ActivitiesTitle() }
+func ActivitiesTitle(cx *core.Scope) string { return textFor(cx, textActivitiesTitle) }
 
 // ActivitiesTitle is the package's ActivitiesTitle in the language of msgs.
 func (msgs Messages) ActivitiesTitle() string { return msgs.text(textActivitiesTitle) }
 
 // ActivityDocCancel says "Cancel"
 // in the language the app shows under cx.
-func ActivityDocCancel(cx *core.Scope) string { return For(cx).ActivityDocCancel() }
+func ActivityDocCancel(cx *core.Scope) string { return textFor(cx, textActivityDocCancel) }
 
 // ActivityDocCancel is the package's ActivityDocCancel in the language of msgs.
 func (msgs Messages) ActivityDocCancel() string { return msgs.text(textActivityDocCancel) }
 
 // ActivityDocCanceled says "Upload + recognition canceled"
 // in the language the app shows under cx.
-func ActivityDocCanceled(cx *core.Scope) string { return For(cx).ActivityDocCanceled() }
+func ActivityDocCanceled(cx *core.Scope) string { return textFor(cx, textActivityDocCanceled) }
 
 // ActivityDocCanceled is the package's ActivityDocCanceled in the language of msgs.
 func (msgs Messages) ActivityDocCanceled() string { return msgs.text(textActivityDocCanceled) }
@@ -10367,7 +4817,7 @@ func (msgs Messages) ActivityDocCanceled() string { return msgs.text(textActivit
 // ActivityDocClassifyFailedBody says "Fill in the form below manually."
 // in the language the app shows under cx.
 func ActivityDocClassifyFailedBody(cx *core.Scope) string {
-	return For(cx).ActivityDocClassifyFailedBody()
+	return textFor(cx, textActivityDocClassifyFailedBody)
 }
 
 // ActivityDocClassifyFailedBody is the package's ActivityDocClassifyFailedBody in the language of msgs.
@@ -10378,7 +4828,7 @@ func (msgs Messages) ActivityDocClassifyFailedBody() string {
 // ActivityDocClassifyFailedTitle says "AI recognition failed"
 // in the language the app shows under cx.
 func ActivityDocClassifyFailedTitle(cx *core.Scope) string {
-	return For(cx).ActivityDocClassifyFailedTitle()
+	return textFor(cx, textActivityDocClassifyFailedTitle)
 }
 
 // ActivityDocClassifyFailedTitle is the package's ActivityDocClassifyFailedTitle in the language of msgs.
@@ -10389,7 +4839,7 @@ func (msgs Messages) ActivityDocClassifyFailedTitle() string {
 // ActivityDocClassifyHintDuration says "usually 30–60 s"
 // in the language the app shows under cx.
 func ActivityDocClassifyHintDuration(cx *core.Scope) string {
-	return For(cx).ActivityDocClassifyHintDuration()
+	return textFor(cx, textActivityDocClassifyHintDuration)
 }
 
 // ActivityDocClassifyHintDuration is the package's ActivityDocClassifyHintDuration in the language of msgs.
@@ -10400,7 +4850,7 @@ func (msgs Messages) ActivityDocClassifyHintDuration() string {
 // ActivityDocClassifyTimeoutBody says "The AI provider is slow or unreachable. Check Settings → AI provider and retry, or fill the form manually."
 // in the language the app shows under cx.
 func ActivityDocClassifyTimeoutBody(cx *core.Scope) string {
-	return For(cx).ActivityDocClassifyTimeoutBody()
+	return textFor(cx, textActivityDocClassifyTimeoutBody)
 }
 
 // ActivityDocClassifyTimeoutBody is the package's ActivityDocClassifyTimeoutBody in the language of msgs.
@@ -10411,7 +4861,7 @@ func (msgs Messages) ActivityDocClassifyTimeoutBody() string {
 // ActivityDocClassifyTimeoutTitle says "AI recognition timed out"
 // in the language the app shows under cx.
 func ActivityDocClassifyTimeoutTitle(cx *core.Scope) string {
-	return For(cx).ActivityDocClassifyTimeoutTitle()
+	return textFor(cx, textActivityDocClassifyTimeoutTitle)
 }
 
 // ActivityDocClassifyTimeoutTitle is the package's ActivityDocClassifyTimeoutTitle in the language of msgs.
@@ -10421,21 +4871,23 @@ func (msgs Messages) ActivityDocClassifyTimeoutTitle() string {
 
 // ActivityDocClassifying says "Recognizing"
 // in the language the app shows under cx.
-func ActivityDocClassifying(cx *core.Scope) string { return For(cx).ActivityDocClassifying() }
+func ActivityDocClassifying(cx *core.Scope) string { return textFor(cx, textActivityDocClassifying) }
 
 // ActivityDocClassifying is the package's ActivityDocClassifying in the language of msgs.
 func (msgs Messages) ActivityDocClassifying() string { return msgs.text(textActivityDocClassifying) }
 
 // ActivityDocHint says "Upload a receipt / bill to auto-fill"
 // in the language the app shows under cx.
-func ActivityDocHint(cx *core.Scope) string { return For(cx).ActivityDocHint() }
+func ActivityDocHint(cx *core.Scope) string { return textFor(cx, textActivityDocHint) }
 
 // ActivityDocHint is the package's ActivityDocHint in the language of msgs.
 func (msgs Messages) ActivityDocHint() string { return msgs.text(textActivityDocHint) }
 
 // ActivityDocPrefilledBanner says "Form filled from the uploaded document. Please verify before saving."
 // in the language the app shows under cx.
-func ActivityDocPrefilledBanner(cx *core.Scope) string { return For(cx).ActivityDocPrefilledBanner() }
+func ActivityDocPrefilledBanner(cx *core.Scope) string {
+	return textFor(cx, textActivityDocPrefilledBanner)
+}
 
 // ActivityDocPrefilledBanner is the package's ActivityDocPrefilledBanner in the language of msgs.
 func (msgs Messages) ActivityDocPrefilledBanner() string {
@@ -10444,35 +4896,37 @@ func (msgs Messages) ActivityDocPrefilledBanner() string {
 
 // ActivityDocRecognized says "Recognized"
 // in the language the app shows under cx.
-func ActivityDocRecognized(cx *core.Scope) string { return For(cx).ActivityDocRecognized() }
+func ActivityDocRecognized(cx *core.Scope) string { return textFor(cx, textActivityDocRecognized) }
 
 // ActivityDocRecognized is the package's ActivityDocRecognized in the language of msgs.
 func (msgs Messages) ActivityDocRecognized() string { return msgs.text(textActivityDocRecognized) }
 
 // ActivityDocReupload says "Re-upload"
 // in the language the app shows under cx.
-func ActivityDocReupload(cx *core.Scope) string { return For(cx).ActivityDocReupload() }
+func ActivityDocReupload(cx *core.Scope) string { return textFor(cx, textActivityDocReupload) }
 
 // ActivityDocReupload is the package's ActivityDocReupload in the language of msgs.
 func (msgs Messages) ActivityDocReupload() string { return msgs.text(textActivityDocReupload) }
 
 // ActivityDocSubhint says "Drop a PDF or click to select · AI extracts fields into the form"
 // in the language the app shows under cx.
-func ActivityDocSubhint(cx *core.Scope) string { return For(cx).ActivityDocSubhint() }
+func ActivityDocSubhint(cx *core.Scope) string { return textFor(cx, textActivityDocSubhint) }
 
 // ActivityDocSubhint is the package's ActivityDocSubhint in the language of msgs.
 func (msgs Messages) ActivityDocSubhint() string { return msgs.text(textActivityDocSubhint) }
 
 // ActivityDocUploading says "Uploading"
 // in the language the app shows under cx.
-func ActivityDocUploading(cx *core.Scope) string { return For(cx).ActivityDocUploading() }
+func ActivityDocUploading(cx *core.Scope) string { return textFor(cx, textActivityDocUploading) }
 
 // ActivityDocUploading is the package's ActivityDocUploading in the language of msgs.
 func (msgs Messages) ActivityDocUploading() string { return msgs.text(textActivityDocUploading) }
 
 // ActivityImportBackButton says "Back"
 // in the language the app shows under cx.
-func ActivityImportBackButton(cx *core.Scope) string { return For(cx).ActivityImportBackButton() }
+func ActivityImportBackButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportBackButton)
+}
 
 // ActivityImportBackButton is the package's ActivityImportBackButton in the language of msgs.
 func (msgs Messages) ActivityImportBackButton() string {
@@ -10481,14 +4935,16 @@ func (msgs Messages) ActivityImportBackButton() string {
 
 // ActivityImportButton says "Batch import"
 // in the language the app shows under cx.
-func ActivityImportButton(cx *core.Scope) string { return For(cx).ActivityImportButton() }
+func ActivityImportButton(cx *core.Scope) string { return textFor(cx, textActivityImportButton) }
 
 // ActivityImportButton is the package's ActivityImportButton in the language of msgs.
 func (msgs Messages) ActivityImportButton() string { return msgs.text(textActivityImportButton) }
 
 // ActivityImportCancelButton says "Cancel"
 // in the language the app shows under cx.
-func ActivityImportCancelButton(cx *core.Scope) string { return For(cx).ActivityImportCancelButton() }
+func ActivityImportCancelButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportCancelButton)
+}
 
 // ActivityImportCancelButton is the package's ActivityImportCancelButton in the language of msgs.
 func (msgs Messages) ActivityImportCancelButton() string {
@@ -10497,7 +4953,9 @@ func (msgs Messages) ActivityImportCancelButton() string {
 
 // ActivityImportCloseButton says "Done"
 // in the language the app shows under cx.
-func ActivityImportCloseButton(cx *core.Scope) string { return For(cx).ActivityImportCloseButton() }
+func ActivityImportCloseButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportCloseButton)
+}
 
 // ActivityImportCloseButton is the package's ActivityImportCloseButton in the language of msgs.
 func (msgs Messages) ActivityImportCloseButton() string {
@@ -10528,7 +4986,9 @@ func (msgs Messages) ActivityImportColumnN(n string) string {
 
 // ActivityImportDescription says "Import a ledger spreadsheet: map columns, resolve sources, confirm one emission factor per group."
 // in the language the app shows under cx.
-func ActivityImportDescription(cx *core.Scope) string { return For(cx).ActivityImportDescription() }
+func ActivityImportDescription(cx *core.Scope) string {
+	return textFor(cx, textActivityImportDescription)
+}
 
 // ActivityImportDescription is the package's ActivityImportDescription in the language of msgs.
 func (msgs Messages) ActivityImportDescription() string {
@@ -10538,7 +4998,7 @@ func (msgs Messages) ActivityImportDescription() string {
 // ActivityImportErrorNothingToImport says "Nothing importable — check mapping, sources and groups."
 // in the language the app shows under cx.
 func ActivityImportErrorNothingToImport(cx *core.Scope) string {
-	return For(cx).ActivityImportErrorNothingToImport()
+	return textFor(cx, textActivityImportErrorNothingToImport)
 }
 
 // ActivityImportErrorNothingToImport is the package's ActivityImportErrorNothingToImport in the language of msgs.
@@ -10549,7 +5009,7 @@ func (msgs Messages) ActivityImportErrorNothingToImport() string {
 // ActivityImportErrorPeriodMissing says "Choose a reporting period first."
 // in the language the app shows under cx.
 func ActivityImportErrorPeriodMissing(cx *core.Scope) string {
-	return For(cx).ActivityImportErrorPeriodMissing()
+	return textFor(cx, textActivityImportErrorPeriodMissing)
 }
 
 // ActivityImportErrorPeriodMissing is the package's ActivityImportErrorPeriodMissing in the language of msgs.
@@ -10560,7 +5020,7 @@ func (msgs Messages) ActivityImportErrorPeriodMissing() string {
 // ActivityImportErrorTokenExpired says "The staged import expired — pick the file again."
 // in the language the app shows under cx.
 func ActivityImportErrorTokenExpired(cx *core.Scope) string {
-	return For(cx).ActivityImportErrorTokenExpired()
+	return textFor(cx, textActivityImportErrorTokenExpired)
 }
 
 // ActivityImportErrorTokenExpired is the package's ActivityImportErrorTokenExpired in the language of msgs.
@@ -10571,7 +5031,7 @@ func (msgs Messages) ActivityImportErrorTokenExpired() string {
 // ActivityImportErrorUnconfirmed says "Every group must be confirmed or skipped first."
 // in the language the app shows under cx.
 func ActivityImportErrorUnconfirmed(cx *core.Scope) string {
-	return For(cx).ActivityImportErrorUnconfirmed()
+	return textFor(cx, textActivityImportErrorUnconfirmed)
 }
 
 // ActivityImportErrorUnconfirmed is the package's ActivityImportErrorUnconfirmed in the language of msgs.
@@ -10581,7 +5041,9 @@ func (msgs Messages) ActivityImportErrorUnconfirmed() string {
 
 // ActivityImportErrorsHeading says "Rows that will be skipped"
 // in the language the app shows under cx.
-func ActivityImportErrorsHeading(cx *core.Scope) string { return For(cx).ActivityImportErrorsHeading() }
+func ActivityImportErrorsHeading(cx *core.Scope) string {
+	return textFor(cx, textActivityImportErrorsHeading)
+}
 
 // ActivityImportErrorsHeading is the package's ActivityImportErrorsHeading in the language of msgs.
 func (msgs Messages) ActivityImportErrorsHeading() string {
@@ -10591,7 +5053,7 @@ func (msgs Messages) ActivityImportErrorsHeading() string {
 // ActivityImportEvidenceFailed says "Could not archive the source file"
 // in the language the app shows under cx.
 func ActivityImportEvidenceFailed(cx *core.Scope) string {
-	return For(cx).ActivityImportEvidenceFailed()
+	return textFor(cx, textActivityImportEvidenceFailed)
 }
 
 // ActivityImportEvidenceFailed is the package's ActivityImportEvidenceFailed in the language of msgs.
@@ -10601,7 +5063,9 @@ func (msgs Messages) ActivityImportEvidenceFailed() string {
 
 // ActivityImportEvidenceHint says "The source file is archived and attached to every imported row."
 // in the language the app shows under cx.
-func ActivityImportEvidenceHint(cx *core.Scope) string { return For(cx).ActivityImportEvidenceHint() }
+func ActivityImportEvidenceHint(cx *core.Scope) string {
+	return textFor(cx, textActivityImportEvidenceHint)
+}
 
 // ActivityImportEvidenceHint is the package's ActivityImportEvidenceHint in the language of msgs.
 func (msgs Messages) ActivityImportEvidenceHint() string {
@@ -10610,14 +5074,16 @@ func (msgs Messages) ActivityImportEvidenceHint() string {
 
 // ActivityImportFailed says "Import failed"
 // in the language the app shows under cx.
-func ActivityImportFailed(cx *core.Scope) string { return For(cx).ActivityImportFailed() }
+func ActivityImportFailed(cx *core.Scope) string { return textFor(cx, textActivityImportFailed) }
 
 // ActivityImportFailed is the package's ActivityImportFailed in the language of msgs.
 func (msgs Messages) ActivityImportFailed() string { return msgs.text(textActivityImportFailed) }
 
 // ActivityImportFieldAmount says "Amount"
 // in the language the app shows under cx.
-func ActivityImportFieldAmount(cx *core.Scope) string { return For(cx).ActivityImportFieldAmount() }
+func ActivityImportFieldAmount(cx *core.Scope) string {
+	return textFor(cx, textActivityImportFieldAmount)
+}
 
 // ActivityImportFieldAmount is the package's ActivityImportFieldAmount in the language of msgs.
 func (msgs Messages) ActivityImportFieldAmount() string {
@@ -10627,7 +5093,7 @@ func (msgs Messages) ActivityImportFieldAmount() string {
 // ActivityImportFieldDescription says "Description"
 // in the language the app shows under cx.
 func ActivityImportFieldDescription(cx *core.Scope) string {
-	return For(cx).ActivityImportFieldDescription()
+	return textFor(cx, textActivityImportFieldDescription)
 }
 
 // ActivityImportFieldDescription is the package's ActivityImportFieldDescription in the language of msgs.
@@ -10637,7 +5103,9 @@ func (msgs Messages) ActivityImportFieldDescription() string {
 
 // ActivityImportFieldNotes says "Notes"
 // in the language the app shows under cx.
-func ActivityImportFieldNotes(cx *core.Scope) string { return For(cx).ActivityImportFieldNotes() }
+func ActivityImportFieldNotes(cx *core.Scope) string {
+	return textFor(cx, textActivityImportFieldNotes)
+}
 
 // ActivityImportFieldNotes is the package's ActivityImportFieldNotes in the language of msgs.
 func (msgs Messages) ActivityImportFieldNotes() string {
@@ -10647,7 +5115,7 @@ func (msgs Messages) ActivityImportFieldNotes() string {
 // ActivityImportFieldOccurredAtEnd says "End date"
 // in the language the app shows under cx.
 func ActivityImportFieldOccurredAtEnd(cx *core.Scope) string {
-	return For(cx).ActivityImportFieldOccurredAtEnd()
+	return textFor(cx, textActivityImportFieldOccurredAtEnd)
 }
 
 // ActivityImportFieldOccurredAtEnd is the package's ActivityImportFieldOccurredAtEnd in the language of msgs.
@@ -10658,7 +5126,7 @@ func (msgs Messages) ActivityImportFieldOccurredAtEnd() string {
 // ActivityImportFieldOccurredAtStart says "Start date"
 // in the language the app shows under cx.
 func ActivityImportFieldOccurredAtStart(cx *core.Scope) string {
-	return For(cx).ActivityImportFieldOccurredAtStart()
+	return textFor(cx, textActivityImportFieldOccurredAtStart)
 }
 
 // ActivityImportFieldOccurredAtStart is the package's ActivityImportFieldOccurredAtStart in the language of msgs.
@@ -10669,7 +5137,7 @@ func (msgs Messages) ActivityImportFieldOccurredAtStart() string {
 // ActivityImportFieldSourceName says "Source name"
 // in the language the app shows under cx.
 func ActivityImportFieldSourceName(cx *core.Scope) string {
-	return For(cx).ActivityImportFieldSourceName()
+	return textFor(cx, textActivityImportFieldSourceName)
 }
 
 // ActivityImportFieldSourceName is the package's ActivityImportFieldSourceName in the language of msgs.
@@ -10679,7 +5147,7 @@ func (msgs Messages) ActivityImportFieldSourceName() string {
 
 // ActivityImportFieldUnit says "Unit"
 // in the language the app shows under cx.
-func ActivityImportFieldUnit(cx *core.Scope) string { return For(cx).ActivityImportFieldUnit() }
+func ActivityImportFieldUnit(cx *core.Scope) string { return textFor(cx, textActivityImportFieldUnit) }
 
 // ActivityImportFieldUnit is the package's ActivityImportFieldUnit in the language of msgs.
 func (msgs Messages) ActivityImportFieldUnit() string { return msgs.text(textActivityImportFieldUnit) }
@@ -10687,7 +5155,7 @@ func (msgs Messages) ActivityImportFieldUnit() string { return msgs.text(textAct
 // ActivityImportGroupConfirmButton says "Confirm EF"
 // in the language the app shows under cx.
 func ActivityImportGroupConfirmButton(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupConfirmButton()
+	return textFor(cx, textActivityImportGroupConfirmButton)
 }
 
 // ActivityImportGroupConfirmButton is the package's ActivityImportGroupConfirmButton in the language of msgs.
@@ -10698,7 +5166,7 @@ func (msgs Messages) ActivityImportGroupConfirmButton() string {
 // ActivityImportGroupDimensionMismatch says "This EF's unit family differs from the group's — bind a fuel below or pick another EF."
 // in the language the app shows under cx.
 func ActivityImportGroupDimensionMismatch(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupDimensionMismatch()
+	return textFor(cx, textActivityImportGroupDimensionMismatch)
 }
 
 // ActivityImportGroupDimensionMismatch is the package's ActivityImportGroupDimensionMismatch in the language of msgs.
@@ -10709,7 +5177,7 @@ func (msgs Messages) ActivityImportGroupDimensionMismatch() string {
 // ActivityImportGroupReopenButton says "Choose EF"
 // in the language the app shows under cx.
 func ActivityImportGroupReopenButton(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupReopenButton()
+	return textFor(cx, textActivityImportGroupReopenButton)
 }
 
 // ActivityImportGroupReopenButton is the package's ActivityImportGroupReopenButton in the language of msgs.
@@ -10744,7 +5212,7 @@ func (msgs Messages) ActivityImportGroupRowsTotal(count string, total string, un
 // ActivityImportGroupSkipButton says "Skip group"
 // in the language the app shows under cx.
 func ActivityImportGroupSkipButton(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupSkipButton()
+	return textFor(cx, textActivityImportGroupSkipButton)
 }
 
 // ActivityImportGroupSkipButton is the package's ActivityImportGroupSkipButton in the language of msgs.
@@ -10755,7 +5223,7 @@ func (msgs Messages) ActivityImportGroupSkipButton() string {
 // ActivityImportGroupStatusConfirmed says "Confirmed"
 // in the language the app shows under cx.
 func ActivityImportGroupStatusConfirmed(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupStatusConfirmed()
+	return textFor(cx, textActivityImportGroupStatusConfirmed)
 }
 
 // ActivityImportGroupStatusConfirmed is the package's ActivityImportGroupStatusConfirmed in the language of msgs.
@@ -10766,7 +5234,7 @@ func (msgs Messages) ActivityImportGroupStatusConfirmed() string {
 // ActivityImportGroupStatusPending says "Pending"
 // in the language the app shows under cx.
 func ActivityImportGroupStatusPending(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupStatusPending()
+	return textFor(cx, textActivityImportGroupStatusPending)
 }
 
 // ActivityImportGroupStatusPending is the package's ActivityImportGroupStatusPending in the language of msgs.
@@ -10777,7 +5245,7 @@ func (msgs Messages) ActivityImportGroupStatusPending() string {
 // ActivityImportGroupStatusSkipped says "Skipped"
 // in the language the app shows under cx.
 func ActivityImportGroupStatusSkipped(cx *core.Scope) string {
-	return For(cx).ActivityImportGroupStatusSkipped()
+	return textFor(cx, textActivityImportGroupStatusSkipped)
 }
 
 // ActivityImportGroupStatusSkipped is the package's ActivityImportGroupStatusSkipped in the language of msgs.
@@ -10787,7 +5255,9 @@ func (msgs Messages) ActivityImportGroupStatusSkipped() string {
 
 // ActivityImportGroupsBody says "Rows with the same description, unit and source form one group — one decision covers them all."
 // in the language the app shows under cx.
-func ActivityImportGroupsBody(cx *core.Scope) string { return For(cx).ActivityImportGroupsBody() }
+func ActivityImportGroupsBody(cx *core.Scope) string {
+	return textFor(cx, textActivityImportGroupsBody)
+}
 
 // ActivityImportGroupsBody is the package's ActivityImportGroupsBody in the language of msgs.
 func (msgs Messages) ActivityImportGroupsBody() string {
@@ -10796,7 +5266,9 @@ func (msgs Messages) ActivityImportGroupsBody() string {
 
 // ActivityImportGroupsHeading says "Confirm emission factors by group"
 // in the language the app shows under cx.
-func ActivityImportGroupsHeading(cx *core.Scope) string { return For(cx).ActivityImportGroupsHeading() }
+func ActivityImportGroupsHeading(cx *core.Scope) string {
+	return textFor(cx, textActivityImportGroupsHeading)
+}
 
 // ActivityImportGroupsHeading is the package's ActivityImportGroupsHeading in the language of msgs.
 func (msgs Messages) ActivityImportGroupsHeading() string {
@@ -10805,7 +5277,9 @@ func (msgs Messages) ActivityImportGroupsHeading() string {
 
 // ActivityImportImportButton says "Import"
 // in the language the app shows under cx.
-func ActivityImportImportButton(cx *core.Scope) string { return For(cx).ActivityImportImportButton() }
+func ActivityImportImportButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportImportButton)
+}
 
 // ActivityImportImportButton is the package's ActivityImportImportButton in the language of msgs.
 func (msgs Messages) ActivityImportImportButton() string {
@@ -10815,7 +5289,7 @@ func (msgs Messages) ActivityImportImportButton() string {
 // ActivityImportIssueAmountInvalid says "amount must be a positive number"
 // in the language the app shows under cx.
 func ActivityImportIssueAmountInvalid(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueAmountInvalid()
+	return textFor(cx, textActivityImportIssueAmountInvalid)
 }
 
 // ActivityImportIssueAmountInvalid is the package's ActivityImportIssueAmountInvalid in the language of msgs.
@@ -10826,7 +5300,7 @@ func (msgs Messages) ActivityImportIssueAmountInvalid() string {
 // ActivityImportIssueAmountMissing says "amount missing"
 // in the language the app shows under cx.
 func ActivityImportIssueAmountMissing(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueAmountMissing()
+	return textFor(cx, textActivityImportIssueAmountMissing)
 }
 
 // ActivityImportIssueAmountMissing is the package's ActivityImportIssueAmountMissing in the language of msgs.
@@ -10837,7 +5311,7 @@ func (msgs Messages) ActivityImportIssueAmountMissing() string {
 // ActivityImportIssueAmountOutlier says "amount deviates >10x from the group median"
 // in the language the app shows under cx.
 func ActivityImportIssueAmountOutlier(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueAmountOutlier()
+	return textFor(cx, textActivityImportIssueAmountOutlier)
 }
 
 // ActivityImportIssueAmountOutlier is the package's ActivityImportIssueAmountOutlier in the language of msgs.
@@ -10848,7 +5322,7 @@ func (msgs Messages) ActivityImportIssueAmountOutlier() string {
 // ActivityImportIssueCreateFailed says "row failed to save — see detail"
 // in the language the app shows under cx.
 func ActivityImportIssueCreateFailed(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueCreateFailed()
+	return textFor(cx, textActivityImportIssueCreateFailed)
 }
 
 // ActivityImportIssueCreateFailed is the package's ActivityImportIssueCreateFailed in the language of msgs.
@@ -10859,7 +5333,7 @@ func (msgs Messages) ActivityImportIssueCreateFailed() string {
 // ActivityImportIssueDateInvalid says "unrecognized date"
 // in the language the app shows under cx.
 func ActivityImportIssueDateInvalid(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueDateInvalid()
+	return textFor(cx, textActivityImportIssueDateInvalid)
 }
 
 // ActivityImportIssueDateInvalid is the package's ActivityImportIssueDateInvalid in the language of msgs.
@@ -10870,7 +5344,7 @@ func (msgs Messages) ActivityImportIssueDateInvalid() string {
 // ActivityImportIssueDateRangeInvalid says "start date after end date"
 // in the language the app shows under cx.
 func ActivityImportIssueDateRangeInvalid(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueDateRangeInvalid()
+	return textFor(cx, textActivityImportIssueDateRangeInvalid)
 }
 
 // ActivityImportIssueDateRangeInvalid is the package's ActivityImportIssueDateRangeInvalid in the language of msgs.
@@ -10881,7 +5355,7 @@ func (msgs Messages) ActivityImportIssueDateRangeInvalid() string {
 // ActivityImportIssueDescriptionMissing says "description missing"
 // in the language the app shows under cx.
 func ActivityImportIssueDescriptionMissing(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueDescriptionMissing()
+	return textFor(cx, textActivityImportIssueDescriptionMissing)
 }
 
 // ActivityImportIssueDescriptionMissing is the package's ActivityImportIssueDescriptionMissing in the language of msgs.
@@ -10892,7 +5366,7 @@ func (msgs Messages) ActivityImportIssueDescriptionMissing() string {
 // ActivityImportIssueDuplicateInDb says "a matching row already exists in this period"
 // in the language the app shows under cx.
 func ActivityImportIssueDuplicateInDb(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueDuplicateInDb()
+	return textFor(cx, textActivityImportIssueDuplicateInDb)
 }
 
 // ActivityImportIssueDuplicateInDb is the package's ActivityImportIssueDuplicateInDb in the language of msgs.
@@ -10903,7 +5377,7 @@ func (msgs Messages) ActivityImportIssueDuplicateInDb() string {
 // ActivityImportIssueDuplicateInFile says "duplicate within the file, first at row"
 // in the language the app shows under cx.
 func ActivityImportIssueDuplicateInFile(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueDuplicateInFile()
+	return textFor(cx, textActivityImportIssueDuplicateInFile)
 }
 
 // ActivityImportIssueDuplicateInFile is the package's ActivityImportIssueDuplicateInFile in the language of msgs.
@@ -10914,7 +5388,7 @@ func (msgs Messages) ActivityImportIssueDuplicateInFile() string {
 // ActivityImportIssuePeriodMismatch says "dates outside the selected period"
 // in the language the app shows under cx.
 func ActivityImportIssuePeriodMismatch(cx *core.Scope) string {
-	return For(cx).ActivityImportIssuePeriodMismatch()
+	return textFor(cx, textActivityImportIssuePeriodMismatch)
 }
 
 // ActivityImportIssuePeriodMismatch is the package's ActivityImportIssuePeriodMismatch in the language of msgs.
@@ -10925,7 +5399,7 @@ func (msgs Messages) ActivityImportIssuePeriodMismatch() string {
 // ActivityImportIssueSourceNameMissing says "source name missing"
 // in the language the app shows under cx.
 func ActivityImportIssueSourceNameMissing(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueSourceNameMissing()
+	return textFor(cx, textActivityImportIssueSourceNameMissing)
 }
 
 // ActivityImportIssueSourceNameMissing is the package's ActivityImportIssueSourceNameMissing in the language of msgs.
@@ -10936,7 +5410,7 @@ func (msgs Messages) ActivityImportIssueSourceNameMissing() string {
 // ActivityImportIssueUnitDimensionMismatch says "unit incompatible with the chosen EF"
 // in the language the app shows under cx.
 func ActivityImportIssueUnitDimensionMismatch(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueUnitDimensionMismatch()
+	return textFor(cx, textActivityImportIssueUnitDimensionMismatch)
 }
 
 // ActivityImportIssueUnitDimensionMismatch is the package's ActivityImportIssueUnitDimensionMismatch in the language of msgs.
@@ -10947,7 +5421,7 @@ func (msgs Messages) ActivityImportIssueUnitDimensionMismatch() string {
 // ActivityImportIssueUnitMissing says "unit missing"
 // in the language the app shows under cx.
 func ActivityImportIssueUnitMissing(cx *core.Scope) string {
-	return For(cx).ActivityImportIssueUnitMissing()
+	return textFor(cx, textActivityImportIssueUnitMissing)
 }
 
 // ActivityImportIssueUnitMissing is the package's ActivityImportIssueUnitMissing in the language of msgs.
@@ -10957,7 +5431,9 @@ func (msgs Messages) ActivityImportIssueUnitMissing() string {
 
 // ActivityImportMappingBody says "Auto-detected from your headers — adjust if needed."
 // in the language the app shows under cx.
-func ActivityImportMappingBody(cx *core.Scope) string { return For(cx).ActivityImportMappingBody() }
+func ActivityImportMappingBody(cx *core.Scope) string {
+	return textFor(cx, textActivityImportMappingBody)
+}
 
 // ActivityImportMappingBody is the package's ActivityImportMappingBody in the language of msgs.
 func (msgs Messages) ActivityImportMappingBody() string {
@@ -10967,7 +5443,7 @@ func (msgs Messages) ActivityImportMappingBody() string {
 // ActivityImportMappingHeading says "Column mapping"
 // in the language the app shows under cx.
 func ActivityImportMappingHeading(cx *core.Scope) string {
-	return For(cx).ActivityImportMappingHeading()
+	return textFor(cx, textActivityImportMappingHeading)
 }
 
 // ActivityImportMappingHeading is the package's ActivityImportMappingHeading in the language of msgs.
@@ -11001,7 +5477,9 @@ func (msgs Messages) ActivityImportMoreIssues(count string) string {
 
 // ActivityImportNextButton says "Next"
 // in the language the app shows under cx.
-func ActivityImportNextButton(cx *core.Scope) string { return For(cx).ActivityImportNextButton() }
+func ActivityImportNextButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportNextButton)
+}
 
 // ActivityImportNextButton is the package's ActivityImportNextButton in the language of msgs.
 func (msgs Messages) ActivityImportNextButton() string {
@@ -11010,7 +5488,9 @@ func (msgs Messages) ActivityImportNextButton() string {
 
 // ActivityImportPeriodHint says "One import lands in one period; rows without dates inherit its bounds."
 // in the language the app shows under cx.
-func ActivityImportPeriodHint(cx *core.Scope) string { return For(cx).ActivityImportPeriodHint() }
+func ActivityImportPeriodHint(cx *core.Scope) string {
+	return textFor(cx, textActivityImportPeriodHint)
+}
 
 // ActivityImportPeriodHint is the package's ActivityImportPeriodHint in the language of msgs.
 func (msgs Messages) ActivityImportPeriodHint() string {
@@ -11019,7 +5499,9 @@ func (msgs Messages) ActivityImportPeriodHint() string {
 
 // ActivityImportPeriodLabel says "Reporting period"
 // in the language the app shows under cx.
-func ActivityImportPeriodLabel(cx *core.Scope) string { return For(cx).ActivityImportPeriodLabel() }
+func ActivityImportPeriodLabel(cx *core.Scope) string {
+	return textFor(cx, textActivityImportPeriodLabel)
+}
 
 // ActivityImportPeriodLabel is the package's ActivityImportPeriodLabel in the language of msgs.
 func (msgs Messages) ActivityImportPeriodLabel() string {
@@ -11029,7 +5511,7 @@ func (msgs Messages) ActivityImportPeriodLabel() string {
 // ActivityImportPeriodPlaceholder says "Select period"
 // in the language the app shows under cx.
 func ActivityImportPeriodPlaceholder(cx *core.Scope) string {
-	return For(cx).ActivityImportPeriodPlaceholder()
+	return textFor(cx, textActivityImportPeriodPlaceholder)
 }
 
 // ActivityImportPeriodPlaceholder is the package's ActivityImportPeriodPlaceholder in the language of msgs.
@@ -11039,7 +5521,9 @@ func (msgs Messages) ActivityImportPeriodPlaceholder() string {
 
 // ActivityImportPickButton says "Choose file"
 // in the language the app shows under cx.
-func ActivityImportPickButton(cx *core.Scope) string { return For(cx).ActivityImportPickButton() }
+func ActivityImportPickButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportPickButton)
+}
 
 // ActivityImportPickButton is the package's ActivityImportPickButton in the language of msgs.
 func (msgs Messages) ActivityImportPickButton() string {
@@ -11048,7 +5532,9 @@ func (msgs Messages) ActivityImportPickButton() string {
 
 // ActivityImportPickFailed says "Could not read the file"
 // in the language the app shows under cx.
-func ActivityImportPickFailed(cx *core.Scope) string { return For(cx).ActivityImportPickFailed() }
+func ActivityImportPickFailed(cx *core.Scope) string {
+	return textFor(cx, textActivityImportPickFailed)
+}
 
 // ActivityImportPickFailed is the package's ActivityImportPickFailed in the language of msgs.
 func (msgs Messages) ActivityImportPickFailed() string {
@@ -11057,14 +5543,16 @@ func (msgs Messages) ActivityImportPickFailed() string {
 
 // ActivityImportPickHint says "xlsx / csv ledger, one activity row per line"
 // in the language the app shows under cx.
-func ActivityImportPickHint(cx *core.Scope) string { return For(cx).ActivityImportPickHint() }
+func ActivityImportPickHint(cx *core.Scope) string { return textFor(cx, textActivityImportPickHint) }
 
 // ActivityImportPickHint is the package's ActivityImportPickHint in the language of msgs.
 func (msgs Messages) ActivityImportPickHint() string { return msgs.text(textActivityImportPickHint) }
 
 // ActivityImportRepickButton says "Re-pick"
 // in the language the app shows under cx.
-func ActivityImportRepickButton(cx *core.Scope) string { return For(cx).ActivityImportRepickButton() }
+func ActivityImportRepickButton(cx *core.Scope) string {
+	return textFor(cx, textActivityImportRepickButton)
+}
 
 // ActivityImportRepickButton is the package's ActivityImportRepickButton in the language of msgs.
 func (msgs Messages) ActivityImportRepickButton() string {
@@ -11073,7 +5561,7 @@ func (msgs Messages) ActivityImportRepickButton() string {
 
 // ActivityImportRequired says "Required"
 // in the language the app shows under cx.
-func ActivityImportRequired(cx *core.Scope) string { return For(cx).ActivityImportRequired() }
+func ActivityImportRequired(cx *core.Scope) string { return textFor(cx, textActivityImportRequired) }
 
 // ActivityImportRequired is the package's ActivityImportRequired in the language of msgs.
 func (msgs Messages) ActivityImportRequired() string { return msgs.text(textActivityImportRequired) }
@@ -11081,7 +5569,7 @@ func (msgs Messages) ActivityImportRequired() string { return msgs.text(textActi
 // ActivityImportResultEvidence says "source file archived"
 // in the language the app shows under cx.
 func ActivityImportResultEvidence(cx *core.Scope) string {
-	return For(cx).ActivityImportResultEvidence()
+	return textFor(cx, textActivityImportResultEvidence)
 }
 
 // ActivityImportResultEvidence is the package's ActivityImportResultEvidence in the language of msgs.
@@ -11091,7 +5579,9 @@ func (msgs Messages) ActivityImportResultEvidence() string {
 
 // ActivityImportResultHeading says "Import complete"
 // in the language the app shows under cx.
-func ActivityImportResultHeading(cx *core.Scope) string { return For(cx).ActivityImportResultHeading() }
+func ActivityImportResultHeading(cx *core.Scope) string {
+	return textFor(cx, textActivityImportResultHeading)
+}
 
 // ActivityImportResultHeading is the package's ActivityImportResultHeading in the language of msgs.
 func (msgs Messages) ActivityImportResultHeading() string {
@@ -11197,7 +5687,7 @@ func (msgs Messages) ActivityImportResultSkippedValidation(count string) string 
 // ActivityImportResultWarningsHeading says "Review warnings"
 // in the language the app shows under cx.
 func ActivityImportResultWarningsHeading(cx *core.Scope) string {
-	return For(cx).ActivityImportResultWarningsHeading()
+	return textFor(cx, textActivityImportResultWarningsHeading)
 }
 
 // ActivityImportResultWarningsHeading is the package's ActivityImportResultWarningsHeading in the language of msgs.
@@ -11256,7 +5746,7 @@ func (msgs Messages) ActivityImportRowLabel(row string) string {
 // ActivityImportSourceCreateButton says "Create source"
 // in the language the app shows under cx.
 func ActivityImportSourceCreateButton(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceCreateButton()
+	return textFor(cx, textActivityImportSourceCreateButton)
 }
 
 // ActivityImportSourceCreateButton is the package's ActivityImportSourceCreateButton in the language of msgs.
@@ -11267,7 +5757,7 @@ func (msgs Messages) ActivityImportSourceCreateButton() string {
 // ActivityImportSourceCreateCategory says "Category (optional)"
 // in the language the app shows under cx.
 func ActivityImportSourceCreateCategory(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceCreateCategory()
+	return textFor(cx, textActivityImportSourceCreateCategory)
 }
 
 // ActivityImportSourceCreateCategory is the package's ActivityImportSourceCreateCategory in the language of msgs.
@@ -11278,7 +5768,7 @@ func (msgs Messages) ActivityImportSourceCreateCategory() string {
 // ActivityImportSourceCreateFailed says "Failed to create source"
 // in the language the app shows under cx.
 func ActivityImportSourceCreateFailed(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceCreateFailed()
+	return textFor(cx, textActivityImportSourceCreateFailed)
 }
 
 // ActivityImportSourceCreateFailed is the package's ActivityImportSourceCreateFailed in the language of msgs.
@@ -11289,7 +5779,7 @@ func (msgs Messages) ActivityImportSourceCreateFailed() string {
 // ActivityImportSourceCreateScope says "Scope"
 // in the language the app shows under cx.
 func ActivityImportSourceCreateScope(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceCreateScope()
+	return textFor(cx, textActivityImportSourceCreateScope)
 }
 
 // ActivityImportSourceCreateScope is the package's ActivityImportSourceCreateScope in the language of msgs.
@@ -11300,7 +5790,7 @@ func (msgs Messages) ActivityImportSourceCreateScope() string {
 // ActivityImportSourceCreateSite says "Site"
 // in the language the app shows under cx.
 func ActivityImportSourceCreateSite(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceCreateSite()
+	return textFor(cx, textActivityImportSourceCreateSite)
 }
 
 // ActivityImportSourceCreateSite is the package's ActivityImportSourceCreateSite in the language of msgs.
@@ -11310,7 +5800,9 @@ func (msgs Messages) ActivityImportSourceCreateSite() string {
 
 // ActivityImportSourceCreated says "Source created"
 // in the language the app shows under cx.
-func ActivityImportSourceCreated(cx *core.Scope) string { return For(cx).ActivityImportSourceCreated() }
+func ActivityImportSourceCreated(cx *core.Scope) string {
+	return textFor(cx, textActivityImportSourceCreated)
+}
 
 // ActivityImportSourceCreated is the package's ActivityImportSourceCreated in the language of msgs.
 func (msgs Messages) ActivityImportSourceCreated() string {
@@ -11319,7 +5811,9 @@ func (msgs Messages) ActivityImportSourceCreated() string {
 
 // ActivityImportSourceMatched says "Matched existing"
 // in the language the app shows under cx.
-func ActivityImportSourceMatched(cx *core.Scope) string { return For(cx).ActivityImportSourceMatched() }
+func ActivityImportSourceMatched(cx *core.Scope) string {
+	return textFor(cx, textActivityImportSourceMatched)
+}
 
 // ActivityImportSourceMatched is the package's ActivityImportSourceMatched in the language of msgs.
 func (msgs Messages) ActivityImportSourceMatched() string {
@@ -11353,7 +5847,7 @@ func (msgs Messages) ActivityImportSourceRows(count string) string {
 // ActivityImportSourceSelectPlaceholder says "Choose emission source"
 // in the language the app shows under cx.
 func ActivityImportSourceSelectPlaceholder(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceSelectPlaceholder()
+	return textFor(cx, textActivityImportSourceSelectPlaceholder)
 }
 
 // ActivityImportSourceSelectPlaceholder is the package's ActivityImportSourceSelectPlaceholder in the language of msgs.
@@ -11364,7 +5858,7 @@ func (msgs Messages) ActivityImportSourceSelectPlaceholder() string {
 // ActivityImportSourceUnresolved says "Unresolved"
 // in the language the app shows under cx.
 func ActivityImportSourceUnresolved(cx *core.Scope) string {
-	return For(cx).ActivityImportSourceUnresolved()
+	return textFor(cx, textActivityImportSourceUnresolved)
 }
 
 // ActivityImportSourceUnresolved is the package's ActivityImportSourceUnresolved in the language of msgs.
@@ -11374,7 +5868,9 @@ func (msgs Messages) ActivityImportSourceUnresolved() string {
 
 // ActivityImportSourcesBody says "Each distinct source name must point at an emission source; unresolved names' rows are skipped."
 // in the language the app shows under cx.
-func ActivityImportSourcesBody(cx *core.Scope) string { return For(cx).ActivityImportSourcesBody() }
+func ActivityImportSourcesBody(cx *core.Scope) string {
+	return textFor(cx, textActivityImportSourcesBody)
+}
 
 // ActivityImportSourcesBody is the package's ActivityImportSourcesBody in the language of msgs.
 func (msgs Messages) ActivityImportSourcesBody() string {
@@ -11384,7 +5880,7 @@ func (msgs Messages) ActivityImportSourcesBody() string {
 // ActivityImportSourcesHeading says "Map ledger sources"
 // in the language the app shows under cx.
 func ActivityImportSourcesHeading(cx *core.Scope) string {
-	return For(cx).ActivityImportSourcesHeading()
+	return textFor(cx, textActivityImportSourcesHeading)
 }
 
 // ActivityImportSourcesHeading is the package's ActivityImportSourcesHeading in the language of msgs.
@@ -11466,14 +5962,14 @@ func (msgs Messages) ActivityImportSummaryWarnings(count string) string {
 
 // ActivityImportTitle says "Batch import activity data"
 // in the language the app shows under cx.
-func ActivityImportTitle(cx *core.Scope) string { return For(cx).ActivityImportTitle() }
+func ActivityImportTitle(cx *core.Scope) string { return textFor(cx, textActivityImportTitle) }
 
 // ActivityImportTitle is the package's ActivityImportTitle in the language of msgs.
 func (msgs Messages) ActivityImportTitle() string { return msgs.text(textActivityImportTitle) }
 
 // ActivityImportUnmapped says "— Not mapped —"
 // in the language the app shows under cx.
-func ActivityImportUnmapped(cx *core.Scope) string { return For(cx).ActivityImportUnmapped() }
+func ActivityImportUnmapped(cx *core.Scope) string { return textFor(cx, textActivityImportUnmapped) }
 
 // ActivityImportUnmapped is the package's ActivityImportUnmapped in the language of msgs.
 func (msgs Messages) ActivityImportUnmapped() string { return msgs.text(textActivityImportUnmapped) }
@@ -11481,7 +5977,7 @@ func (msgs Messages) ActivityImportUnmapped() string { return msgs.text(textActi
 // ActivityImportWarningsHeading says "Warnings (won't block)"
 // in the language the app shows under cx.
 func ActivityImportWarningsHeading(cx *core.Scope) string {
-	return For(cx).ActivityImportWarningsHeading()
+	return textFor(cx, textActivityImportWarningsHeading)
 }
 
 // ActivityImportWarningsHeading is the package's ActivityImportWarningsHeading in the language of msgs.
@@ -11513,49 +6009,49 @@ func (msgs Messages) AgentFirstRunBody(hosts string) string {
 
 // AgentFirstRunDismiss says "Not now"
 // in the language the app shows under cx.
-func AgentFirstRunDismiss(cx *core.Scope) string { return For(cx).AgentFirstRunDismiss() }
+func AgentFirstRunDismiss(cx *core.Scope) string { return textFor(cx, textAgentFirstRunDismiss) }
 
 // AgentFirstRunDismiss is the package's AgentFirstRunDismiss in the language of msgs.
 func (msgs Messages) AgentFirstRunDismiss() string { return msgs.text(textAgentFirstRunDismiss) }
 
 // AgentFirstRunInstall says "Install Skill & Configure MCP"
 // in the language the app shows under cx.
-func AgentFirstRunInstall(cx *core.Scope) string { return For(cx).AgentFirstRunInstall() }
+func AgentFirstRunInstall(cx *core.Scope) string { return textFor(cx, textAgentFirstRunInstall) }
 
 // AgentFirstRunInstall is the package's AgentFirstRunInstall in the language of msgs.
 func (msgs Messages) AgentFirstRunInstall() string { return msgs.text(textAgentFirstRunInstall) }
 
 // AgentFirstRunSettings says "Open AI Agent Settings"
 // in the language the app shows under cx.
-func AgentFirstRunSettings(cx *core.Scope) string { return For(cx).AgentFirstRunSettings() }
+func AgentFirstRunSettings(cx *core.Scope) string { return textFor(cx, textAgentFirstRunSettings) }
 
 // AgentFirstRunSettings is the package's AgentFirstRunSettings in the language of msgs.
 func (msgs Messages) AgentFirstRunSettings() string { return msgs.text(textAgentFirstRunSettings) }
 
 // AgentFirstRunTitle says "Connect CarbonInk to your AI agent"
 // in the language the app shows under cx.
-func AgentFirstRunTitle(cx *core.Scope) string { return For(cx).AgentFirstRunTitle() }
+func AgentFirstRunTitle(cx *core.Scope) string { return textFor(cx, textAgentFirstRunTitle) }
 
 // AgentFirstRunTitle is the package's AgentFirstRunTitle in the language of msgs.
 func (msgs Messages) AgentFirstRunTitle() string { return msgs.text(textAgentFirstRunTitle) }
 
 // AnswerAgentTraceButton says "Thinking process"
 // in the language the app shows under cx.
-func AnswerAgentTraceButton(cx *core.Scope) string { return For(cx).AnswerAgentTraceButton() }
+func AnswerAgentTraceButton(cx *core.Scope) string { return textFor(cx, textAnswerAgentTraceButton) }
 
 // AnswerAgentTraceButton is the package's AnswerAgentTraceButton in the language of msgs.
 func (msgs Messages) AnswerAgentTraceButton() string { return msgs.text(textAnswerAgentTraceButton) }
 
 // AnswerAgentTraceClose says "Close"
 // in the language the app shows under cx.
-func AnswerAgentTraceClose(cx *core.Scope) string { return For(cx).AnswerAgentTraceClose() }
+func AnswerAgentTraceClose(cx *core.Scope) string { return textFor(cx, textAnswerAgentTraceClose) }
 
 // AnswerAgentTraceClose is the package's AnswerAgentTraceClose in the language of msgs.
 func (msgs Messages) AnswerAgentTraceClose() string { return msgs.text(textAnswerAgentTraceClose) }
 
 // AnswerAgentTraceError says "Error"
 // in the language the app shows under cx.
-func AnswerAgentTraceError(cx *core.Scope) string { return For(cx).AnswerAgentTraceError() }
+func AnswerAgentTraceError(cx *core.Scope) string { return textFor(cx, textAnswerAgentTraceError) }
 
 // AnswerAgentTraceError is the package's AnswerAgentTraceError in the language of msgs.
 func (msgs Messages) AnswerAgentTraceError() string { return msgs.text(textAnswerAgentTraceError) }
@@ -11586,7 +6082,9 @@ func (msgs Messages) AnswerAgentTraceMeta(turns string, ms string, stop string) 
 
 // AnswerAgentTraceModeAgent says "Agent loop"
 // in the language the app shows under cx.
-func AnswerAgentTraceModeAgent(cx *core.Scope) string { return For(cx).AnswerAgentTraceModeAgent() }
+func AnswerAgentTraceModeAgent(cx *core.Scope) string {
+	return textFor(cx, textAnswerAgentTraceModeAgent)
+}
 
 // AnswerAgentTraceModeAgent is the package's AnswerAgentTraceModeAgent in the language of msgs.
 func (msgs Messages) AnswerAgentTraceModeAgent() string {
@@ -11596,7 +6094,7 @@ func (msgs Messages) AnswerAgentTraceModeAgent() string {
 // AnswerAgentTraceModeSingleShot says "Single-shot fallback"
 // in the language the app shows under cx.
 func AnswerAgentTraceModeSingleShot(cx *core.Scope) string {
-	return For(cx).AnswerAgentTraceModeSingleShot()
+	return textFor(cx, textAnswerAgentTraceModeSingleShot)
 }
 
 // AnswerAgentTraceModeSingleShot is the package's AnswerAgentTraceModeSingleShot in the language of msgs.
@@ -11606,7 +6104,7 @@ func (msgs Messages) AnswerAgentTraceModeSingleShot() string {
 
 // AnswerAgentTraceNoSteps says "No intermediate tool calls were needed."
 // in the language the app shows under cx.
-func AnswerAgentTraceNoSteps(cx *core.Scope) string { return For(cx).AnswerAgentTraceNoSteps() }
+func AnswerAgentTraceNoSteps(cx *core.Scope) string { return textFor(cx, textAnswerAgentTraceNoSteps) }
 
 // AnswerAgentTraceNoSteps is the package's AnswerAgentTraceNoSteps in the language of msgs.
 func (msgs Messages) AnswerAgentTraceNoSteps() string { return msgs.text(textAnswerAgentTraceNoSteps) }
@@ -11637,7 +6135,7 @@ func (msgs Messages) AnswerAgentTraceRationale(summary string) string {
 
 // AnswerAgentTraceTitle says "Agent thinking process"
 // in the language the app shows under cx.
-func AnswerAgentTraceTitle(cx *core.Scope) string { return For(cx).AnswerAgentTraceTitle() }
+func AnswerAgentTraceTitle(cx *core.Scope) string { return textFor(cx, textAnswerAgentTraceTitle) }
 
 // AnswerAgentTraceTitle is the package's AnswerAgentTraceTitle in the language of msgs.
 func (msgs Messages) AnswerAgentTraceTitle() string { return msgs.text(textAnswerAgentTraceTitle) }
@@ -11668,14 +6166,14 @@ func (msgs Messages) AnswerAgentTraceTurnTool(turn string, tool string) string {
 
 // AnswerDraft says "Draft"
 // in the language the app shows under cx.
-func AnswerDraft(cx *core.Scope) string { return For(cx).AnswerDraft() }
+func AnswerDraft(cx *core.Scope) string { return textFor(cx, textAnswerDraft) }
 
 // AnswerDraft is the package's AnswerDraft in the language of msgs.
 func (msgs Messages) AnswerDraft() string { return msgs.text(textAnswerDraft) }
 
 // AnswerExportButton says "Export to Excel"
 // in the language the app shows under cx.
-func AnswerExportButton(cx *core.Scope) string { return For(cx).AnswerExportButton() }
+func AnswerExportButton(cx *core.Scope) string { return textFor(cx, textAnswerExportButton) }
 
 // AnswerExportButton is the package's AnswerExportButton in the language of msgs.
 func (msgs Messages) AnswerExportButton() string { return msgs.text(textAnswerExportButton) }
@@ -11706,42 +6204,42 @@ func (msgs Messages) AnswerExportDone(written string, drafts string) string {
 
 // AnswerExportFailed says "Could not export the workbook"
 // in the language the app shows under cx.
-func AnswerExportFailed(cx *core.Scope) string { return For(cx).AnswerExportFailed() }
+func AnswerExportFailed(cx *core.Scope) string { return textFor(cx, textAnswerExportFailed) }
 
 // AnswerExportFailed is the package's AnswerExportFailed in the language of msgs.
 func (msgs Messages) AnswerExportFailed() string { return msgs.text(textAnswerExportFailed) }
 
 // AnswerExportRunning says "Exporting…"
 // in the language the app shows under cx.
-func AnswerExportRunning(cx *core.Scope) string { return For(cx).AnswerExportRunning() }
+func AnswerExportRunning(cx *core.Scope) string { return textFor(cx, textAnswerExportRunning) }
 
 // AnswerExportRunning is the package's AnswerExportRunning in the language of msgs.
 func (msgs Messages) AnswerExportRunning() string { return msgs.text(textAnswerExportRunning) }
 
 // AnswerFinalized says "Finalized"
 // in the language the app shows under cx.
-func AnswerFinalized(cx *core.Scope) string { return For(cx).AnswerFinalized() }
+func AnswerFinalized(cx *core.Scope) string { return textFor(cx, textAnswerFinalized) }
 
 // AnswerFinalized is the package's AnswerFinalized in the language of msgs.
 func (msgs Messages) AnswerFinalized() string { return msgs.text(textAnswerFinalized) }
 
 // AnswerFinalizedHint says "Finalized. Unfinalize to edit."
 // in the language the app shows under cx.
-func AnswerFinalizedHint(cx *core.Scope) string { return For(cx).AnswerFinalizedHint() }
+func AnswerFinalizedHint(cx *core.Scope) string { return textFor(cx, textAnswerFinalizedHint) }
 
 // AnswerFinalizedHint is the package's AnswerFinalizedHint in the language of msgs.
 func (msgs Messages) AnswerFinalizedHint() string { return msgs.text(textAnswerFinalizedHint) }
 
 // AnswerGenerate says "Generate answer"
 // in the language the app shows under cx.
-func AnswerGenerate(cx *core.Scope) string { return For(cx).AnswerGenerate() }
+func AnswerGenerate(cx *core.Scope) string { return textFor(cx, textAnswerGenerate) }
 
 // AnswerGenerate is the package's AnswerGenerate in the language of msgs.
 func (msgs Messages) AnswerGenerate() string { return msgs.text(textAnswerGenerate) }
 
 // AnswerGenerateAllButton says "Generate all unanswered"
 // in the language the app shows under cx.
-func AnswerGenerateAllButton(cx *core.Scope) string { return For(cx).AnswerGenerateAllButton() }
+func AnswerGenerateAllButton(cx *core.Scope) string { return textFor(cx, textAnswerGenerateAllButton) }
 
 // AnswerGenerateAllButton is the package's AnswerGenerateAllButton in the language of msgs.
 func (msgs Messages) AnswerGenerateAllButton() string { return msgs.text(textAnswerGenerateAllButton) }
@@ -11772,14 +6270,16 @@ func (msgs Messages) AnswerGenerateAllDone(ok string, failed string) string {
 
 // AnswerGenerateAllEmpty says "All questions already answered."
 // in the language the app shows under cx.
-func AnswerGenerateAllEmpty(cx *core.Scope) string { return For(cx).AnswerGenerateAllEmpty() }
+func AnswerGenerateAllEmpty(cx *core.Scope) string { return textFor(cx, textAnswerGenerateAllEmpty) }
 
 // AnswerGenerateAllEmpty is the package's AnswerGenerateAllEmpty in the language of msgs.
 func (msgs Messages) AnswerGenerateAllEmpty() string { return msgs.text(textAnswerGenerateAllEmpty) }
 
 // AnswerGenerateAllRunning says "Generating…"
 // in the language the app shows under cx.
-func AnswerGenerateAllRunning(cx *core.Scope) string { return For(cx).AnswerGenerateAllRunning() }
+func AnswerGenerateAllRunning(cx *core.Scope) string {
+	return textFor(cx, textAnswerGenerateAllRunning)
+}
 
 // AnswerGenerateAllRunning is the package's AnswerGenerateAllRunning in the language of msgs.
 func (msgs Messages) AnswerGenerateAllRunning() string {
@@ -11788,7 +6288,9 @@ func (msgs Messages) AnswerGenerateAllRunning() string {
 
 // AnswerGenerateErrorLabel says "Last generation failed"
 // in the language the app shows under cx.
-func AnswerGenerateErrorLabel(cx *core.Scope) string { return For(cx).AnswerGenerateErrorLabel() }
+func AnswerGenerateErrorLabel(cx *core.Scope) string {
+	return textFor(cx, textAnswerGenerateErrorLabel)
+}
 
 // AnswerGenerateErrorLabel is the package's AnswerGenerateErrorLabel in the language of msgs.
 func (msgs Messages) AnswerGenerateErrorLabel() string {
@@ -11797,112 +6299,112 @@ func (msgs Messages) AnswerGenerateErrorLabel() string {
 
 // AnswerGenerateNoData says "The model found no inventory data that answers this question"
 // in the language the app shows under cx.
-func AnswerGenerateNoData(cx *core.Scope) string { return For(cx).AnswerGenerateNoData() }
+func AnswerGenerateNoData(cx *core.Scope) string { return textFor(cx, textAnswerGenerateNoData) }
 
 // AnswerGenerateNoData is the package's AnswerGenerateNoData in the language of msgs.
 func (msgs Messages) AnswerGenerateNoData() string { return msgs.text(textAnswerGenerateNoData) }
 
 // AnswerGenerating says "Generating…"
 // in the language the app shows under cx.
-func AnswerGenerating(cx *core.Scope) string { return For(cx).AnswerGenerating() }
+func AnswerGenerating(cx *core.Scope) string { return textFor(cx, textAnswerGenerating) }
 
 // AnswerGenerating is the package's AnswerGenerating in the language of msgs.
 func (msgs Messages) AnswerGenerating() string { return msgs.text(textAnswerGenerating) }
 
 // AnswerInventoryEmpty says "No inventory data for this year — manual answer required."
 // in the language the app shows under cx.
-func AnswerInventoryEmpty(cx *core.Scope) string { return For(cx).AnswerInventoryEmpty() }
+func AnswerInventoryEmpty(cx *core.Scope) string { return textFor(cx, textAnswerInventoryEmpty) }
 
 // AnswerInventoryEmpty is the package's AnswerInventoryEmpty in the language of msgs.
 func (msgs Messages) AnswerInventoryEmpty() string { return msgs.text(textAnswerInventoryEmpty) }
 
 // AnswerNotGenerated says "Not yet generated"
 // in the language the app shows under cx.
-func AnswerNotGenerated(cx *core.Scope) string { return For(cx).AnswerNotGenerated() }
+func AnswerNotGenerated(cx *core.Scope) string { return textFor(cx, textAnswerNotGenerated) }
 
 // AnswerNotGenerated is the package's AnswerNotGenerated in the language of msgs.
 func (msgs Messages) AnswerNotGenerated() string { return msgs.text(textAnswerNotGenerated) }
 
 // AnswerSave says "Save"
 // in the language the app shows under cx.
-func AnswerSave(cx *core.Scope) string { return For(cx).AnswerSave() }
+func AnswerSave(cx *core.Scope) string { return textFor(cx, textAnswerSave) }
 
 // AnswerSave is the package's AnswerSave in the language of msgs.
 func (msgs Messages) AnswerSave() string { return msgs.text(textAnswerSave) }
 
 // AnswerSaveFinalize says "Save & finalize"
 // in the language the app shows under cx.
-func AnswerSaveFinalize(cx *core.Scope) string { return For(cx).AnswerSaveFinalize() }
+func AnswerSaveFinalize(cx *core.Scope) string { return textFor(cx, textAnswerSaveFinalize) }
 
 // AnswerSaveFinalize is the package's AnswerSaveFinalize in the language of msgs.
 func (msgs Messages) AnswerSaveFinalize() string { return msgs.text(textAnswerSaveFinalize) }
 
 // AnswerSource says "Source"
 // in the language the app shows under cx.
-func AnswerSource(cx *core.Scope) string { return For(cx).AnswerSource() }
+func AnswerSource(cx *core.Scope) string { return textFor(cx, textAnswerSource) }
 
 // AnswerSource is the package's AnswerSource in the language of msgs.
 func (msgs Messages) AnswerSource() string { return msgs.text(textAnswerSource) }
 
 // AnswerSourceReused says "Reused from previous questionnaire"
 // in the language the app shows under cx.
-func AnswerSourceReused(cx *core.Scope) string { return For(cx).AnswerSourceReused() }
+func AnswerSourceReused(cx *core.Scope) string { return textFor(cx, textAnswerSourceReused) }
 
 // AnswerSourceReused is the package's AnswerSourceReused in the language of msgs.
 func (msgs Messages) AnswerSourceReused() string { return msgs.text(textAnswerSourceReused) }
 
 // AnswerUnfinalize says "Unfinalize"
 // in the language the app shows under cx.
-func AnswerUnfinalize(cx *core.Scope) string { return For(cx).AnswerUnfinalize() }
+func AnswerUnfinalize(cx *core.Scope) string { return textFor(cx, textAnswerUnfinalize) }
 
 // AnswerUnfinalize is the package's AnswerUnfinalize in the language of msgs.
 func (msgs Messages) AnswerUnfinalize() string { return msgs.text(textAnswerUnfinalize) }
 
 // AnswerUnit says "Unit"
 // in the language the app shows under cx.
-func AnswerUnit(cx *core.Scope) string { return For(cx).AnswerUnit() }
+func AnswerUnit(cx *core.Scope) string { return textFor(cx, textAnswerUnit) }
 
 // AnswerUnit is the package's AnswerUnit in the language of msgs.
 func (msgs Messages) AnswerUnit() string { return msgs.text(textAnswerUnit) }
 
 // AnswerValue says "Value"
 // in the language the app shows under cx.
-func AnswerValue(cx *core.Scope) string { return For(cx).AnswerValue() }
+func AnswerValue(cx *core.Scope) string { return textFor(cx, textAnswerValue) }
 
 // AnswerValue is the package's AnswerValue in the language of msgs.
 func (msgs Messages) AnswerValue() string { return msgs.text(textAnswerValue) }
 
 // AppName says "CarbonInk"
 // in the language the app shows under cx.
-func AppName(cx *core.Scope) string { return For(cx).AppName() }
+func AppName(cx *core.Scope) string { return textFor(cx, textAppName) }
 
 // AppName is the package's AppName in the language of msgs.
 func (msgs Messages) AppName() string { return msgs.text(textAppName) }
 
 // AppTagline says "Local GHG accounting"
 // in the language the app shows under cx.
-func AppTagline(cx *core.Scope) string { return For(cx).AppTagline() }
+func AppTagline(cx *core.Scope) string { return textFor(cx, textAppTagline) }
 
 // AppTagline is the package's AppTagline in the language of msgs.
 func (msgs Messages) AppTagline() string { return msgs.text(textAppTagline) }
 
 // AppTitle says "CarbonInk"
 // in the language the app shows under cx.
-func AppTitle(cx *core.Scope) string { return For(cx).AppTitle() }
+func AppTitle(cx *core.Scope) string { return textFor(cx, textAppTitle) }
 
 // AppTitle is the package's AppTitle in the language of msgs.
 func (msgs Messages) AppTitle() string { return msgs.text(textAppTitle) }
 
 // AuditEmptyStateBody says "Events are recorded as you confirm extractions, finalize answers, or rebind emission factors."
 // in the language the app shows under cx.
-func AuditEmptyStateBody(cx *core.Scope) string { return For(cx).AuditEmptyStateBody() }
+func AuditEmptyStateBody(cx *core.Scope) string { return textFor(cx, textAuditEmptyStateBody) }
 
 // AuditEmptyStateBody is the package's AuditEmptyStateBody in the language of msgs.
 func (msgs Messages) AuditEmptyStateBody() string { return msgs.text(textAuditEmptyStateBody) }
 
 // AuditEmptyStateHeading says "No audit events yet"
 // in the language the app shows under cx.
-func AuditEmptyStateHeading(cx *core.Scope) string { return For(cx).AuditEmptyStateHeading() }
+func AuditEmptyStateHeading(cx *core.Scope) string { return textFor(cx, textAuditEmptyStateHeading) }
 
 // AuditEmptyStateHeading is the package's AuditEmptyStateHeading in the language of msgs.
 func (msgs Messages) AuditEmptyStateHeading() string { return msgs.text(textAuditEmptyStateHeading) }
@@ -11910,7 +6412,7 @@ func (msgs Messages) AuditEmptyStateHeading() string { return msgs.text(textAudi
 // AuditEventKindActivityDataCreated says "Activity data created"
 // in the language the app shows under cx.
 func AuditEventKindActivityDataCreated(cx *core.Scope) string {
-	return For(cx).AuditEventKindActivityDataCreated()
+	return textFor(cx, textAuditEventKindActivityDataCreated)
 }
 
 // AuditEventKindActivityDataCreated is the package's AuditEventKindActivityDataCreated in the language of msgs.
@@ -11921,7 +6423,7 @@ func (msgs Messages) AuditEventKindActivityDataCreated() string {
 // AuditEventKindActivityDataDeleted says "Activity data deleted"
 // in the language the app shows under cx.
 func AuditEventKindActivityDataDeleted(cx *core.Scope) string {
-	return For(cx).AuditEventKindActivityDataDeleted()
+	return textFor(cx, textAuditEventKindActivityDataDeleted)
 }
 
 // AuditEventKindActivityDataDeleted is the package's AuditEventKindActivityDataDeleted in the language of msgs.
@@ -11932,7 +6434,7 @@ func (msgs Messages) AuditEventKindActivityDataDeleted() string {
 // AuditEventKindActivityDataUpdated says "Activity data updated"
 // in the language the app shows under cx.
 func AuditEventKindActivityDataUpdated(cx *core.Scope) string {
-	return For(cx).AuditEventKindActivityDataUpdated()
+	return textFor(cx, textAuditEventKindActivityDataUpdated)
 }
 
 // AuditEventKindActivityDataUpdated is the package's AuditEventKindActivityDataUpdated in the language of msgs.
@@ -11943,7 +6445,7 @@ func (msgs Messages) AuditEventKindActivityDataUpdated() string {
 // AuditEventKindActivityRebindEf says "Rebind emission factor"
 // in the language the app shows under cx.
 func AuditEventKindActivityRebindEf(cx *core.Scope) string {
-	return For(cx).AuditEventKindActivityRebindEf()
+	return textFor(cx, textAuditEventKindActivityRebindEf)
 }
 
 // AuditEventKindActivityRebindEf is the package's AuditEventKindActivityRebindEf in the language of msgs.
@@ -11954,7 +6456,7 @@ func (msgs Messages) AuditEventKindActivityRebindEf() string {
 // AuditEventKindEvidenceAttached says "Evidence attached"
 // in the language the app shows under cx.
 func AuditEventKindEvidenceAttached(cx *core.Scope) string {
-	return For(cx).AuditEventKindEvidenceAttached()
+	return textFor(cx, textAuditEventKindEvidenceAttached)
 }
 
 // AuditEventKindEvidenceAttached is the package's AuditEventKindEvidenceAttached in the language of msgs.
@@ -11965,7 +6467,7 @@ func (msgs Messages) AuditEventKindEvidenceAttached() string {
 // AuditEventKindEvidenceRemoved says "Evidence removed"
 // in the language the app shows under cx.
 func AuditEventKindEvidenceRemoved(cx *core.Scope) string {
-	return For(cx).AuditEventKindEvidenceRemoved()
+	return textFor(cx, textAuditEventKindEvidenceRemoved)
 }
 
 // AuditEventKindEvidenceRemoved is the package's AuditEventKindEvidenceRemoved in the language of msgs.
@@ -11975,14 +6477,14 @@ func (msgs Messages) AuditEventKindEvidenceRemoved() string {
 
 // AuditExportCsvButton says "Export CSV"
 // in the language the app shows under cx.
-func AuditExportCsvButton(cx *core.Scope) string { return For(cx).AuditExportCsvButton() }
+func AuditExportCsvButton(cx *core.Scope) string { return textFor(cx, textAuditExportCsvButton) }
 
 // AuditExportCsvButton is the package's AuditExportCsvButton in the language of msgs.
 func (msgs Messages) AuditExportCsvButton() string { return msgs.text(textAuditExportCsvButton) }
 
 // AuditExportCsvFailed says "Audit export failed"
 // in the language the app shows under cx.
-func AuditExportCsvFailed(cx *core.Scope) string { return For(cx).AuditExportCsvFailed() }
+func AuditExportCsvFailed(cx *core.Scope) string { return textFor(cx, textAuditExportCsvFailed) }
 
 // AuditExportCsvFailed is the package's AuditExportCsvFailed in the language of msgs.
 func (msgs Messages) AuditExportCsvFailed() string { return msgs.text(textAuditExportCsvFailed) }
@@ -12013,14 +6515,16 @@ func (msgs Messages) AuditExportCsvSuccess(rows string) string {
 
 // AuditFilterAllKinds says "All kinds"
 // in the language the app shows under cx.
-func AuditFilterAllKinds(cx *core.Scope) string { return For(cx).AuditFilterAllKinds() }
+func AuditFilterAllKinds(cx *core.Scope) string { return textFor(cx, textAuditFilterAllKinds) }
 
 // AuditFilterAllKinds is the package's AuditFilterAllKinds in the language of msgs.
 func (msgs Messages) AuditFilterAllKinds() string { return msgs.text(textAuditFilterAllKinds) }
 
 // AuditFilterEventKindLabel says "Event kind"
 // in the language the app shows under cx.
-func AuditFilterEventKindLabel(cx *core.Scope) string { return For(cx).AuditFilterEventKindLabel() }
+func AuditFilterEventKindLabel(cx *core.Scope) string {
+	return textFor(cx, textAuditFilterEventKindLabel)
+}
 
 // AuditFilterEventKindLabel is the package's AuditFilterEventKindLabel in the language of msgs.
 func (msgs Messages) AuditFilterEventKindLabel() string {
@@ -12029,70 +6533,72 @@ func (msgs Messages) AuditFilterEventKindLabel() string {
 
 // AuditFilterInvalidDate says "Use YYYY-MM-DD"
 // in the language the app shows under cx.
-func AuditFilterInvalidDate(cx *core.Scope) string { return For(cx).AuditFilterInvalidDate() }
+func AuditFilterInvalidDate(cx *core.Scope) string { return textFor(cx, textAuditFilterInvalidDate) }
 
 // AuditFilterInvalidDate is the package's AuditFilterInvalidDate in the language of msgs.
 func (msgs Messages) AuditFilterInvalidDate() string { return msgs.text(textAuditFilterInvalidDate) }
 
 // AuditFilterResetButton says "Reset filters"
 // in the language the app shows under cx.
-func AuditFilterResetButton(cx *core.Scope) string { return For(cx).AuditFilterResetButton() }
+func AuditFilterResetButton(cx *core.Scope) string { return textFor(cx, textAuditFilterResetButton) }
 
 // AuditFilterResetButton is the package's AuditFilterResetButton in the language of msgs.
 func (msgs Messages) AuditFilterResetButton() string { return msgs.text(textAuditFilterResetButton) }
 
 // AuditFilterSinceLabel says "Since"
 // in the language the app shows under cx.
-func AuditFilterSinceLabel(cx *core.Scope) string { return For(cx).AuditFilterSinceLabel() }
+func AuditFilterSinceLabel(cx *core.Scope) string { return textFor(cx, textAuditFilterSinceLabel) }
 
 // AuditFilterSinceLabel is the package's AuditFilterSinceLabel in the language of msgs.
 func (msgs Messages) AuditFilterSinceLabel() string { return msgs.text(textAuditFilterSinceLabel) }
 
 // AuditFilterUntilLabel says "Until"
 // in the language the app shows under cx.
-func AuditFilterUntilLabel(cx *core.Scope) string { return For(cx).AuditFilterUntilLabel() }
+func AuditFilterUntilLabel(cx *core.Scope) string { return textFor(cx, textAuditFilterUntilLabel) }
 
 // AuditFilterUntilLabel is the package's AuditFilterUntilLabel in the language of msgs.
 func (msgs Messages) AuditFilterUntilLabel() string { return msgs.text(textAuditFilterUntilLabel) }
 
 // AuditHeading says "Audit log"
 // in the language the app shows under cx.
-func AuditHeading(cx *core.Scope) string { return For(cx).AuditHeading() }
+func AuditHeading(cx *core.Scope) string { return textFor(cx, textAuditHeading) }
 
 // AuditHeading is the package's AuditHeading in the language of msgs.
 func (msgs Messages) AuditHeading() string { return msgs.text(textAuditHeading) }
 
 // AuditHideRaw says "Hide raw payload"
 // in the language the app shows under cx.
-func AuditHideRaw(cx *core.Scope) string { return For(cx).AuditHideRaw() }
+func AuditHideRaw(cx *core.Scope) string { return textFor(cx, textAuditHideRaw) }
 
 // AuditHideRaw is the package's AuditHideRaw in the language of msgs.
 func (msgs Messages) AuditHideRaw() string { return msgs.text(textAuditHideRaw) }
 
 // AuditLoadOlderButton says "Load older"
 // in the language the app shows under cx.
-func AuditLoadOlderButton(cx *core.Scope) string { return For(cx).AuditLoadOlderButton() }
+func AuditLoadOlderButton(cx *core.Scope) string { return textFor(cx, textAuditLoadOlderButton) }
 
 // AuditLoadOlderButton is the package's AuditLoadOlderButton in the language of msgs.
 func (msgs Messages) AuditLoadOlderButton() string { return msgs.text(textAuditLoadOlderButton) }
 
 // AuditMalformedPayload says "Malformed payload"
 // in the language the app shows under cx.
-func AuditMalformedPayload(cx *core.Scope) string { return For(cx).AuditMalformedPayload() }
+func AuditMalformedPayload(cx *core.Scope) string { return textFor(cx, textAuditMalformedPayload) }
 
 // AuditMalformedPayload is the package's AuditMalformedPayload in the language of msgs.
 func (msgs Messages) AuditMalformedPayload() string { return msgs.text(textAuditMalformedPayload) }
 
 // AuditNav says "Audit log"
 // in the language the app shows under cx.
-func AuditNav(cx *core.Scope) string { return For(cx).AuditNav() }
+func AuditNav(cx *core.Scope) string { return textFor(cx, textAuditNav) }
 
 // AuditNav is the package's AuditNav in the language of msgs.
 func (msgs Messages) AuditNav() string { return msgs.text(textAuditNav) }
 
 // AuditRebindActivityLabel says "Activity"
 // in the language the app shows under cx.
-func AuditRebindActivityLabel(cx *core.Scope) string { return For(cx).AuditRebindActivityLabel() }
+func AuditRebindActivityLabel(cx *core.Scope) string {
+	return textFor(cx, textAuditRebindActivityLabel)
+}
 
 // AuditRebindActivityLabel is the package's AuditRebindActivityLabel in the language of msgs.
 func (msgs Messages) AuditRebindActivityLabel() string {
@@ -12149,35 +6655,35 @@ func (msgs Messages) AuditRebindSummary(activity_id_short string, old_ef string,
 
 // AuditSelectEvent says "Select an event to see its details."
 // in the language the app shows under cx.
-func AuditSelectEvent(cx *core.Scope) string { return For(cx).AuditSelectEvent() }
+func AuditSelectEvent(cx *core.Scope) string { return textFor(cx, textAuditSelectEvent) }
 
 // AuditSelectEvent is the package's AuditSelectEvent in the language of msgs.
 func (msgs Messages) AuditSelectEvent() string { return msgs.text(textAuditSelectEvent) }
 
 // AuditShowRaw says "Show raw payload"
 // in the language the app shows under cx.
-func AuditShowRaw(cx *core.Scope) string { return For(cx).AuditShowRaw() }
+func AuditShowRaw(cx *core.Scope) string { return textFor(cx, textAuditShowRaw) }
 
 // AuditShowRaw is the package's AuditShowRaw in the language of msgs.
 func (msgs Messages) AuditShowRaw() string { return msgs.text(textAuditShowRaw) }
 
 // AuditSortOldest says "Oldest first"
 // in the language the app shows under cx.
-func AuditSortOldest(cx *core.Scope) string { return For(cx).AuditSortOldest() }
+func AuditSortOldest(cx *core.Scope) string { return textFor(cx, textAuditSortOldest) }
 
 // AuditSortOldest is the package's AuditSortOldest in the language of msgs.
 func (msgs Messages) AuditSortOldest() string { return msgs.text(textAuditSortOldest) }
 
 // AuditSortRecent says "Most recent"
 // in the language the app shows under cx.
-func AuditSortRecent(cx *core.Scope) string { return For(cx).AuditSortRecent() }
+func AuditSortRecent(cx *core.Scope) string { return textFor(cx, textAuditSortRecent) }
 
 // AuditSortRecent is the package's AuditSortRecent in the language of msgs.
 func (msgs Messages) AuditSortRecent() string { return msgs.text(textAuditSortRecent) }
 
 // AuditSubheading says "Track changes to your inventory."
 // in the language the app shows under cx.
-func AuditSubheading(cx *core.Scope) string { return For(cx).AuditSubheading() }
+func AuditSubheading(cx *core.Scope) string { return textFor(cx, textAuditSubheading) }
 
 // AuditSubheading is the package's AuditSubheading in the language of msgs.
 func (msgs Messages) AuditSubheading() string { return msgs.text(textAuditSubheading) }
@@ -12208,168 +6714,170 @@ func (msgs Messages) AuditUnknownEventKind(kind string) string {
 
 // Cancel says "Cancel"
 // in the language the app shows under cx.
-func Cancel(cx *core.Scope) string { return For(cx).Cancel() }
+func Cancel(cx *core.Scope) string { return textFor(cx, textCancel) }
 
 // Cancel is the package's Cancel in the language of msgs.
 func (msgs Messages) Cancel() string { return msgs.text(textCancel) }
 
 // CmdOpenDocuments says "Open Documents"
 // in the language the app shows under cx.
-func CmdOpenDocuments(cx *core.Scope) string { return For(cx).CmdOpenDocuments() }
+func CmdOpenDocuments(cx *core.Scope) string { return textFor(cx, textCmdOpenDocuments) }
 
 // CmdOpenDocuments is the package's CmdOpenDocuments in the language of msgs.
 func (msgs Messages) CmdOpenDocuments() string { return msgs.text(textCmdOpenDocuments) }
 
 // CmdOpenSettings says "Open Settings"
 // in the language the app shows under cx.
-func CmdOpenSettings(cx *core.Scope) string { return For(cx).CmdOpenSettings() }
+func CmdOpenSettings(cx *core.Scope) string { return textFor(cx, textCmdOpenSettings) }
 
 // CmdOpenSettings is the package's CmdOpenSettings in the language of msgs.
 func (msgs Messages) CmdOpenSettings() string { return msgs.text(textCmdOpenSettings) }
 
 // ColAmount says "Amount"
 // in the language the app shows under cx.
-func ColAmount(cx *core.Scope) string { return For(cx).ColAmount() }
+func ColAmount(cx *core.Scope) string { return textFor(cx, textColAmount) }
 
 // ColAmount is the package's ColAmount in the language of msgs.
 func (msgs Messages) ColAmount() string { return msgs.text(textColAmount) }
 
 // ColCO2e says "kg CO2e"
 // in the language the app shows under cx.
-func ColCO2e(cx *core.Scope) string { return For(cx).ColCO2e() }
+func ColCO2e(cx *core.Scope) string { return textFor(cx, textColCO2e) }
 
 // ColCO2e is the package's ColCO2e in the language of msgs.
 func (msgs Messages) ColCO2e() string { return msgs.text(textColCO2e) }
 
 // ColDate says "Date"
 // in the language the app shows under cx.
-func ColDate(cx *core.Scope) string { return For(cx).ColDate() }
+func ColDate(cx *core.Scope) string { return textFor(cx, textColDate) }
 
 // ColDate is the package's ColDate in the language of msgs.
 func (msgs Messages) ColDate() string { return msgs.text(textColDate) }
 
 // ColScope says "Scope"
 // in the language the app shows under cx.
-func ColScope(cx *core.Scope) string { return For(cx).ColScope() }
+func ColScope(cx *core.Scope) string { return textFor(cx, textColScope) }
 
 // ColScope is the package's ColScope in the language of msgs.
 func (msgs Messages) ColScope() string { return msgs.text(textColScope) }
 
 // ColSite says "Site"
 // in the language the app shows under cx.
-func ColSite(cx *core.Scope) string { return For(cx).ColSite() }
+func ColSite(cx *core.Scope) string { return textFor(cx, textColSite) }
 
 // ColSite is the package's ColSite in the language of msgs.
 func (msgs Messages) ColSite() string { return msgs.text(textColSite) }
 
 // ColSource says "Source"
 // in the language the app shows under cx.
-func ColSource(cx *core.Scope) string { return For(cx).ColSource() }
+func ColSource(cx *core.Scope) string { return textFor(cx, textColSource) }
 
 // ColSource is the package's ColSource in the language of msgs.
 func (msgs Messages) ColSource() string { return msgs.text(textColSource) }
 
 // ColUnit says "Unit"
 // in the language the app shows under cx.
-func ColUnit(cx *core.Scope) string { return For(cx).ColUnit() }
+func ColUnit(cx *core.Scope) string { return textFor(cx, textColUnit) }
 
 // ColUnit is the package's ColUnit in the language of msgs.
 func (msgs Messages) ColUnit() string { return msgs.text(textColUnit) }
 
 // CommandActions says "Actions"
 // in the language the app shows under cx.
-func CommandActions(cx *core.Scope) string { return For(cx).CommandActions() }
+func CommandActions(cx *core.Scope) string { return textFor(cx, textCommandActions) }
 
 // CommandActions is the package's CommandActions in the language of msgs.
 func (msgs Messages) CommandActions() string { return msgs.text(textCommandActions) }
 
 // CommandExportActivities says "Export activities as CSV"
 // in the language the app shows under cx.
-func CommandExportActivities(cx *core.Scope) string { return For(cx).CommandExportActivities() }
+func CommandExportActivities(cx *core.Scope) string { return textFor(cx, textCommandExportActivities) }
 
 // CommandExportActivities is the package's CommandExportActivities in the language of msgs.
 func (msgs Messages) CommandExportActivities() string { return msgs.text(textCommandExportActivities) }
 
 // CommandFiles says "Files"
 // in the language the app shows under cx.
-func CommandFiles(cx *core.Scope) string { return For(cx).CommandFiles() }
+func CommandFiles(cx *core.Scope) string { return textFor(cx, textCommandFiles) }
 
 // CommandFiles is the package's CommandFiles in the language of msgs.
 func (msgs Messages) CommandFiles() string { return msgs.text(textCommandFiles) }
 
 // CommandGoTo says "Go to"
 // in the language the app shows under cx.
-func CommandGoTo(cx *core.Scope) string { return For(cx).CommandGoTo() }
+func CommandGoTo(cx *core.Scope) string { return textFor(cx, textCommandGoTo) }
 
 // CommandGoTo is the package's CommandGoTo in the language of msgs.
 func (msgs Messages) CommandGoTo() string { return msgs.text(textCommandGoTo) }
 
 // CommandHints says "↑↓ Navigate · ↵ Select · Esc Close"
 // in the language the app shows under cx.
-func CommandHints(cx *core.Scope) string { return For(cx).CommandHints() }
+func CommandHints(cx *core.Scope) string { return textFor(cx, textCommandHints) }
 
 // CommandHints is the package's CommandHints in the language of msgs.
 func (msgs Messages) CommandHints() string { return msgs.text(textCommandHints) }
 
 // CommandPaletteTrigger says "Search…"
 // in the language the app shows under cx.
-func CommandPaletteTrigger(cx *core.Scope) string { return For(cx).CommandPaletteTrigger() }
+func CommandPaletteTrigger(cx *core.Scope) string { return textFor(cx, textCommandPaletteTrigger) }
 
 // CommandPaletteTrigger is the package's CommandPaletteTrigger in the language of msgs.
 func (msgs Messages) CommandPaletteTrigger() string { return msgs.text(textCommandPaletteTrigger) }
 
 // CommandRevealData says "Reveal data directory"
 // in the language the app shows under cx.
-func CommandRevealData(cx *core.Scope) string { return For(cx).CommandRevealData() }
+func CommandRevealData(cx *core.Scope) string { return textFor(cx, textCommandRevealData) }
 
 // CommandRevealData is the package's CommandRevealData in the language of msgs.
 func (msgs Messages) CommandRevealData() string { return msgs.text(textCommandRevealData) }
 
 // CommandRevealWorkspace says "Reveal workspace database"
 // in the language the app shows under cx.
-func CommandRevealWorkspace(cx *core.Scope) string { return For(cx).CommandRevealWorkspace() }
+func CommandRevealWorkspace(cx *core.Scope) string { return textFor(cx, textCommandRevealWorkspace) }
 
 // CommandRevealWorkspace is the package's CommandRevealWorkspace in the language of msgs.
 func (msgs Messages) CommandRevealWorkspace() string { return msgs.text(textCommandRevealWorkspace) }
 
 // CommandSearch says "Search commands"
 // in the language the app shows under cx.
-func CommandSearch(cx *core.Scope) string { return For(cx).CommandSearch() }
+func CommandSearch(cx *core.Scope) string { return textFor(cx, textCommandSearch) }
 
 // CommandSearch is the package's CommandSearch in the language of msgs.
 func (msgs Messages) CommandSearch() string { return msgs.text(textCommandSearch) }
 
 // DashboardInventoryBody says "No emission data yet."
 // in the language the app shows under cx.
-func DashboardInventoryBody(cx *core.Scope) string { return For(cx).DashboardInventoryBody() }
+func DashboardInventoryBody(cx *core.Scope) string { return textFor(cx, textDashboardInventoryBody) }
 
 // DashboardInventoryBody is the package's DashboardInventoryBody in the language of msgs.
 func (msgs Messages) DashboardInventoryBody() string { return msgs.text(textDashboardInventoryBody) }
 
 // DashboardInventoryTitle says "Inventory Dashboard"
 // in the language the app shows under cx.
-func DashboardInventoryTitle(cx *core.Scope) string { return For(cx).DashboardInventoryTitle() }
+func DashboardInventoryTitle(cx *core.Scope) string { return textFor(cx, textDashboardInventoryTitle) }
 
 // DashboardInventoryTitle is the package's DashboardInventoryTitle in the language of msgs.
 func (msgs Messages) DashboardInventoryTitle() string { return msgs.text(textDashboardInventoryTitle) }
 
 // DashboardMonthlyTrend says "Monthly emissions"
 // in the language the app shows under cx.
-func DashboardMonthlyTrend(cx *core.Scope) string { return For(cx).DashboardMonthlyTrend() }
+func DashboardMonthlyTrend(cx *core.Scope) string { return textFor(cx, textDashboardMonthlyTrend) }
 
 // DashboardMonthlyTrend is the package's DashboardMonthlyTrend in the language of msgs.
 func (msgs Messages) DashboardMonthlyTrend() string { return msgs.text(textDashboardMonthlyTrend) }
 
 // DashboardNoDataForChart says "Once activities are recorded, monthly totals appear here."
 // in the language the app shows under cx.
-func DashboardNoDataForChart(cx *core.Scope) string { return For(cx).DashboardNoDataForChart() }
+func DashboardNoDataForChart(cx *core.Scope) string { return textFor(cx, textDashboardNoDataForChart) }
 
 // DashboardNoDataForChart is the package's DashboardNoDataForChart in the language of msgs.
 func (msgs Messages) DashboardNoDataForChart() string { return msgs.text(textDashboardNoDataForChart) }
 
 // DashboardRecentActivities says "Recent activities"
 // in the language the app shows under cx.
-func DashboardRecentActivities(cx *core.Scope) string { return For(cx).DashboardRecentActivities() }
+func DashboardRecentActivities(cx *core.Scope) string {
+	return textFor(cx, textDashboardRecentActivities)
+}
 
 // DashboardRecentActivities is the package's DashboardRecentActivities in the language of msgs.
 func (msgs Messages) DashboardRecentActivities() string {
@@ -12378,28 +6886,28 @@ func (msgs Messages) DashboardRecentActivities() string {
 
 // DashboardRecentEmpty says "No activities yet"
 // in the language the app shows under cx.
-func DashboardRecentEmpty(cx *core.Scope) string { return For(cx).DashboardRecentEmpty() }
+func DashboardRecentEmpty(cx *core.Scope) string { return textFor(cx, textDashboardRecentEmpty) }
 
 // DashboardRecentEmpty is the package's DashboardRecentEmpty in the language of msgs.
 func (msgs Messages) DashboardRecentEmpty() string { return msgs.text(textDashboardRecentEmpty) }
 
 // DashboardScope1 says "Scope 1"
 // in the language the app shows under cx.
-func DashboardScope1(cx *core.Scope) string { return For(cx).DashboardScope1() }
+func DashboardScope1(cx *core.Scope) string { return textFor(cx, textDashboardScope1) }
 
 // DashboardScope1 is the package's DashboardScope1 in the language of msgs.
 func (msgs Messages) DashboardScope1() string { return msgs.text(textDashboardScope1) }
 
 // DashboardScope2 says "Scope 2"
 // in the language the app shows under cx.
-func DashboardScope2(cx *core.Scope) string { return For(cx).DashboardScope2() }
+func DashboardScope2(cx *core.Scope) string { return textFor(cx, textDashboardScope2) }
 
 // DashboardScope2 is the package's DashboardScope2 in the language of msgs.
 func (msgs Messages) DashboardScope2() string { return msgs.text(textDashboardScope2) }
 
 // DashboardScope3 says "Scope 3"
 // in the language the app shows under cx.
-func DashboardScope3(cx *core.Scope) string { return For(cx).DashboardScope3() }
+func DashboardScope3(cx *core.Scope) string { return textFor(cx, textDashboardScope3) }
 
 // DashboardScope3 is the package's DashboardScope3 in the language of msgs.
 func (msgs Messages) DashboardScope3() string { return msgs.text(textDashboardScope3) }
@@ -12407,7 +6915,7 @@ func (msgs Messages) DashboardScope3() string { return msgs.text(textDashboardSc
 // DashboardStartActivitiesBody says "Attach the consumption you measured — kWh, litres, tonne-kilometres — to a source. CO2e is computed from the bound emission factor, so the numbers stay traceable."
 // in the language the app shows under cx.
 func DashboardStartActivitiesBody(cx *core.Scope) string {
-	return For(cx).DashboardStartActivitiesBody()
+	return textFor(cx, textDashboardStartActivitiesBody)
 }
 
 // DashboardStartActivitiesBody is the package's DashboardStartActivitiesBody in the language of msgs.
@@ -12417,7 +6925,9 @@ func (msgs Messages) DashboardStartActivitiesBody() string {
 
 // DashboardStartActivitiesCta says "Add activity data"
 // in the language the app shows under cx.
-func DashboardStartActivitiesCta(cx *core.Scope) string { return For(cx).DashboardStartActivitiesCta() }
+func DashboardStartActivitiesCta(cx *core.Scope) string {
+	return textFor(cx, textDashboardStartActivitiesCta)
+}
 
 // DashboardStartActivitiesCta is the package's DashboardStartActivitiesCta in the language of msgs.
 func (msgs Messages) DashboardStartActivitiesCta() string {
@@ -12427,7 +6937,7 @@ func (msgs Messages) DashboardStartActivitiesCta() string {
 // DashboardStartActivitiesTitle says "Record activity data"
 // in the language the app shows under cx.
 func DashboardStartActivitiesTitle(cx *core.Scope) string {
-	return For(cx).DashboardStartActivitiesTitle()
+	return textFor(cx, textDashboardStartActivitiesTitle)
 }
 
 // DashboardStartActivitiesTitle is the package's DashboardStartActivitiesTitle in the language of msgs.
@@ -12437,7 +6947,9 @@ func (msgs Messages) DashboardStartActivitiesTitle() string {
 
 // DashboardStartReportBody says "Once activity data is in, export the ISO 14064-1 inventory report, the Excel appendix and an evidence-backed deliverable bundle."
 // in the language the app shows under cx.
-func DashboardStartReportBody(cx *core.Scope) string { return For(cx).DashboardStartReportBody() }
+func DashboardStartReportBody(cx *core.Scope) string {
+	return textFor(cx, textDashboardStartReportBody)
+}
 
 // DashboardStartReportBody is the package's DashboardStartReportBody in the language of msgs.
 func (msgs Messages) DashboardStartReportBody() string {
@@ -12446,14 +6958,16 @@ func (msgs Messages) DashboardStartReportBody() string {
 
 // DashboardStartReportCta says "Go to reports"
 // in the language the app shows under cx.
-func DashboardStartReportCta(cx *core.Scope) string { return For(cx).DashboardStartReportCta() }
+func DashboardStartReportCta(cx *core.Scope) string { return textFor(cx, textDashboardStartReportCta) }
 
 // DashboardStartReportCta is the package's DashboardStartReportCta in the language of msgs.
 func (msgs Messages) DashboardStartReportCta() string { return msgs.text(textDashboardStartReportCta) }
 
 // DashboardStartReportTitle says "Generate the report"
 // in the language the app shows under cx.
-func DashboardStartReportTitle(cx *core.Scope) string { return For(cx).DashboardStartReportTitle() }
+func DashboardStartReportTitle(cx *core.Scope) string {
+	return textFor(cx, textDashboardStartReportTitle)
+}
 
 // DashboardStartReportTitle is the package's DashboardStartReportTitle in the language of msgs.
 func (msgs Messages) DashboardStartReportTitle() string {
@@ -12462,7 +6976,9 @@ func (msgs Messages) DashboardStartReportTitle() string {
 
 // DashboardStartSourcesBody says "A source is a thing you account for — a site meter, a boiler, a vehicle fleet. The catalog ships presets that already carry the right scope, category and emission factor."
 // in the language the app shows under cx.
-func DashboardStartSourcesBody(cx *core.Scope) string { return For(cx).DashboardStartSourcesBody() }
+func DashboardStartSourcesBody(cx *core.Scope) string {
+	return textFor(cx, textDashboardStartSourcesBody)
+}
 
 // DashboardStartSourcesBody is the package's DashboardStartSourcesBody in the language of msgs.
 func (msgs Messages) DashboardStartSourcesBody() string {
@@ -12471,7 +6987,9 @@ func (msgs Messages) DashboardStartSourcesBody() string {
 
 // DashboardStartSourcesCta says "Browse the catalog"
 // in the language the app shows under cx.
-func DashboardStartSourcesCta(cx *core.Scope) string { return For(cx).DashboardStartSourcesCta() }
+func DashboardStartSourcesCta(cx *core.Scope) string {
+	return textFor(cx, textDashboardStartSourcesCta)
+}
 
 // DashboardStartSourcesCta is the package's DashboardStartSourcesCta in the language of msgs.
 func (msgs Messages) DashboardStartSourcesCta() string {
@@ -12480,7 +6998,9 @@ func (msgs Messages) DashboardStartSourcesCta() string {
 
 // DashboardStartSourcesTitle says "Set up emission sources"
 // in the language the app shows under cx.
-func DashboardStartSourcesTitle(cx *core.Scope) string { return For(cx).DashboardStartSourcesTitle() }
+func DashboardStartSourcesTitle(cx *core.Scope) string {
+	return textFor(cx, textDashboardStartSourcesTitle)
+}
 
 // DashboardStartSourcesTitle is the package's DashboardStartSourcesTitle in the language of msgs.
 func (msgs Messages) DashboardStartSourcesTitle() string {
@@ -12489,63 +7009,63 @@ func (msgs Messages) DashboardStartSourcesTitle() string {
 
 // DashboardStartStepDone says "Done"
 // in the language the app shows under cx.
-func DashboardStartStepDone(cx *core.Scope) string { return For(cx).DashboardStartStepDone() }
+func DashboardStartStepDone(cx *core.Scope) string { return textFor(cx, textDashboardStartStepDone) }
 
 // DashboardStartStepDone is the package's DashboardStartStepDone in the language of msgs.
 func (msgs Messages) DashboardStartStepDone() string { return msgs.text(textDashboardStartStepDone) }
 
 // DashboardStartSubtitle says "Three steps from an empty workspace to a defensible inventory."
 // in the language the app shows under cx.
-func DashboardStartSubtitle(cx *core.Scope) string { return For(cx).DashboardStartSubtitle() }
+func DashboardStartSubtitle(cx *core.Scope) string { return textFor(cx, textDashboardStartSubtitle) }
 
 // DashboardStartSubtitle is the package's DashboardStartSubtitle in the language of msgs.
 func (msgs Messages) DashboardStartSubtitle() string { return msgs.text(textDashboardStartSubtitle) }
 
 // DashboardStartTitle says "Start here"
 // in the language the app shows under cx.
-func DashboardStartTitle(cx *core.Scope) string { return For(cx).DashboardStartTitle() }
+func DashboardStartTitle(cx *core.Scope) string { return textFor(cx, textDashboardStartTitle) }
 
 // DashboardStartTitle is the package's DashboardStartTitle in the language of msgs.
 func (msgs Messages) DashboardStartTitle() string { return msgs.text(textDashboardStartTitle) }
 
 // DashboardTotalCo2e says "Total CO2e"
 // in the language the app shows under cx.
-func DashboardTotalCo2e(cx *core.Scope) string { return For(cx).DashboardTotalCo2e() }
+func DashboardTotalCo2e(cx *core.Scope) string { return textFor(cx, textDashboardTotalCo2e) }
 
 // DashboardTotalCo2e is the package's DashboardTotalCo2e in the language of msgs.
 func (msgs Messages) DashboardTotalCo2e() string { return msgs.text(textDashboardTotalCo2e) }
 
 // DashboardTrendNote says "Apportioned by days across each activity's date range."
 // in the language the app shows under cx.
-func DashboardTrendNote(cx *core.Scope) string { return For(cx).DashboardTrendNote() }
+func DashboardTrendNote(cx *core.Scope) string { return textFor(cx, textDashboardTrendNote) }
 
 // DashboardTrendNote is the package's DashboardTrendNote in the language of msgs.
 func (msgs Messages) DashboardTrendNote() string { return msgs.text(textDashboardTrendNote) }
 
 // DashboardWelcomeBody says "You haven't set up your organization yet. The onboarding wizard will guide you next."
 // in the language the app shows under cx.
-func DashboardWelcomeBody(cx *core.Scope) string { return For(cx).DashboardWelcomeBody() }
+func DashboardWelcomeBody(cx *core.Scope) string { return textFor(cx, textDashboardWelcomeBody) }
 
 // DashboardWelcomeBody is the package's DashboardWelcomeBody in the language of msgs.
 func (msgs Messages) DashboardWelcomeBody() string { return msgs.text(textDashboardWelcomeBody) }
 
 // DashboardWelcomeTitle says "Welcome to CarbonInk"
 // in the language the app shows under cx.
-func DashboardWelcomeTitle(cx *core.Scope) string { return For(cx).DashboardWelcomeTitle() }
+func DashboardWelcomeTitle(cx *core.Scope) string { return textFor(cx, textDashboardWelcomeTitle) }
 
 // DashboardWelcomeTitle is the package's DashboardWelcomeTitle in the language of msgs.
 func (msgs Messages) DashboardWelcomeTitle() string { return msgs.text(textDashboardWelcomeTitle) }
 
 // DashboardWidgetViewAll says "View all"
 // in the language the app shows under cx.
-func DashboardWidgetViewAll(cx *core.Scope) string { return For(cx).DashboardWidgetViewAll() }
+func DashboardWidgetViewAll(cx *core.Scope) string { return textFor(cx, textDashboardWidgetViewAll) }
 
 // DashboardWidgetViewAll is the package's DashboardWidgetViewAll in the language of msgs.
 func (msgs Messages) DashboardWidgetViewAll() string { return msgs.text(textDashboardWidgetViewAll) }
 
 // DataActivities says "Activity rows"
 // in the language the app shows under cx.
-func DataActivities(cx *core.Scope) string { return For(cx).DataActivities() }
+func DataActivities(cx *core.Scope) string { return textFor(cx, textDataActivities) }
 
 // DataActivities is the package's DataActivities in the language of msgs.
 func (msgs Messages) DataActivities() string { return msgs.text(textDataActivities) }
@@ -12576,203 +7096,203 @@ func (msgs Messages) DataActivitiesCount(count string) string {
 
 // DataActivityDeleted says "Activity deleted"
 // in the language the app shows under cx.
-func DataActivityDeleted(cx *core.Scope) string { return For(cx).DataActivityDeleted() }
+func DataActivityDeleted(cx *core.Scope) string { return textFor(cx, textDataActivityDeleted) }
 
 // DataActivityDeleted is the package's DataActivityDeleted in the language of msgs.
 func (msgs Messages) DataActivityDeleted() string { return msgs.text(textDataActivityDeleted) }
 
 // DataAddActivity says "Add activity"
 // in the language the app shows under cx.
-func DataAddActivity(cx *core.Scope) string { return For(cx).DataAddActivity() }
+func DataAddActivity(cx *core.Scope) string { return textFor(cx, textDataAddActivity) }
 
 // DataAddActivity is the package's DataAddActivity in the language of msgs.
 func (msgs Messages) DataAddActivity() string { return msgs.text(textDataAddActivity) }
 
 // DataAddPeriod says "Add period"
 // in the language the app shows under cx.
-func DataAddPeriod(cx *core.Scope) string { return For(cx).DataAddPeriod() }
+func DataAddPeriod(cx *core.Scope) string { return textFor(cx, textDataAddPeriod) }
 
 // DataAddPeriod is the package's DataAddPeriod in the language of msgs.
 func (msgs Messages) DataAddPeriod() string { return msgs.text(textDataAddPeriod) }
 
 // DataAddSite says "Add site"
 // in the language the app shows under cx.
-func DataAddSite(cx *core.Scope) string { return For(cx).DataAddSite() }
+func DataAddSite(cx *core.Scope) string { return textFor(cx, textDataAddSite) }
 
 // DataAddSite is the package's DataAddSite in the language of msgs.
 func (msgs Messages) DataAddSite() string { return msgs.text(textDataAddSite) }
 
 // DataAddSource says "Add source"
 // in the language the app shows under cx.
-func DataAddSource(cx *core.Scope) string { return For(cx).DataAddSource() }
+func DataAddSource(cx *core.Scope) string { return textFor(cx, textDataAddSource) }
 
 // DataAddSource is the package's DataAddSource in the language of msgs.
 func (msgs Messages) DataAddSource() string { return msgs.text(textDataAddSource) }
 
 // DataCancel says "Cancel"
 // in the language the app shows under cx.
-func DataCancel(cx *core.Scope) string { return For(cx).DataCancel() }
+func DataCancel(cx *core.Scope) string { return textFor(cx, textDataCancel) }
 
 // DataCancel is the package's DataCancel in the language of msgs.
 func (msgs Messages) DataCancel() string { return msgs.text(textDataCancel) }
 
 // DataCreate says "Create"
 // in the language the app shows under cx.
-func DataCreate(cx *core.Scope) string { return For(cx).DataCreate() }
+func DataCreate(cx *core.Scope) string { return textFor(cx, textDataCreate) }
 
 // DataCreate is the package's DataCreate in the language of msgs.
 func (msgs Messages) DataCreate() string { return msgs.text(textDataCreate) }
 
 // DataCreateFailed says "Could not create."
 // in the language the app shows under cx.
-func DataCreateFailed(cx *core.Scope) string { return For(cx).DataCreateFailed() }
+func DataCreateFailed(cx *core.Scope) string { return textFor(cx, textDataCreateFailed) }
 
 // DataCreateFailed is the package's DataCreateFailed in the language of msgs.
 func (msgs Messages) DataCreateFailed() string { return msgs.text(textDataCreateFailed) }
 
 // DataCreating says "Creating…"
 // in the language the app shows under cx.
-func DataCreating(cx *core.Scope) string { return For(cx).DataCreating() }
+func DataCreating(cx *core.Scope) string { return textFor(cx, textDataCreating) }
 
 // DataCreating is the package's DataCreating in the language of msgs.
 func (msgs Messages) DataCreating() string { return msgs.text(textDataCreating) }
 
 // DataDeleteActivity says "Delete activity"
 // in the language the app shows under cx.
-func DataDeleteActivity(cx *core.Scope) string { return For(cx).DataDeleteActivity() }
+func DataDeleteActivity(cx *core.Scope) string { return textFor(cx, textDataDeleteActivity) }
 
 // DataDeleteActivity is the package's DataDeleteActivity in the language of msgs.
 func (msgs Messages) DataDeleteActivity() string { return msgs.text(textDataDeleteActivity) }
 
 // DataDeleteActivityBody says "The ledger row will be removed. The audit log keeps its append-only record."
 // in the language the app shows under cx.
-func DataDeleteActivityBody(cx *core.Scope) string { return For(cx).DataDeleteActivityBody() }
+func DataDeleteActivityBody(cx *core.Scope) string { return textFor(cx, textDataDeleteActivityBody) }
 
 // DataDeleteActivityBody is the package's DataDeleteActivityBody in the language of msgs.
 func (msgs Messages) DataDeleteActivityBody() string { return msgs.text(textDataDeleteActivityBody) }
 
 // DataDeleteActivityTitle says "Delete this activity?"
 // in the language the app shows under cx.
-func DataDeleteActivityTitle(cx *core.Scope) string { return For(cx).DataDeleteActivityTitle() }
+func DataDeleteActivityTitle(cx *core.Scope) string { return textFor(cx, textDataDeleteActivityTitle) }
 
 // DataDeleteActivityTitle is the package's DataDeleteActivityTitle in the language of msgs.
 func (msgs Messages) DataDeleteActivityTitle() string { return msgs.text(textDataDeleteActivityTitle) }
 
 // DataDeleteFailed says "Could not delete."
 // in the language the app shows under cx.
-func DataDeleteFailed(cx *core.Scope) string { return For(cx).DataDeleteFailed() }
+func DataDeleteFailed(cx *core.Scope) string { return textFor(cx, textDataDeleteFailed) }
 
 // DataDeleteFailed is the package's DataDeleteFailed in the language of msgs.
 func (msgs Messages) DataDeleteFailed() string { return msgs.text(textDataDeleteFailed) }
 
 // DataEditActivity says "Edit activity"
 // in the language the app shows under cx.
-func DataEditActivity(cx *core.Scope) string { return For(cx).DataEditActivity() }
+func DataEditActivity(cx *core.Scope) string { return textFor(cx, textDataEditActivity) }
 
 // DataEditActivity is the package's DataEditActivity in the language of msgs.
 func (msgs Messages) DataEditActivity() string { return msgs.text(textDataEditActivity) }
 
 // DataEditProfile says "Edit profile"
 // in the language the app shows under cx.
-func DataEditProfile(cx *core.Scope) string { return For(cx).DataEditProfile() }
+func DataEditProfile(cx *core.Scope) string { return textFor(cx, textDataEditProfile) }
 
 // DataEditProfile is the package's DataEditProfile in the language of msgs.
 func (msgs Messages) DataEditProfile() string { return msgs.text(textDataEditProfile) }
 
 // DataEditSource says "Edit emission source"
 // in the language the app shows under cx.
-func DataEditSource(cx *core.Scope) string { return For(cx).DataEditSource() }
+func DataEditSource(cx *core.Scope) string { return textFor(cx, textDataEditSource) }
 
 // DataEditSource is the package's DataEditSource in the language of msgs.
 func (msgs Messages) DataEditSource() string { return msgs.text(textDataEditSource) }
 
 // DataNewActivity says "New activity"
 // in the language the app shows under cx.
-func DataNewActivity(cx *core.Scope) string { return For(cx).DataNewActivity() }
+func DataNewActivity(cx *core.Scope) string { return textFor(cx, textDataNewActivity) }
 
 // DataNewActivity is the package's DataNewActivity in the language of msgs.
 func (msgs Messages) DataNewActivity() string { return msgs.text(textDataNewActivity) }
 
 // DataNewPeriod says "New reporting period"
 // in the language the app shows under cx.
-func DataNewPeriod(cx *core.Scope) string { return For(cx).DataNewPeriod() }
+func DataNewPeriod(cx *core.Scope) string { return textFor(cx, textDataNewPeriod) }
 
 // DataNewPeriod is the package's DataNewPeriod in the language of msgs.
 func (msgs Messages) DataNewPeriod() string { return msgs.text(textDataNewPeriod) }
 
 // DataNewSite says "New site"
 // in the language the app shows under cx.
-func DataNewSite(cx *core.Scope) string { return For(cx).DataNewSite() }
+func DataNewSite(cx *core.Scope) string { return textFor(cx, textDataNewSite) }
 
 // DataNewSite is the package's DataNewSite in the language of msgs.
 func (msgs Messages) DataNewSite() string { return msgs.text(textDataNewSite) }
 
 // DataNewSource says "New emission source"
 // in the language the app shows under cx.
-func DataNewSource(cx *core.Scope) string { return For(cx).DataNewSource() }
+func DataNewSource(cx *core.Scope) string { return textFor(cx, textDataNewSource) }
 
 // DataNewSource is the package's DataNewSource in the language of msgs.
 func (msgs Messages) DataNewSource() string { return msgs.text(textDataNewSource) }
 
 // DataNoPeriods says "No reporting periods yet."
 // in the language the app shows under cx.
-func DataNoPeriods(cx *core.Scope) string { return For(cx).DataNoPeriods() }
+func DataNoPeriods(cx *core.Scope) string { return textFor(cx, textDataNoPeriods) }
 
 // DataNoPeriods is the package's DataNoPeriods in the language of msgs.
 func (msgs Messages) DataNoPeriods() string { return msgs.text(textDataNoPeriods) }
 
 // DataNoSites says "No sites yet."
 // in the language the app shows under cx.
-func DataNoSites(cx *core.Scope) string { return For(cx).DataNoSites() }
+func DataNoSites(cx *core.Scope) string { return textFor(cx, textDataNoSites) }
 
 // DataNoSites is the package's DataNoSites in the language of msgs.
 func (msgs Messages) DataNoSites() string { return msgs.text(textDataNoSites) }
 
 // DataOnboardingBody says "CarbonInk needs an organization, one site, and a reporting year before it can record emissions."
 // in the language the app shows under cx.
-func DataOnboardingBody(cx *core.Scope) string { return For(cx).DataOnboardingBody() }
+func DataOnboardingBody(cx *core.Scope) string { return textFor(cx, textDataOnboardingBody) }
 
 // DataOnboardingBody is the package's DataOnboardingBody in the language of msgs.
 func (msgs Messages) DataOnboardingBody() string { return msgs.text(textDataOnboardingBody) }
 
 // DataOnboardingTitle says "Set up your workspace"
 // in the language the app shows under cx.
-func DataOnboardingTitle(cx *core.Scope) string { return For(cx).DataOnboardingTitle() }
+func DataOnboardingTitle(cx *core.Scope) string { return textFor(cx, textDataOnboardingTitle) }
 
 // DataOnboardingTitle is the package's DataOnboardingTitle in the language of msgs.
 func (msgs Messages) DataOnboardingTitle() string { return msgs.text(textDataOnboardingTitle) }
 
 // DataOpenActivities says "Open activities"
 // in the language the app shows under cx.
-func DataOpenActivities(cx *core.Scope) string { return For(cx).DataOpenActivities() }
+func DataOpenActivities(cx *core.Scope) string { return textFor(cx, textDataOpenActivities) }
 
 // DataOpenActivities is the package's DataOpenActivities in the language of msgs.
 func (msgs Messages) DataOpenActivities() string { return msgs.text(textDataOpenActivities) }
 
 // DataOrgCard says "Organization"
 // in the language the app shows under cx.
-func DataOrgCard(cx *core.Scope) string { return For(cx).DataOrgCard() }
+func DataOrgCard(cx *core.Scope) string { return textFor(cx, textDataOrgCard) }
 
 // DataOrgCard is the package's DataOrgCard in the language of msgs.
 func (msgs Messages) DataOrgCard() string { return msgs.text(textDataOrgCard) }
 
 // DataOrgProfile says "Organization profile"
 // in the language the app shows under cx.
-func DataOrgProfile(cx *core.Scope) string { return For(cx).DataOrgProfile() }
+func DataOrgProfile(cx *core.Scope) string { return textFor(cx, textDataOrgProfile) }
 
 // DataOrgProfile is the package's DataOrgProfile in the language of msgs.
 func (msgs Messages) DataOrgProfile() string { return msgs.text(textDataOrgProfile) }
 
 // DataOrgReady says "Workspace ready"
 // in the language the app shows under cx.
-func DataOrgReady(cx *core.Scope) string { return For(cx).DataOrgReady() }
+func DataOrgReady(cx *core.Scope) string { return textFor(cx, textDataOrgReady) }
 
 // DataOrgReady is the package's DataOrgReady in the language of msgs.
 func (msgs Messages) DataOrgReady() string { return msgs.text(textDataOrgReady) }
 
 // DataPeriods says "Reporting periods"
 // in the language the app shows under cx.
-func DataPeriods(cx *core.Scope) string { return For(cx).DataPeriods() }
+func DataPeriods(cx *core.Scope) string { return textFor(cx, textDataPeriods) }
 
 // DataPeriods is the package's DataPeriods in the language of msgs.
 func (msgs Messages) DataPeriods() string { return msgs.text(textDataPeriods) }
@@ -12801,42 +7321,42 @@ func (msgs Messages) DataPeriodsCount(count string) string {
 
 // DataRequired says "This field is required."
 // in the language the app shows under cx.
-func DataRequired(cx *core.Scope) string { return For(cx).DataRequired() }
+func DataRequired(cx *core.Scope) string { return textFor(cx, textDataRequired) }
 
 // DataRequired is the package's DataRequired in the language of msgs.
 func (msgs Messages) DataRequired() string { return msgs.text(textDataRequired) }
 
 // DataSave says "Save"
 // in the language the app shows under cx.
-func DataSave(cx *core.Scope) string { return For(cx).DataSave() }
+func DataSave(cx *core.Scope) string { return textFor(cx, textDataSave) }
 
 // DataSave is the package's DataSave in the language of msgs.
 func (msgs Messages) DataSave() string { return msgs.text(textDataSave) }
 
 // DataSaveFailed says "Could not save."
 // in the language the app shows under cx.
-func DataSaveFailed(cx *core.Scope) string { return For(cx).DataSaveFailed() }
+func DataSaveFailed(cx *core.Scope) string { return textFor(cx, textDataSaveFailed) }
 
 // DataSaveFailed is the package's DataSaveFailed in the language of msgs.
 func (msgs Messages) DataSaveFailed() string { return msgs.text(textDataSaveFailed) }
 
 // DataSaving says "Saving…"
 // in the language the app shows under cx.
-func DataSaving(cx *core.Scope) string { return For(cx).DataSaving() }
+func DataSaving(cx *core.Scope) string { return textFor(cx, textDataSaving) }
 
 // DataSaving is the package's DataSaving in the language of msgs.
 func (msgs Messages) DataSaving() string { return msgs.text(textDataSaving) }
 
 // DataSiteName says "Site name"
 // in the language the app shows under cx.
-func DataSiteName(cx *core.Scope) string { return For(cx).DataSiteName() }
+func DataSiteName(cx *core.Scope) string { return textFor(cx, textDataSiteName) }
 
 // DataSiteName is the package's DataSiteName in the language of msgs.
 func (msgs Messages) DataSiteName() string { return msgs.text(textDataSiteName) }
 
 // DataSites says "Sites"
 // in the language the app shows under cx.
-func DataSites(cx *core.Scope) string { return For(cx).DataSites() }
+func DataSites(cx *core.Scope) string { return textFor(cx, textDataSites) }
 
 // DataSites is the package's DataSites in the language of msgs.
 func (msgs Messages) DataSites() string { return msgs.text(textDataSites) }
@@ -12865,7 +7385,7 @@ func (msgs Messages) DataSitesCount(count string) string {
 
 // DataSources says "Emission sources"
 // in the language the app shows under cx.
-func DataSources(cx *core.Scope) string { return For(cx).DataSources() }
+func DataSources(cx *core.Scope) string { return textFor(cx, textDataSources) }
 
 // DataSources is the package's DataSources in the language of msgs.
 func (msgs Messages) DataSources() string { return msgs.text(textDataSources) }
@@ -12918,35 +7438,37 @@ func (msgs Messages) DataSourcesCountOne(count string) string {
 
 // DataSourcesSubtitle says "What the inventory records emissions against — by site, scope, and category."
 // in the language the app shows under cx.
-func DataSourcesSubtitle(cx *core.Scope) string { return For(cx).DataSourcesSubtitle() }
+func DataSourcesSubtitle(cx *core.Scope) string { return textFor(cx, textDataSourcesSubtitle) }
 
 // DataSourcesSubtitle is the package's DataSourcesSubtitle in the language of msgs.
 func (msgs Messages) DataSourcesSubtitle() string { return msgs.text(textDataSourcesSubtitle) }
 
 // DatePickerPlaceholder says "Select a date…"
 // in the language the app shows under cx.
-func DatePickerPlaceholder(cx *core.Scope) string { return For(cx).DatePickerPlaceholder() }
+func DatePickerPlaceholder(cx *core.Scope) string { return textFor(cx, textDatePickerPlaceholder) }
 
 // DatePickerPlaceholder is the package's DatePickerPlaceholder in the language of msgs.
 func (msgs Messages) DatePickerPlaceholder() string { return msgs.text(textDatePickerPlaceholder) }
 
 // DocumentsAiRequiredBody says "Carbonink needs an AI provider to read documents. Set one up in Settings — you'll need an API key from your provider (OpenAI / Anthropic / Azure / DeepSeek, or any OpenAI-compatible endpoint)."
 // in the language the app shows under cx.
-func DocumentsAiRequiredBody(cx *core.Scope) string { return For(cx).DocumentsAiRequiredBody() }
+func DocumentsAiRequiredBody(cx *core.Scope) string { return textFor(cx, textDocumentsAiRequiredBody) }
 
 // DocumentsAiRequiredBody is the package's DocumentsAiRequiredBody in the language of msgs.
 func (msgs Messages) DocumentsAiRequiredBody() string { return msgs.text(textDocumentsAiRequiredBody) }
 
 // DocumentsAiRequiredCta says "Open Settings"
 // in the language the app shows under cx.
-func DocumentsAiRequiredCta(cx *core.Scope) string { return For(cx).DocumentsAiRequiredCta() }
+func DocumentsAiRequiredCta(cx *core.Scope) string { return textFor(cx, textDocumentsAiRequiredCta) }
 
 // DocumentsAiRequiredCta is the package's DocumentsAiRequiredCta in the language of msgs.
 func (msgs Messages) DocumentsAiRequiredCta() string { return msgs.text(textDocumentsAiRequiredCta) }
 
 // DocumentsAiRequiredTitle says "AI provider not configured"
 // in the language the app shows under cx.
-func DocumentsAiRequiredTitle(cx *core.Scope) string { return For(cx).DocumentsAiRequiredTitle() }
+func DocumentsAiRequiredTitle(cx *core.Scope) string {
+	return textFor(cx, textDocumentsAiRequiredTitle)
+}
 
 // DocumentsAiRequiredTitle is the package's DocumentsAiRequiredTitle in the language of msgs.
 func (msgs Messages) DocumentsAiRequiredTitle() string {
@@ -12955,7 +7477,7 @@ func (msgs Messages) DocumentsAiRequiredTitle() string {
 
 // DocumentsBackToList says "Documents"
 // in the language the app shows under cx.
-func DocumentsBackToList(cx *core.Scope) string { return For(cx).DocumentsBackToList() }
+func DocumentsBackToList(cx *core.Scope) string { return textFor(cx, textDocumentsBackToList) }
 
 // DocumentsBackToList is the package's DocumentsBackToList in the language of msgs.
 func (msgs Messages) DocumentsBackToList() string { return msgs.text(textDocumentsBackToList) }
@@ -12963,7 +7485,7 @@ func (msgs Messages) DocumentsBackToList() string { return msgs.text(textDocumen
 // DocumentsBatchAlreadyRunning says "A batch recognition is already running"
 // in the language the app shows under cx.
 func DocumentsBatchAlreadyRunning(cx *core.Scope) string {
-	return For(cx).DocumentsBatchAlreadyRunning()
+	return textFor(cx, textDocumentsBatchAlreadyRunning)
 }
 
 // DocumentsBatchAlreadyRunning is the package's DocumentsBatchAlreadyRunning in the language of msgs.
@@ -12997,7 +7519,7 @@ func (msgs Messages) DocumentsBatchButton(count string) string {
 
 // DocumentsBatchCancel says "Cancel"
 // in the language the app shows under cx.
-func DocumentsBatchCancel(cx *core.Scope) string { return For(cx).DocumentsBatchCancel() }
+func DocumentsBatchCancel(cx *core.Scope) string { return textFor(cx, textDocumentsBatchCancel) }
 
 // DocumentsBatchCancel is the package's DocumentsBatchCancel in the language of msgs.
 func (msgs Messages) DocumentsBatchCancel() string { return msgs.text(textDocumentsBatchCancel) }
@@ -13029,7 +7551,7 @@ func (msgs Messages) DocumentsBatchCanceledToast(done string, total string) stri
 // DocumentsBatchFailuresHeading says "Failed documents"
 // in the language the app shows under cx.
 func DocumentsBatchFailuresHeading(cx *core.Scope) string {
-	return For(cx).DocumentsBatchFailuresHeading()
+	return textFor(cx, textDocumentsBatchFailuresHeading)
 }
 
 // DocumentsBatchFailuresHeading is the package's DocumentsBatchFailuresHeading in the language of msgs.
@@ -13088,7 +7610,7 @@ func (msgs Messages) DocumentsBatchProgress(done string, total string) string {
 // DocumentsBatchReasonClassifyFailed says "could not auto-classify — open it and pick a stage"
 // in the language the app shows under cx.
 func DocumentsBatchReasonClassifyFailed(cx *core.Scope) string {
-	return For(cx).DocumentsBatchReasonClassifyFailed()
+	return textFor(cx, textDocumentsBatchReasonClassifyFailed)
 }
 
 // DocumentsBatchReasonClassifyFailed is the package's DocumentsBatchReasonClassifyFailed in the language of msgs.
@@ -13098,7 +7620,9 @@ func (msgs Messages) DocumentsBatchReasonClassifyFailed() string {
 
 // DocumentsBatchReasonError says "recognition error"
 // in the language the app shows under cx.
-func DocumentsBatchReasonError(cx *core.Scope) string { return For(cx).DocumentsBatchReasonError() }
+func DocumentsBatchReasonError(cx *core.Scope) string {
+	return textFor(cx, textDocumentsBatchReasonError)
+}
 
 // DocumentsBatchReasonError is the package's DocumentsBatchReasonError in the language of msgs.
 func (msgs Messages) DocumentsBatchReasonError() string {
@@ -13153,28 +7677,28 @@ func (msgs Messages) DocumentsCount(count string) string {
 
 // DocumentsDetailButton says "Details"
 // in the language the app shows under cx.
-func DocumentsDetailButton(cx *core.Scope) string { return For(cx).DocumentsDetailButton() }
+func DocumentsDetailButton(cx *core.Scope) string { return textFor(cx, textDocumentsDetailButton) }
 
 // DocumentsDetailButton is the package's DocumentsDetailButton in the language of msgs.
 func (msgs Messages) DocumentsDetailButton() string { return msgs.text(textDocumentsDetailButton) }
 
 // DocumentsDetailCopied says "Copied"
 // in the language the app shows under cx.
-func DocumentsDetailCopied(cx *core.Scope) string { return For(cx).DocumentsDetailCopied() }
+func DocumentsDetailCopied(cx *core.Scope) string { return textFor(cx, textDocumentsDetailCopied) }
 
 // DocumentsDetailCopied is the package's DocumentsDetailCopied in the language of msgs.
 func (msgs Messages) DocumentsDetailCopied() string { return msgs.text(textDocumentsDetailCopied) }
 
 // DocumentsDetailCopy says "Copy text"
 // in the language the app shows under cx.
-func DocumentsDetailCopy(cx *core.Scope) string { return For(cx).DocumentsDetailCopy() }
+func DocumentsDetailCopy(cx *core.Scope) string { return textFor(cx, textDocumentsDetailCopy) }
 
 // DocumentsDetailCopy is the package's DocumentsDetailCopy in the language of msgs.
 func (msgs Messages) DocumentsDetailCopy() string { return msgs.text(textDocumentsDetailCopy) }
 
 // DocumentsDetailEvidence says "Linked activities"
 // in the language the app shows under cx.
-func DocumentsDetailEvidence(cx *core.Scope) string { return For(cx).DocumentsDetailEvidence() }
+func DocumentsDetailEvidence(cx *core.Scope) string { return textFor(cx, textDocumentsDetailEvidence) }
 
 // DocumentsDetailEvidence is the package's DocumentsDetailEvidence in the language of msgs.
 func (msgs Messages) DocumentsDetailEvidence() string { return msgs.text(textDocumentsDetailEvidence) }
@@ -13206,7 +7730,7 @@ func (msgs Messages) DocumentsDetailEvidenceCount(count string) string {
 // DocumentsDetailEvidenceEmpty says "No activities are linked to this file yet."
 // in the language the app shows under cx.
 func DocumentsDetailEvidenceEmpty(cx *core.Scope) string {
-	return For(cx).DocumentsDetailEvidenceEmpty()
+	return textFor(cx, textDocumentsDetailEvidenceEmpty)
 }
 
 // DocumentsDetailEvidenceEmpty is the package's DocumentsDetailEvidenceEmpty in the language of msgs.
@@ -13216,14 +7740,16 @@ func (msgs Messages) DocumentsDetailEvidenceEmpty() string {
 
 // DocumentsDetailKind says "Type"
 // in the language the app shows under cx.
-func DocumentsDetailKind(cx *core.Scope) string { return For(cx).DocumentsDetailKind() }
+func DocumentsDetailKind(cx *core.Scope) string { return textFor(cx, textDocumentsDetailKind) }
 
 // DocumentsDetailKind is the package's DocumentsDetailKind in the language of msgs.
 func (msgs Messages) DocumentsDetailKind() string { return msgs.text(textDocumentsDetailKind) }
 
 // DocumentsDetailLoadFailed says "Could not load document details"
 // in the language the app shows under cx.
-func DocumentsDetailLoadFailed(cx *core.Scope) string { return For(cx).DocumentsDetailLoadFailed() }
+func DocumentsDetailLoadFailed(cx *core.Scope) string {
+	return textFor(cx, textDocumentsDetailLoadFailed)
+}
 
 // DocumentsDetailLoadFailed is the package's DocumentsDetailLoadFailed in the language of msgs.
 func (msgs Messages) DocumentsDetailLoadFailed() string {
@@ -13232,7 +7758,7 @@ func (msgs Messages) DocumentsDetailLoadFailed() string {
 
 // DocumentsDetailMetadata says "File details"
 // in the language the app shows under cx.
-func DocumentsDetailMetadata(cx *core.Scope) string { return For(cx).DocumentsDetailMetadata() }
+func DocumentsDetailMetadata(cx *core.Scope) string { return textFor(cx, textDocumentsDetailMetadata) }
 
 // DocumentsDetailMetadata is the package's DocumentsDetailMetadata in the language of msgs.
 func (msgs Messages) DocumentsDetailMetadata() string { return msgs.text(textDocumentsDetailMetadata) }
@@ -13263,28 +7789,30 @@ func (msgs Messages) DocumentsDetailPages(count string) string {
 
 // DocumentsDetailSha says "SHA-256"
 // in the language the app shows under cx.
-func DocumentsDetailSha(cx *core.Scope) string { return For(cx).DocumentsDetailSha() }
+func DocumentsDetailSha(cx *core.Scope) string { return textFor(cx, textDocumentsDetailSha) }
 
 // DocumentsDetailSha is the package's DocumentsDetailSha in the language of msgs.
 func (msgs Messages) DocumentsDetailSha() string { return msgs.text(textDocumentsDetailSha) }
 
 // DocumentsDetailSize says "Size"
 // in the language the app shows under cx.
-func DocumentsDetailSize(cx *core.Scope) string { return For(cx).DocumentsDetailSize() }
+func DocumentsDetailSize(cx *core.Scope) string { return textFor(cx, textDocumentsDetailSize) }
 
 // DocumentsDetailSize is the package's DocumentsDetailSize in the language of msgs.
 func (msgs Messages) DocumentsDetailSize() string { return msgs.text(textDocumentsDetailSize) }
 
 // DocumentsDetailText says "Extracted text"
 // in the language the app shows under cx.
-func DocumentsDetailText(cx *core.Scope) string { return For(cx).DocumentsDetailText() }
+func DocumentsDetailText(cx *core.Scope) string { return textFor(cx, textDocumentsDetailText) }
 
 // DocumentsDetailText is the package's DocumentsDetailText in the language of msgs.
 func (msgs Messages) DocumentsDetailText() string { return msgs.text(textDocumentsDetailText) }
 
 // DocumentsDetailTextEmpty says "No text layer found."
 // in the language the app shows under cx.
-func DocumentsDetailTextEmpty(cx *core.Scope) string { return For(cx).DocumentsDetailTextEmpty() }
+func DocumentsDetailTextEmpty(cx *core.Scope) string {
+	return textFor(cx, textDocumentsDetailTextEmpty)
+}
 
 // DocumentsDetailTextEmpty is the package's DocumentsDetailTextEmpty in the language of msgs.
 func (msgs Messages) DocumentsDetailTextEmpty() string {
@@ -13293,7 +7821,9 @@ func (msgs Messages) DocumentsDetailTextEmpty() string {
 
 // DocumentsDetailTextFailed says "Could not extract text"
 // in the language the app shows under cx.
-func DocumentsDetailTextFailed(cx *core.Scope) string { return For(cx).DocumentsDetailTextFailed() }
+func DocumentsDetailTextFailed(cx *core.Scope) string {
+	return textFor(cx, textDocumentsDetailTextFailed)
+}
 
 // DocumentsDetailTextFailed is the package's DocumentsDetailTextFailed in the language of msgs.
 func (msgs Messages) DocumentsDetailTextFailed() string {
@@ -13302,7 +7832,9 @@ func (msgs Messages) DocumentsDetailTextFailed() string {
 
 // DocumentsDetailTextLoading says "Extracting text…"
 // in the language the app shows under cx.
-func DocumentsDetailTextLoading(cx *core.Scope) string { return For(cx).DocumentsDetailTextLoading() }
+func DocumentsDetailTextLoading(cx *core.Scope) string {
+	return textFor(cx, textDocumentsDetailTextLoading)
+}
 
 // DocumentsDetailTextLoading is the package's DocumentsDetailTextLoading in the language of msgs.
 func (msgs Messages) DocumentsDetailTextLoading() string {
@@ -13312,7 +7844,7 @@ func (msgs Messages) DocumentsDetailTextLoading() string {
 // DocumentsDetailTextUnsupported says "Text extraction is available for PDFs."
 // in the language the app shows under cx.
 func DocumentsDetailTextUnsupported(cx *core.Scope) string {
-	return For(cx).DocumentsDetailTextUnsupported()
+	return textFor(cx, textDocumentsDetailTextUnsupported)
 }
 
 // DocumentsDetailTextUnsupported is the package's DocumentsDetailTextUnsupported in the language of msgs.
@@ -13322,7 +7854,9 @@ func (msgs Messages) DocumentsDetailTextUnsupported() string {
 
 // DocumentsDetailUploadedBy says "Uploaded by"
 // in the language the app shows under cx.
-func DocumentsDetailUploadedBy(cx *core.Scope) string { return For(cx).DocumentsDetailUploadedBy() }
+func DocumentsDetailUploadedBy(cx *core.Scope) string {
+	return textFor(cx, textDocumentsDetailUploadedBy)
+}
 
 // DocumentsDetailUploadedBy is the package's DocumentsDetailUploadedBy in the language of msgs.
 func (msgs Messages) DocumentsDetailUploadedBy() string {
@@ -13331,35 +7865,37 @@ func (msgs Messages) DocumentsDetailUploadedBy() string {
 
 // DocumentsEmpty says "No documents yet. Drop a PDF above to get started."
 // in the language the app shows under cx.
-func DocumentsEmpty(cx *core.Scope) string { return For(cx).DocumentsEmpty() }
+func DocumentsEmpty(cx *core.Scope) string { return textFor(cx, textDocumentsEmpty) }
 
 // DocumentsEmpty is the package's DocumentsEmpty in the language of msgs.
 func (msgs Messages) DocumentsEmpty() string { return msgs.text(textDocumentsEmpty) }
 
 // DocumentsEmptyBody says "Upload bills, invoices, or evidence to keep them with this workspace."
 // in the language the app shows under cx.
-func DocumentsEmptyBody(cx *core.Scope) string { return For(cx).DocumentsEmptyBody() }
+func DocumentsEmptyBody(cx *core.Scope) string { return textFor(cx, textDocumentsEmptyBody) }
 
 // DocumentsEmptyBody is the package's DocumentsEmptyBody in the language of msgs.
 func (msgs Messages) DocumentsEmptyBody() string { return msgs.text(textDocumentsEmptyBody) }
 
 // DocumentsEmptyTitle says "No documents yet"
 // in the language the app shows under cx.
-func DocumentsEmptyTitle(cx *core.Scope) string { return For(cx).DocumentsEmptyTitle() }
+func DocumentsEmptyTitle(cx *core.Scope) string { return textFor(cx, textDocumentsEmptyTitle) }
 
 // DocumentsEmptyTitle is the package's DocumentsEmptyTitle in the language of msgs.
 func (msgs Messages) DocumentsEmptyTitle() string { return msgs.text(textDocumentsEmptyTitle) }
 
 // DocumentsExtracting says "Extracting…"
 // in the language the app shows under cx.
-func DocumentsExtracting(cx *core.Scope) string { return For(cx).DocumentsExtracting() }
+func DocumentsExtracting(cx *core.Scope) string { return textFor(cx, textDocumentsExtracting) }
 
 // DocumentsExtracting is the package's DocumentsExtracting in the language of msgs.
 func (msgs Messages) DocumentsExtracting() string { return msgs.text(textDocumentsExtracting) }
 
 // DocumentsExtractingVision says "Recognizing image (longer wait)…"
 // in the language the app shows under cx.
-func DocumentsExtractingVision(cx *core.Scope) string { return For(cx).DocumentsExtractingVision() }
+func DocumentsExtractingVision(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractingVision)
+}
 
 // DocumentsExtractingVision is the package's DocumentsExtractingVision in the language of msgs.
 func (msgs Messages) DocumentsExtractingVision() string {
@@ -13368,14 +7904,16 @@ func (msgs Messages) DocumentsExtractingVision() string {
 
 // DocumentsExtractionDone says "Extraction ready for review"
 // in the language the app shows under cx.
-func DocumentsExtractionDone(cx *core.Scope) string { return For(cx).DocumentsExtractionDone() }
+func DocumentsExtractionDone(cx *core.Scope) string { return textFor(cx, textDocumentsExtractionDone) }
 
 // DocumentsExtractionDone is the package's DocumentsExtractionDone in the language of msgs.
 func (msgs Messages) DocumentsExtractionDone() string { return msgs.text(textDocumentsExtractionDone) }
 
 // DocumentsExtractionFailed says "Extraction failed"
 // in the language the app shows under cx.
-func DocumentsExtractionFailed(cx *core.Scope) string { return For(cx).DocumentsExtractionFailed() }
+func DocumentsExtractionFailed(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionFailed)
+}
 
 // DocumentsExtractionFailed is the package's DocumentsExtractionFailed in the language of msgs.
 func (msgs Messages) DocumentsExtractionFailed() string {
@@ -13384,7 +7922,9 @@ func (msgs Messages) DocumentsExtractionFailed() string {
 
 // DocumentsExtractionFields says "Extracted fields"
 // in the language the app shows under cx.
-func DocumentsExtractionFields(cx *core.Scope) string { return For(cx).DocumentsExtractionFields() }
+func DocumentsExtractionFields(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionFields)
+}
 
 // DocumentsExtractionFields is the package's DocumentsExtractionFields in the language of msgs.
 func (msgs Messages) DocumentsExtractionFields() string {
@@ -13393,14 +7933,16 @@ func (msgs Messages) DocumentsExtractionFields() string {
 
 // DocumentsExtractionHint says "Reads the PDF text with the selected stage and stages the result for review."
 // in the language the app shows under cx.
-func DocumentsExtractionHint(cx *core.Scope) string { return For(cx).DocumentsExtractionHint() }
+func DocumentsExtractionHint(cx *core.Scope) string { return textFor(cx, textDocumentsExtractionHint) }
 
 // DocumentsExtractionHint is the package's DocumentsExtractionHint in the language of msgs.
 func (msgs Messages) DocumentsExtractionHint() string { return msgs.text(textDocumentsExtractionHint) }
 
 // DocumentsExtractionNoText says "This PDF has no readable pages."
 // in the language the app shows under cx.
-func DocumentsExtractionNoText(cx *core.Scope) string { return For(cx).DocumentsExtractionNoText() }
+func DocumentsExtractionNoText(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionNoText)
+}
 
 // DocumentsExtractionNoText is the package's DocumentsExtractionNoText in the language of msgs.
 func (msgs Messages) DocumentsExtractionNoText() string {
@@ -13410,7 +7952,7 @@ func (msgs Messages) DocumentsExtractionNoText() string {
 // DocumentsExtractionNotConfigured says "Set up an AI provider in Settings first."
 // in the language the app shows under cx.
 func DocumentsExtractionNotConfigured(cx *core.Scope) string {
-	return For(cx).DocumentsExtractionNotConfigured()
+	return textFor(cx, textDocumentsExtractionNotConfigured)
 }
 
 // DocumentsExtractionNotConfigured is the package's DocumentsExtractionNotConfigured in the language of msgs.
@@ -13421,7 +7963,7 @@ func (msgs Messages) DocumentsExtractionNotConfigured() string {
 // DocumentsExtractionReviewHint says "Check the fields below before adding them to your activity data."
 // in the language the app shows under cx.
 func DocumentsExtractionReviewHint(cx *core.Scope) string {
-	return For(cx).DocumentsExtractionReviewHint()
+	return textFor(cx, textDocumentsExtractionReviewHint)
 }
 
 // DocumentsExtractionReviewHint is the package's DocumentsExtractionReviewHint in the language of msgs.
@@ -13431,7 +7973,9 @@ func (msgs Messages) DocumentsExtractionReviewHint() string {
 
 // DocumentsExtractionRunAgain says "Run again"
 // in the language the app shows under cx.
-func DocumentsExtractionRunAgain(cx *core.Scope) string { return For(cx).DocumentsExtractionRunAgain() }
+func DocumentsExtractionRunAgain(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionRunAgain)
+}
 
 // DocumentsExtractionRunAgain is the package's DocumentsExtractionRunAgain in the language of msgs.
 func (msgs Messages) DocumentsExtractionRunAgain() string {
@@ -13440,7 +7984,9 @@ func (msgs Messages) DocumentsExtractionRunAgain() string {
 
 // DocumentsExtractionRunNow says "Run extraction"
 // in the language the app shows under cx.
-func DocumentsExtractionRunNow(cx *core.Scope) string { return For(cx).DocumentsExtractionRunNow() }
+func DocumentsExtractionRunNow(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionRunNow)
+}
 
 // DocumentsExtractionRunNow is the package's DocumentsExtractionRunNow in the language of msgs.
 func (msgs Messages) DocumentsExtractionRunNow() string {
@@ -13449,7 +7995,9 @@ func (msgs Messages) DocumentsExtractionRunNow() string {
 
 // DocumentsExtractionRunning says "Extracting..."
 // in the language the app shows under cx.
-func DocumentsExtractionRunning(cx *core.Scope) string { return For(cx).DocumentsExtractionRunning() }
+func DocumentsExtractionRunning(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionRunning)
+}
 
 // DocumentsExtractionRunning is the package's DocumentsExtractionRunning in the language of msgs.
 func (msgs Messages) DocumentsExtractionRunning() string {
@@ -13458,7 +8006,9 @@ func (msgs Messages) DocumentsExtractionRunning() string {
 
 // DocumentsExtractionStarted says "Extraction started"
 // in the language the app shows under cx.
-func DocumentsExtractionStarted(cx *core.Scope) string { return For(cx).DocumentsExtractionStarted() }
+func DocumentsExtractionStarted(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionStarted)
+}
 
 // DocumentsExtractionStarted is the package's DocumentsExtractionStarted in the language of msgs.
 func (msgs Messages) DocumentsExtractionStarted() string {
@@ -13467,7 +8017,9 @@ func (msgs Messages) DocumentsExtractionStarted() string {
 
 // DocumentsExtractionTitle says "AI extraction"
 // in the language the app shows under cx.
-func DocumentsExtractionTitle(cx *core.Scope) string { return For(cx).DocumentsExtractionTitle() }
+func DocumentsExtractionTitle(cx *core.Scope) string {
+	return textFor(cx, textDocumentsExtractionTitle)
+}
 
 // DocumentsExtractionTitle is the package's DocumentsExtractionTitle in the language of msgs.
 func (msgs Messages) DocumentsExtractionTitle() string {
@@ -13476,21 +8028,23 @@ func (msgs Messages) DocumentsExtractionTitle() string {
 
 // DocumentsFilterClear says "Clear filters"
 // in the language the app shows under cx.
-func DocumentsFilterClear(cx *core.Scope) string { return For(cx).DocumentsFilterClear() }
+func DocumentsFilterClear(cx *core.Scope) string { return textFor(cx, textDocumentsFilterClear) }
 
 // DocumentsFilterClear is the package's DocumentsFilterClear in the language of msgs.
 func (msgs Messages) DocumentsFilterClear() string { return msgs.text(textDocumentsFilterClear) }
 
 // DocumentsFilterEmpty says "No matching documents"
 // in the language the app shows under cx.
-func DocumentsFilterEmpty(cx *core.Scope) string { return For(cx).DocumentsFilterEmpty() }
+func DocumentsFilterEmpty(cx *core.Scope) string { return textFor(cx, textDocumentsFilterEmpty) }
 
 // DocumentsFilterEmpty is the package's DocumentsFilterEmpty in the language of msgs.
 func (msgs Messages) DocumentsFilterEmpty() string { return msgs.text(textDocumentsFilterEmpty) }
 
 // DocumentsFilterStatusAll says "All statuses"
 // in the language the app shows under cx.
-func DocumentsFilterStatusAll(cx *core.Scope) string { return For(cx).DocumentsFilterStatusAll() }
+func DocumentsFilterStatusAll(cx *core.Scope) string {
+	return textFor(cx, textDocumentsFilterStatusAll)
+}
 
 // DocumentsFilterStatusAll is the package's DocumentsFilterStatusAll in the language of msgs.
 func (msgs Messages) DocumentsFilterStatusAll() string {
@@ -13499,63 +8053,65 @@ func (msgs Messages) DocumentsFilterStatusAll() string {
 
 // DocumentsLoadFailed says "Failed to load documents"
 // in the language the app shows under cx.
-func DocumentsLoadFailed(cx *core.Scope) string { return For(cx).DocumentsLoadFailed() }
+func DocumentsLoadFailed(cx *core.Scope) string { return textFor(cx, textDocumentsLoadFailed) }
 
 // DocumentsLoadFailed is the package's DocumentsLoadFailed in the language of msgs.
 func (msgs Messages) DocumentsLoadFailed() string { return msgs.text(textDocumentsLoadFailed) }
 
 // DocumentsNext says "Next"
 // in the language the app shows under cx.
-func DocumentsNext(cx *core.Scope) string { return For(cx).DocumentsNext() }
+func DocumentsNext(cx *core.Scope) string { return textFor(cx, textDocumentsNext) }
 
 // DocumentsNext is the package's DocumentsNext in the language of msgs.
 func (msgs Messages) DocumentsNext() string { return msgs.text(textDocumentsNext) }
 
 // DocumentsOpenFailed says "Could not open the file"
 // in the language the app shows under cx.
-func DocumentsOpenFailed(cx *core.Scope) string { return For(cx).DocumentsOpenFailed() }
+func DocumentsOpenFailed(cx *core.Scope) string { return textFor(cx, textDocumentsOpenFailed) }
 
 // DocumentsOpenFailed is the package's DocumentsOpenFailed in the language of msgs.
 func (msgs Messages) DocumentsOpenFailed() string { return msgs.text(textDocumentsOpenFailed) }
 
 // DocumentsOpenRow says "Open"
 // in the language the app shows under cx.
-func DocumentsOpenRow(cx *core.Scope) string { return For(cx).DocumentsOpenRow() }
+func DocumentsOpenRow(cx *core.Scope) string { return textFor(cx, textDocumentsOpenRow) }
 
 // DocumentsOpenRow is the package's DocumentsOpenRow in the language of msgs.
 func (msgs Messages) DocumentsOpenRow() string { return msgs.text(textDocumentsOpenRow) }
 
 // DocumentsPlaceholder says "Document upload + extraction lands in Phase 1b Task 14."
 // in the language the app shows under cx.
-func DocumentsPlaceholder(cx *core.Scope) string { return For(cx).DocumentsPlaceholder() }
+func DocumentsPlaceholder(cx *core.Scope) string { return textFor(cx, textDocumentsPlaceholder) }
 
 // DocumentsPlaceholder is the package's DocumentsPlaceholder in the language of msgs.
 func (msgs Messages) DocumentsPlaceholder() string { return msgs.text(textDocumentsPlaceholder) }
 
 // DocumentsPrev says "Previous"
 // in the language the app shows under cx.
-func DocumentsPrev(cx *core.Scope) string { return For(cx).DocumentsPrev() }
+func DocumentsPrev(cx *core.Scope) string { return textFor(cx, textDocumentsPrev) }
 
 // DocumentsPrev is the package's DocumentsPrev in the language of msgs.
 func (msgs Messages) DocumentsPrev() string { return msgs.text(textDocumentsPrev) }
 
 // DocumentsPreviewButton says "Preview"
 // in the language the app shows under cx.
-func DocumentsPreviewButton(cx *core.Scope) string { return For(cx).DocumentsPreviewButton() }
+func DocumentsPreviewButton(cx *core.Scope) string { return textFor(cx, textDocumentsPreviewButton) }
 
 // DocumentsPreviewButton is the package's DocumentsPreviewButton in the language of msgs.
 func (msgs Messages) DocumentsPreviewButton() string { return msgs.text(textDocumentsPreviewButton) }
 
 // DocumentsPreviewClose says "Close"
 // in the language the app shows under cx.
-func DocumentsPreviewClose(cx *core.Scope) string { return For(cx).DocumentsPreviewClose() }
+func DocumentsPreviewClose(cx *core.Scope) string { return textFor(cx, textDocumentsPreviewClose) }
 
 // DocumentsPreviewClose is the package's DocumentsPreviewClose in the language of msgs.
 func (msgs Messages) DocumentsPreviewClose() string { return msgs.text(textDocumentsPreviewClose) }
 
 // DocumentsPreviewDrawerTitle says "Document preview"
 // in the language the app shows under cx.
-func DocumentsPreviewDrawerTitle(cx *core.Scope) string { return For(cx).DocumentsPreviewDrawerTitle() }
+func DocumentsPreviewDrawerTitle(cx *core.Scope) string {
+	return textFor(cx, textDocumentsPreviewDrawerTitle)
+}
 
 // DocumentsPreviewDrawerTitle is the package's DocumentsPreviewDrawerTitle in the language of msgs.
 func (msgs Messages) DocumentsPreviewDrawerTitle() string {
@@ -13564,21 +8120,23 @@ func (msgs Messages) DocumentsPreviewDrawerTitle() string {
 
 // DocumentsPreviewFailed says "Could not render the preview"
 // in the language the app shows under cx.
-func DocumentsPreviewFailed(cx *core.Scope) string { return For(cx).DocumentsPreviewFailed() }
+func DocumentsPreviewFailed(cx *core.Scope) string { return textFor(cx, textDocumentsPreviewFailed) }
 
 // DocumentsPreviewFailed is the package's DocumentsPreviewFailed in the language of msgs.
 func (msgs Messages) DocumentsPreviewFailed() string { return msgs.text(textDocumentsPreviewFailed) }
 
 // DocumentsPreviewLoading says "Rendering…"
 // in the language the app shows under cx.
-func DocumentsPreviewLoading(cx *core.Scope) string { return For(cx).DocumentsPreviewLoading() }
+func DocumentsPreviewLoading(cx *core.Scope) string { return textFor(cx, textDocumentsPreviewLoading) }
 
 // DocumentsPreviewLoading is the package's DocumentsPreviewLoading in the language of msgs.
 func (msgs Messages) DocumentsPreviewLoading() string { return msgs.text(textDocumentsPreviewLoading) }
 
 // DocumentsPreviewOpenDetail says "Open in document detail"
 // in the language the app shows under cx.
-func DocumentsPreviewOpenDetail(cx *core.Scope) string { return For(cx).DocumentsPreviewOpenDetail() }
+func DocumentsPreviewOpenDetail(cx *core.Scope) string {
+	return textFor(cx, textDocumentsPreviewOpenDetail)
+}
 
 // DocumentsPreviewOpenDetail is the package's DocumentsPreviewOpenDetail in the language of msgs.
 func (msgs Messages) DocumentsPreviewOpenDetail() string {
@@ -13612,7 +8170,7 @@ func (msgs Messages) DocumentsPreviewPage(page string, total string) string {
 // DocumentsReviewAlreadyConfirmedBody says "This extraction has been added to your activity data. To edit or delete it, go to the Activities page."
 // in the language the app shows under cx.
 func DocumentsReviewAlreadyConfirmedBody(cx *core.Scope) string {
-	return For(cx).DocumentsReviewAlreadyConfirmedBody()
+	return textFor(cx, textDocumentsReviewAlreadyConfirmedBody)
 }
 
 // DocumentsReviewAlreadyConfirmedBody is the package's DocumentsReviewAlreadyConfirmedBody in the language of msgs.
@@ -13623,7 +8181,7 @@ func (msgs Messages) DocumentsReviewAlreadyConfirmedBody() string {
 // DocumentsReviewAlreadyConfirmedTitle says "Already confirmed"
 // in the language the app shows under cx.
 func DocumentsReviewAlreadyConfirmedTitle(cx *core.Scope) string {
-	return For(cx).DocumentsReviewAlreadyConfirmedTitle()
+	return textFor(cx, textDocumentsReviewAlreadyConfirmedTitle)
 }
 
 // DocumentsReviewAlreadyConfirmedTitle is the package's DocumentsReviewAlreadyConfirmedTitle in the language of msgs.
@@ -13633,7 +8191,7 @@ func (msgs Messages) DocumentsReviewAlreadyConfirmedTitle() string {
 
 // DocumentsReviewBack says "Back to documents"
 // in the language the app shows under cx.
-func DocumentsReviewBack(cx *core.Scope) string { return For(cx).DocumentsReviewBack() }
+func DocumentsReviewBack(cx *core.Scope) string { return textFor(cx, textDocumentsReviewBack) }
 
 // DocumentsReviewBack is the package's DocumentsReviewBack in the language of msgs.
 func (msgs Messages) DocumentsReviewBack() string { return msgs.text(textDocumentsReviewBack) }
@@ -13641,7 +8199,7 @@ func (msgs Messages) DocumentsReviewBack() string { return msgs.text(textDocumen
 // DocumentsReviewClassifyFailed says "Could not identify document type. Please pick the stage manually."
 // in the language the app shows under cx.
 func DocumentsReviewClassifyFailed(cx *core.Scope) string {
-	return For(cx).DocumentsReviewClassifyFailed()
+	return textFor(cx, textDocumentsReviewClassifyFailed)
 }
 
 // DocumentsReviewClassifyFailed is the package's DocumentsReviewClassifyFailed in the language of msgs.
@@ -13651,7 +8209,9 @@ func (msgs Messages) DocumentsReviewClassifyFailed() string {
 
 // DocumentsReviewClassifying says "Analyzing document type…"
 // in the language the app shows under cx.
-func DocumentsReviewClassifying(cx *core.Scope) string { return For(cx).DocumentsReviewClassifying() }
+func DocumentsReviewClassifying(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewClassifying)
+}
 
 // DocumentsReviewClassifying is the package's DocumentsReviewClassifying in the language of msgs.
 func (msgs Messages) DocumentsReviewClassifying() string {
@@ -13660,7 +8220,9 @@ func (msgs Messages) DocumentsReviewClassifying() string {
 
 // DocumentsReviewConfidence says "Confidence"
 // in the language the app shows under cx.
-func DocumentsReviewConfidence(cx *core.Scope) string { return For(cx).DocumentsReviewConfidence() }
+func DocumentsReviewConfidence(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewConfidence)
+}
 
 // DocumentsReviewConfidence is the package's DocumentsReviewConfidence in the language of msgs.
 func (msgs Messages) DocumentsReviewConfidence() string {
@@ -13670,7 +8232,7 @@ func (msgs Messages) DocumentsReviewConfidence() string {
 // DocumentsReviewConfidenceHigh says "High"
 // in the language the app shows under cx.
 func DocumentsReviewConfidenceHigh(cx *core.Scope) string {
-	return For(cx).DocumentsReviewConfidenceHigh()
+	return textFor(cx, textDocumentsReviewConfidenceHigh)
 }
 
 // DocumentsReviewConfidenceHigh is the package's DocumentsReviewConfidenceHigh in the language of msgs.
@@ -13681,7 +8243,7 @@ func (msgs Messages) DocumentsReviewConfidenceHigh() string {
 // DocumentsReviewConfidenceLow says "Low"
 // in the language the app shows under cx.
 func DocumentsReviewConfidenceLow(cx *core.Scope) string {
-	return For(cx).DocumentsReviewConfidenceLow()
+	return textFor(cx, textDocumentsReviewConfidenceLow)
 }
 
 // DocumentsReviewConfidenceLow is the package's DocumentsReviewConfidenceLow in the language of msgs.
@@ -13692,7 +8254,7 @@ func (msgs Messages) DocumentsReviewConfidenceLow() string {
 // DocumentsReviewConfidenceMedium says "Medium"
 // in the language the app shows under cx.
 func DocumentsReviewConfidenceMedium(cx *core.Scope) string {
-	return For(cx).DocumentsReviewConfidenceMedium()
+	return textFor(cx, textDocumentsReviewConfidenceMedium)
 }
 
 // DocumentsReviewConfidenceMedium is the package's DocumentsReviewConfidenceMedium in the language of msgs.
@@ -13702,7 +8264,7 @@ func (msgs Messages) DocumentsReviewConfidenceMedium() string {
 
 // DocumentsReviewConfirm says "Confirm → Add as activity"
 // in the language the app shows under cx.
-func DocumentsReviewConfirm(cx *core.Scope) string { return For(cx).DocumentsReviewConfirm() }
+func DocumentsReviewConfirm(cx *core.Scope) string { return textFor(cx, textDocumentsReviewConfirm) }
 
 // DocumentsReviewConfirm is the package's DocumentsReviewConfirm in the language of msgs.
 func (msgs Messages) DocumentsReviewConfirm() string { return msgs.text(textDocumentsReviewConfirm) }
@@ -13710,7 +8272,7 @@ func (msgs Messages) DocumentsReviewConfirm() string { return msgs.text(textDocu
 // DocumentsReviewConfirmFailed says "Failed to confirm extraction"
 // in the language the app shows under cx.
 func DocumentsReviewConfirmFailed(cx *core.Scope) string {
-	return For(cx).DocumentsReviewConfirmFailed()
+	return textFor(cx, textDocumentsReviewConfirmFailed)
 }
 
 // DocumentsReviewConfirmFailed is the package's DocumentsReviewConfirmFailed in the language of msgs.
@@ -13721,7 +8283,7 @@ func (msgs Messages) DocumentsReviewConfirmFailed() string {
 // DocumentsReviewConfirmSuccess says "Extraction confirmed"
 // in the language the app shows under cx.
 func DocumentsReviewConfirmSuccess(cx *core.Scope) string {
-	return For(cx).DocumentsReviewConfirmSuccess()
+	return textFor(cx, textDocumentsReviewConfirmSuccess)
 }
 
 // DocumentsReviewConfirmSuccess is the package's DocumentsReviewConfirmSuccess in the language of msgs.
@@ -13731,7 +8293,7 @@ func (msgs Messages) DocumentsReviewConfirmSuccess() string {
 
 // DocumentsReviewDiscard says "Discard"
 // in the language the app shows under cx.
-func DocumentsReviewDiscard(cx *core.Scope) string { return For(cx).DocumentsReviewDiscard() }
+func DocumentsReviewDiscard(cx *core.Scope) string { return textFor(cx, textDocumentsReviewDiscard) }
 
 // DocumentsReviewDiscard is the package's DocumentsReviewDiscard in the language of msgs.
 func (msgs Messages) DocumentsReviewDiscard() string { return msgs.text(textDocumentsReviewDiscard) }
@@ -13739,7 +8301,7 @@ func (msgs Messages) DocumentsReviewDiscard() string { return msgs.text(textDocu
 // DocumentsReviewDiscardConfirm says "Discard this extraction? This can't be undone."
 // in the language the app shows under cx.
 func DocumentsReviewDiscardConfirm(cx *core.Scope) string {
-	return For(cx).DocumentsReviewDiscardConfirm()
+	return textFor(cx, textDocumentsReviewDiscardConfirm)
 }
 
 // DocumentsReviewDiscardConfirm is the package's DocumentsReviewDiscardConfirm in the language of msgs.
@@ -13750,7 +8312,7 @@ func (msgs Messages) DocumentsReviewDiscardConfirm() string {
 // DocumentsReviewDiscardFailed says "Failed to discard extraction"
 // in the language the app shows under cx.
 func DocumentsReviewDiscardFailed(cx *core.Scope) string {
-	return For(cx).DocumentsReviewDiscardFailed()
+	return textFor(cx, textDocumentsReviewDiscardFailed)
 }
 
 // DocumentsReviewDiscardFailed is the package's DocumentsReviewDiscardFailed in the language of msgs.
@@ -13761,7 +8323,7 @@ func (msgs Messages) DocumentsReviewDiscardFailed() string {
 // DocumentsReviewDiscardSuccess says "Extraction discarded"
 // in the language the app shows under cx.
 func DocumentsReviewDiscardSuccess(cx *core.Scope) string {
-	return For(cx).DocumentsReviewDiscardSuccess()
+	return textFor(cx, textDocumentsReviewDiscardSuccess)
 }
 
 // DocumentsReviewDiscardSuccess is the package's DocumentsReviewDiscardSuccess in the language of msgs.
@@ -13771,7 +8333,9 @@ func (msgs Messages) DocumentsReviewDiscardSuccess() string {
 
 // DocumentsReviewExtracting says "Extracting fields…"
 // in the language the app shows under cx.
-func DocumentsReviewExtracting(cx *core.Scope) string { return For(cx).DocumentsReviewExtracting() }
+func DocumentsReviewExtracting(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewExtracting)
+}
 
 // DocumentsReviewExtracting is the package's DocumentsReviewExtracting in the language of msgs.
 func (msgs Messages) DocumentsReviewExtracting() string {
@@ -13780,7 +8344,9 @@ func (msgs Messages) DocumentsReviewExtracting() string {
 
 // DocumentsReviewFieldAccount says "Account"
 // in the language the app shows under cx.
-func DocumentsReviewFieldAccount(cx *core.Scope) string { return For(cx).DocumentsReviewFieldAccount() }
+func DocumentsReviewFieldAccount(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewFieldAccount)
+}
 
 // DocumentsReviewFieldAccount is the package's DocumentsReviewFieldAccount in the language of msgs.
 func (msgs Messages) DocumentsReviewFieldAccount() string {
@@ -13790,7 +8356,7 @@ func (msgs Messages) DocumentsReviewFieldAccount() string {
 // DocumentsReviewFieldAmountKwh says "Energy (kWh)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldAmountKwh(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldAmountKwh()
+	return textFor(cx, textDocumentsReviewFieldAmountKwh)
 }
 
 // DocumentsReviewFieldAmountKwh is the package's DocumentsReviewFieldAmountKwh in the language of msgs.
@@ -13801,7 +8367,7 @@ func (msgs Messages) DocumentsReviewFieldAmountKwh() string {
 // DocumentsReviewFieldAmountYuan says "Total (CNY)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldAmountYuan(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldAmountYuan()
+	return textFor(cx, textDocumentsReviewFieldAmountYuan)
 }
 
 // DocumentsReviewFieldAmountYuan is the package's DocumentsReviewFieldAmountYuan in the language of msgs.
@@ -13812,7 +8378,7 @@ func (msgs Messages) DocumentsReviewFieldAmountYuan() string {
 // DocumentsReviewFieldArrivalAt says "Arrival"
 // in the language the app shows under cx.
 func DocumentsReviewFieldArrivalAt(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldArrivalAt()
+	return textFor(cx, textDocumentsReviewFieldArrivalAt)
 }
 
 // DocumentsReviewFieldArrivalAt is the package's DocumentsReviewFieldArrivalAt in the language of msgs.
@@ -13823,7 +8389,7 @@ func (msgs Messages) DocumentsReviewFieldArrivalAt() string {
 // DocumentsReviewFieldCategory says "Category"
 // in the language the app shows under cx.
 func DocumentsReviewFieldCategory(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldCategory()
+	return textFor(cx, textDocumentsReviewFieldCategory)
 }
 
 // DocumentsReviewFieldCategory is the package's DocumentsReviewFieldCategory in the language of msgs.
@@ -13834,7 +8400,7 @@ func (msgs Messages) DocumentsReviewFieldCategory() string {
 // DocumentsReviewFieldDepartureAt says "Departure"
 // in the language the app shows under cx.
 func DocumentsReviewFieldDepartureAt(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldDepartureAt()
+	return textFor(cx, textDocumentsReviewFieldDepartureAt)
 }
 
 // DocumentsReviewFieldDepartureAt is the package's DocumentsReviewFieldDepartureAt in the language of msgs.
@@ -13845,7 +8411,7 @@ func (msgs Messages) DocumentsReviewFieldDepartureAt() string {
 // DocumentsReviewFieldDestination says "Destination"
 // in the language the app shows under cx.
 func DocumentsReviewFieldDestination(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldDestination()
+	return textFor(cx, textDocumentsReviewFieldDestination)
 }
 
 // DocumentsReviewFieldDestination is the package's DocumentsReviewFieldDestination in the language of msgs.
@@ -13856,7 +8422,7 @@ func (msgs Messages) DocumentsReviewFieldDestination() string {
 // DocumentsReviewFieldDistanceKm says "Distance (km)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldDistanceKm(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldDistanceKm()
+	return textFor(cx, textDocumentsReviewFieldDistanceKm)
 }
 
 // DocumentsReviewFieldDistanceKm is the package's DocumentsReviewFieldDistanceKm in the language of msgs.
@@ -13867,7 +8433,7 @@ func (msgs Messages) DocumentsReviewFieldDistanceKm() string {
 // DocumentsReviewFieldFlightOrTrainNo says "Flight / train no."
 // in the language the app shows under cx.
 func DocumentsReviewFieldFlightOrTrainNo(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldFlightOrTrainNo()
+	return textFor(cx, textDocumentsReviewFieldFlightOrTrainNo)
 }
 
 // DocumentsReviewFieldFlightOrTrainNo is the package's DocumentsReviewFieldFlightOrTrainNo in the language of msgs.
@@ -13878,7 +8444,7 @@ func (msgs Messages) DocumentsReviewFieldFlightOrTrainNo() string {
 // DocumentsReviewFieldFuelCategory says "Fuel category"
 // in the language the app shows under cx.
 func DocumentsReviewFieldFuelCategory(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldFuelCategory()
+	return textFor(cx, textDocumentsReviewFieldFuelCategory)
 }
 
 // DocumentsReviewFieldFuelCategory is the package's DocumentsReviewFieldFuelCategory in the language of msgs.
@@ -13889,7 +8455,7 @@ func (msgs Messages) DocumentsReviewFieldFuelCategory() string {
 // DocumentsReviewFieldFuelType says "Fuel type (as printed)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldFuelType(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldFuelType()
+	return textFor(cx, textDocumentsReviewFieldFuelType)
 }
 
 // DocumentsReviewFieldFuelType is the package's DocumentsReviewFieldFuelType in the language of msgs.
@@ -13900,7 +8466,7 @@ func (msgs Messages) DocumentsReviewFieldFuelType() string {
 // DocumentsReviewFieldInvoiceNo says "Invoice no."
 // in the language the app shows under cx.
 func DocumentsReviewFieldInvoiceNo(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldInvoiceNo()
+	return textFor(cx, textDocumentsReviewFieldInvoiceNo)
 }
 
 // DocumentsReviewFieldInvoiceNo is the package's DocumentsReviewFieldInvoiceNo in the language of msgs.
@@ -13911,7 +8477,7 @@ func (msgs Messages) DocumentsReviewFieldInvoiceNo() string {
 // DocumentsReviewFieldItemDescription says "Item description"
 // in the language the app shows under cx.
 func DocumentsReviewFieldItemDescription(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldItemDescription()
+	return textFor(cx, textDocumentsReviewFieldItemDescription)
 }
 
 // DocumentsReviewFieldItemDescription is the package's DocumentsReviewFieldItemDescription in the language of msgs.
@@ -13922,7 +8488,7 @@ func (msgs Messages) DocumentsReviewFieldItemDescription() string {
 // DocumentsReviewFieldLicensePlate says "License plate"
 // in the language the app shows under cx.
 func DocumentsReviewFieldLicensePlate(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldLicensePlate()
+	return textFor(cx, textDocumentsReviewFieldLicensePlate)
 }
 
 // DocumentsReviewFieldLicensePlate is the package's DocumentsReviewFieldLicensePlate in the language of msgs.
@@ -13932,7 +8498,9 @@ func (msgs Messages) DocumentsReviewFieldLicensePlate() string {
 
 // DocumentsReviewFieldMode says "Transport mode"
 // in the language the app shows under cx.
-func DocumentsReviewFieldMode(cx *core.Scope) string { return For(cx).DocumentsReviewFieldMode() }
+func DocumentsReviewFieldMode(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewFieldMode)
+}
 
 // DocumentsReviewFieldMode is the package's DocumentsReviewFieldMode in the language of msgs.
 func (msgs Messages) DocumentsReviewFieldMode() string {
@@ -13942,7 +8510,7 @@ func (msgs Messages) DocumentsReviewFieldMode() string {
 // DocumentsReviewFieldOccurredAt says "Fueling date"
 // in the language the app shows under cx.
 func DocumentsReviewFieldOccurredAt(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldOccurredAt()
+	return textFor(cx, textDocumentsReviewFieldOccurredAt)
 }
 
 // DocumentsReviewFieldOccurredAt is the package's DocumentsReviewFieldOccurredAt in the language of msgs.
@@ -13952,7 +8520,9 @@ func (msgs Messages) DocumentsReviewFieldOccurredAt() string {
 
 // DocumentsReviewFieldOrigin says "Origin"
 // in the language the app shows under cx.
-func DocumentsReviewFieldOrigin(cx *core.Scope) string { return For(cx).DocumentsReviewFieldOrigin() }
+func DocumentsReviewFieldOrigin(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewFieldOrigin)
+}
 
 // DocumentsReviewFieldOrigin is the package's DocumentsReviewFieldOrigin in the language of msgs.
 func (msgs Messages) DocumentsReviewFieldOrigin() string {
@@ -13962,7 +8532,7 @@ func (msgs Messages) DocumentsReviewFieldOrigin() string {
 // DocumentsReviewFieldPassengerName says "Passenger"
 // in the language the app shows under cx.
 func DocumentsReviewFieldPassengerName(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldPassengerName()
+	return textFor(cx, textDocumentsReviewFieldPassengerName)
 }
 
 // DocumentsReviewFieldPassengerName is the package's DocumentsReviewFieldPassengerName in the language of msgs.
@@ -13973,7 +8543,7 @@ func (msgs Messages) DocumentsReviewFieldPassengerName() string {
 // DocumentsReviewFieldPeriodEnd says "Period end"
 // in the language the app shows under cx.
 func DocumentsReviewFieldPeriodEnd(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldPeriodEnd()
+	return textFor(cx, textDocumentsReviewFieldPeriodEnd)
 }
 
 // DocumentsReviewFieldPeriodEnd is the package's DocumentsReviewFieldPeriodEnd in the language of msgs.
@@ -13984,7 +8554,7 @@ func (msgs Messages) DocumentsReviewFieldPeriodEnd() string {
 // DocumentsReviewFieldPeriodStart says "Period start"
 // in the language the app shows under cx.
 func DocumentsReviewFieldPeriodStart(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldPeriodStart()
+	return textFor(cx, textDocumentsReviewFieldPeriodStart)
 }
 
 // DocumentsReviewFieldPeriodStart is the package's DocumentsReviewFieldPeriodStart in the language of msgs.
@@ -13995,7 +8565,7 @@ func (msgs Messages) DocumentsReviewFieldPeriodStart() string {
 // DocumentsReviewFieldQuantityKg says "Quantity (kg)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldQuantityKg(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldQuantityKg()
+	return textFor(cx, textDocumentsReviewFieldQuantityKg)
 }
 
 // DocumentsReviewFieldQuantityKg is the package's DocumentsReviewFieldQuantityKg in the language of msgs.
@@ -14006,7 +8576,7 @@ func (msgs Messages) DocumentsReviewFieldQuantityKg() string {
 // DocumentsReviewFieldSupplier says "Supplier"
 // in the language the app shows under cx.
 func DocumentsReviewFieldSupplier(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldSupplier()
+	return textFor(cx, textDocumentsReviewFieldSupplier)
 }
 
 // DocumentsReviewFieldSupplier is the package's DocumentsReviewFieldSupplier in the language of msgs.
@@ -14017,7 +8587,7 @@ func (msgs Messages) DocumentsReviewFieldSupplier() string {
 // DocumentsReviewFieldTicketNo says "Ticket no."
 // in the language the app shows under cx.
 func DocumentsReviewFieldTicketNo(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldTicketNo()
+	return textFor(cx, textDocumentsReviewFieldTicketNo)
 }
 
 // DocumentsReviewFieldTicketNo is the package's DocumentsReviewFieldTicketNo in the language of msgs.
@@ -14028,7 +8598,7 @@ func (msgs Messages) DocumentsReviewFieldTicketNo() string {
 // DocumentsReviewFieldTrackingNo says "Tracking no."
 // in the language the app shows under cx.
 func DocumentsReviewFieldTrackingNo(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldTrackingNo()
+	return textFor(cx, textDocumentsReviewFieldTrackingNo)
 }
 
 // DocumentsReviewFieldTrackingNo is the package's DocumentsReviewFieldTrackingNo in the language of msgs.
@@ -14039,7 +8609,7 @@ func (msgs Messages) DocumentsReviewFieldTrackingNo() string {
 // DocumentsReviewFieldTravelClass says "Class"
 // in the language the app shows under cx.
 func DocumentsReviewFieldTravelClass(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldTravelClass()
+	return textFor(cx, textDocumentsReviewFieldTravelClass)
 }
 
 // DocumentsReviewFieldTravelClass is the package's DocumentsReviewFieldTravelClass in the language of msgs.
@@ -14050,7 +8620,7 @@ func (msgs Messages) DocumentsReviewFieldTravelClass() string {
 // DocumentsReviewFieldUnitPriceYuan says "Unit price (CNY/L)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldUnitPriceYuan(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldUnitPriceYuan()
+	return textFor(cx, textDocumentsReviewFieldUnitPriceYuan)
 }
 
 // DocumentsReviewFieldUnitPriceYuan is the package's DocumentsReviewFieldUnitPriceYuan in the language of msgs.
@@ -14061,7 +8631,7 @@ func (msgs Messages) DocumentsReviewFieldUnitPriceYuan() string {
 // DocumentsReviewFieldVehicleClass says "Vehicle class"
 // in the language the app shows under cx.
 func DocumentsReviewFieldVehicleClass(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldVehicleClass()
+	return textFor(cx, textDocumentsReviewFieldVehicleClass)
 }
 
 // DocumentsReviewFieldVehicleClass is the package's DocumentsReviewFieldVehicleClass in the language of msgs.
@@ -14072,7 +8642,7 @@ func (msgs Messages) DocumentsReviewFieldVehicleClass() string {
 // DocumentsReviewFieldVehiclePlate says "Plate"
 // in the language the app shows under cx.
 func DocumentsReviewFieldVehiclePlate(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldVehiclePlate()
+	return textFor(cx, textDocumentsReviewFieldVehiclePlate)
 }
 
 // DocumentsReviewFieldVehiclePlate is the package's DocumentsReviewFieldVehiclePlate in the language of msgs.
@@ -14082,7 +8652,9 @@ func (msgs Messages) DocumentsReviewFieldVehiclePlate() string {
 
 // DocumentsReviewFieldVolumeL says "Volume (L)"
 // in the language the app shows under cx.
-func DocumentsReviewFieldVolumeL(cx *core.Scope) string { return For(cx).DocumentsReviewFieldVolumeL() }
+func DocumentsReviewFieldVolumeL(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewFieldVolumeL)
+}
 
 // DocumentsReviewFieldVolumeL is the package's DocumentsReviewFieldVolumeL in the language of msgs.
 func (msgs Messages) DocumentsReviewFieldVolumeL() string {
@@ -14092,7 +8664,7 @@ func (msgs Messages) DocumentsReviewFieldVolumeL() string {
 // DocumentsReviewFieldVolumeM3 says "Volume (m³)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldVolumeM3(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldVolumeM3()
+	return textFor(cx, textDocumentsReviewFieldVolumeM3)
 }
 
 // DocumentsReviewFieldVolumeM3 is the package's DocumentsReviewFieldVolumeM3 in the language of msgs.
@@ -14103,7 +8675,7 @@ func (msgs Messages) DocumentsReviewFieldVolumeM3() string {
 // DocumentsReviewFieldWeightKg says "Weight (kg)"
 // in the language the app shows under cx.
 func DocumentsReviewFieldWeightKg(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFieldWeightKg()
+	return textFor(cx, textDocumentsReviewFieldWeightKg)
 }
 
 // DocumentsReviewFieldWeightKg is the package's DocumentsReviewFieldWeightKg in the language of msgs.
@@ -14114,7 +8686,7 @@ func (msgs Messages) DocumentsReviewFieldWeightKg() string {
 // DocumentsReviewFuelCategoryOtherWarning says "Fuel category couldn't be classified — please override manually before Confirm."
 // in the language the app shows under cx.
 func DocumentsReviewFuelCategoryOtherWarning(cx *core.Scope) string {
-	return For(cx).DocumentsReviewFuelCategoryOtherWarning()
+	return textFor(cx, textDocumentsReviewFuelCategoryOtherWarning)
 }
 
 // DocumentsReviewFuelCategoryOtherWarning is the package's DocumentsReviewFuelCategoryOtherWarning in the language of msgs.
@@ -14124,7 +8696,9 @@ func (msgs Messages) DocumentsReviewFuelCategoryOtherWarning() string {
 
 // DocumentsReviewLoadFailed says "Failed to load document"
 // in the language the app shows under cx.
-func DocumentsReviewLoadFailed(cx *core.Scope) string { return For(cx).DocumentsReviewLoadFailed() }
+func DocumentsReviewLoadFailed(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewLoadFailed)
+}
 
 // DocumentsReviewLoadFailed is the package's DocumentsReviewLoadFailed in the language of msgs.
 func (msgs Messages) DocumentsReviewLoadFailed() string {
@@ -14133,7 +8707,9 @@ func (msgs Messages) DocumentsReviewLoadFailed() string {
 
 // DocumentsReviewNoExtraction says "No extraction yet for this document."
 // in the language the app shows under cx.
-func DocumentsReviewNoExtraction(cx *core.Scope) string { return For(cx).DocumentsReviewNoExtraction() }
+func DocumentsReviewNoExtraction(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewNoExtraction)
+}
 
 // DocumentsReviewNoExtraction is the package's DocumentsReviewNoExtraction in the language of msgs.
 func (msgs Messages) DocumentsReviewNoExtraction() string {
@@ -14142,7 +8718,9 @@ func (msgs Messages) DocumentsReviewNoExtraction() string {
 
 // DocumentsReviewParseError says "Could not parse the extraction output."
 // in the language the app shows under cx.
-func DocumentsReviewParseError(cx *core.Scope) string { return For(cx).DocumentsReviewParseError() }
+func DocumentsReviewParseError(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewParseError)
+}
 
 // DocumentsReviewParseError is the package's DocumentsReviewParseError in the language of msgs.
 func (msgs Messages) DocumentsReviewParseError() string {
@@ -14151,7 +8729,9 @@ func (msgs Messages) DocumentsReviewParseError() string {
 
 // DocumentsReviewPdfLoading says "Loading PDF preview…"
 // in the language the app shows under cx.
-func DocumentsReviewPdfLoading(cx *core.Scope) string { return For(cx).DocumentsReviewPdfLoading() }
+func DocumentsReviewPdfLoading(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewPdfLoading)
+}
 
 // DocumentsReviewPdfLoading is the package's DocumentsReviewPdfLoading in the language of msgs.
 func (msgs Messages) DocumentsReviewPdfLoading() string {
@@ -14161,7 +8741,7 @@ func (msgs Messages) DocumentsReviewPdfLoading() string {
 // DocumentsReviewPdfUnavailable says "PDF preview unavailable."
 // in the language the app shows under cx.
 func DocumentsReviewPdfUnavailable(cx *core.Scope) string {
-	return For(cx).DocumentsReviewPdfUnavailable()
+	return textFor(cx, textDocumentsReviewPdfUnavailable)
 }
 
 // DocumentsReviewPdfUnavailable is the package's DocumentsReviewPdfUnavailable in the language of msgs.
@@ -14172,7 +8752,7 @@ func (msgs Messages) DocumentsReviewPdfUnavailable() string {
 // DocumentsReviewPreviousDiscarded says "Previous extraction was discarded. Re-running will call the LLM again — consider switching model or providing a clearer PDF first."
 // in the language the app shows under cx.
 func DocumentsReviewPreviousDiscarded(cx *core.Scope) string {
-	return For(cx).DocumentsReviewPreviousDiscarded()
+	return textFor(cx, textDocumentsReviewPreviousDiscarded)
 }
 
 // DocumentsReviewPreviousDiscarded is the package's DocumentsReviewPreviousDiscarded in the language of msgs.
@@ -14182,7 +8762,7 @@ func (msgs Messages) DocumentsReviewPreviousDiscarded() string {
 
 // DocumentsReviewProvider says "Provider"
 // in the language the app shows under cx.
-func DocumentsReviewProvider(cx *core.Scope) string { return For(cx).DocumentsReviewProvider() }
+func DocumentsReviewProvider(cx *core.Scope) string { return textFor(cx, textDocumentsReviewProvider) }
 
 // DocumentsReviewProvider is the package's DocumentsReviewProvider in the language of msgs.
 func (msgs Messages) DocumentsReviewProvider() string { return msgs.text(textDocumentsReviewProvider) }
@@ -14190,7 +8770,7 @@ func (msgs Messages) DocumentsReviewProvider() string { return msgs.text(textDoc
 // DocumentsReviewPurchaseCategoryOtherWarning says "Item category couldn't be classified — please override manually before Confirm."
 // in the language the app shows under cx.
 func DocumentsReviewPurchaseCategoryOtherWarning(cx *core.Scope) string {
-	return For(cx).DocumentsReviewPurchaseCategoryOtherWarning()
+	return textFor(cx, textDocumentsReviewPurchaseCategoryOtherWarning)
 }
 
 // DocumentsReviewPurchaseCategoryOtherWarning is the package's DocumentsReviewPurchaseCategoryOtherWarning in the language of msgs.
@@ -14201,7 +8781,7 @@ func (msgs Messages) DocumentsReviewPurchaseCategoryOtherWarning() string {
 // DocumentsReviewReextractBody says "This will discard the current extraction and re-run the LLM with the selected stage."
 // in the language the app shows under cx.
 func DocumentsReviewReextractBody(cx *core.Scope) string {
-	return For(cx).DocumentsReviewReextractBody()
+	return textFor(cx, textDocumentsReviewReextractBody)
 }
 
 // DocumentsReviewReextractBody is the package's DocumentsReviewReextractBody in the language of msgs.
@@ -14212,7 +8792,7 @@ func (msgs Messages) DocumentsReviewReextractBody() string {
 // DocumentsReviewReextractConfirm says "Confirm re-extraction"
 // in the language the app shows under cx.
 func DocumentsReviewReextractConfirm(cx *core.Scope) string {
-	return For(cx).DocumentsReviewReextractConfirm()
+	return textFor(cx, textDocumentsReviewReextractConfirm)
 }
 
 // DocumentsReviewReextractConfirm is the package's DocumentsReviewReextractConfirm in the language of msgs.
@@ -14223,7 +8803,7 @@ func (msgs Messages) DocumentsReviewReextractConfirm() string {
 // DocumentsReviewReextractFailed says "Re-extraction failed"
 // in the language the app shows under cx.
 func DocumentsReviewReextractFailed(cx *core.Scope) string {
-	return For(cx).DocumentsReviewReextractFailed()
+	return textFor(cx, textDocumentsReviewReextractFailed)
 }
 
 // DocumentsReviewReextractFailed is the package's DocumentsReviewReextractFailed in the language of msgs.
@@ -14234,7 +8814,7 @@ func (msgs Messages) DocumentsReviewReextractFailed() string {
 // DocumentsReviewReextractStageLabel says "Document type"
 // in the language the app shows under cx.
 func DocumentsReviewReextractStageLabel(cx *core.Scope) string {
-	return For(cx).DocumentsReviewReextractStageLabel()
+	return textFor(cx, textDocumentsReviewReextractStageLabel)
 }
 
 // DocumentsReviewReextractStageLabel is the package's DocumentsReviewReextractStageLabel in the language of msgs.
@@ -14245,7 +8825,7 @@ func (msgs Messages) DocumentsReviewReextractStageLabel() string {
 // DocumentsReviewReextractSuccess says "Re-extraction started"
 // in the language the app shows under cx.
 func DocumentsReviewReextractSuccess(cx *core.Scope) string {
-	return For(cx).DocumentsReviewReextractSuccess()
+	return textFor(cx, textDocumentsReviewReextractSuccess)
 }
 
 // DocumentsReviewReextractSuccess is the package's DocumentsReviewReextractSuccess in the language of msgs.
@@ -14255,21 +8835,23 @@ func (msgs Messages) DocumentsReviewReextractSuccess() string {
 
 // DocumentsReviewShaLabel says "SHA"
 // in the language the app shows under cx.
-func DocumentsReviewShaLabel(cx *core.Scope) string { return For(cx).DocumentsReviewShaLabel() }
+func DocumentsReviewShaLabel(cx *core.Scope) string { return textFor(cx, textDocumentsReviewShaLabel) }
 
 // DocumentsReviewShaLabel is the package's DocumentsReviewShaLabel in the language of msgs.
 func (msgs Messages) DocumentsReviewShaLabel() string { return msgs.text(textDocumentsReviewShaLabel) }
 
 // DocumentsReviewStage says "Stage"
 // in the language the app shows under cx.
-func DocumentsReviewStage(cx *core.Scope) string { return For(cx).DocumentsReviewStage() }
+func DocumentsReviewStage(cx *core.Scope) string { return textFor(cx, textDocumentsReviewStage) }
 
 // DocumentsReviewStage is the package's DocumentsReviewStage in the language of msgs.
 func (msgs Messages) DocumentsReviewStage() string { return msgs.text(textDocumentsReviewStage) }
 
 // DocumentsReviewSwitchStage says "Switch stage and re-extract"
 // in the language the app shows under cx.
-func DocumentsReviewSwitchStage(cx *core.Scope) string { return For(cx).DocumentsReviewSwitchStage() }
+func DocumentsReviewSwitchStage(cx *core.Scope) string {
+	return textFor(cx, textDocumentsReviewSwitchStage)
+}
 
 // DocumentsReviewSwitchStage is the package's DocumentsReviewSwitchStage in the language of msgs.
 func (msgs Messages) DocumentsReviewSwitchStage() string {
@@ -14303,7 +8885,7 @@ func (msgs Messages) DocumentsReviewUploadedOn(date string) string {
 // DocumentsReviewViewActivitiesLink says "Go to Activities →"
 // in the language the app shows under cx.
 func DocumentsReviewViewActivitiesLink(cx *core.Scope) string {
-	return For(cx).DocumentsReviewViewActivitiesLink()
+	return textFor(cx, textDocumentsReviewViewActivitiesLink)
 }
 
 // DocumentsReviewViewActivitiesLink is the package's DocumentsReviewViewActivitiesLink in the language of msgs.
@@ -14314,7 +8896,7 @@ func (msgs Messages) DocumentsReviewViewActivitiesLink() string {
 // DocumentsReviewViewActivityLink says "View in activities list →"
 // in the language the app shows under cx.
 func DocumentsReviewViewActivityLink(cx *core.Scope) string {
-	return For(cx).DocumentsReviewViewActivityLink()
+	return textFor(cx, textDocumentsReviewViewActivityLink)
 }
 
 // DocumentsReviewViewActivityLink is the package's DocumentsReviewViewActivityLink in the language of msgs.
@@ -14324,7 +8906,9 @@ func (msgs Messages) DocumentsReviewViewActivityLink() string {
 
 // DocumentsSearchPlaceholder says "Search by filename"
 // in the language the app shows under cx.
-func DocumentsSearchPlaceholder(cx *core.Scope) string { return For(cx).DocumentsSearchPlaceholder() }
+func DocumentsSearchPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textDocumentsSearchPlaceholder)
+}
 
 // DocumentsSearchPlaceholder is the package's DocumentsSearchPlaceholder in the language of msgs.
 func (msgs Messages) DocumentsSearchPlaceholder() string {
@@ -14333,7 +8917,7 @@ func (msgs Messages) DocumentsSearchPlaceholder() string {
 
 // DocumentsSelectDetail says "Select a document to see its details."
 // in the language the app shows under cx.
-func DocumentsSelectDetail(cx *core.Scope) string { return For(cx).DocumentsSelectDetail() }
+func DocumentsSelectDetail(cx *core.Scope) string { return textFor(cx, textDocumentsSelectDetail) }
 
 // DocumentsSelectDetail is the package's DocumentsSelectDetail in the language of msgs.
 func (msgs Messages) DocumentsSelectDetail() string { return msgs.text(textDocumentsSelectDetail) }
@@ -14364,28 +8948,30 @@ func (msgs Messages) DocumentsShowingLatest(shown string, total string) string {
 
 // DocumentsSortFilename says "Filename A→Z"
 // in the language the app shows under cx.
-func DocumentsSortFilename(cx *core.Scope) string { return For(cx).DocumentsSortFilename() }
+func DocumentsSortFilename(cx *core.Scope) string { return textFor(cx, textDocumentsSortFilename) }
 
 // DocumentsSortFilename is the package's DocumentsSortFilename in the language of msgs.
 func (msgs Messages) DocumentsSortFilename() string { return msgs.text(textDocumentsSortFilename) }
 
 // DocumentsSortOldest says "Oldest first"
 // in the language the app shows under cx.
-func DocumentsSortOldest(cx *core.Scope) string { return For(cx).DocumentsSortOldest() }
+func DocumentsSortOldest(cx *core.Scope) string { return textFor(cx, textDocumentsSortOldest) }
 
 // DocumentsSortOldest is the package's DocumentsSortOldest in the language of msgs.
 func (msgs Messages) DocumentsSortOldest() string { return msgs.text(textDocumentsSortOldest) }
 
 // DocumentsSortRecent says "Most recent"
 // in the language the app shows under cx.
-func DocumentsSortRecent(cx *core.Scope) string { return For(cx).DocumentsSortRecent() }
+func DocumentsSortRecent(cx *core.Scope) string { return textFor(cx, textDocumentsSortRecent) }
 
 // DocumentsSortRecent is the package's DocumentsSortRecent in the language of msgs.
 func (msgs Messages) DocumentsSortRecent() string { return msgs.text(textDocumentsSortRecent) }
 
 // DocumentsStageChinaUtility says "Electricity bill"
 // in the language the app shows under cx.
-func DocumentsStageChinaUtility(cx *core.Scope) string { return For(cx).DocumentsStageChinaUtility() }
+func DocumentsStageChinaUtility(cx *core.Scope) string {
+	return textFor(cx, textDocumentsStageChinaUtility)
+}
 
 // DocumentsStageChinaUtility is the package's DocumentsStageChinaUtility in the language of msgs.
 func (msgs Messages) DocumentsStageChinaUtility() string {
@@ -14394,14 +8980,16 @@ func (msgs Messages) DocumentsStageChinaUtility() string {
 
 // DocumentsStageFreight says "Freight invoice"
 // in the language the app shows under cx.
-func DocumentsStageFreight(cx *core.Scope) string { return For(cx).DocumentsStageFreight() }
+func DocumentsStageFreight(cx *core.Scope) string { return textFor(cx, textDocumentsStageFreight) }
 
 // DocumentsStageFreight is the package's DocumentsStageFreight in the language of msgs.
 func (msgs Messages) DocumentsStageFreight() string { return msgs.text(textDocumentsStageFreight) }
 
 // DocumentsStageFuelReceipt says "Fuel receipt"
 // in the language the app shows under cx.
-func DocumentsStageFuelReceipt(cx *core.Scope) string { return For(cx).DocumentsStageFuelReceipt() }
+func DocumentsStageFuelReceipt(cx *core.Scope) string {
+	return textFor(cx, textDocumentsStageFuelReceipt)
+}
 
 // DocumentsStageFuelReceipt is the package's DocumentsStageFuelReceipt in the language of msgs.
 func (msgs Messages) DocumentsStageFuelReceipt() string {
@@ -14410,49 +8998,51 @@ func (msgs Messages) DocumentsStageFuelReceipt() string {
 
 // DocumentsStageNoVision says "Vision input not yet supported for this stage"
 // in the language the app shows under cx.
-func DocumentsStageNoVision(cx *core.Scope) string { return For(cx).DocumentsStageNoVision() }
+func DocumentsStageNoVision(cx *core.Scope) string { return textFor(cx, textDocumentsStageNoVision) }
 
 // DocumentsStageNoVision is the package's DocumentsStageNoVision in the language of msgs.
 func (msgs Messages) DocumentsStageNoVision() string { return msgs.text(textDocumentsStageNoVision) }
 
 // DocumentsStagePurchase says "Purchase invoice"
 // in the language the app shows under cx.
-func DocumentsStagePurchase(cx *core.Scope) string { return For(cx).DocumentsStagePurchase() }
+func DocumentsStagePurchase(cx *core.Scope) string { return textFor(cx, textDocumentsStagePurchase) }
 
 // DocumentsStagePurchase is the package's DocumentsStagePurchase in the language of msgs.
 func (msgs Messages) DocumentsStagePurchase() string { return msgs.text(textDocumentsStagePurchase) }
 
 // DocumentsStageTravel says "Travel receipt"
 // in the language the app shows under cx.
-func DocumentsStageTravel(cx *core.Scope) string { return For(cx).DocumentsStageTravel() }
+func DocumentsStageTravel(cx *core.Scope) string { return textFor(cx, textDocumentsStageTravel) }
 
 // DocumentsStageTravel is the package's DocumentsStageTravel in the language of msgs.
 func (msgs Messages) DocumentsStageTravel() string { return msgs.text(textDocumentsStageTravel) }
 
 // DocumentsStatusNone says "No extractions"
 // in the language the app shows under cx.
-func DocumentsStatusNone(cx *core.Scope) string { return For(cx).DocumentsStatusNone() }
+func DocumentsStatusNone(cx *core.Scope) string { return textFor(cx, textDocumentsStatusNone) }
 
 // DocumentsStatusNone is the package's DocumentsStatusNone in the language of msgs.
 func (msgs Messages) DocumentsStatusNone() string { return msgs.text(textDocumentsStatusNone) }
 
 // DocumentsStatusParsed says "Confirmed"
 // in the language the app shows under cx.
-func DocumentsStatusParsed(cx *core.Scope) string { return For(cx).DocumentsStatusParsed() }
+func DocumentsStatusParsed(cx *core.Scope) string { return textFor(cx, textDocumentsStatusParsed) }
 
 // DocumentsStatusParsed is the package's DocumentsStatusParsed in the language of msgs.
 func (msgs Messages) DocumentsStatusParsed() string { return msgs.text(textDocumentsStatusParsed) }
 
 // DocumentsStatusRejected says "Discarded"
 // in the language the app shows under cx.
-func DocumentsStatusRejected(cx *core.Scope) string { return For(cx).DocumentsStatusRejected() }
+func DocumentsStatusRejected(cx *core.Scope) string { return textFor(cx, textDocumentsStatusRejected) }
 
 // DocumentsStatusRejected is the package's DocumentsStatusRejected in the language of msgs.
 func (msgs Messages) DocumentsStatusRejected() string { return msgs.text(textDocumentsStatusRejected) }
 
 // DocumentsStatusReviewNeeded says "Needs review"
 // in the language the app shows under cx.
-func DocumentsStatusReviewNeeded(cx *core.Scope) string { return For(cx).DocumentsStatusReviewNeeded() }
+func DocumentsStatusReviewNeeded(cx *core.Scope) string {
+	return textFor(cx, textDocumentsStatusReviewNeeded)
+}
 
 // DocumentsStatusReviewNeeded is the package's DocumentsStatusReviewNeeded in the language of msgs.
 func (msgs Messages) DocumentsStatusReviewNeeded() string {
@@ -14461,7 +9051,9 @@ func (msgs Messages) DocumentsStatusReviewNeeded() string {
 
 // DocumentsStatusUnclassified says "Not classified"
 // in the language the app shows under cx.
-func DocumentsStatusUnclassified(cx *core.Scope) string { return For(cx).DocumentsStatusUnclassified() }
+func DocumentsStatusUnclassified(cx *core.Scope) string {
+	return textFor(cx, textDocumentsStatusUnclassified)
+}
 
 // DocumentsStatusUnclassified is the package's DocumentsStatusUnclassified in the language of msgs.
 func (msgs Messages) DocumentsStatusUnclassified() string {
@@ -14470,91 +9062,93 @@ func (msgs Messages) DocumentsStatusUnclassified() string {
 
 // DocumentsSubtitle says "Bills, invoices, and other evidence kept with this workspace."
 // in the language the app shows under cx.
-func DocumentsSubtitle(cx *core.Scope) string { return For(cx).DocumentsSubtitle() }
+func DocumentsSubtitle(cx *core.Scope) string { return textFor(cx, textDocumentsSubtitle) }
 
 // DocumentsSubtitle is the package's DocumentsSubtitle in the language of msgs.
 func (msgs Messages) DocumentsSubtitle() string { return msgs.text(textDocumentsSubtitle) }
 
 // DocumentsTableFilename says "File"
 // in the language the app shows under cx.
-func DocumentsTableFilename(cx *core.Scope) string { return For(cx).DocumentsTableFilename() }
+func DocumentsTableFilename(cx *core.Scope) string { return textFor(cx, textDocumentsTableFilename) }
 
 // DocumentsTableFilename is the package's DocumentsTableFilename in the language of msgs.
 func (msgs Messages) DocumentsTableFilename() string { return msgs.text(textDocumentsTableFilename) }
 
 // DocumentsTableSha says "Hash"
 // in the language the app shows under cx.
-func DocumentsTableSha(cx *core.Scope) string { return For(cx).DocumentsTableSha() }
+func DocumentsTableSha(cx *core.Scope) string { return textFor(cx, textDocumentsTableSha) }
 
 // DocumentsTableSha is the package's DocumentsTableSha in the language of msgs.
 func (msgs Messages) DocumentsTableSha() string { return msgs.text(textDocumentsTableSha) }
 
 // DocumentsTableStatus says "Status"
 // in the language the app shows under cx.
-func DocumentsTableStatus(cx *core.Scope) string { return For(cx).DocumentsTableStatus() }
+func DocumentsTableStatus(cx *core.Scope) string { return textFor(cx, textDocumentsTableStatus) }
 
 // DocumentsTableStatus is the package's DocumentsTableStatus in the language of msgs.
 func (msgs Messages) DocumentsTableStatus() string { return msgs.text(textDocumentsTableStatus) }
 
 // DocumentsTableUploaded says "Uploaded"
 // in the language the app shows under cx.
-func DocumentsTableUploaded(cx *core.Scope) string { return For(cx).DocumentsTableUploaded() }
+func DocumentsTableUploaded(cx *core.Scope) string { return textFor(cx, textDocumentsTableUploaded) }
 
 // DocumentsTableUploaded is the package's DocumentsTableUploaded in the language of msgs.
 func (msgs Messages) DocumentsTableUploaded() string { return msgs.text(textDocumentsTableUploaded) }
 
 // DocumentsUploadButton says "Upload"
 // in the language the app shows under cx.
-func DocumentsUploadButton(cx *core.Scope) string { return For(cx).DocumentsUploadButton() }
+func DocumentsUploadButton(cx *core.Scope) string { return textFor(cx, textDocumentsUploadButton) }
 
 // DocumentsUploadButton is the package's DocumentsUploadButton in the language of msgs.
 func (msgs Messages) DocumentsUploadButton() string { return msgs.text(textDocumentsUploadButton) }
 
 // DocumentsUploadCollapse says "Hide upload"
 // in the language the app shows under cx.
-func DocumentsUploadCollapse(cx *core.Scope) string { return For(cx).DocumentsUploadCollapse() }
+func DocumentsUploadCollapse(cx *core.Scope) string { return textFor(cx, textDocumentsUploadCollapse) }
 
 // DocumentsUploadCollapse is the package's DocumentsUploadCollapse in the language of msgs.
 func (msgs Messages) DocumentsUploadCollapse() string { return msgs.text(textDocumentsUploadCollapse) }
 
 // DocumentsUploadDone says "Done"
 // in the language the app shows under cx.
-func DocumentsUploadDone(cx *core.Scope) string { return For(cx).DocumentsUploadDone() }
+func DocumentsUploadDone(cx *core.Scope) string { return textFor(cx, textDocumentsUploadDone) }
 
 // DocumentsUploadDone is the package's DocumentsUploadDone in the language of msgs.
 func (msgs Messages) DocumentsUploadDone() string { return msgs.text(textDocumentsUploadDone) }
 
 // DocumentsUploadFailed says "Upload failed"
 // in the language the app shows under cx.
-func DocumentsUploadFailed(cx *core.Scope) string { return For(cx).DocumentsUploadFailed() }
+func DocumentsUploadFailed(cx *core.Scope) string { return textFor(cx, textDocumentsUploadFailed) }
 
 // DocumentsUploadFailed is the package's DocumentsUploadFailed in the language of msgs.
 func (msgs Messages) DocumentsUploadFailed() string { return msgs.text(textDocumentsUploadFailed) }
 
 // DocumentsUploadHint says "Drop one or more PDFs here, or click to browse"
 // in the language the app shows under cx.
-func DocumentsUploadHint(cx *core.Scope) string { return For(cx).DocumentsUploadHint() }
+func DocumentsUploadHint(cx *core.Scope) string { return textFor(cx, textDocumentsUploadHint) }
 
 // DocumentsUploadHint is the package's DocumentsUploadHint in the language of msgs.
 func (msgs Messages) DocumentsUploadHint() string { return msgs.text(textDocumentsUploadHint) }
 
 // DocumentsUploadNone says "No supported files were selected"
 // in the language the app shows under cx.
-func DocumentsUploadNone(cx *core.Scope) string { return For(cx).DocumentsUploadNone() }
+func DocumentsUploadNone(cx *core.Scope) string { return textFor(cx, textDocumentsUploadNone) }
 
 // DocumentsUploadNone is the package's DocumentsUploadNone in the language of msgs.
 func (msgs Messages) DocumentsUploadNone() string { return msgs.text(textDocumentsUploadNone) }
 
 // DocumentsUploadPdfOnly says "Only PDF files are supported."
 // in the language the app shows under cx.
-func DocumentsUploadPdfOnly(cx *core.Scope) string { return For(cx).DocumentsUploadPdfOnly() }
+func DocumentsUploadPdfOnly(cx *core.Scope) string { return textFor(cx, textDocumentsUploadPdfOnly) }
 
 // DocumentsUploadPdfOnly is the package's DocumentsUploadPdfOnly in the language of msgs.
 func (msgs Messages) DocumentsUploadPdfOnly() string { return msgs.text(textDocumentsUploadPdfOnly) }
 
 // DocumentsUploadPickStage says "Document type"
 // in the language the app shows under cx.
-func DocumentsUploadPickStage(cx *core.Scope) string { return For(cx).DocumentsUploadPickStage() }
+func DocumentsUploadPickStage(cx *core.Scope) string {
+	return textFor(cx, textDocumentsUploadPickStage)
+}
 
 // DocumentsUploadPickStage is the package's DocumentsUploadPickStage in the language of msgs.
 func (msgs Messages) DocumentsUploadPickStage() string {
@@ -14563,7 +9157,7 @@ func (msgs Messages) DocumentsUploadPickStage() string {
 
 // DocumentsUploadSuccess says "Document uploaded"
 // in the language the app shows under cx.
-func DocumentsUploadSuccess(cx *core.Scope) string { return For(cx).DocumentsUploadSuccess() }
+func DocumentsUploadSuccess(cx *core.Scope) string { return textFor(cx, textDocumentsUploadSuccess) }
 
 // DocumentsUploadSuccess is the package's DocumentsUploadSuccess in the language of msgs.
 func (msgs Messages) DocumentsUploadSuccess() string { return msgs.text(textDocumentsUploadSuccess) }
@@ -14594,7 +9188,9 @@ func (msgs Messages) DocumentsUploadSummary(ok string, failed string) string {
 
 // DocumentsUploadTypesHint says "PDF, XLSX, PNG, JPEG or WebP · up to 50 MB each"
 // in the language the app shows under cx.
-func DocumentsUploadTypesHint(cx *core.Scope) string { return For(cx).DocumentsUploadTypesHint() }
+func DocumentsUploadTypesHint(cx *core.Scope) string {
+	return textFor(cx, textDocumentsUploadTypesHint)
+}
 
 // DocumentsUploadTypesHint is the package's DocumentsUploadTypesHint in the language of msgs.
 func (msgs Messages) DocumentsUploadTypesHint() string {
@@ -14603,14 +9199,16 @@ func (msgs Messages) DocumentsUploadTypesHint() string {
 
 // DocumentsUploading says "Uploading…"
 // in the language the app shows under cx.
-func DocumentsUploading(cx *core.Scope) string { return For(cx).DocumentsUploading() }
+func DocumentsUploading(cx *core.Scope) string { return textFor(cx, textDocumentsUploading) }
 
 // DocumentsUploading is the package's DocumentsUploading in the language of msgs.
 func (msgs Messages) DocumentsUploading() string { return msgs.text(textDocumentsUploading) }
 
 // DocumentsVisionUnsupported says "Selected model can't read images"
 // in the language the app shows under cx.
-func DocumentsVisionUnsupported(cx *core.Scope) string { return For(cx).DocumentsVisionUnsupported() }
+func DocumentsVisionUnsupported(cx *core.Scope) string {
+	return textFor(cx, textDocumentsVisionUnsupported)
+}
 
 // DocumentsVisionUnsupported is the package's DocumentsVisionUnsupported in the language of msgs.
 func (msgs Messages) DocumentsVisionUnsupported() string {
@@ -14619,7 +9217,7 @@ func (msgs Messages) DocumentsVisionUnsupported() string {
 
 // EfImportCancelButton says "Cancel"
 // in the language the app shows under cx.
-func EfImportCancelButton(cx *core.Scope) string { return For(cx).EfImportCancelButton() }
+func EfImportCancelButton(cx *core.Scope) string { return textFor(cx, textEfImportCancelButton) }
 
 // EfImportCancelButton is the package's EfImportCancelButton in the language of msgs.
 func (msgs Messages) EfImportCancelButton() string { return msgs.text(textEfImportCancelButton) }
@@ -14648,14 +9246,16 @@ func (msgs Messages) EfImportColumnN(n string) string {
 
 // EfImportDescription says "Choose a spreadsheet, map its columns, review validation, then import."
 // in the language the app shows under cx.
-func EfImportDescription(cx *core.Scope) string { return For(cx).EfImportDescription() }
+func EfImportDescription(cx *core.Scope) string { return textFor(cx, textEfImportDescription) }
 
 // EfImportDescription is the package's EfImportDescription in the language of msgs.
 func (msgs Messages) EfImportDescription() string { return msgs.text(textEfImportDescription) }
 
 // EfImportErrorInvalidName says "Library name is empty or too long (max 50 characters)"
 // in the language the app shows under cx.
-func EfImportErrorInvalidName(cx *core.Scope) string { return For(cx).EfImportErrorInvalidName() }
+func EfImportErrorInvalidName(cx *core.Scope) string {
+	return textFor(cx, textEfImportErrorInvalidName)
+}
 
 // EfImportErrorInvalidName is the package's EfImportErrorInvalidName in the language of msgs.
 func (msgs Messages) EfImportErrorInvalidName() string {
@@ -14665,7 +9265,7 @@ func (msgs Messages) EfImportErrorInvalidName() string {
 // EfImportErrorNothingToImport says "Nothing to import — no valid rows under the current mapping"
 // in the language the app shows under cx.
 func EfImportErrorNothingToImport(cx *core.Scope) string {
-	return For(cx).EfImportErrorNothingToImport()
+	return textFor(cx, textEfImportErrorNothingToImport)
 }
 
 // EfImportErrorNothingToImport is the package's EfImportErrorNothingToImport in the language of msgs.
@@ -14675,7 +9275,9 @@ func (msgs Messages) EfImportErrorNothingToImport() string {
 
 // EfImportErrorTokenExpired says "The staged file expired — please choose the file again"
 // in the language the app shows under cx.
-func EfImportErrorTokenExpired(cx *core.Scope) string { return For(cx).EfImportErrorTokenExpired() }
+func EfImportErrorTokenExpired(cx *core.Scope) string {
+	return textFor(cx, textEfImportErrorTokenExpired)
+}
 
 // EfImportErrorTokenExpired is the package's EfImportErrorTokenExpired in the language of msgs.
 func (msgs Messages) EfImportErrorTokenExpired() string {
@@ -14684,14 +9286,14 @@ func (msgs Messages) EfImportErrorTokenExpired() string {
 
 // EfImportErrorsHeading says "Rows with errors (skipped on import)"
 // in the language the app shows under cx.
-func EfImportErrorsHeading(cx *core.Scope) string { return For(cx).EfImportErrorsHeading() }
+func EfImportErrorsHeading(cx *core.Scope) string { return textFor(cx, textEfImportErrorsHeading) }
 
 // EfImportErrorsHeading is the package's EfImportErrorsHeading in the language of msgs.
 func (msgs Messages) EfImportErrorsHeading() string { return msgs.text(textEfImportErrorsHeading) }
 
 // EfImportFailed says "Import failed"
 // in the language the app shows under cx.
-func EfImportFailed(cx *core.Scope) string { return For(cx).EfImportFailed() }
+func EfImportFailed(cx *core.Scope) string { return textFor(cx, textEfImportFailed) }
 
 // EfImportFailed is the package's EfImportFailed in the language of msgs.
 func (msgs Messages) EfImportFailed() string { return msgs.text(textEfImportFailed) }
@@ -14699,7 +9301,7 @@ func (msgs Messages) EfImportFailed() string { return msgs.text(textEfImportFail
 // EfImportFieldBiogenicCo2Factor says "Biogenic CO2 factor"
 // in the language the app shows under cx.
 func EfImportFieldBiogenicCo2Factor(cx *core.Scope) string {
-	return For(cx).EfImportFieldBiogenicCo2Factor()
+	return textFor(cx, textEfImportFieldBiogenicCo2Factor)
 }
 
 // EfImportFieldBiogenicCo2Factor is the package's EfImportFieldBiogenicCo2Factor in the language of msgs.
@@ -14709,14 +9311,16 @@ func (msgs Messages) EfImportFieldBiogenicCo2Factor() string {
 
 // EfImportFieldCategory says "Category"
 // in the language the app shows under cx.
-func EfImportFieldCategory(cx *core.Scope) string { return For(cx).EfImportFieldCategory() }
+func EfImportFieldCategory(cx *core.Scope) string { return textFor(cx, textEfImportFieldCategory) }
 
 // EfImportFieldCategory is the package's EfImportFieldCategory in the language of msgs.
 func (msgs Messages) EfImportFieldCategory() string { return msgs.text(textEfImportFieldCategory) }
 
 // EfImportFieldCh4KgPerUnit says "CH4 (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldCh4KgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldCh4KgPerUnit() }
+func EfImportFieldCh4KgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldCh4KgPerUnit)
+}
 
 // EfImportFieldCh4KgPerUnit is the package's EfImportFieldCh4KgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldCh4KgPerUnit() string {
@@ -14725,7 +9329,9 @@ func (msgs Messages) EfImportFieldCh4KgPerUnit() string {
 
 // EfImportFieldCitationUrl says "Citation URL"
 // in the language the app shows under cx.
-func EfImportFieldCitationUrl(cx *core.Scope) string { return For(cx).EfImportFieldCitationUrl() }
+func EfImportFieldCitationUrl(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldCitationUrl)
+}
 
 // EfImportFieldCitationUrl is the package's EfImportFieldCitationUrl in the language of msgs.
 func (msgs Messages) EfImportFieldCitationUrl() string {
@@ -14734,7 +9340,9 @@ func (msgs Messages) EfImportFieldCitationUrl() string {
 
 // EfImportFieldCo2eKgPerUnit says "CO2e (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldCo2eKgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldCo2eKgPerUnit() }
+func EfImportFieldCo2eKgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldCo2eKgPerUnit)
+}
 
 // EfImportFieldCo2eKgPerUnit is the package's EfImportFieldCo2eKgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldCo2eKgPerUnit() string {
@@ -14743,7 +9351,9 @@ func (msgs Messages) EfImportFieldCo2eKgPerUnit() string {
 
 // EfImportFieldDescriptionEn says "Description (English)"
 // in the language the app shows under cx.
-func EfImportFieldDescriptionEn(cx *core.Scope) string { return For(cx).EfImportFieldDescriptionEn() }
+func EfImportFieldDescriptionEn(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldDescriptionEn)
+}
 
 // EfImportFieldDescriptionEn is the package's EfImportFieldDescriptionEn in the language of msgs.
 func (msgs Messages) EfImportFieldDescriptionEn() string {
@@ -14752,7 +9362,9 @@ func (msgs Messages) EfImportFieldDescriptionEn() string {
 
 // EfImportFieldDescriptionZh says "Description (Chinese)"
 // in the language the app shows under cx.
-func EfImportFieldDescriptionZh(cx *core.Scope) string { return For(cx).EfImportFieldDescriptionZh() }
+func EfImportFieldDescriptionZh(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldDescriptionZh)
+}
 
 // EfImportFieldDescriptionZh is the package's EfImportFieldDescriptionZh in the language of msgs.
 func (msgs Messages) EfImportFieldDescriptionZh() string {
@@ -14761,28 +9373,30 @@ func (msgs Messages) EfImportFieldDescriptionZh() string {
 
 // EfImportFieldFactorCode says "Factor code"
 // in the language the app shows under cx.
-func EfImportFieldFactorCode(cx *core.Scope) string { return For(cx).EfImportFieldFactorCode() }
+func EfImportFieldFactorCode(cx *core.Scope) string { return textFor(cx, textEfImportFieldFactorCode) }
 
 // EfImportFieldFactorCode is the package's EfImportFieldFactorCode in the language of msgs.
 func (msgs Messages) EfImportFieldFactorCode() string { return msgs.text(textEfImportFieldFactorCode) }
 
 // EfImportFieldGeography says "Geography"
 // in the language the app shows under cx.
-func EfImportFieldGeography(cx *core.Scope) string { return For(cx).EfImportFieldGeography() }
+func EfImportFieldGeography(cx *core.Scope) string { return textFor(cx, textEfImportFieldGeography) }
 
 // EfImportFieldGeography is the package's EfImportFieldGeography in the language of msgs.
 func (msgs Messages) EfImportFieldGeography() string { return msgs.text(textEfImportFieldGeography) }
 
 // EfImportFieldGwpBasis says "GWP basis (AR5/AR6)"
 // in the language the app shows under cx.
-func EfImportFieldGwpBasis(cx *core.Scope) string { return For(cx).EfImportFieldGwpBasis() }
+func EfImportFieldGwpBasis(cx *core.Scope) string { return textFor(cx, textEfImportFieldGwpBasis) }
 
 // EfImportFieldGwpBasis is the package's EfImportFieldGwpBasis in the language of msgs.
 func (msgs Messages) EfImportFieldGwpBasis() string { return msgs.text(textEfImportFieldGwpBasis) }
 
 // EfImportFieldHfcKgPerUnit says "HFCs (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldHfcKgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldHfcKgPerUnit() }
+func EfImportFieldHfcKgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldHfcKgPerUnit)
+}
 
 // EfImportFieldHfcKgPerUnit is the package's EfImportFieldHfcKgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldHfcKgPerUnit() string {
@@ -14791,14 +9405,16 @@ func (msgs Messages) EfImportFieldHfcKgPerUnit() string {
 
 // EfImportFieldInputUnit says "Input unit"
 // in the language the app shows under cx.
-func EfImportFieldInputUnit(cx *core.Scope) string { return For(cx).EfImportFieldInputUnit() }
+func EfImportFieldInputUnit(cx *core.Scope) string { return textFor(cx, textEfImportFieldInputUnit) }
 
 // EfImportFieldInputUnit is the package's EfImportFieldInputUnit in the language of msgs.
 func (msgs Messages) EfImportFieldInputUnit() string { return msgs.text(textEfImportFieldInputUnit) }
 
 // EfImportFieldN2oKgPerUnit says "N2O (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldN2oKgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldN2oKgPerUnit() }
+func EfImportFieldN2oKgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldN2oKgPerUnit)
+}
 
 // EfImportFieldN2oKgPerUnit is the package's EfImportFieldN2oKgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldN2oKgPerUnit() string {
@@ -14807,21 +9423,23 @@ func (msgs Messages) EfImportFieldN2oKgPerUnit() string {
 
 // EfImportFieldNameEn says "Name (English)"
 // in the language the app shows under cx.
-func EfImportFieldNameEn(cx *core.Scope) string { return For(cx).EfImportFieldNameEn() }
+func EfImportFieldNameEn(cx *core.Scope) string { return textFor(cx, textEfImportFieldNameEn) }
 
 // EfImportFieldNameEn is the package's EfImportFieldNameEn in the language of msgs.
 func (msgs Messages) EfImportFieldNameEn() string { return msgs.text(textEfImportFieldNameEn) }
 
 // EfImportFieldNameZh says "Name (Chinese)"
 // in the language the app shows under cx.
-func EfImportFieldNameZh(cx *core.Scope) string { return For(cx).EfImportFieldNameZh() }
+func EfImportFieldNameZh(cx *core.Scope) string { return textFor(cx, textEfImportFieldNameZh) }
 
 // EfImportFieldNameZh is the package's EfImportFieldNameZh in the language of msgs.
 func (msgs Messages) EfImportFieldNameZh() string { return msgs.text(textEfImportFieldNameZh) }
 
 // EfImportFieldNf3KgPerUnit says "NF3 (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldNf3KgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldNf3KgPerUnit() }
+func EfImportFieldNf3KgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldNf3KgPerUnit)
+}
 
 // EfImportFieldNf3KgPerUnit is the package's EfImportFieldNf3KgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldNf3KgPerUnit() string {
@@ -14830,14 +9448,16 @@ func (msgs Messages) EfImportFieldNf3KgPerUnit() string {
 
 // EfImportFieldNotes says "Notes"
 // in the language the app shows under cx.
-func EfImportFieldNotes(cx *core.Scope) string { return For(cx).EfImportFieldNotes() }
+func EfImportFieldNotes(cx *core.Scope) string { return textFor(cx, textEfImportFieldNotes) }
 
 // EfImportFieldNotes is the package's EfImportFieldNotes in the language of msgs.
 func (msgs Messages) EfImportFieldNotes() string { return msgs.text(textEfImportFieldNotes) }
 
 // EfImportFieldPfcKgPerUnit says "PFCs (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldPfcKgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldPfcKgPerUnit() }
+func EfImportFieldPfcKgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldPfcKgPerUnit)
+}
 
 // EfImportFieldPfcKgPerUnit is the package's EfImportFieldPfcKgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldPfcKgPerUnit() string {
@@ -14846,14 +9466,16 @@ func (msgs Messages) EfImportFieldPfcKgPerUnit() string {
 
 // EfImportFieldScope says "Scope"
 // in the language the app shows under cx.
-func EfImportFieldScope(cx *core.Scope) string { return For(cx).EfImportFieldScope() }
+func EfImportFieldScope(cx *core.Scope) string { return textFor(cx, textEfImportFieldScope) }
 
 // EfImportFieldScope is the package's EfImportFieldScope in the language of msgs.
 func (msgs Messages) EfImportFieldScope() string { return msgs.text(textEfImportFieldScope) }
 
 // EfImportFieldSf6KgPerUnit says "SF6 (kg per unit)"
 // in the language the app shows under cx.
-func EfImportFieldSf6KgPerUnit(cx *core.Scope) string { return For(cx).EfImportFieldSf6KgPerUnit() }
+func EfImportFieldSf6KgPerUnit(cx *core.Scope) string {
+	return textFor(cx, textEfImportFieldSf6KgPerUnit)
+}
 
 // EfImportFieldSf6KgPerUnit is the package's EfImportFieldSf6KgPerUnit in the language of msgs.
 func (msgs Messages) EfImportFieldSf6KgPerUnit() string {
@@ -14862,14 +9484,16 @@ func (msgs Messages) EfImportFieldSf6KgPerUnit() string {
 
 // EfImportFieldYear says "Year"
 // in the language the app shows under cx.
-func EfImportFieldYear(cx *core.Scope) string { return For(cx).EfImportFieldYear() }
+func EfImportFieldYear(cx *core.Scope) string { return textFor(cx, textEfImportFieldYear) }
 
 // EfImportFieldYear is the package's EfImportFieldYear in the language of msgs.
 func (msgs Messages) EfImportFieldYear() string { return msgs.text(textEfImportFieldYear) }
 
 // EfImportFileErrorFileEmpty says "The file is empty"
 // in the language the app shows under cx.
-func EfImportFileErrorFileEmpty(cx *core.Scope) string { return For(cx).EfImportFileErrorFileEmpty() }
+func EfImportFileErrorFileEmpty(cx *core.Scope) string {
+	return textFor(cx, textEfImportFileErrorFileEmpty)
+}
 
 // EfImportFileErrorFileEmpty is the package's EfImportFileErrorFileEmpty in the language of msgs.
 func (msgs Messages) EfImportFileErrorFileEmpty() string {
@@ -14879,7 +9503,7 @@ func (msgs Messages) EfImportFileErrorFileEmpty() string {
 // EfImportFileErrorFileReadFailed says "The file could not be read"
 // in the language the app shows under cx.
 func EfImportFileErrorFileReadFailed(cx *core.Scope) string {
-	return For(cx).EfImportFileErrorFileReadFailed()
+	return textFor(cx, textEfImportFileErrorFileReadFailed)
 }
 
 // EfImportFileErrorFileReadFailed is the package's EfImportFileErrorFileReadFailed in the language of msgs.
@@ -14890,7 +9514,7 @@ func (msgs Messages) EfImportFileErrorFileReadFailed() string {
 // EfImportFileErrorFileTooLarge says "File exceeds the 20MB limit"
 // in the language the app shows under cx.
 func EfImportFileErrorFileTooLarge(cx *core.Scope) string {
-	return For(cx).EfImportFileErrorFileTooLarge()
+	return textFor(cx, textEfImportFileErrorFileTooLarge)
 }
 
 // EfImportFileErrorFileTooLarge is the package's EfImportFileErrorFileTooLarge in the language of msgs.
@@ -14901,7 +9525,7 @@ func (msgs Messages) EfImportFileErrorFileTooLarge() string {
 // EfImportFileErrorTooManyRows says "More than 50,000 data rows"
 // in the language the app shows under cx.
 func EfImportFileErrorTooManyRows(cx *core.Scope) string {
-	return For(cx).EfImportFileErrorTooManyRows()
+	return textFor(cx, textEfImportFileErrorTooManyRows)
 }
 
 // EfImportFileErrorTooManyRows is the package's EfImportFileErrorTooManyRows in the language of msgs.
@@ -14912,7 +9536,7 @@ func (msgs Messages) EfImportFileErrorTooManyRows() string {
 // EfImportFileErrorUnsupportedFileType says "Unsupported file type — use .xlsx or .csv"
 // in the language the app shows under cx.
 func EfImportFileErrorUnsupportedFileType(cx *core.Scope) string {
-	return For(cx).EfImportFileErrorUnsupportedFileType()
+	return textFor(cx, textEfImportFileErrorUnsupportedFileType)
 }
 
 // EfImportFileErrorUnsupportedFileType is the package's EfImportFileErrorUnsupportedFileType in the language of msgs.
@@ -14923,7 +9547,7 @@ func (msgs Messages) EfImportFileErrorUnsupportedFileType() string {
 // EfImportFileErrorXlsxInvalid says "Not a valid .xlsx workbook"
 // in the language the app shows under cx.
 func EfImportFileErrorXlsxInvalid(cx *core.Scope) string {
-	return For(cx).EfImportFileErrorXlsxInvalid()
+	return textFor(cx, textEfImportFileErrorXlsxInvalid)
 }
 
 // EfImportFileErrorXlsxInvalid is the package's EfImportFileErrorXlsxInvalid in the language of msgs.
@@ -14933,14 +9557,16 @@ func (msgs Messages) EfImportFileErrorXlsxInvalid() string {
 
 // EfImportImportButton says "Import"
 // in the language the app shows under cx.
-func EfImportImportButton(cx *core.Scope) string { return For(cx).EfImportImportButton() }
+func EfImportImportButton(cx *core.Scope) string { return textFor(cx, textEfImportImportButton) }
 
 // EfImportImportButton is the package's EfImportImportButton in the language of msgs.
 func (msgs Messages) EfImportImportButton() string { return msgs.text(textEfImportImportButton) }
 
 // EfImportIssueCategoryEmpty says "no category — this factor won't participate in AI matching"
 // in the language the app shows under cx.
-func EfImportIssueCategoryEmpty(cx *core.Scope) string { return For(cx).EfImportIssueCategoryEmpty() }
+func EfImportIssueCategoryEmpty(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueCategoryEmpty)
+}
 
 // EfImportIssueCategoryEmpty is the package's EfImportIssueCategoryEmpty in the language of msgs.
 func (msgs Messages) EfImportIssueCategoryEmpty() string {
@@ -14949,7 +9575,9 @@ func (msgs Messages) EfImportIssueCategoryEmpty() string {
 
 // EfImportIssueCo2eMissing says "CO2e value is missing"
 // in the language the app shows under cx.
-func EfImportIssueCo2eMissing(cx *core.Scope) string { return For(cx).EfImportIssueCo2eMissing() }
+func EfImportIssueCo2eMissing(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueCo2eMissing)
+}
 
 // EfImportIssueCo2eMissing is the package's EfImportIssueCo2eMissing in the language of msgs.
 func (msgs Messages) EfImportIssueCo2eMissing() string {
@@ -14958,7 +9586,9 @@ func (msgs Messages) EfImportIssueCo2eMissing() string {
 
 // EfImportIssueDuplicateKey says "duplicate factor (same code, year and geography as an earlier row)"
 // in the language the app shows under cx.
-func EfImportIssueDuplicateKey(cx *core.Scope) string { return For(cx).EfImportIssueDuplicateKey() }
+func EfImportIssueDuplicateKey(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueDuplicateKey)
+}
 
 // EfImportIssueDuplicateKey is the package's EfImportIssueDuplicateKey in the language of msgs.
 func (msgs Messages) EfImportIssueDuplicateKey() string {
@@ -14967,14 +9597,16 @@ func (msgs Messages) EfImportIssueDuplicateKey() string {
 
 // EfImportIssueGwpInvalid says "GWP basis must be AR5 or AR6"
 // in the language the app shows under cx.
-func EfImportIssueGwpInvalid(cx *core.Scope) string { return For(cx).EfImportIssueGwpInvalid() }
+func EfImportIssueGwpInvalid(cx *core.Scope) string { return textFor(cx, textEfImportIssueGwpInvalid) }
 
 // EfImportIssueGwpInvalid is the package's EfImportIssueGwpInvalid in the language of msgs.
 func (msgs Messages) EfImportIssueGwpInvalid() string { return msgs.text(textEfImportIssueGwpInvalid) }
 
 // EfImportIssueNameMissing says "name is missing (fill the Chinese or English name)"
 // in the language the app shows under cx.
-func EfImportIssueNameMissing(cx *core.Scope) string { return For(cx).EfImportIssueNameMissing() }
+func EfImportIssueNameMissing(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueNameMissing)
+}
 
 // EfImportIssueNameMissing is the package's EfImportIssueNameMissing in the language of msgs.
 func (msgs Messages) EfImportIssueNameMissing() string {
@@ -14983,7 +9615,9 @@ func (msgs Messages) EfImportIssueNameMissing() string {
 
 // EfImportIssueScopeInvalid says "scope must be 1, 2 or 3"
 // in the language the app shows under cx.
-func EfImportIssueScopeInvalid(cx *core.Scope) string { return For(cx).EfImportIssueScopeInvalid() }
+func EfImportIssueScopeInvalid(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueScopeInvalid)
+}
 
 // EfImportIssueScopeInvalid is the package's EfImportIssueScopeInvalid in the language of msgs.
 func (msgs Messages) EfImportIssueScopeInvalid() string {
@@ -14992,7 +9626,9 @@ func (msgs Messages) EfImportIssueScopeInvalid() string {
 
 // EfImportIssueScopeMissing says "scope is missing"
 // in the language the app shows under cx.
-func EfImportIssueScopeMissing(cx *core.Scope) string { return For(cx).EfImportIssueScopeMissing() }
+func EfImportIssueScopeMissing(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueScopeMissing)
+}
 
 // EfImportIssueScopeMissing is the package's EfImportIssueScopeMissing in the language of msgs.
 func (msgs Messages) EfImportIssueScopeMissing() string {
@@ -15001,7 +9637,9 @@ func (msgs Messages) EfImportIssueScopeMissing() string {
 
 // EfImportIssueUnitMissing says "unit is missing"
 // in the language the app shows under cx.
-func EfImportIssueUnitMissing(cx *core.Scope) string { return For(cx).EfImportIssueUnitMissing() }
+func EfImportIssueUnitMissing(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueUnitMissing)
+}
 
 // EfImportIssueUnitMissing is the package's EfImportIssueUnitMissing in the language of msgs.
 func (msgs Messages) EfImportIssueUnitMissing() string {
@@ -15010,7 +9648,9 @@ func (msgs Messages) EfImportIssueUnitMissing() string {
 
 // EfImportIssueUnitUnknown says "unit not in the built-in unit list — unit conversion won't apply"
 // in the language the app shows under cx.
-func EfImportIssueUnitUnknown(cx *core.Scope) string { return For(cx).EfImportIssueUnitUnknown() }
+func EfImportIssueUnitUnknown(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueUnitUnknown)
+}
 
 // EfImportIssueUnitUnknown is the package's EfImportIssueUnitUnknown in the language of msgs.
 func (msgs Messages) EfImportIssueUnitUnknown() string {
@@ -15019,7 +9659,9 @@ func (msgs Messages) EfImportIssueUnitUnknown() string {
 
 // EfImportIssueValueInvalid says "not a valid number"
 // in the language the app shows under cx.
-func EfImportIssueValueInvalid(cx *core.Scope) string { return For(cx).EfImportIssueValueInvalid() }
+func EfImportIssueValueInvalid(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueValueInvalid)
+}
 
 // EfImportIssueValueInvalid is the package's EfImportIssueValueInvalid in the language of msgs.
 func (msgs Messages) EfImportIssueValueInvalid() string {
@@ -15028,7 +9670,9 @@ func (msgs Messages) EfImportIssueValueInvalid() string {
 
 // EfImportIssueYearInvalid says "year must be an integer between 1990 and 2100"
 // in the language the app shows under cx.
-func EfImportIssueYearInvalid(cx *core.Scope) string { return For(cx).EfImportIssueYearInvalid() }
+func EfImportIssueYearInvalid(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueYearInvalid)
+}
 
 // EfImportIssueYearInvalid is the package's EfImportIssueYearInvalid in the language of msgs.
 func (msgs Messages) EfImportIssueYearInvalid() string {
@@ -15037,7 +9681,9 @@ func (msgs Messages) EfImportIssueYearInvalid() string {
 
 // EfImportIssueYearMissing says "year is missing"
 // in the language the app shows under cx.
-func EfImportIssueYearMissing(cx *core.Scope) string { return For(cx).EfImportIssueYearMissing() }
+func EfImportIssueYearMissing(cx *core.Scope) string {
+	return textFor(cx, textEfImportIssueYearMissing)
+}
 
 // EfImportIssueYearMissing is the package's EfImportIssueYearMissing in the language of msgs.
 func (msgs Messages) EfImportIssueYearMissing() string {
@@ -15046,14 +9692,14 @@ func (msgs Messages) EfImportIssueYearMissing() string {
 
 // EfImportMappingBody says "Columns were auto-detected from the header row; adjust anything that's wrong. Fields marked * are required."
 // in the language the app shows under cx.
-func EfImportMappingBody(cx *core.Scope) string { return For(cx).EfImportMappingBody() }
+func EfImportMappingBody(cx *core.Scope) string { return textFor(cx, textEfImportMappingBody) }
 
 // EfImportMappingBody is the package's EfImportMappingBody in the language of msgs.
 func (msgs Messages) EfImportMappingBody() string { return msgs.text(textEfImportMappingBody) }
 
 // EfImportMappingHeading says "Column mapping"
 // in the language the app shows under cx.
-func EfImportMappingHeading(cx *core.Scope) string { return For(cx).EfImportMappingHeading() }
+func EfImportMappingHeading(cx *core.Scope) string { return textFor(cx, textEfImportMappingHeading) }
 
 // EfImportMappingHeading is the package's EfImportMappingHeading in the language of msgs.
 func (msgs Messages) EfImportMappingHeading() string { return msgs.text(textEfImportMappingHeading) }
@@ -15084,42 +9730,42 @@ func (msgs Messages) EfImportMoreIssues(count string) string {
 
 // EfImportNameLabel says "Library name"
 // in the language the app shows under cx.
-func EfImportNameLabel(cx *core.Scope) string { return For(cx).EfImportNameLabel() }
+func EfImportNameLabel(cx *core.Scope) string { return textFor(cx, textEfImportNameLabel) }
 
 // EfImportNameLabel is the package's EfImportNameLabel in the language of msgs.
 func (msgs Messages) EfImportNameLabel() string { return msgs.text(textEfImportNameLabel) }
 
 // EfImportNamePlaceholder says "e.g. ecoinvent 3.10 or Internal ledger"
 // in the language the app shows under cx.
-func EfImportNamePlaceholder(cx *core.Scope) string { return For(cx).EfImportNamePlaceholder() }
+func EfImportNamePlaceholder(cx *core.Scope) string { return textFor(cx, textEfImportNamePlaceholder) }
 
 // EfImportNamePlaceholder is the package's EfImportNamePlaceholder in the language of msgs.
 func (msgs Messages) EfImportNamePlaceholder() string { return msgs.text(textEfImportNamePlaceholder) }
 
 // EfImportPickButton says "Choose file…"
 // in the language the app shows under cx.
-func EfImportPickButton(cx *core.Scope) string { return For(cx).EfImportPickButton() }
+func EfImportPickButton(cx *core.Scope) string { return textFor(cx, textEfImportPickButton) }
 
 // EfImportPickButton is the package's EfImportPickButton in the language of msgs.
 func (msgs Messages) EfImportPickButton() string { return msgs.text(textEfImportPickButton) }
 
 // EfImportPickFailed says "Could not read the file"
 // in the language the app shows under cx.
-func EfImportPickFailed(cx *core.Scope) string { return For(cx).EfImportPickFailed() }
+func EfImportPickFailed(cx *core.Scope) string { return textFor(cx, textEfImportPickFailed) }
 
 // EfImportPickFailed is the package's EfImportPickFailed in the language of msgs.
 func (msgs Messages) EfImportPickFailed() string { return msgs.text(textEfImportPickFailed) }
 
 // EfImportPickHint says ".xlsx or .csv, up to 20MB / 50,000 rows. The first non-empty row must be the header."
 // in the language the app shows under cx.
-func EfImportPickHint(cx *core.Scope) string { return For(cx).EfImportPickHint() }
+func EfImportPickHint(cx *core.Scope) string { return textFor(cx, textEfImportPickHint) }
 
 // EfImportPickHint is the package's EfImportPickHint in the language of msgs.
 func (msgs Messages) EfImportPickHint() string { return msgs.text(textEfImportPickHint) }
 
 // EfImportRepickButton says "Choose another"
 // in the language the app shows under cx.
-func EfImportRepickButton(cx *core.Scope) string { return For(cx).EfImportRepickButton() }
+func EfImportRepickButton(cx *core.Scope) string { return textFor(cx, textEfImportRepickButton) }
 
 // EfImportRepickButton is the package's EfImportRepickButton in the language of msgs.
 func (msgs Messages) EfImportRepickButton() string { return msgs.text(textEfImportRepickButton) }
@@ -15151,7 +9797,7 @@ func (msgs Messages) EfImportReplaceBody(name string) string {
 // EfImportReplaceConfirmButton says "Replace library"
 // in the language the app shows under cx.
 func EfImportReplaceConfirmButton(cx *core.Scope) string {
-	return For(cx).EfImportReplaceConfirmButton()
+	return textFor(cx, textEfImportReplaceConfirmButton)
 }
 
 // EfImportReplaceConfirmButton is the package's EfImportReplaceConfirmButton in the language of msgs.
@@ -15161,7 +9807,7 @@ func (msgs Messages) EfImportReplaceConfirmButton() string {
 
 // EfImportRequired says "Required"
 // in the language the app shows under cx.
-func EfImportRequired(cx *core.Scope) string { return For(cx).EfImportRequired() }
+func EfImportRequired(cx *core.Scope) string { return textFor(cx, textEfImportRequired) }
 
 // EfImportRequired is the package's EfImportRequired in the language of msgs.
 func (msgs Messages) EfImportRequired() string { return msgs.text(textEfImportRequired) }
@@ -15212,7 +9858,7 @@ func (msgs Messages) EfImportRowLabel(row string) string {
 
 // EfImportSampleHeading says "Preview of valid rows"
 // in the language the app shows under cx.
-func EfImportSampleHeading(cx *core.Scope) string { return For(cx).EfImportSampleHeading() }
+func EfImportSampleHeading(cx *core.Scope) string { return textFor(cx, textEfImportSampleHeading) }
 
 // EfImportSampleHeading is the package's EfImportSampleHeading in the language of msgs.
 func (msgs Messages) EfImportSampleHeading() string { return msgs.text(textEfImportSampleHeading) }
@@ -15337,28 +9983,30 @@ func (msgs Messages) EfImportSummaryWarnings(count string) string {
 
 // EfImportTitle says "Import EF library"
 // in the language the app shows under cx.
-func EfImportTitle(cx *core.Scope) string { return For(cx).EfImportTitle() }
+func EfImportTitle(cx *core.Scope) string { return textFor(cx, textEfImportTitle) }
 
 // EfImportTitle is the package's EfImportTitle in the language of msgs.
 func (msgs Messages) EfImportTitle() string { return msgs.text(textEfImportTitle) }
 
 // EfImportUnmapped says "Not mapped"
 // in the language the app shows under cx.
-func EfImportUnmapped(cx *core.Scope) string { return For(cx).EfImportUnmapped() }
+func EfImportUnmapped(cx *core.Scope) string { return textFor(cx, textEfImportUnmapped) }
 
 // EfImportUnmapped is the package's EfImportUnmapped in the language of msgs.
 func (msgs Messages) EfImportUnmapped() string { return msgs.text(textEfImportUnmapped) }
 
 // EfImportVersionLabel says "Version"
 // in the language the app shows under cx.
-func EfImportVersionLabel(cx *core.Scope) string { return For(cx).EfImportVersionLabel() }
+func EfImportVersionLabel(cx *core.Scope) string { return textFor(cx, textEfImportVersionLabel) }
 
 // EfImportVersionLabel is the package's EfImportVersionLabel in the language of msgs.
 func (msgs Messages) EfImportVersionLabel() string { return msgs.text(textEfImportVersionLabel) }
 
 // EfImportVersionPlaceholder says "Defaults to today's date"
 // in the language the app shows under cx.
-func EfImportVersionPlaceholder(cx *core.Scope) string { return For(cx).EfImportVersionPlaceholder() }
+func EfImportVersionPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textEfImportVersionPlaceholder)
+}
 
 // EfImportVersionPlaceholder is the package's EfImportVersionPlaceholder in the language of msgs.
 func (msgs Messages) EfImportVersionPlaceholder() string {
@@ -15367,7 +10015,7 @@ func (msgs Messages) EfImportVersionPlaceholder() string {
 
 // EfImportWarningsHeading says "Warnings (imported anyway)"
 // in the language the app shows under cx.
-func EfImportWarningsHeading(cx *core.Scope) string { return For(cx).EfImportWarningsHeading() }
+func EfImportWarningsHeading(cx *core.Scope) string { return textFor(cx, textEfImportWarningsHeading) }
 
 // EfImportWarningsHeading is the package's EfImportWarningsHeading in the language of msgs.
 func (msgs Messages) EfImportWarningsHeading() string { return msgs.text(textEfImportWarningsHeading) }
@@ -15398,7 +10046,9 @@ func (msgs Messages) EfLibraryBrowseCount(shown string, total string) string {
 
 // EfLibraryBrowseEmptyLibrary says "This library has no factors."
 // in the language the app shows under cx.
-func EfLibraryBrowseEmptyLibrary(cx *core.Scope) string { return For(cx).EfLibraryBrowseEmptyLibrary() }
+func EfLibraryBrowseEmptyLibrary(cx *core.Scope) string {
+	return textFor(cx, textEfLibraryBrowseEmptyLibrary)
+}
 
 // EfLibraryBrowseEmptyLibrary is the package's EfLibraryBrowseEmptyLibrary in the language of msgs.
 func (msgs Messages) EfLibraryBrowseEmptyLibrary() string {
@@ -15407,7 +10057,9 @@ func (msgs Messages) EfLibraryBrowseEmptyLibrary() string {
 
 // EfLibraryBrowseEmptySearch says "No factors match this search."
 // in the language the app shows under cx.
-func EfLibraryBrowseEmptySearch(cx *core.Scope) string { return For(cx).EfLibraryBrowseEmptySearch() }
+func EfLibraryBrowseEmptySearch(cx *core.Scope) string {
+	return textFor(cx, textEfLibraryBrowseEmptySearch)
+}
 
 // EfLibraryBrowseEmptySearch is the package's EfLibraryBrowseEmptySearch in the language of msgs.
 func (msgs Messages) EfLibraryBrowseEmptySearch() string {
@@ -15416,21 +10068,21 @@ func (msgs Messages) EfLibraryBrowseEmptySearch() string {
 
 // EfLibraryBrowseLoadMore says "Load more"
 // in the language the app shows under cx.
-func EfLibraryBrowseLoadMore(cx *core.Scope) string { return For(cx).EfLibraryBrowseLoadMore() }
+func EfLibraryBrowseLoadMore(cx *core.Scope) string { return textFor(cx, textEfLibraryBrowseLoadMore) }
 
 // EfLibraryBrowseLoadMore is the package's EfLibraryBrowseLoadMore in the language of msgs.
 func (msgs Messages) EfLibraryBrowseLoadMore() string { return msgs.text(textEfLibraryBrowseLoadMore) }
 
 // EfLibraryBrowseLoading says "Loading…"
 // in the language the app shows under cx.
-func EfLibraryBrowseLoading(cx *core.Scope) string { return For(cx).EfLibraryBrowseLoading() }
+func EfLibraryBrowseLoading(cx *core.Scope) string { return textFor(cx, textEfLibraryBrowseLoading) }
 
 // EfLibraryBrowseLoading is the package's EfLibraryBrowseLoading in the language of msgs.
 func (msgs Messages) EfLibraryBrowseLoading() string { return msgs.text(textEfLibraryBrowseLoading) }
 
 // EfLibraryBrowseOpen says "Browse factors"
 // in the language the app shows under cx.
-func EfLibraryBrowseOpen(cx *core.Scope) string { return For(cx).EfLibraryBrowseOpen() }
+func EfLibraryBrowseOpen(cx *core.Scope) string { return textFor(cx, textEfLibraryBrowseOpen) }
 
 // EfLibraryBrowseOpen is the package's EfLibraryBrowseOpen in the language of msgs.
 func (msgs Messages) EfLibraryBrowseOpen() string { return msgs.text(textEfLibraryBrowseOpen) }
@@ -15486,7 +10138,7 @@ func (msgs Messages) EfLibraryBrowseScope(scope string) string {
 // EfLibraryBrowseSearchPlaceholder says "Search name or factor code"
 // in the language the app shows under cx.
 func EfLibraryBrowseSearchPlaceholder(cx *core.Scope) string {
-	return For(cx).EfLibraryBrowseSearchPlaceholder()
+	return textFor(cx, textEfLibraryBrowseSearchPlaceholder)
 }
 
 // EfLibraryBrowseSearchPlaceholder is the package's EfLibraryBrowseSearchPlaceholder in the language of msgs.
@@ -15496,7 +10148,7 @@ func (msgs Messages) EfLibraryBrowseSearchPlaceholder() string {
 
 // EfLibraryDeleteButton says "Delete library"
 // in the language the app shows under cx.
-func EfLibraryDeleteButton(cx *core.Scope) string { return For(cx).EfLibraryDeleteButton() }
+func EfLibraryDeleteButton(cx *core.Scope) string { return textFor(cx, textEfLibraryDeleteButton) }
 
 // EfLibraryDeleteButton is the package's EfLibraryDeleteButton in the language of msgs.
 func (msgs Messages) EfLibraryDeleteButton() string { return msgs.text(textEfLibraryDeleteButton) }
@@ -15527,7 +10179,7 @@ func (msgs Messages) EfLibraryDeleteConfirm(name string) string {
 
 // EfLibraryDeleteFailed says "Could not delete library"
 // in the language the app shows under cx.
-func EfLibraryDeleteFailed(cx *core.Scope) string { return For(cx).EfLibraryDeleteFailed() }
+func EfLibraryDeleteFailed(cx *core.Scope) string { return textFor(cx, textEfLibraryDeleteFailed) }
 
 // EfLibraryDeleteFailed is the package's EfLibraryDeleteFailed in the language of msgs.
 func (msgs Messages) EfLibraryDeleteFailed() string { return msgs.text(textEfLibraryDeleteFailed) }
@@ -15558,35 +10210,35 @@ func (msgs Messages) EfLibraryDeleteSuccess(count string) string {
 
 // EfLibraryEmpty says "No imported libraries yet. Import one to see it listed here."
 // in the language the app shows under cx.
-func EfLibraryEmpty(cx *core.Scope) string { return For(cx).EfLibraryEmpty() }
+func EfLibraryEmpty(cx *core.Scope) string { return textFor(cx, textEfLibraryEmpty) }
 
 // EfLibraryEmpty is the package's EfLibraryEmpty in the language of msgs.
 func (msgs Messages) EfLibraryEmpty() string { return msgs.text(textEfLibraryEmpty) }
 
 // EfLibraryGroupBody says "Bring your own factors — purchased datasets, industry libraries, or internal ledgers — from an .xlsx or .csv file. Imported factors appear alongside the built-in catalog in every picker and in AI matching; each import records its source file, version and row count. Factors already pinned to activity data keep their frozen snapshot even if the library is later replaced or deleted."
 // in the language the app shows under cx.
-func EfLibraryGroupBody(cx *core.Scope) string { return For(cx).EfLibraryGroupBody() }
+func EfLibraryGroupBody(cx *core.Scope) string { return textFor(cx, textEfLibraryGroupBody) }
 
 // EfLibraryGroupBody is the package's EfLibraryGroupBody in the language of msgs.
 func (msgs Messages) EfLibraryGroupBody() string { return msgs.text(textEfLibraryGroupBody) }
 
 // EfLibraryGroupHeading says "Import an emission-factor library"
 // in the language the app shows under cx.
-func EfLibraryGroupHeading(cx *core.Scope) string { return For(cx).EfLibraryGroupHeading() }
+func EfLibraryGroupHeading(cx *core.Scope) string { return textFor(cx, textEfLibraryGroupHeading) }
 
 // EfLibraryGroupHeading is the package's EfLibraryGroupHeading in the language of msgs.
 func (msgs Messages) EfLibraryGroupHeading() string { return msgs.text(textEfLibraryGroupHeading) }
 
 // EfLibraryImportButton says "Import library"
 // in the language the app shows under cx.
-func EfLibraryImportButton(cx *core.Scope) string { return For(cx).EfLibraryImportButton() }
+func EfLibraryImportButton(cx *core.Scope) string { return textFor(cx, textEfLibraryImportButton) }
 
 // EfLibraryImportButton is the package's EfLibraryImportButton in the language of msgs.
 func (msgs Messages) EfLibraryImportButton() string { return msgs.text(textEfLibraryImportButton) }
 
 // EfLibraryListHeading says "Imported libraries"
 // in the language the app shows under cx.
-func EfLibraryListHeading(cx *core.Scope) string { return For(cx).EfLibraryListHeading() }
+func EfLibraryListHeading(cx *core.Scope) string { return textFor(cx, textEfLibraryListHeading) }
 
 // EfLibraryListHeading is the package's EfLibraryListHeading in the language of msgs.
 func (msgs Messages) EfLibraryListHeading() string { return msgs.text(textEfLibraryListHeading) }
@@ -15617,56 +10269,58 @@ func (msgs Messages) EfLibraryRowMeta(version string, count string, date string)
 
 // EfLibraryTemplateButton says "Download template"
 // in the language the app shows under cx.
-func EfLibraryTemplateButton(cx *core.Scope) string { return For(cx).EfLibraryTemplateButton() }
+func EfLibraryTemplateButton(cx *core.Scope) string { return textFor(cx, textEfLibraryTemplateButton) }
 
 // EfLibraryTemplateButton is the package's EfLibraryTemplateButton in the language of msgs.
 func (msgs Messages) EfLibraryTemplateButton() string { return msgs.text(textEfLibraryTemplateButton) }
 
 // EfLibraryTemplateFailed says "Could not save template"
 // in the language the app shows under cx.
-func EfLibraryTemplateFailed(cx *core.Scope) string { return For(cx).EfLibraryTemplateFailed() }
+func EfLibraryTemplateFailed(cx *core.Scope) string { return textFor(cx, textEfLibraryTemplateFailed) }
 
 // EfLibraryTemplateFailed is the package's EfLibraryTemplateFailed in the language of msgs.
 func (msgs Messages) EfLibraryTemplateFailed() string { return msgs.text(textEfLibraryTemplateFailed) }
 
 // EfLibraryTemplateSaved says "Template saved"
 // in the language the app shows under cx.
-func EfLibraryTemplateSaved(cx *core.Scope) string { return For(cx).EfLibraryTemplateSaved() }
+func EfLibraryTemplateSaved(cx *core.Scope) string { return textFor(cx, textEfLibraryTemplateSaved) }
 
 // EfLibraryTemplateSaved is the package's EfLibraryTemplateSaved in the language of msgs.
 func (msgs Messages) EfLibraryTemplateSaved() string { return msgs.text(textEfLibraryTemplateSaved) }
 
 // EfMatcherAllCandidates says "All candidates"
 // in the language the app shows under cx.
-func EfMatcherAllCandidates(cx *core.Scope) string { return For(cx).EfMatcherAllCandidates() }
+func EfMatcherAllCandidates(cx *core.Scope) string { return textFor(cx, textEfMatcherAllCandidates) }
 
 // EfMatcherAllCandidates is the package's EfMatcherAllCandidates in the language of msgs.
 func (msgs Messages) EfMatcherAllCandidates() string { return msgs.text(textEfMatcherAllCandidates) }
 
 // EfMatcherLoading says "Analyzing..."
 // in the language the app shows under cx.
-func EfMatcherLoading(cx *core.Scope) string { return For(cx).EfMatcherLoading() }
+func EfMatcherLoading(cx *core.Scope) string { return textFor(cx, textEfMatcherLoading) }
 
 // EfMatcherLoading is the package's EfMatcherLoading in the language of msgs.
 func (msgs Messages) EfMatcherLoading() string { return msgs.text(textEfMatcherLoading) }
 
 // EfMatcherNoCandidates says "No emission factors match this source's scope/category."
 // in the language the app shows under cx.
-func EfMatcherNoCandidates(cx *core.Scope) string { return For(cx).EfMatcherNoCandidates() }
+func EfMatcherNoCandidates(cx *core.Scope) string { return textFor(cx, textEfMatcherNoCandidates) }
 
 // EfMatcherNoCandidates is the package's EfMatcherNoCandidates in the language of msgs.
 func (msgs Messages) EfMatcherNoCandidates() string { return msgs.text(textEfMatcherNoCandidates) }
 
 // EfMatcherReasoningLabel says "Reason:"
 // in the language the app shows under cx.
-func EfMatcherReasoningLabel(cx *core.Scope) string { return For(cx).EfMatcherReasoningLabel() }
+func EfMatcherReasoningLabel(cx *core.Scope) string { return textFor(cx, textEfMatcherReasoningLabel) }
 
 // EfMatcherReasoningLabel is the package's EfMatcherReasoningLabel in the language of msgs.
 func (msgs Messages) EfMatcherReasoningLabel() string { return msgs.text(textEfMatcherReasoningLabel) }
 
 // EfMatcherRecommendedHeading says "Recommended for this document"
 // in the language the app shows under cx.
-func EfMatcherRecommendedHeading(cx *core.Scope) string { return For(cx).EfMatcherRecommendedHeading() }
+func EfMatcherRecommendedHeading(cx *core.Scope) string {
+	return textFor(cx, textEfMatcherRecommendedHeading)
+}
 
 // EfMatcherRecommendedHeading is the package's EfMatcherRecommendedHeading in the language of msgs.
 func (msgs Messages) EfMatcherRecommendedHeading() string {
@@ -15675,14 +10329,16 @@ func (msgs Messages) EfMatcherRecommendedHeading() string {
 
 // EfPickerLoading says "Loading..."
 // in the language the app shows under cx.
-func EfPickerLoading(cx *core.Scope) string { return For(cx).EfPickerLoading() }
+func EfPickerLoading(cx *core.Scope) string { return textFor(cx, textEfPickerLoading) }
 
 // EfPickerLoading is the package's EfPickerLoading in the language of msgs.
 func (msgs Messages) EfPickerLoading() string { return msgs.text(textEfPickerLoading) }
 
 // EfPickerNoRecommendations says "No recommendations."
 // in the language the app shows under cx.
-func EfPickerNoRecommendations(cx *core.Scope) string { return For(cx).EfPickerNoRecommendations() }
+func EfPickerNoRecommendations(cx *core.Scope) string {
+	return textFor(cx, textEfPickerNoRecommendations)
+}
 
 // EfPickerNoRecommendations is the package's EfPickerNoRecommendations in the language of msgs.
 func (msgs Messages) EfPickerNoRecommendations() string {
@@ -15691,63 +10347,65 @@ func (msgs Messages) EfPickerNoRecommendations() string {
 
 // EfPickerTabBrowse says "Browse"
 // in the language the app shows under cx.
-func EfPickerTabBrowse(cx *core.Scope) string { return For(cx).EfPickerTabBrowse() }
+func EfPickerTabBrowse(cx *core.Scope) string { return textFor(cx, textEfPickerTabBrowse) }
 
 // EfPickerTabBrowse is the package's EfPickerTabBrowse in the language of msgs.
 func (msgs Messages) EfPickerTabBrowse() string { return msgs.text(textEfPickerTabBrowse) }
 
 // EfPickerTabRecommended says "Recommended"
 // in the language the app shows under cx.
-func EfPickerTabRecommended(cx *core.Scope) string { return For(cx).EfPickerTabRecommended() }
+func EfPickerTabRecommended(cx *core.Scope) string { return textFor(cx, textEfPickerTabRecommended) }
 
 // EfPickerTabRecommended is the package's EfPickerTabRecommended in the language of msgs.
 func (msgs Messages) EfPickerTabRecommended() string { return msgs.text(textEfPickerTabRecommended) }
 
 // EfUserLibraryBadge says "Imported library"
 // in the language the app shows under cx.
-func EfUserLibraryBadge(cx *core.Scope) string { return For(cx).EfUserLibraryBadge() }
+func EfUserLibraryBadge(cx *core.Scope) string { return textFor(cx, textEfUserLibraryBadge) }
 
 // EfUserLibraryBadge is the package's EfUserLibraryBadge in the language of msgs.
 func (msgs Messages) EfUserLibraryBadge() string { return msgs.text(textEfUserLibraryBadge) }
 
 // EvidenceAddButton says "Add evidence"
 // in the language the app shows under cx.
-func EvidenceAddButton(cx *core.Scope) string { return For(cx).EvidenceAddButton() }
+func EvidenceAddButton(cx *core.Scope) string { return textFor(cx, textEvidenceAddButton) }
 
 // EvidenceAddButton is the package's EvidenceAddButton in the language of msgs.
 func (msgs Messages) EvidenceAddButton() string { return msgs.text(textEvidenceAddButton) }
 
 // EvidenceAddFailed says "Failed to attach evidence"
 // in the language the app shows under cx.
-func EvidenceAddFailed(cx *core.Scope) string { return For(cx).EvidenceAddFailed() }
+func EvidenceAddFailed(cx *core.Scope) string { return textFor(cx, textEvidenceAddFailed) }
 
 // EvidenceAddFailed is the package's EvidenceAddFailed in the language of msgs.
 func (msgs Messages) EvidenceAddFailed() string { return msgs.text(textEvidenceAddFailed) }
 
 // EvidenceAdding says "Adding…"
 // in the language the app shows under cx.
-func EvidenceAdding(cx *core.Scope) string { return For(cx).EvidenceAdding() }
+func EvidenceAdding(cx *core.Scope) string { return textFor(cx, textEvidenceAdding) }
 
 // EvidenceAdding is the package's EvidenceAdding in the language of msgs.
 func (msgs Messages) EvidenceAdding() string { return msgs.text(textEvidenceAdding) }
 
 // EvidenceEmpty says "No evidence attached yet"
 // in the language the app shows under cx.
-func EvidenceEmpty(cx *core.Scope) string { return For(cx).EvidenceEmpty() }
+func EvidenceEmpty(cx *core.Scope) string { return textFor(cx, textEvidenceEmpty) }
 
 // EvidenceEmpty is the package's EvidenceEmpty in the language of msgs.
 func (msgs Messages) EvidenceEmpty() string { return msgs.text(textEvidenceEmpty) }
 
 // EvidencePreviewImageAlt says "Evidence image preview"
 // in the language the app shows under cx.
-func EvidencePreviewImageAlt(cx *core.Scope) string { return For(cx).EvidencePreviewImageAlt() }
+func EvidencePreviewImageAlt(cx *core.Scope) string { return textFor(cx, textEvidencePreviewImageAlt) }
 
 // EvidencePreviewImageAlt is the package's EvidencePreviewImageAlt in the language of msgs.
 func (msgs Messages) EvidencePreviewImageAlt() string { return msgs.text(textEvidencePreviewImageAlt) }
 
 // EvidencePreviewUnsupported says "No preview for this file type"
 // in the language the app shows under cx.
-func EvidencePreviewUnsupported(cx *core.Scope) string { return For(cx).EvidencePreviewUnsupported() }
+func EvidencePreviewUnsupported(cx *core.Scope) string {
+	return textFor(cx, textEvidencePreviewUnsupported)
+}
 
 // EvidencePreviewUnsupported is the package's EvidencePreviewUnsupported in the language of msgs.
 func (msgs Messages) EvidencePreviewUnsupported() string {
@@ -15756,56 +10414,58 @@ func (msgs Messages) EvidencePreviewUnsupported() string {
 
 // EvidenceRemoveButton says "Remove evidence"
 // in the language the app shows under cx.
-func EvidenceRemoveButton(cx *core.Scope) string { return For(cx).EvidenceRemoveButton() }
+func EvidenceRemoveButton(cx *core.Scope) string { return textFor(cx, textEvidenceRemoveButton) }
 
 // EvidenceRemoveButton is the package's EvidenceRemoveButton in the language of msgs.
 func (msgs Messages) EvidenceRemoveButton() string { return msgs.text(textEvidenceRemoveButton) }
 
 // EvidenceRemoveFailed says "Failed to remove evidence"
 // in the language the app shows under cx.
-func EvidenceRemoveFailed(cx *core.Scope) string { return For(cx).EvidenceRemoveFailed() }
+func EvidenceRemoveFailed(cx *core.Scope) string { return textFor(cx, textEvidenceRemoveFailed) }
 
 // EvidenceRemoveFailed is the package's EvidenceRemoveFailed in the language of msgs.
 func (msgs Messages) EvidenceRemoveFailed() string { return msgs.text(textEvidenceRemoveFailed) }
 
 // FuelCoalAnthracite says "Anthracite coal"
 // in the language the app shows under cx.
-func FuelCoalAnthracite(cx *core.Scope) string { return For(cx).FuelCoalAnthracite() }
+func FuelCoalAnthracite(cx *core.Scope) string { return textFor(cx, textFuelCoalAnthracite) }
 
 // FuelCoalAnthracite is the package's FuelCoalAnthracite in the language of msgs.
 func (msgs Messages) FuelCoalAnthracite() string { return msgs.text(textFuelCoalAnthracite) }
 
 // FuelDiesel says "Diesel"
 // in the language the app shows under cx.
-func FuelDiesel(cx *core.Scope) string { return For(cx).FuelDiesel() }
+func FuelDiesel(cx *core.Scope) string { return textFor(cx, textFuelDiesel) }
 
 // FuelDiesel is the package's FuelDiesel in the language of msgs.
 func (msgs Messages) FuelDiesel() string { return msgs.text(textFuelDiesel) }
 
 // FuelGasoline says "Gasoline"
 // in the language the app shows under cx.
-func FuelGasoline(cx *core.Scope) string { return For(cx).FuelGasoline() }
+func FuelGasoline(cx *core.Scope) string { return textFor(cx, textFuelGasoline) }
 
 // FuelGasoline is the package's FuelGasoline in the language of msgs.
 func (msgs Messages) FuelGasoline() string { return msgs.text(textFuelGasoline) }
 
 // FuelLpg says "LPG"
 // in the language the app shows under cx.
-func FuelLpg(cx *core.Scope) string { return For(cx).FuelLpg() }
+func FuelLpg(cx *core.Scope) string { return textFor(cx, textFuelLpg) }
 
 // FuelLpg is the package's FuelLpg in the language of msgs.
 func (msgs Messages) FuelLpg() string { return msgs.text(textFuelLpg) }
 
 // FuelNaturalGas says "Natural gas"
 // in the language the app shows under cx.
-func FuelNaturalGas(cx *core.Scope) string { return For(cx).FuelNaturalGas() }
+func FuelNaturalGas(cx *core.Scope) string { return textFor(cx, textFuelNaturalGas) }
 
 // FuelNaturalGas is the package's FuelNaturalGas in the language of msgs.
 func (msgs Messages) FuelNaturalGas() string { return msgs.text(textFuelNaturalGas) }
 
 // GuidanceAnswerActionsBody says "Save keeps a draft you can keep editing. Save & finalize locks the answer, makes the fields read-only and records it in the audit trail — the button then becomes Unfinalize if you need to reopen it."
 // in the language the app shows under cx.
-func GuidanceAnswerActionsBody(cx *core.Scope) string { return For(cx).GuidanceAnswerActionsBody() }
+func GuidanceAnswerActionsBody(cx *core.Scope) string {
+	return textFor(cx, textGuidanceAnswerActionsBody)
+}
 
 // GuidanceAnswerActionsBody is the package's GuidanceAnswerActionsBody in the language of msgs.
 func (msgs Messages) GuidanceAnswerActionsBody() string {
@@ -15814,7 +10474,9 @@ func (msgs Messages) GuidanceAnswerActionsBody() string {
 
 // GuidanceAnswerActionsTitle says "Save vs. finalize"
 // in the language the app shows under cx.
-func GuidanceAnswerActionsTitle(cx *core.Scope) string { return For(cx).GuidanceAnswerActionsTitle() }
+func GuidanceAnswerActionsTitle(cx *core.Scope) string {
+	return textFor(cx, textGuidanceAnswerActionsTitle)
+}
 
 // GuidanceAnswerActionsTitle is the package's GuidanceAnswerActionsTitle in the language of msgs.
 func (msgs Messages) GuidanceAnswerActionsTitle() string {
@@ -15823,42 +10485,42 @@ func (msgs Messages) GuidanceAnswerActionsTitle() string {
 
 // GuidanceAnswerBulkBody says "The bottom bar acts on the whole questionnaire: generate every unanswered question, export to Excel or PDF, and finalize all answers at once."
 // in the language the app shows under cx.
-func GuidanceAnswerBulkBody(cx *core.Scope) string { return For(cx).GuidanceAnswerBulkBody() }
+func GuidanceAnswerBulkBody(cx *core.Scope) string { return textFor(cx, textGuidanceAnswerBulkBody) }
 
 // GuidanceAnswerBulkBody is the package's GuidanceAnswerBulkBody in the language of msgs.
 func (msgs Messages) GuidanceAnswerBulkBody() string { return msgs.text(textGuidanceAnswerBulkBody) }
 
 // GuidanceAnswerBulkTitle says "Whole-questionnaire actions"
 // in the language the app shows under cx.
-func GuidanceAnswerBulkTitle(cx *core.Scope) string { return For(cx).GuidanceAnswerBulkTitle() }
+func GuidanceAnswerBulkTitle(cx *core.Scope) string { return textFor(cx, textGuidanceAnswerBulkTitle) }
 
 // GuidanceAnswerBulkTitle is the package's GuidanceAnswerBulkTitle in the language of msgs.
 func (msgs Messages) GuidanceAnswerBulkTitle() string { return msgs.text(textGuidanceAnswerBulkTitle) }
 
 // GuidanceAnswerCardBody says "Every question in the workbook gets a card. Generate an answer and the AI answers from this reporting year's activity data, showing the source it used under the field."
 // in the language the app shows under cx.
-func GuidanceAnswerCardBody(cx *core.Scope) string { return For(cx).GuidanceAnswerCardBody() }
+func GuidanceAnswerCardBody(cx *core.Scope) string { return textFor(cx, textGuidanceAnswerCardBody) }
 
 // GuidanceAnswerCardBody is the package's GuidanceAnswerCardBody in the language of msgs.
 func (msgs Messages) GuidanceAnswerCardBody() string { return msgs.text(textGuidanceAnswerCardBody) }
 
 // GuidanceAnswerCardTitle says "One card per question"
 // in the language the app shows under cx.
-func GuidanceAnswerCardTitle(cx *core.Scope) string { return For(cx).GuidanceAnswerCardTitle() }
+func GuidanceAnswerCardTitle(cx *core.Scope) string { return textFor(cx, textGuidanceAnswerCardTitle) }
 
 // GuidanceAnswerCardTitle is the package's GuidanceAnswerCardTitle in the language of msgs.
 func (msgs Messages) GuidanceAnswerCardTitle() string { return msgs.text(textGuidanceAnswerCardTitle) }
 
 // GuidanceBack says "Back"
 // in the language the app shows under cx.
-func GuidanceBack(cx *core.Scope) string { return For(cx).GuidanceBack() }
+func GuidanceBack(cx *core.Scope) string { return textFor(cx, textGuidanceBack) }
 
 // GuidanceBack is the package's GuidanceBack in the language of msgs.
 func (msgs Messages) GuidanceBack() string { return msgs.text(textGuidanceBack) }
 
 // GuidanceDone says "Got it"
 // in the language the app shows under cx.
-func GuidanceDone(cx *core.Scope) string { return For(cx).GuidanceDone() }
+func GuidanceDone(cx *core.Scope) string { return textFor(cx, textGuidanceDone) }
 
 // GuidanceDone is the package's GuidanceDone in the language of msgs.
 func (msgs Messages) GuidanceDone() string { return msgs.text(textGuidanceDone) }
@@ -15866,7 +10528,7 @@ func (msgs Messages) GuidanceDone() string { return msgs.text(textGuidanceDone) 
 // GuidanceExtractionActionsBody says "Confirm turns the extraction into an activity-data row, pins an emission factor to it and computes the emissions. Discard drops this extraction; the file itself stays."
 // in the language the app shows under cx.
 func GuidanceExtractionActionsBody(cx *core.Scope) string {
-	return For(cx).GuidanceExtractionActionsBody()
+	return textFor(cx, textGuidanceExtractionActionsBody)
 }
 
 // GuidanceExtractionActionsBody is the package's GuidanceExtractionActionsBody in the language of msgs.
@@ -15877,7 +10539,7 @@ func (msgs Messages) GuidanceExtractionActionsBody() string {
 // GuidanceExtractionActionsTitle says "What confirming does"
 // in the language the app shows under cx.
 func GuidanceExtractionActionsTitle(cx *core.Scope) string {
-	return For(cx).GuidanceExtractionActionsTitle()
+	return textFor(cx, textGuidanceExtractionActionsTitle)
 }
 
 // GuidanceExtractionActionsTitle is the package's GuidanceExtractionActionsTitle in the language of msgs.
@@ -15887,7 +10549,9 @@ func (msgs Messages) GuidanceExtractionActionsTitle() string {
 
 // GuidanceExtractionStageBody says "CarbonInk first classifies the file — utility bill, fuel receipt, freight note, travel, questionnaire — then extracts with that stage's field template. The stage decides which fields you see below."
 // in the language the app shows under cx.
-func GuidanceExtractionStageBody(cx *core.Scope) string { return For(cx).GuidanceExtractionStageBody() }
+func GuidanceExtractionStageBody(cx *core.Scope) string {
+	return textFor(cx, textGuidanceExtractionStageBody)
+}
 
 // GuidanceExtractionStageBody is the package's GuidanceExtractionStageBody in the language of msgs.
 func (msgs Messages) GuidanceExtractionStageBody() string {
@@ -15897,7 +10561,7 @@ func (msgs Messages) GuidanceExtractionStageBody() string {
 // GuidanceExtractionStageTitle says "Extraction stage"
 // in the language the app shows under cx.
 func GuidanceExtractionStageTitle(cx *core.Scope) string {
-	return For(cx).GuidanceExtractionStageTitle()
+	return textFor(cx, textGuidanceExtractionStageTitle)
 }
 
 // GuidanceExtractionStageTitle is the package's GuidanceExtractionStageTitle in the language of msgs.
@@ -15908,7 +10572,7 @@ func (msgs Messages) GuidanceExtractionStageTitle() string {
 // GuidanceExtractionSwitchBody says "If the classification missed — a fuel receipt read as a utility bill — switch to the right stage here and re-extract. The previous extraction is discarded."
 // in the language the app shows under cx.
 func GuidanceExtractionSwitchBody(cx *core.Scope) string {
-	return For(cx).GuidanceExtractionSwitchBody()
+	return textFor(cx, textGuidanceExtractionSwitchBody)
 }
 
 // GuidanceExtractionSwitchBody is the package's GuidanceExtractionSwitchBody in the language of msgs.
@@ -15919,7 +10583,7 @@ func (msgs Messages) GuidanceExtractionSwitchBody() string {
 // GuidanceExtractionSwitchTitle says "Wrong stage?"
 // in the language the app shows under cx.
 func GuidanceExtractionSwitchTitle(cx *core.Scope) string {
-	return For(cx).GuidanceExtractionSwitchTitle()
+	return textFor(cx, textGuidanceExtractionSwitchTitle)
 }
 
 // GuidanceExtractionSwitchTitle is the package's GuidanceExtractionSwitchTitle in the language of msgs.
@@ -15929,7 +10593,7 @@ func (msgs Messages) GuidanceExtractionSwitchTitle() string {
 
 // GuidanceNext says "Next"
 // in the language the app shows under cx.
-func GuidanceNext(cx *core.Scope) string { return For(cx).GuidanceNext() }
+func GuidanceNext(cx *core.Scope) string { return textFor(cx, textGuidanceNext) }
 
 // GuidanceNext is the package's GuidanceNext in the language of msgs.
 func (msgs Messages) GuidanceNext() string { return msgs.text(textGuidanceNext) }
@@ -15961,7 +10625,7 @@ func (msgs Messages) GuidanceProgress(current string, total string) string {
 // GuidanceQuestionnairesListBody says "Every outbound questionnaire is listed here. Filter by status, sort by due date, and select a row to open its answers."
 // in the language the app shows under cx.
 func GuidanceQuestionnairesListBody(cx *core.Scope) string {
-	return For(cx).GuidanceQuestionnairesListBody()
+	return textFor(cx, textGuidanceQuestionnairesListBody)
 }
 
 // GuidanceQuestionnairesListBody is the package's GuidanceQuestionnairesListBody in the language of msgs.
@@ -15972,7 +10636,7 @@ func (msgs Messages) GuidanceQuestionnairesListBody() string {
 // GuidanceQuestionnairesListTitle says "Track by status and due date"
 // in the language the app shows under cx.
 func GuidanceQuestionnairesListTitle(cx *core.Scope) string {
-	return For(cx).GuidanceQuestionnairesListTitle()
+	return textFor(cx, textGuidanceQuestionnairesListTitle)
 }
 
 // GuidanceQuestionnairesListTitle is the package's GuidanceQuestionnairesListTitle in the language of msgs.
@@ -15983,7 +10647,7 @@ func (msgs Messages) GuidanceQuestionnairesListTitle() string {
 // GuidanceQuestionnairesNewBody says "Import the .xlsx a customer sent you here. CarbonInk parses the workbook into one card per question — you review and finalize the answers on those cards, then export back into the same workbook."
 // in the language the app shows under cx.
 func GuidanceQuestionnairesNewBody(cx *core.Scope) string {
-	return For(cx).GuidanceQuestionnairesNewBody()
+	return textFor(cx, textGuidanceQuestionnairesNewBody)
 }
 
 // GuidanceQuestionnairesNewBody is the package's GuidanceQuestionnairesNewBody in the language of msgs.
@@ -15994,7 +10658,7 @@ func (msgs Messages) GuidanceQuestionnairesNewBody() string {
 // GuidanceQuestionnairesNewTitle says "Start from a customer questionnaire"
 // in the language the app shows under cx.
 func GuidanceQuestionnairesNewTitle(cx *core.Scope) string {
-	return For(cx).GuidanceQuestionnairesNewTitle()
+	return textFor(cx, textGuidanceQuestionnairesNewTitle)
 }
 
 // GuidanceQuestionnairesNewTitle is the package's GuidanceQuestionnairesNewTitle in the language of msgs.
@@ -16004,7 +10668,9 @@ func (msgs Messages) GuidanceQuestionnairesNewTitle() string {
 
 // GuidanceRebindConfirmBody says "Confirming recomputes this activity in place and writes an audit event that keeps the old factor and the old emissions. Reports already exported to disk are untouched — the new figure appears the next time you generate one."
 // in the language the app shows under cx.
-func GuidanceRebindConfirmBody(cx *core.Scope) string { return For(cx).GuidanceRebindConfirmBody() }
+func GuidanceRebindConfirmBody(cx *core.Scope) string {
+	return textFor(cx, textGuidanceRebindConfirmBody)
+}
 
 // GuidanceRebindConfirmBody is the package's GuidanceRebindConfirmBody in the language of msgs.
 func (msgs Messages) GuidanceRebindConfirmBody() string {
@@ -16013,7 +10679,9 @@ func (msgs Messages) GuidanceRebindConfirmBody() string {
 
 // GuidanceRebindConfirmTitle says "After rebinding"
 // in the language the app shows under cx.
-func GuidanceRebindConfirmTitle(cx *core.Scope) string { return For(cx).GuidanceRebindConfirmTitle() }
+func GuidanceRebindConfirmTitle(cx *core.Scope) string {
+	return textFor(cx, textGuidanceRebindConfirmTitle)
+}
 
 // GuidanceRebindConfirmTitle is the package's GuidanceRebindConfirmTitle in the language of msgs.
 func (msgs Messages) GuidanceRebindConfirmTitle() string {
@@ -16022,7 +10690,9 @@ func (msgs Messages) GuidanceRebindConfirmTitle() string {
 
 // GuidanceRebindCurrentBody says "This activity pinned one emission-factor version when it was computed. Later library updates never silently change it — that is what keeps a finished report reproducible."
 // in the language the app shows under cx.
-func GuidanceRebindCurrentBody(cx *core.Scope) string { return For(cx).GuidanceRebindCurrentBody() }
+func GuidanceRebindCurrentBody(cx *core.Scope) string {
+	return textFor(cx, textGuidanceRebindCurrentBody)
+}
 
 // GuidanceRebindCurrentBody is the package's GuidanceRebindCurrentBody in the language of msgs.
 func (msgs Messages) GuidanceRebindCurrentBody() string {
@@ -16031,7 +10701,9 @@ func (msgs Messages) GuidanceRebindCurrentBody() string {
 
 // GuidanceRebindCurrentTitle says "The current factor is a pinned snapshot"
 // in the language the app shows under cx.
-func GuidanceRebindCurrentTitle(cx *core.Scope) string { return For(cx).GuidanceRebindCurrentTitle() }
+func GuidanceRebindCurrentTitle(cx *core.Scope) string {
+	return textFor(cx, textGuidanceRebindCurrentTitle)
+}
 
 // GuidanceRebindCurrentTitle is the package's GuidanceRebindCurrentTitle in the language of msgs.
 func (msgs Messages) GuidanceRebindCurrentTitle() string {
@@ -16040,7 +10712,9 @@ func (msgs Messages) GuidanceRebindCurrentTitle() string {
 
 // GuidanceRebindPickerBody says "Rebind when the library publishes a newer year, when the geography was wrong, or when the original match was not the right entry. Pick a factor and preview the recomputation before you commit."
 // in the language the app shows under cx.
-func GuidanceRebindPickerBody(cx *core.Scope) string { return For(cx).GuidanceRebindPickerBody() }
+func GuidanceRebindPickerBody(cx *core.Scope) string {
+	return textFor(cx, textGuidanceRebindPickerBody)
+}
 
 // GuidanceRebindPickerBody is the package's GuidanceRebindPickerBody in the language of msgs.
 func (msgs Messages) GuidanceRebindPickerBody() string {
@@ -16049,7 +10723,9 @@ func (msgs Messages) GuidanceRebindPickerBody() string {
 
 // GuidanceRebindPickerTitle says "When to rebind"
 // in the language the app shows under cx.
-func GuidanceRebindPickerTitle(cx *core.Scope) string { return For(cx).GuidanceRebindPickerTitle() }
+func GuidanceRebindPickerTitle(cx *core.Scope) string {
+	return textFor(cx, textGuidanceRebindPickerTitle)
+}
 
 // GuidanceRebindPickerTitle is the package's GuidanceRebindPickerTitle in the language of msgs.
 func (msgs Messages) GuidanceRebindPickerTitle() string {
@@ -16059,7 +10735,7 @@ func (msgs Messages) GuidanceRebindPickerTitle() string {
 // GuidanceReportDeliverableBody says "Bundles the report, its detail tables and the evidence files into one ZIP to hand to the client, with a manifest listing every file."
 // in the language the app shows under cx.
 func GuidanceReportDeliverableBody(cx *core.Scope) string {
-	return For(cx).GuidanceReportDeliverableBody()
+	return textFor(cx, textGuidanceReportDeliverableBody)
 }
 
 // GuidanceReportDeliverableBody is the package's GuidanceReportDeliverableBody in the language of msgs.
@@ -16070,7 +10746,7 @@ func (msgs Messages) GuidanceReportDeliverableBody() string {
 // GuidanceReportDeliverableTitle says "Deliverable bundle"
 // in the language the app shows under cx.
 func GuidanceReportDeliverableTitle(cx *core.Scope) string {
-	return For(cx).GuidanceReportDeliverableTitle()
+	return textFor(cx, textGuidanceReportDeliverableTitle)
 }
 
 // GuidanceReportDeliverableTitle is the package's GuidanceReportDeliverableTitle in the language of msgs.
@@ -16080,7 +10756,9 @@ func (msgs Messages) GuidanceReportDeliverableTitle() string {
 
 // GuidanceReportExportBody says "One click writes both: the PDF for delivery and the Excel appendix with the detail tables an auditor can check against."
 // in the language the app shows under cx.
-func GuidanceReportExportBody(cx *core.Scope) string { return For(cx).GuidanceReportExportBody() }
+func GuidanceReportExportBody(cx *core.Scope) string {
+	return textFor(cx, textGuidanceReportExportBody)
+}
 
 // GuidanceReportExportBody is the package's GuidanceReportExportBody in the language of msgs.
 func (msgs Messages) GuidanceReportExportBody() string {
@@ -16089,7 +10767,9 @@ func (msgs Messages) GuidanceReportExportBody() string {
 
 // GuidanceReportExportTitle says "Export PDF and Excel"
 // in the language the app shows under cx.
-func GuidanceReportExportTitle(cx *core.Scope) string { return For(cx).GuidanceReportExportTitle() }
+func GuidanceReportExportTitle(cx *core.Scope) string {
+	return textFor(cx, textGuidanceReportExportTitle)
+}
 
 // GuidanceReportExportTitle is the package's GuidanceReportExportTitle in the language of msgs.
 func (msgs Messages) GuidanceReportExportTitle() string {
@@ -16098,14 +10778,16 @@ func (msgs Messages) GuidanceReportExportTitle() string {
 
 // GuidanceReportScopeBody says "Totals are grouped the ISO 14064-1 way: Scope 1 direct emissions, Scope 2 purchased electricity and heat, Scope 3 other value-chain emissions. The grouping comes from each activity's emission source, not from anything chosen at export time."
 // in the language the app shows under cx.
-func GuidanceReportScopeBody(cx *core.Scope) string { return For(cx).GuidanceReportScopeBody() }
+func GuidanceReportScopeBody(cx *core.Scope) string { return textFor(cx, textGuidanceReportScopeBody) }
 
 // GuidanceReportScopeBody is the package's GuidanceReportScopeBody in the language of msgs.
 func (msgs Messages) GuidanceReportScopeBody() string { return msgs.text(textGuidanceReportScopeBody) }
 
 // GuidanceReportScopeTitle says "How Scope 1 / 2 / 3 are grouped"
 // in the language the app shows under cx.
-func GuidanceReportScopeTitle(cx *core.Scope) string { return For(cx).GuidanceReportScopeTitle() }
+func GuidanceReportScopeTitle(cx *core.Scope) string {
+	return textFor(cx, textGuidanceReportScopeTitle)
+}
 
 // GuidanceReportScopeTitle is the package's GuidanceReportScopeTitle in the language of msgs.
 func (msgs Messages) GuidanceReportScopeTitle() string {
@@ -16114,14 +10796,14 @@ func (msgs Messages) GuidanceReportScopeTitle() string {
 
 // GuidanceSkip says "Skip"
 // in the language the app shows under cx.
-func GuidanceSkip(cx *core.Scope) string { return For(cx).GuidanceSkip() }
+func GuidanceSkip(cx *core.Scope) string { return textFor(cx, textGuidanceSkip) }
 
 // GuidanceSkip is the package's GuidanceSkip in the language of msgs.
 func (msgs Messages) GuidanceSkip() string { return msgs.text(textGuidanceSkip) }
 
 // ImportedLegacy says "Imported from CarbonInk 1.x"
 // in the language the app shows under cx.
-func ImportedLegacy(cx *core.Scope) string { return For(cx).ImportedLegacy() }
+func ImportedLegacy(cx *core.Scope) string { return textFor(cx, textImportedLegacy) }
 
 // ImportedLegacy is the package's ImportedLegacy in the language of msgs.
 func (msgs Messages) ImportedLegacy() string { return msgs.text(textImportedLegacy) }
@@ -16152,7 +10834,7 @@ func (msgs Messages) InboundAcceptAria(position string) string {
 
 // InboundAnswerBlank says "Not filled in"
 // in the language the app shows under cx.
-func InboundAnswerBlank(cx *core.Scope) string { return For(cx).InboundAnswerBlank() }
+func InboundAnswerBlank(cx *core.Scope) string { return textFor(cx, textInboundAnswerBlank) }
 
 // InboundAnswerBlank is the package's InboundAnswerBlank in the language of msgs.
 func (msgs Messages) InboundAnswerBlank() string { return msgs.text(textInboundAnswerBlank) }
@@ -16203,49 +10885,49 @@ func (msgs Messages) InboundAnswerRaw(value string) string {
 
 // InboundBack says "Back"
 // in the language the app shows under cx.
-func InboundBack(cx *core.Scope) string { return For(cx).InboundBack() }
+func InboundBack(cx *core.Scope) string { return textFor(cx, textInboundBack) }
 
 // InboundBack is the package's InboundBack in the language of msgs.
 func (msgs Messages) InboundBack() string { return msgs.text(textInboundBack) }
 
 // InboundBackToDetail says "Back to detail"
 // in the language the app shows under cx.
-func InboundBackToDetail(cx *core.Scope) string { return For(cx).InboundBackToDetail() }
+func InboundBackToDetail(cx *core.Scope) string { return textFor(cx, textInboundBackToDetail) }
 
 // InboundBackToDetail is the package's InboundBackToDetail in the language of msgs.
 func (msgs Messages) InboundBackToDetail() string { return msgs.text(textInboundBackToDetail) }
 
 // InboundBackToList says "← Back to disclosures"
 // in the language the app shows under cx.
-func InboundBackToList(cx *core.Scope) string { return For(cx).InboundBackToList() }
+func InboundBackToList(cx *core.Scope) string { return textFor(cx, textInboundBackToList) }
 
 // InboundBackToList is the package's InboundBackToList in the language of msgs.
 func (msgs Messages) InboundBackToList() string { return msgs.text(textInboundBackToList) }
 
 // InboundClearFilters says "Clear filters"
 // in the language the app shows under cx.
-func InboundClearFilters(cx *core.Scope) string { return For(cx).InboundClearFilters() }
+func InboundClearFilters(cx *core.Scope) string { return textFor(cx, textInboundClearFilters) }
 
 // InboundClearFilters is the package's InboundClearFilters in the language of msgs.
 func (msgs Messages) InboundClearFilters() string { return msgs.text(textInboundClearFilters) }
 
 // InboundCreateDraft says "Create draft"
 // in the language the app shows under cx.
-func InboundCreateDraft(cx *core.Scope) string { return For(cx).InboundCreateDraft() }
+func InboundCreateDraft(cx *core.Scope) string { return textFor(cx, textInboundCreateDraft) }
 
 // InboundCreateDraft is the package's InboundCreateDraft in the language of msgs.
 func (msgs Messages) InboundCreateDraft() string { return msgs.text(textInboundCreateDraft) }
 
 // InboundCreateFailed says "Create failed"
 // in the language the app shows under cx.
-func InboundCreateFailed(cx *core.Scope) string { return For(cx).InboundCreateFailed() }
+func InboundCreateFailed(cx *core.Scope) string { return textFor(cx, textInboundCreateFailed) }
 
 // InboundCreateFailed is the package's InboundCreateFailed in the language of msgs.
 func (msgs Messages) InboundCreateFailed() string { return msgs.text(textInboundCreateFailed) }
 
 // InboundCreateNextHint says "After creation you land on the detail page; the next step is exporting the blank xlsx and emailing it to the supplier."
 // in the language the app shows under cx.
-func InboundCreateNextHint(cx *core.Scope) string { return For(cx).InboundCreateNextHint() }
+func InboundCreateNextHint(cx *core.Scope) string { return textFor(cx, textInboundCreateNextHint) }
 
 // InboundCreateNextHint is the package's InboundCreateNextHint in the language of msgs.
 func (msgs Messages) InboundCreateNextHint() string { return msgs.text(textInboundCreateNextHint) }
@@ -16276,21 +10958,21 @@ func (msgs Messages) InboundCreatedToast(count string) string {
 
 // InboundCreating says "Creating…"
 // in the language the app shows under cx.
-func InboundCreating(cx *core.Scope) string { return For(cx).InboundCreating() }
+func InboundCreating(cx *core.Scope) string { return textFor(cx, textInboundCreating) }
 
 // InboundCreating is the package's InboundCreating in the language of msgs.
 func (msgs Messages) InboundCreating() string { return msgs.text(textInboundCreating) }
 
 // InboundDeleteButton says "Delete"
 // in the language the app shows under cx.
-func InboundDeleteButton(cx *core.Scope) string { return For(cx).InboundDeleteButton() }
+func InboundDeleteButton(cx *core.Scope) string { return textFor(cx, textInboundDeleteButton) }
 
 // InboundDeleteButton is the package's InboundDeleteButton in the language of msgs.
 func (msgs Messages) InboundDeleteButton() string { return msgs.text(textInboundDeleteButton) }
 
 // InboundDeleteConfirm says "Delete"
 // in the language the app shows under cx.
-func InboundDeleteConfirm(cx *core.Scope) string { return For(cx).InboundDeleteConfirm() }
+func InboundDeleteConfirm(cx *core.Scope) string { return textFor(cx, textInboundDeleteConfirm) }
 
 // InboundDeleteConfirm is the package's InboundDeleteConfirm in the language of msgs.
 func (msgs Messages) InboundDeleteConfirm() string { return msgs.text(textInboundDeleteConfirm) }
@@ -16322,7 +11004,7 @@ func (msgs Messages) InboundDeleteDialogDesc(name string) string {
 // InboundDeleteDialogIngestedExtra says " This disclosure was ingested — its generated activity rows will also be removed from the Scope 3 inventory."
 // in the language the app shows under cx.
 func InboundDeleteDialogIngestedExtra(cx *core.Scope) string {
-	return For(cx).InboundDeleteDialogIngestedExtra()
+	return textFor(cx, textInboundDeleteDialogIngestedExtra)
 }
 
 // InboundDeleteDialogIngestedExtra is the package's InboundDeleteDialogIngestedExtra in the language of msgs.
@@ -16333,7 +11015,7 @@ func (msgs Messages) InboundDeleteDialogIngestedExtra() string {
 // InboundDeleteDialogIrreversible says "This cannot be undone."
 // in the language the app shows under cx.
 func InboundDeleteDialogIrreversible(cx *core.Scope) string {
-	return For(cx).InboundDeleteDialogIrreversible()
+	return textFor(cx, textInboundDeleteDialogIrreversible)
 }
 
 // InboundDeleteDialogIrreversible is the package's InboundDeleteDialogIrreversible in the language of msgs.
@@ -16343,7 +11025,9 @@ func (msgs Messages) InboundDeleteDialogIrreversible() string {
 
 // InboundDeleteDialogTitle says "Delete supplier disclosure?"
 // in the language the app shows under cx.
-func InboundDeleteDialogTitle(cx *core.Scope) string { return For(cx).InboundDeleteDialogTitle() }
+func InboundDeleteDialogTitle(cx *core.Scope) string {
+	return textFor(cx, textInboundDeleteDialogTitle)
+}
 
 // InboundDeleteDialogTitle is the package's InboundDeleteDialogTitle in the language of msgs.
 func (msgs Messages) InboundDeleteDialogTitle() string {
@@ -16352,7 +11036,7 @@ func (msgs Messages) InboundDeleteDialogTitle() string {
 
 // InboundDeleteSuccess says "Disclosure deleted."
 // in the language the app shows under cx.
-func InboundDeleteSuccess(cx *core.Scope) string { return For(cx).InboundDeleteSuccess() }
+func InboundDeleteSuccess(cx *core.Scope) string { return textFor(cx, textInboundDeleteSuccess) }
 
 // InboundDeleteSuccess is the package's InboundDeleteSuccess in the language of msgs.
 func (msgs Messages) InboundDeleteSuccess() string { return msgs.text(textInboundDeleteSuccess) }
@@ -16383,14 +11067,16 @@ func (msgs Messages) InboundDeleteSuccessWithActivities(count string) string {
 
 // InboundDeleting says "Deleting…"
 // in the language the app shows under cx.
-func InboundDeleting(cx *core.Scope) string { return For(cx).InboundDeleting() }
+func InboundDeleting(cx *core.Scope) string { return textFor(cx, textInboundDeleting) }
 
 // InboundDeleting is the package's InboundDeleting in the language of msgs.
 func (msgs Messages) InboundDeleting() string { return msgs.text(textInboundDeleting) }
 
 // InboundDetailStatusDraft says "Draft (awaiting export)"
 // in the language the app shows under cx.
-func InboundDetailStatusDraft(cx *core.Scope) string { return For(cx).InboundDetailStatusDraft() }
+func InboundDetailStatusDraft(cx *core.Scope) string {
+	return textFor(cx, textInboundDetailStatusDraft)
+}
 
 // InboundDetailStatusDraft is the package's InboundDetailStatusDraft in the language of msgs.
 func (msgs Messages) InboundDetailStatusDraft() string {
@@ -16399,7 +11085,9 @@ func (msgs Messages) InboundDetailStatusDraft() string {
 
 // InboundDetailStatusIngested says "Ingested"
 // in the language the app shows under cx.
-func InboundDetailStatusIngested(cx *core.Scope) string { return For(cx).InboundDetailStatusIngested() }
+func InboundDetailStatusIngested(cx *core.Scope) string {
+	return textFor(cx, textInboundDetailStatusIngested)
+}
 
 // InboundDetailStatusIngested is the package's InboundDetailStatusIngested in the language of msgs.
 func (msgs Messages) InboundDetailStatusIngested() string {
@@ -16408,7 +11096,9 @@ func (msgs Messages) InboundDetailStatusIngested() string {
 
 // InboundDetailStatusReceived says "Received (awaiting review)"
 // in the language the app shows under cx.
-func InboundDetailStatusReceived(cx *core.Scope) string { return For(cx).InboundDetailStatusReceived() }
+func InboundDetailStatusReceived(cx *core.Scope) string {
+	return textFor(cx, textInboundDetailStatusReceived)
+}
 
 // InboundDetailStatusReceived is the package's InboundDetailStatusReceived in the language of msgs.
 func (msgs Messages) InboundDetailStatusReceived() string {
@@ -16417,7 +11107,7 @@ func (msgs Messages) InboundDetailStatusReceived() string {
 
 // InboundDetailStatusSent says "Sent to supplier"
 // in the language the app shows under cx.
-func InboundDetailStatusSent(cx *core.Scope) string { return For(cx).InboundDetailStatusSent() }
+func InboundDetailStatusSent(cx *core.Scope) string { return textFor(cx, textInboundDetailStatusSent) }
 
 // InboundDetailStatusSent is the package's InboundDetailStatusSent in the language of msgs.
 func (msgs Messages) InboundDetailStatusSent() string { return msgs.text(textInboundDetailStatusSent) }
@@ -16446,7 +11136,7 @@ func (msgs Messages) InboundDueOn(date string) string {
 
 // InboundExportBlank says "Export blank xlsx"
 // in the language the app shows under cx.
-func InboundExportBlank(cx *core.Scope) string { return For(cx).InboundExportBlank() }
+func InboundExportBlank(cx *core.Scope) string { return textFor(cx, textInboundExportBlank) }
 
 // InboundExportBlank is the package's InboundExportBlank in the language of msgs.
 func (msgs Messages) InboundExportBlank() string { return msgs.text(textInboundExportBlank) }
@@ -16477,91 +11167,91 @@ func (msgs Messages) InboundExportSuccess(path string, bytes string) string {
 
 // InboundExporting says "Exporting…"
 // in the language the app shows under cx.
-func InboundExporting(cx *core.Scope) string { return For(cx).InboundExporting() }
+func InboundExporting(cx *core.Scope) string { return textFor(cx, textInboundExporting) }
 
 // InboundExporting is the package's InboundExporting in the language of msgs.
 func (msgs Messages) InboundExporting() string { return msgs.text(textInboundExporting) }
 
 // InboundFilterAll says "All statuses"
 // in the language the app shows under cx.
-func InboundFilterAll(cx *core.Scope) string { return For(cx).InboundFilterAll() }
+func InboundFilterAll(cx *core.Scope) string { return textFor(cx, textInboundFilterAll) }
 
 // InboundFilterAll is the package's InboundFilterAll in the language of msgs.
 func (msgs Messages) InboundFilterAll() string { return msgs.text(textInboundFilterAll) }
 
 // InboundFilterOverdue says "Overdue"
 // in the language the app shows under cx.
-func InboundFilterOverdue(cx *core.Scope) string { return For(cx).InboundFilterOverdue() }
+func InboundFilterOverdue(cx *core.Scope) string { return textFor(cx, textInboundFilterOverdue) }
 
 // InboundFilterOverdue is the package's InboundFilterOverdue in the language of msgs.
 func (msgs Messages) InboundFilterOverdue() string { return msgs.text(textInboundFilterOverdue) }
 
 // InboundGotoOutbound says "→ Go to questionnaire detail"
 // in the language the app shows under cx.
-func InboundGotoOutbound(cx *core.Scope) string { return For(cx).InboundGotoOutbound() }
+func InboundGotoOutbound(cx *core.Scope) string { return textFor(cx, textInboundGotoOutbound) }
 
 // InboundGotoOutbound is the package's InboundGotoOutbound in the language of msgs.
 func (msgs Messages) InboundGotoOutbound() string { return msgs.text(textInboundGotoOutbound) }
 
 // InboundGroupMeta says "Metadata"
 // in the language the app shows under cx.
-func InboundGroupMeta(cx *core.Scope) string { return For(cx).InboundGroupMeta() }
+func InboundGroupMeta(cx *core.Scope) string { return textFor(cx, textInboundGroupMeta) }
 
 // InboundGroupMeta is the package's InboundGroupMeta in the language of msgs.
 func (msgs Messages) InboundGroupMeta() string { return msgs.text(textInboundGroupMeta) }
 
 // InboundGroupTier1 says "Tier 1 — per-unit product carbon footprint"
 // in the language the app shows under cx.
-func InboundGroupTier1(cx *core.Scope) string { return For(cx).InboundGroupTier1() }
+func InboundGroupTier1(cx *core.Scope) string { return textFor(cx, textInboundGroupTier1) }
 
 // InboundGroupTier1 is the package's InboundGroupTier1 in the language of msgs.
 func (msgs Messages) InboundGroupTier1() string { return msgs.text(textInboundGroupTier1) }
 
 // InboundGroupTier2 says "Tier 2 — allocated emissions"
 // in the language the app shows under cx.
-func InboundGroupTier2(cx *core.Scope) string { return For(cx).InboundGroupTier2() }
+func InboundGroupTier2(cx *core.Scope) string { return textFor(cx, textInboundGroupTier2) }
 
 // InboundGroupTier2 is the package's InboundGroupTier2 in the language of msgs.
 func (msgs Messages) InboundGroupTier2() string { return msgs.text(textInboundGroupTier2) }
 
 // InboundHintDraft says "Next: click \"Export blank xlsx\" (bottom right) and email the file to the supplier. When they send the filled file back, return here and import it."
 // in the language the app shows under cx.
-func InboundHintDraft(cx *core.Scope) string { return For(cx).InboundHintDraft() }
+func InboundHintDraft(cx *core.Scope) string { return textFor(cx, textInboundHintDraft) }
 
 // InboundHintDraft is the package's InboundHintDraft in the language of msgs.
 func (msgs Messages) InboundHintDraft() string { return msgs.text(textInboundHintDraft) }
 
 // InboundHintIngested says "Ingested. The supplier's reported emissions are now in your Scope 3 inventory — see the Activities page."
 // in the language the app shows under cx.
-func InboundHintIngested(cx *core.Scope) string { return For(cx).InboundHintIngested() }
+func InboundHintIngested(cx *core.Scope) string { return textFor(cx, textInboundHintIngested) }
 
 // InboundHintIngested is the package's InboundHintIngested in the language of msgs.
 func (msgs Messages) InboundHintIngested() string { return msgs.text(textInboundHintIngested) }
 
 // InboundHintReceived says "The supplier's reply is parsed and awaiting review. Click \"Review and ingest\" to open the review page and write confirmed rows into the activity ledger. If the supplier sends a corrected file, \"Re-import filled xlsx\" replaces the previous parse."
 // in the language the app shows under cx.
-func InboundHintReceived(cx *core.Scope) string { return For(cx).InboundHintReceived() }
+func InboundHintReceived(cx *core.Scope) string { return textFor(cx, textInboundHintReceived) }
 
 // InboundHintReceived is the package's InboundHintReceived in the language of msgs.
 func (msgs Messages) InboundHintReceived() string { return msgs.text(textInboundHintReceived) }
 
 // InboundHintSent says "Sent to the supplier. Once their reply arrives, click \"Import filled xlsx\" (bottom right) to load the email attachment."
 // in the language the app shows under cx.
-func InboundHintSent(cx *core.Scope) string { return For(cx).InboundHintSent() }
+func InboundHintSent(cx *core.Scope) string { return textFor(cx, textInboundHintSent) }
 
 // InboundHintSent is the package's InboundHintSent in the language of msgs.
 func (msgs Messages) InboundHintSent() string { return msgs.text(textInboundHintSent) }
 
 // InboundImportFailed says "Import failed"
 // in the language the app shows under cx.
-func InboundImportFailed(cx *core.Scope) string { return For(cx).InboundImportFailed() }
+func InboundImportFailed(cx *core.Scope) string { return textFor(cx, textInboundImportFailed) }
 
 // InboundImportFailed is the package's InboundImportFailed in the language of msgs.
 func (msgs Messages) InboundImportFailed() string { return msgs.text(textInboundImportFailed) }
 
 // InboundImportFilled says "Import filled xlsx"
 // in the language the app shows under cx.
-func InboundImportFilled(cx *core.Scope) string { return For(cx).InboundImportFilled() }
+func InboundImportFilled(cx *core.Scope) string { return textFor(cx, textInboundImportFilled) }
 
 // InboundImportFilled is the package's InboundImportFilled in the language of msgs.
 func (msgs Messages) InboundImportFilled() string { return msgs.text(textInboundImportFilled) }
@@ -16592,7 +11282,7 @@ func (msgs Messages) InboundImportParsed(count string) string {
 
 // InboundImporting says "Importing…"
 // in the language the app shows under cx.
-func InboundImporting(cx *core.Scope) string { return For(cx).InboundImporting() }
+func InboundImporting(cx *core.Scope) string { return textFor(cx, textInboundImporting) }
 
 // InboundImporting is the package's InboundImporting in the language of msgs.
 func (msgs Messages) InboundImporting() string { return msgs.text(textInboundImporting) }
@@ -16623,14 +11313,16 @@ func (msgs Messages) InboundIngestActivityCount(count string) string {
 
 // InboundIngestConfirm says "Confirm and ingest"
 // in the language the app shows under cx.
-func InboundIngestConfirm(cx *core.Scope) string { return For(cx).InboundIngestConfirm() }
+func InboundIngestConfirm(cx *core.Scope) string { return textFor(cx, textInboundIngestConfirm) }
 
 // InboundIngestConfirm is the package's InboundIngestConfirm in the language of msgs.
 func (msgs Messages) InboundIngestConfirm() string { return msgs.text(textInboundIngestConfirm) }
 
 // InboundIngestEstimatePrefix says "Will ingest: "
 // in the language the app shows under cx.
-func InboundIngestEstimatePrefix(cx *core.Scope) string { return For(cx).InboundIngestEstimatePrefix() }
+func InboundIngestEstimatePrefix(cx *core.Scope) string {
+	return textFor(cx, textInboundIngestEstimatePrefix)
+}
 
 // InboundIngestEstimatePrefix is the package's InboundIngestEstimatePrefix in the language of msgs.
 func (msgs Messages) InboundIngestEstimatePrefix() string {
@@ -16639,7 +11331,9 @@ func (msgs Messages) InboundIngestEstimatePrefix() string {
 
 // InboundIngestGateNeedQty says "Fill in \"Purchased quantity (kg)\" above first"
 // in the language the app shows under cx.
-func InboundIngestGateNeedQty(cx *core.Scope) string { return For(cx).InboundIngestGateNeedQty() }
+func InboundIngestGateNeedQty(cx *core.Scope) string {
+	return textFor(cx, textInboundIngestGateNeedQty)
+}
 
 // InboundIngestGateNeedQty is the package's InboundIngestGateNeedQty in the language of msgs.
 func (msgs Messages) InboundIngestGateNeedQty() string {
@@ -16648,7 +11342,7 @@ func (msgs Messages) InboundIngestGateNeedQty() string {
 
 // InboundIngestGateNoTier says "Supplier data is insufficient (needs a Tier 1 per-unit PCF, or all three Tier 2 answers)"
 // in the language the app shows under cx.
-func InboundIngestGateNoTier(cx *core.Scope) string { return For(cx).InboundIngestGateNoTier() }
+func InboundIngestGateNoTier(cx *core.Scope) string { return textFor(cx, textInboundIngestGateNoTier) }
 
 // InboundIngestGateNoTier is the package's InboundIngestGateNoTier in the language of msgs.
 func (msgs Messages) InboundIngestGateNoTier() string { return msgs.text(textInboundIngestGateNoTier) }
@@ -16656,7 +11350,7 @@ func (msgs Messages) InboundIngestGateNoTier() string { return msgs.text(textInb
 // InboundIngestGateNoneAccepted says "Accept at least one answer"
 // in the language the app shows under cx.
 func InboundIngestGateNoneAccepted(cx *core.Scope) string {
-	return For(cx).InboundIngestGateNoneAccepted()
+	return textFor(cx, textInboundIngestGateNoneAccepted)
 }
 
 // InboundIngestGateNoneAccepted is the package's InboundIngestGateNoneAccepted in the language of msgs.
@@ -16666,14 +11360,16 @@ func (msgs Messages) InboundIngestGateNoneAccepted() string {
 
 // InboundIngestLoadFailed says "Failed to load preview"
 // in the language the app shows under cx.
-func InboundIngestLoadFailed(cx *core.Scope) string { return For(cx).InboundIngestLoadFailed() }
+func InboundIngestLoadFailed(cx *core.Scope) string { return textFor(cx, textInboundIngestLoadFailed) }
 
 // InboundIngestLoadFailed is the package's InboundIngestLoadFailed in the language of msgs.
 func (msgs Messages) InboundIngestLoadFailed() string { return msgs.text(textInboundIngestLoadFailed) }
 
 // InboundIngestLoadFailedHint says "If the returned file is lost, go back to the detail page, click \"Re-export\", and ask the supplier to fill it in again."
 // in the language the app shows under cx.
-func InboundIngestLoadFailedHint(cx *core.Scope) string { return For(cx).InboundIngestLoadFailedHint() }
+func InboundIngestLoadFailedHint(cx *core.Scope) string {
+	return textFor(cx, textInboundIngestLoadFailedHint)
+}
 
 // InboundIngestLoadFailedHint is the package's InboundIngestLoadFailedHint in the language of msgs.
 func (msgs Messages) InboundIngestLoadFailedHint() string {
@@ -16682,28 +11378,30 @@ func (msgs Messages) InboundIngestLoadFailedHint() string {
 
 // InboundIngestLoading says "Loading preview…"
 // in the language the app shows under cx.
-func InboundIngestLoading(cx *core.Scope) string { return For(cx).InboundIngestLoading() }
+func InboundIngestLoading(cx *core.Scope) string { return textFor(cx, textInboundIngestLoading) }
 
 // InboundIngestLoading is the package's InboundIngestLoading in the language of msgs.
 func (msgs Messages) InboundIngestLoading() string { return msgs.text(textInboundIngestLoading) }
 
 // InboundIngestNoData says "No data."
 // in the language the app shows under cx.
-func InboundIngestNoData(cx *core.Scope) string { return For(cx).InboundIngestNoData() }
+func InboundIngestNoData(cx *core.Scope) string { return textFor(cx, textInboundIngestNoData) }
 
 // InboundIngestNoData is the package's InboundIngestNoData in the language of msgs.
 func (msgs Messages) InboundIngestNoData() string { return msgs.text(textInboundIngestNoData) }
 
 // InboundIngestNoRowsDesc says "The accepted answers don't add up to a Tier 1 or Tier 2 path. Check your selections."
 // in the language the app shows under cx.
-func InboundIngestNoRowsDesc(cx *core.Scope) string { return For(cx).InboundIngestNoRowsDesc() }
+func InboundIngestNoRowsDesc(cx *core.Scope) string { return textFor(cx, textInboundIngestNoRowsDesc) }
 
 // InboundIngestNoRowsDesc is the package's InboundIngestNoRowsDesc in the language of msgs.
 func (msgs Messages) InboundIngestNoRowsDesc() string { return msgs.text(textInboundIngestNoRowsDesc) }
 
 // InboundIngestNoRowsTitle says "No activity rows created"
 // in the language the app shows under cx.
-func InboundIngestNoRowsTitle(cx *core.Scope) string { return For(cx).InboundIngestNoRowsTitle() }
+func InboundIngestNoRowsTitle(cx *core.Scope) string {
+	return textFor(cx, textInboundIngestNoRowsTitle)
+}
 
 // InboundIngestNoRowsTitle is the package's InboundIngestNoRowsTitle in the language of msgs.
 func (msgs Messages) InboundIngestNoRowsTitle() string {
@@ -16712,14 +11410,14 @@ func (msgs Messages) InboundIngestNoRowsTitle() string {
 
 // InboundIngestNoTierData says "Not enough data"
 // in the language the app shows under cx.
-func InboundIngestNoTierData(cx *core.Scope) string { return For(cx).InboundIngestNoTierData() }
+func InboundIngestNoTierData(cx *core.Scope) string { return textFor(cx, textInboundIngestNoTierData) }
 
 // InboundIngestNoTierData is the package's InboundIngestNoTierData in the language of msgs.
 func (msgs Messages) InboundIngestNoTierData() string { return msgs.text(textInboundIngestNoTierData) }
 
 // InboundIngestPathPrefix says "Path: "
 // in the language the app shows under cx.
-func InboundIngestPathPrefix(cx *core.Scope) string { return For(cx).InboundIngestPathPrefix() }
+func InboundIngestPathPrefix(cx *core.Scope) string { return textFor(cx, textInboundIngestPathPrefix) }
 
 // InboundIngestPathPrefix is the package's InboundIngestPathPrefix in the language of msgs.
 func (msgs Messages) InboundIngestPathPrefix() string { return msgs.text(textInboundIngestPathPrefix) }
@@ -16748,7 +11446,9 @@ func (msgs Messages) InboundIngestSuccess(id string) string {
 
 // InboundIngestSupplierPrefix says "Supplier: "
 // in the language the app shows under cx.
-func InboundIngestSupplierPrefix(cx *core.Scope) string { return For(cx).InboundIngestSupplierPrefix() }
+func InboundIngestSupplierPrefix(cx *core.Scope) string {
+	return textFor(cx, textInboundIngestSupplierPrefix)
+}
 
 // InboundIngestSupplierPrefix is the package's InboundIngestSupplierPrefix in the language of msgs.
 func (msgs Messages) InboundIngestSupplierPrefix() string {
@@ -16757,7 +11457,9 @@ func (msgs Messages) InboundIngestSupplierPrefix() string {
 
 // InboundIngestTierChoiceHint says "The supplier filled both bases; Tier 1 is preselected per the GHG Protocol preference — switch if needed."
 // in the language the app shows under cx.
-func InboundIngestTierChoiceHint(cx *core.Scope) string { return For(cx).InboundIngestTierChoiceHint() }
+func InboundIngestTierChoiceHint(cx *core.Scope) string {
+	return textFor(cx, textInboundIngestTierChoiceHint)
+}
 
 // InboundIngestTierChoiceHint is the package's InboundIngestTierChoiceHint in the language of msgs.
 func (msgs Messages) InboundIngestTierChoiceHint() string {
@@ -16767,7 +11469,7 @@ func (msgs Messages) InboundIngestTierChoiceHint() string {
 // InboundIngestTierChoiceLabel says "Ingest basis"
 // in the language the app shows under cx.
 func InboundIngestTierChoiceLabel(cx *core.Scope) string {
-	return For(cx).InboundIngestTierChoiceLabel()
+	return textFor(cx, textInboundIngestTierChoiceLabel)
 }
 
 // InboundIngestTierChoiceLabel is the package's InboundIngestTierChoiceLabel in the language of msgs.
@@ -16777,56 +11479,58 @@ func (msgs Messages) InboundIngestTierChoiceLabel() string {
 
 // InboundIngesting says "Ingesting…"
 // in the language the app shows under cx.
-func InboundIngesting(cx *core.Scope) string { return For(cx).InboundIngesting() }
+func InboundIngesting(cx *core.Scope) string { return textFor(cx, textInboundIngesting) }
 
 // InboundIngesting is the package's InboundIngesting in the language of msgs.
 func (msgs Messages) InboundIngesting() string { return msgs.text(textInboundIngesting) }
 
 // InboundListEmpty says "No supplier disclosures yet. Click \"+ New disclosure\" (top right) to start collecting Scope 3 Cat 1 data from upstream suppliers."
 // in the language the app shows under cx.
-func InboundListEmpty(cx *core.Scope) string { return For(cx).InboundListEmpty() }
+func InboundListEmpty(cx *core.Scope) string { return textFor(cx, textInboundListEmpty) }
 
 // InboundListEmpty is the package's InboundListEmpty in the language of msgs.
 func (msgs Messages) InboundListEmpty() string { return msgs.text(textInboundListEmpty) }
 
 // InboundListNoMatch says "No disclosures match the current filters."
 // in the language the app shows under cx.
-func InboundListNoMatch(cx *core.Scope) string { return For(cx).InboundListNoMatch() }
+func InboundListNoMatch(cx *core.Scope) string { return textFor(cx, textInboundListNoMatch) }
 
 // InboundListNoMatch is the package's InboundListNoMatch in the language of msgs.
 func (msgs Messages) InboundListNoMatch() string { return msgs.text(textInboundListNoMatch) }
 
 // InboundListTitle says "Supplier disclosures"
 // in the language the app shows under cx.
-func InboundListTitle(cx *core.Scope) string { return For(cx).InboundListTitle() }
+func InboundListTitle(cx *core.Scope) string { return textFor(cx, textInboundListTitle) }
 
 // InboundListTitle is the package's InboundListTitle in the language of msgs.
 func (msgs Messages) InboundListTitle() string { return msgs.text(textInboundListTitle) }
 
 // InboundMinOneQuestion says "Select at least one question."
 // in the language the app shows under cx.
-func InboundMinOneQuestion(cx *core.Scope) string { return For(cx).InboundMinOneQuestion() }
+func InboundMinOneQuestion(cx *core.Scope) string { return textFor(cx, textInboundMinOneQuestion) }
 
 // InboundMinOneQuestion is the package's InboundMinOneQuestion in the language of msgs.
 func (msgs Messages) InboundMinOneQuestion() string { return msgs.text(textInboundMinOneQuestion) }
 
 // InboundNewButton says "New disclosure"
 // in the language the app shows under cx.
-func InboundNewButton(cx *core.Scope) string { return For(cx).InboundNewButton() }
+func InboundNewButton(cx *core.Scope) string { return textFor(cx, textInboundNewButton) }
 
 // InboundNewButton is the package's InboundNewButton in the language of msgs.
 func (msgs Messages) InboundNewButton() string { return msgs.text(textInboundNewButton) }
 
 // InboundNewIntro says "Send a Scope 3 Cat 1 disclosure questionnaire to an upstream supplier. When they return the filled xlsx, it converts into your Scope 3 inventory automatically."
 // in the language the app shows under cx.
-func InboundNewIntro(cx *core.Scope) string { return For(cx).InboundNewIntro() }
+func InboundNewIntro(cx *core.Scope) string { return textFor(cx, textInboundNewIntro) }
 
 // InboundNewIntro is the package's InboundNewIntro in the language of msgs.
 func (msgs Messages) InboundNewIntro() string { return msgs.text(textInboundNewIntro) }
 
 // InboundNewPeriodRequired says "Select a reporting period first"
 // in the language the app shows under cx.
-func InboundNewPeriodRequired(cx *core.Scope) string { return For(cx).InboundNewPeriodRequired() }
+func InboundNewPeriodRequired(cx *core.Scope) string {
+	return textFor(cx, textInboundNewPeriodRequired)
+}
 
 // InboundNewPeriodRequired is the package's InboundNewPeriodRequired in the language of msgs.
 func (msgs Messages) InboundNewPeriodRequired() string {
@@ -16835,7 +11539,9 @@ func (msgs Messages) InboundNewPeriodRequired() string {
 
 // InboundNewSupplierRequired says "Select a supplier first"
 // in the language the app shows under cx.
-func InboundNewSupplierRequired(cx *core.Scope) string { return For(cx).InboundNewSupplierRequired() }
+func InboundNewSupplierRequired(cx *core.Scope) string {
+	return textFor(cx, textInboundNewSupplierRequired)
+}
 
 // InboundNewSupplierRequired is the package's InboundNewSupplierRequired in the language of msgs.
 func (msgs Messages) InboundNewSupplierRequired() string {
@@ -16844,21 +11550,21 @@ func (msgs Messages) InboundNewSupplierRequired() string {
 
 // InboundNewTitle says "New supplier disclosure"
 // in the language the app shows under cx.
-func InboundNewTitle(cx *core.Scope) string { return For(cx).InboundNewTitle() }
+func InboundNewTitle(cx *core.Scope) string { return textFor(cx, textInboundNewTitle) }
 
 // InboundNewTitle is the package's InboundNewTitle in the language of msgs.
 func (msgs Messages) InboundNewTitle() string { return msgs.text(textInboundNewTitle) }
 
 // InboundNoActivity says "No activity row"
 // in the language the app shows under cx.
-func InboundNoActivity(cx *core.Scope) string { return For(cx).InboundNoActivity() }
+func InboundNoActivity(cx *core.Scope) string { return textFor(cx, textInboundNoActivity) }
 
 // InboundNoActivity is the package's InboundNoActivity in the language of msgs.
 func (msgs Messages) InboundNoActivity() string { return msgs.text(textInboundNoActivity) }
 
 // InboundNotFound says "Disclosure not found."
 // in the language the app shows under cx.
-func InboundNotFound(cx *core.Scope) string { return For(cx).InboundNotFound() }
+func InboundNotFound(cx *core.Scope) string { return textFor(cx, textInboundNotFound) }
 
 // InboundNotFound is the package's InboundNotFound in the language of msgs.
 func (msgs Messages) InboundNotFound() string { return msgs.text(textInboundNotFound) }
@@ -16887,21 +11593,23 @@ func (msgs Messages) InboundOverdueDays(days string) string {
 
 // InboundPeriodCurrent says " · current"
 // in the language the app shows under cx.
-func InboundPeriodCurrent(cx *core.Scope) string { return For(cx).InboundPeriodCurrent() }
+func InboundPeriodCurrent(cx *core.Scope) string { return textFor(cx, textInboundPeriodCurrent) }
 
 // InboundPeriodCurrent is the package's InboundPeriodCurrent in the language of msgs.
 func (msgs Messages) InboundPeriodCurrent() string { return msgs.text(textInboundPeriodCurrent) }
 
 // InboundPeriodLabel says "Reporting period"
 // in the language the app shows under cx.
-func InboundPeriodLabel(cx *core.Scope) string { return For(cx).InboundPeriodLabel() }
+func InboundPeriodLabel(cx *core.Scope) string { return textFor(cx, textInboundPeriodLabel) }
 
 // InboundPeriodLabel is the package's InboundPeriodLabel in the language of msgs.
 func (msgs Messages) InboundPeriodLabel() string { return msgs.text(textInboundPeriodLabel) }
 
 // InboundPeriodPlaceholder says "Select a reporting period"
 // in the language the app shows under cx.
-func InboundPeriodPlaceholder(cx *core.Scope) string { return For(cx).InboundPeriodPlaceholder() }
+func InboundPeriodPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textInboundPeriodPlaceholder)
+}
 
 // InboundPeriodPlaceholder is the package's InboundPeriodPlaceholder in the language of msgs.
 func (msgs Messages) InboundPeriodPlaceholder() string {
@@ -16910,56 +11618,56 @@ func (msgs Messages) InboundPeriodPlaceholder() string {
 
 // InboundQMeta1 says "Supplier legal name"
 // in the language the app shows under cx.
-func InboundQMeta1(cx *core.Scope) string { return For(cx).InboundQMeta1() }
+func InboundQMeta1(cx *core.Scope) string { return textFor(cx, textInboundQMeta1) }
 
 // InboundQMeta1 is the package's InboundQMeta1 in the language of msgs.
 func (msgs Messages) InboundQMeta1() string { return msgs.text(textInboundQMeta1) }
 
 // InboundQMeta2 says "Supplier reporting period"
 // in the language the app shows under cx.
-func InboundQMeta2(cx *core.Scope) string { return For(cx).InboundQMeta2() }
+func InboundQMeta2(cx *core.Scope) string { return textFor(cx, textInboundQMeta2) }
 
 // InboundQMeta2 is the package's InboundQMeta2 in the language of msgs.
 func (msgs Messages) InboundQMeta2() string { return msgs.text(textInboundQMeta2) }
 
 // InboundQMeta3 says "GHG inventory status"
 // in the language the app shows under cx.
-func InboundQMeta3(cx *core.Scope) string { return For(cx).InboundQMeta3() }
+func InboundQMeta3(cx *core.Scope) string { return textFor(cx, textInboundQMeta3) }
 
 // InboundQMeta3 is the package's InboundQMeta3 in the language of msgs.
 func (msgs Messages) InboundQMeta3() string { return msgs.text(textInboundQMeta3) }
 
 // InboundQRequiredMeta says " · required metadata"
 // in the language the app shows under cx.
-func InboundQRequiredMeta(cx *core.Scope) string { return For(cx).InboundQRequiredMeta() }
+func InboundQRequiredMeta(cx *core.Scope) string { return textFor(cx, textInboundQRequiredMeta) }
 
 // InboundQRequiredMeta is the package's InboundQRequiredMeta in the language of msgs.
 func (msgs Messages) InboundQRequiredMeta() string { return msgs.text(textInboundQRequiredMeta) }
 
 // InboundQTier11 says "Product carbon footprint (kgCO2e/kg)"
 // in the language the app shows under cx.
-func InboundQTier11(cx *core.Scope) string { return For(cx).InboundQTier11() }
+func InboundQTier11(cx *core.Scope) string { return textFor(cx, textInboundQTier11) }
 
 // InboundQTier11 is the package's InboundQTier11 in the language of msgs.
 func (msgs Messages) InboundQTier11() string { return msgs.text(textInboundQTier11) }
 
 // InboundQTier21 says "Total annual Scope 1+2 emissions (kgCO2e)"
 // in the language the app shows under cx.
-func InboundQTier21(cx *core.Scope) string { return For(cx).InboundQTier21() }
+func InboundQTier21(cx *core.Scope) string { return textFor(cx, textInboundQTier21) }
 
 // InboundQTier21 is the package's InboundQTier21 in the language of msgs.
 func (msgs Messages) InboundQTier21() string { return msgs.text(textInboundQTier21) }
 
 // InboundQTier22 says "Allocation method"
 // in the language the app shows under cx.
-func InboundQTier22(cx *core.Scope) string { return For(cx).InboundQTier22() }
+func InboundQTier22(cx *core.Scope) string { return textFor(cx, textInboundQTier22) }
 
 // InboundQTier22 is the package's InboundQTier22 in the language of msgs.
 func (msgs Messages) InboundQTier22() string { return msgs.text(textInboundQTier22) }
 
 // InboundQTier23 says "Emissions attributed to our purchases (kgCO2e)"
 // in the language the app shows under cx.
-func InboundQTier23(cx *core.Scope) string { return For(cx).InboundQTier23() }
+func InboundQTier23(cx *core.Scope) string { return textFor(cx, textInboundQTier23) }
 
 // InboundQTier23 is the package's InboundQTier23 in the language of msgs.
 func (msgs Messages) InboundQTier23() string { return msgs.text(textInboundQTier23) }
@@ -16990,28 +11698,28 @@ func (msgs Messages) InboundQuestionCount(count string) string {
 
 // InboundQuestionsLabel says "Included questions"
 // in the language the app shows under cx.
-func InboundQuestionsLabel(cx *core.Scope) string { return For(cx).InboundQuestionsLabel() }
+func InboundQuestionsLabel(cx *core.Scope) string { return textFor(cx, textInboundQuestionsLabel) }
 
 // InboundQuestionsLabel is the package's InboundQuestionsLabel in the language of msgs.
 func (msgs Messages) InboundQuestionsLabel() string { return msgs.text(textInboundQuestionsLabel) }
 
 // InboundReexport says "Re-export"
 // in the language the app shows under cx.
-func InboundReexport(cx *core.Scope) string { return For(cx).InboundReexport() }
+func InboundReexport(cx *core.Scope) string { return textFor(cx, textInboundReexport) }
 
 // InboundReexport is the package's InboundReexport in the language of msgs.
 func (msgs Messages) InboundReexport() string { return msgs.text(textInboundReexport) }
 
 // InboundReimportFilled says "Re-import filled xlsx"
 // in the language the app shows under cx.
-func InboundReimportFilled(cx *core.Scope) string { return For(cx).InboundReimportFilled() }
+func InboundReimportFilled(cx *core.Scope) string { return textFor(cx, textInboundReimportFilled) }
 
 // InboundReimportFilled is the package's InboundReimportFilled in the language of msgs.
 func (msgs Messages) InboundReimportFilled() string { return msgs.text(textInboundReimportFilled) }
 
 // InboundRemindButton says "Send reminder"
 // in the language the app shows under cx.
-func InboundRemindButton(cx *core.Scope) string { return For(cx).InboundRemindButton() }
+func InboundRemindButton(cx *core.Scope) string { return textFor(cx, textInboundRemindButton) }
 
 // InboundRemindButton is the package's InboundRemindButton in the language of msgs.
 func (msgs Messages) InboundRemindButton() string { return msgs.text(textInboundRemindButton) }
@@ -17019,7 +11727,7 @@ func (msgs Messages) InboundRemindButton() string { return msgs.text(textInbound
 // InboundRemindEmailDialogDesc says "This supplier has no email on file. After saving, your mail client opens with a reminder draft."
 // in the language the app shows under cx.
 func InboundRemindEmailDialogDesc(cx *core.Scope) string {
-	return For(cx).InboundRemindEmailDialogDesc()
+	return textFor(cx, textInboundRemindEmailDialogDesc)
 }
 
 // InboundRemindEmailDialogDesc is the package's InboundRemindEmailDialogDesc in the language of msgs.
@@ -17030,7 +11738,7 @@ func (msgs Messages) InboundRemindEmailDialogDesc() string {
 // InboundRemindEmailDialogTitle says "Add supplier email"
 // in the language the app shows under cx.
 func InboundRemindEmailDialogTitle(cx *core.Scope) string {
-	return For(cx).InboundRemindEmailDialogTitle()
+	return textFor(cx, textInboundRemindEmailDialogTitle)
 }
 
 // InboundRemindEmailDialogTitle is the package's InboundRemindEmailDialogTitle in the language of msgs.
@@ -17040,28 +11748,30 @@ func (msgs Messages) InboundRemindEmailDialogTitle() string {
 
 // InboundRemindEmailEdit says "Edit email"
 // in the language the app shows under cx.
-func InboundRemindEmailEdit(cx *core.Scope) string { return For(cx).InboundRemindEmailEdit() }
+func InboundRemindEmailEdit(cx *core.Scope) string { return textFor(cx, textInboundRemindEmailEdit) }
 
 // InboundRemindEmailEdit is the package's InboundRemindEmailEdit in the language of msgs.
 func (msgs Messages) InboundRemindEmailEdit() string { return msgs.text(textInboundRemindEmailEdit) }
 
 // InboundRemindEmailLabel says "Supplier email"
 // in the language the app shows under cx.
-func InboundRemindEmailLabel(cx *core.Scope) string { return For(cx).InboundRemindEmailLabel() }
+func InboundRemindEmailLabel(cx *core.Scope) string { return textFor(cx, textInboundRemindEmailLabel) }
 
 // InboundRemindEmailLabel is the package's InboundRemindEmailLabel in the language of msgs.
 func (msgs Messages) InboundRemindEmailLabel() string { return msgs.text(textInboundRemindEmailLabel) }
 
 // InboundRemindEmailSave says "Save & compose"
 // in the language the app shows under cx.
-func InboundRemindEmailSave(cx *core.Scope) string { return For(cx).InboundRemindEmailSave() }
+func InboundRemindEmailSave(cx *core.Scope) string { return textFor(cx, textInboundRemindEmailSave) }
 
 // InboundRemindEmailSave is the package's InboundRemindEmailSave in the language of msgs.
 func (msgs Messages) InboundRemindEmailSave() string { return msgs.text(textInboundRemindEmailSave) }
 
 // InboundRemindMailAskLine says "Please fill in the xlsx attached to our earlier email and reply with the completed file. If anything is unclear, just reply to this email."
 // in the language the app shows under cx.
-func InboundRemindMailAskLine(cx *core.Scope) string { return For(cx).InboundRemindMailAskLine() }
+func InboundRemindMailAskLine(cx *core.Scope) string {
+	return textFor(cx, textInboundRemindMailAskLine)
+}
 
 // InboundRemindMailAskLine is the package's InboundRemindMailAskLine in the language of msgs.
 func (msgs Messages) InboundRemindMailAskLine() string {
@@ -17214,14 +11924,16 @@ func (msgs Messages) InboundRemindMailSubject(year string, supplier string) stri
 
 // InboundReviewIngest says "Review and ingest"
 // in the language the app shows under cx.
-func InboundReviewIngest(cx *core.Scope) string { return For(cx).InboundReviewIngest() }
+func InboundReviewIngest(cx *core.Scope) string { return textFor(cx, textInboundReviewIngest) }
 
 // InboundReviewIngest is the package's InboundReviewIngest in the language of msgs.
 func (msgs Messages) InboundReviewIngest() string { return msgs.text(textInboundReviewIngest) }
 
 // InboundSearchPlaceholder says "Search supplier name…"
 // in the language the app shows under cx.
-func InboundSearchPlaceholder(cx *core.Scope) string { return For(cx).InboundSearchPlaceholder() }
+func InboundSearchPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textInboundSearchPlaceholder)
+}
 
 // InboundSearchPlaceholder is the package's InboundSearchPlaceholder in the language of msgs.
 func (msgs Messages) InboundSearchPlaceholder() string {
@@ -17230,77 +11942,79 @@ func (msgs Messages) InboundSearchPlaceholder() string {
 
 // InboundSelectHint says "Select a supplier disclosure on the left to view details."
 // in the language the app shows under cx.
-func InboundSelectHint(cx *core.Scope) string { return For(cx).InboundSelectHint() }
+func InboundSelectHint(cx *core.Scope) string { return textFor(cx, textInboundSelectHint) }
 
 // InboundSelectHint is the package's InboundSelectHint in the language of msgs.
 func (msgs Messages) InboundSelectHint() string { return msgs.text(textInboundSelectHint) }
 
 // InboundSortDue says "By due date"
 // in the language the app shows under cx.
-func InboundSortDue(cx *core.Scope) string { return For(cx).InboundSortDue() }
+func InboundSortDue(cx *core.Scope) string { return textFor(cx, textInboundSortDue) }
 
 // InboundSortDue is the package's InboundSortDue in the language of msgs.
 func (msgs Messages) InboundSortDue() string { return msgs.text(textInboundSortDue) }
 
 // InboundSortOldest says "Oldest first"
 // in the language the app shows under cx.
-func InboundSortOldest(cx *core.Scope) string { return For(cx).InboundSortOldest() }
+func InboundSortOldest(cx *core.Scope) string { return textFor(cx, textInboundSortOldest) }
 
 // InboundSortOldest is the package's InboundSortOldest in the language of msgs.
 func (msgs Messages) InboundSortOldest() string { return msgs.text(textInboundSortOldest) }
 
 // InboundSortQuestions says "By question count"
 // in the language the app shows under cx.
-func InboundSortQuestions(cx *core.Scope) string { return For(cx).InboundSortQuestions() }
+func InboundSortQuestions(cx *core.Scope) string { return textFor(cx, textInboundSortQuestions) }
 
 // InboundSortQuestions is the package's InboundSortQuestions in the language of msgs.
 func (msgs Messages) InboundSortQuestions() string { return msgs.text(textInboundSortQuestions) }
 
 // InboundSortRecent says "Newest first"
 // in the language the app shows under cx.
-func InboundSortRecent(cx *core.Scope) string { return For(cx).InboundSortRecent() }
+func InboundSortRecent(cx *core.Scope) string { return textFor(cx, textInboundSortRecent) }
 
 // InboundSortRecent is the package's InboundSortRecent in the language of msgs.
 func (msgs Messages) InboundSortRecent() string { return msgs.text(textInboundSortRecent) }
 
 // InboundSortSupplier says "By supplier name"
 // in the language the app shows under cx.
-func InboundSortSupplier(cx *core.Scope) string { return For(cx).InboundSortSupplier() }
+func InboundSortSupplier(cx *core.Scope) string { return textFor(cx, textInboundSortSupplier) }
 
 // InboundSortSupplier is the package's InboundSortSupplier in the language of msgs.
 func (msgs Messages) InboundSortSupplier() string { return msgs.text(textInboundSortSupplier) }
 
 // InboundStatusDraft says "Draft"
 // in the language the app shows under cx.
-func InboundStatusDraft(cx *core.Scope) string { return For(cx).InboundStatusDraft() }
+func InboundStatusDraft(cx *core.Scope) string { return textFor(cx, textInboundStatusDraft) }
 
 // InboundStatusDraft is the package's InboundStatusDraft in the language of msgs.
 func (msgs Messages) InboundStatusDraft() string { return msgs.text(textInboundStatusDraft) }
 
 // InboundStatusIngested says "Ingested"
 // in the language the app shows under cx.
-func InboundStatusIngested(cx *core.Scope) string { return For(cx).InboundStatusIngested() }
+func InboundStatusIngested(cx *core.Scope) string { return textFor(cx, textInboundStatusIngested) }
 
 // InboundStatusIngested is the package's InboundStatusIngested in the language of msgs.
 func (msgs Messages) InboundStatusIngested() string { return msgs.text(textInboundStatusIngested) }
 
 // InboundStatusReceived says "Received"
 // in the language the app shows under cx.
-func InboundStatusReceived(cx *core.Scope) string { return For(cx).InboundStatusReceived() }
+func InboundStatusReceived(cx *core.Scope) string { return textFor(cx, textInboundStatusReceived) }
 
 // InboundStatusReceived is the package's InboundStatusReceived in the language of msgs.
 func (msgs Messages) InboundStatusReceived() string { return msgs.text(textInboundStatusReceived) }
 
 // InboundStatusSent says "Sent"
 // in the language the app shows under cx.
-func InboundStatusSent(cx *core.Scope) string { return For(cx).InboundStatusSent() }
+func InboundStatusSent(cx *core.Scope) string { return textFor(cx, textInboundStatusSent) }
 
 // InboundStatusSent is the package's InboundStatusSent in the language of msgs.
 func (msgs Messages) InboundStatusSent() string { return msgs.text(textInboundStatusSent) }
 
 // InboundSupplierCreateSelect says "Create and select"
 // in the language the app shows under cx.
-func InboundSupplierCreateSelect(cx *core.Scope) string { return For(cx).InboundSupplierCreateSelect() }
+func InboundSupplierCreateSelect(cx *core.Scope) string {
+	return textFor(cx, textInboundSupplierCreateSelect)
+}
 
 // InboundSupplierCreateSelect is the package's InboundSupplierCreateSelect in the language of msgs.
 func (msgs Messages) InboundSupplierCreateSelect() string {
@@ -17309,7 +12023,7 @@ func (msgs Messages) InboundSupplierCreateSelect() string {
 
 // InboundSupplierLabel says "Supplier"
 // in the language the app shows under cx.
-func InboundSupplierLabel(cx *core.Scope) string { return For(cx).InboundSupplierLabel() }
+func InboundSupplierLabel(cx *core.Scope) string { return textFor(cx, textInboundSupplierLabel) }
 
 // InboundSupplierLabel is the package's InboundSupplierLabel in the language of msgs.
 func (msgs Messages) InboundSupplierLabel() string { return msgs.text(textInboundSupplierLabel) }
@@ -17317,7 +12031,7 @@ func (msgs Messages) InboundSupplierLabel() string { return msgs.text(textInboun
 // InboundSupplierNamePlaceholder says "Supplier legal name"
 // in the language the app shows under cx.
 func InboundSupplierNamePlaceholder(cx *core.Scope) string {
-	return For(cx).InboundSupplierNamePlaceholder()
+	return textFor(cx, textInboundSupplierNamePlaceholder)
 }
 
 // InboundSupplierNamePlaceholder is the package's InboundSupplierNamePlaceholder in the language of msgs.
@@ -17327,14 +12041,16 @@ func (msgs Messages) InboundSupplierNamePlaceholder() string {
 
 // InboundSupplierNew says "New"
 // in the language the app shows under cx.
-func InboundSupplierNew(cx *core.Scope) string { return For(cx).InboundSupplierNew() }
+func InboundSupplierNew(cx *core.Scope) string { return textFor(cx, textInboundSupplierNew) }
 
 // InboundSupplierNew is the package's InboundSupplierNew in the language of msgs.
 func (msgs Messages) InboundSupplierNew() string { return msgs.text(textInboundSupplierNew) }
 
 // InboundSupplierPlaceholder says "Select a supplier"
 // in the language the app shows under cx.
-func InboundSupplierPlaceholder(cx *core.Scope) string { return For(cx).InboundSupplierPlaceholder() }
+func InboundSupplierPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textInboundSupplierPlaceholder)
+}
 
 // InboundSupplierPlaceholder is the package's InboundSupplierPlaceholder in the language of msgs.
 func (msgs Messages) InboundSupplierPlaceholder() string {
@@ -17343,14 +12059,14 @@ func (msgs Messages) InboundSupplierPlaceholder() string {
 
 // InboundTableEmpty says "No questions configured. Go back to \"New\" and reselect the template."
 // in the language the app shows under cx.
-func InboundTableEmpty(cx *core.Scope) string { return For(cx).InboundTableEmpty() }
+func InboundTableEmpty(cx *core.Scope) string { return textFor(cx, textInboundTableEmpty) }
 
 // InboundTableEmpty is the package's InboundTableEmpty in the language of msgs.
 func (msgs Messages) InboundTableEmpty() string { return msgs.text(textInboundTableEmpty) }
 
 // InboundTableMetaBadge says "Metadata"
 // in the language the app shows under cx.
-func InboundTableMetaBadge(cx *core.Scope) string { return For(cx).InboundTableMetaBadge() }
+func InboundTableMetaBadge(cx *core.Scope) string { return textFor(cx, textInboundTableMetaBadge) }
 
 // InboundTableMetaBadge is the package's InboundTableMetaBadge in the language of msgs.
 func (msgs Messages) InboundTableMetaBadge() string { return msgs.text(textInboundTableMetaBadge) }
@@ -17379,7 +12095,7 @@ func (msgs Messages) InboundTableNote(note string) string {
 
 // InboundTableRequired says "*required"
 // in the language the app shows under cx.
-func InboundTableRequired(cx *core.Scope) string { return For(cx).InboundTableRequired() }
+func InboundTableRequired(cx *core.Scope) string { return textFor(cx, textInboundTableRequired) }
 
 // InboundTableRequired is the package's InboundTableRequired in the language of msgs.
 func (msgs Messages) InboundTableRequired() string { return msgs.text(textInboundTableRequired) }
@@ -17387,7 +12103,7 @@ func (msgs Messages) InboundTableRequired() string { return msgs.text(textInboun
 // InboundTableSupplierValuePrefix says "Supplier filled: "
 // in the language the app shows under cx.
 func InboundTableSupplierValuePrefix(cx *core.Scope) string {
-	return For(cx).InboundTableSupplierValuePrefix()
+	return textFor(cx, textInboundTableSupplierValuePrefix)
 }
 
 // InboundTableSupplierValuePrefix is the package's InboundTableSupplierValuePrefix in the language of msgs.
@@ -17397,7 +12113,9 @@ func (msgs Messages) InboundTableSupplierValuePrefix() string {
 
 // InboundTemplateCat1Option says "Cat 1 Supplier Disclosure (v1.0) — 7 questions"
 // in the language the app shows under cx.
-func InboundTemplateCat1Option(cx *core.Scope) string { return For(cx).InboundTemplateCat1Option() }
+func InboundTemplateCat1Option(cx *core.Scope) string {
+	return textFor(cx, textInboundTemplateCat1Option)
+}
 
 // InboundTemplateCat1Option is the package's InboundTemplateCat1Option in the language of msgs.
 func (msgs Messages) InboundTemplateCat1Option() string {
@@ -17406,21 +12124,21 @@ func (msgs Messages) InboundTemplateCat1Option() string {
 
 // InboundTemplateLabel says "Template"
 // in the language the app shows under cx.
-func InboundTemplateLabel(cx *core.Scope) string { return For(cx).InboundTemplateLabel() }
+func InboundTemplateLabel(cx *core.Scope) string { return textFor(cx, textInboundTemplateLabel) }
 
 // InboundTemplateLabel is the package's InboundTemplateLabel in the language of msgs.
 func (msgs Messages) InboundTemplateLabel() string { return msgs.text(textInboundTemplateLabel) }
 
 // InboundTemplateNote says "v2.0 ships only the Cat 1 template. Other categories (Cat 4 transport, Cat 5 waste, …) arrive in later versions."
 // in the language the app shows under cx.
-func InboundTemplateNote(cx *core.Scope) string { return For(cx).InboundTemplateNote() }
+func InboundTemplateNote(cx *core.Scope) string { return textFor(cx, textInboundTemplateNote) }
 
 // InboundTemplateNote is the package's InboundTemplateNote in the language of msgs.
 func (msgs Messages) InboundTemplateNote() string { return msgs.text(textInboundTemplateNote) }
 
 // InboundTier1Missing says "Needs supplier PCF"
 // in the language the app shows under cx.
-func InboundTier1Missing(cx *core.Scope) string { return For(cx).InboundTier1Missing() }
+func InboundTier1Missing(cx *core.Scope) string { return textFor(cx, textInboundTier1Missing) }
 
 // InboundTier1Missing is the package's InboundTier1Missing in the language of msgs.
 func (msgs Messages) InboundTier1Missing() string { return msgs.text(textInboundTier1Missing) }
@@ -17449,21 +12167,23 @@ func (msgs Messages) InboundTier1Outcome(pcf string) string {
 
 // InboundTier1QtyLabel says "Purchased quantity this period (kg)"
 // in the language the app shows under cx.
-func InboundTier1QtyLabel(cx *core.Scope) string { return For(cx).InboundTier1QtyLabel() }
+func InboundTier1QtyLabel(cx *core.Scope) string { return textFor(cx, textInboundTier1QtyLabel) }
 
 // InboundTier1QtyLabel is the package's InboundTier1QtyLabel in the language of msgs.
 func (msgs Messages) InboundTier1QtyLabel() string { return msgs.text(textInboundTier1QtyLabel) }
 
 // InboundTier1QtyNote says "On the Tier 1 path, the activity row's emissions = supplier per-unit PCF × the total weight you purchased from them this period."
 // in the language the app shows under cx.
-func InboundTier1QtyNote(cx *core.Scope) string { return For(cx).InboundTier1QtyNote() }
+func InboundTier1QtyNote(cx *core.Scope) string { return textFor(cx, textInboundTier1QtyNote) }
 
 // InboundTier1QtyNote is the package's InboundTier1QtyNote in the language of msgs.
 func (msgs Messages) InboundTier1QtyNote() string { return msgs.text(textInboundTier1QtyNote) }
 
 // InboundTier1QtyPlaceholder says "e.g. 10000"
 // in the language the app shows under cx.
-func InboundTier1QtyPlaceholder(cx *core.Scope) string { return For(cx).InboundTier1QtyPlaceholder() }
+func InboundTier1QtyPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textInboundTier1QtyPlaceholder)
+}
 
 // InboundTier1QtyPlaceholder is the package's InboundTier1QtyPlaceholder in the language of msgs.
 func (msgs Messages) InboundTier1QtyPlaceholder() string {
@@ -17472,14 +12192,14 @@ func (msgs Messages) InboundTier1QtyPlaceholder() string {
 
 // InboundTier1Title says "Per-unit product carbon footprint"
 // in the language the app shows under cx.
-func InboundTier1Title(cx *core.Scope) string { return For(cx).InboundTier1Title() }
+func InboundTier1Title(cx *core.Scope) string { return textFor(cx, textInboundTier1Title) }
 
 // InboundTier1Title is the package's InboundTier1Title in the language of msgs.
 func (msgs Messages) InboundTier1Title() string { return msgs.text(textInboundTier1Title) }
 
 // InboundTier2Missing says "Needs attributed emissions"
 // in the language the app shows under cx.
-func InboundTier2Missing(cx *core.Scope) string { return For(cx).InboundTier2Missing() }
+func InboundTier2Missing(cx *core.Scope) string { return textFor(cx, textInboundTier2Missing) }
 
 // InboundTier2Missing is the package's InboundTier2Missing in the language of msgs.
 func (msgs Messages) InboundTier2Missing() string { return msgs.text(textInboundTier2Missing) }
@@ -17510,14 +12230,14 @@ func (msgs Messages) InboundTier2Outcome(co2e string) string {
 
 // InboundTier2Title says "Allocated emissions"
 // in the language the app shows under cx.
-func InboundTier2Title(cx *core.Scope) string { return For(cx).InboundTier2Title() }
+func InboundTier2Title(cx *core.Scope) string { return textFor(cx, textInboundTier2Title) }
 
 // InboundTier2Title is the package's InboundTier2Title in the language of msgs.
 func (msgs Messages) InboundTier2Title() string { return msgs.text(textInboundTier2Title) }
 
 // InboundViewActivities says "View linked activities"
 // in the language the app shows under cx.
-func InboundViewActivities(cx *core.Scope) string { return For(cx).InboundViewActivities() }
+func InboundViewActivities(cx *core.Scope) string { return textFor(cx, textInboundViewActivities) }
 
 // InboundViewActivities is the package's InboundViewActivities in the language of msgs.
 func (msgs Messages) InboundViewActivities() string { return msgs.text(textInboundViewActivities) }
@@ -17548,7 +12268,9 @@ func (msgs Messages) InboundWarningCount(count string) string {
 
 // InboundWillCreateActivity says "Will create an activity row"
 // in the language the app shows under cx.
-func InboundWillCreateActivity(cx *core.Scope) string { return For(cx).InboundWillCreateActivity() }
+func InboundWillCreateActivity(cx *core.Scope) string {
+	return textFor(cx, textInboundWillCreateActivity)
+}
 
 // InboundWillCreateActivity is the package's InboundWillCreateActivity in the language of msgs.
 func (msgs Messages) InboundWillCreateActivity() string {
@@ -17557,49 +12279,49 @@ func (msgs Messages) InboundWillCreateActivity() string {
 
 // InboundWrongDirection says "This record is an outbound customer questionnaire — it does not live here."
 // in the language the app shows under cx.
-func InboundWrongDirection(cx *core.Scope) string { return For(cx).InboundWrongDirection() }
+func InboundWrongDirection(cx *core.Scope) string { return textFor(cx, textInboundWrongDirection) }
 
 // InboundWrongDirection is the package's InboundWrongDirection in the language of msgs.
 func (msgs Messages) InboundWrongDirection() string { return msgs.text(textInboundWrongDirection) }
 
 // LineageAnswerKindAi says "AI suggested"
 // in the language the app shows under cx.
-func LineageAnswerKindAi(cx *core.Scope) string { return For(cx).LineageAnswerKindAi() }
+func LineageAnswerKindAi(cx *core.Scope) string { return textFor(cx, textLineageAnswerKindAi) }
 
 // LineageAnswerKindAi is the package's LineageAnswerKindAi in the language of msgs.
 func (msgs Messages) LineageAnswerKindAi() string { return msgs.text(textLineageAnswerKindAi) }
 
 // LineageAnswerKindManual says "entered manually"
 // in the language the app shows under cx.
-func LineageAnswerKindManual(cx *core.Scope) string { return For(cx).LineageAnswerKindManual() }
+func LineageAnswerKindManual(cx *core.Scope) string { return textFor(cx, textLineageAnswerKindManual) }
 
 // LineageAnswerKindManual is the package's LineageAnswerKindManual in the language of msgs.
 func (msgs Messages) LineageAnswerKindManual() string { return msgs.text(textLineageAnswerKindManual) }
 
 // LineageAnswerKindMapped says "mapped from inventory"
 // in the language the app shows under cx.
-func LineageAnswerKindMapped(cx *core.Scope) string { return For(cx).LineageAnswerKindMapped() }
+func LineageAnswerKindMapped(cx *core.Scope) string { return textFor(cx, textLineageAnswerKindMapped) }
 
 // LineageAnswerKindMapped is the package's LineageAnswerKindMapped in the language of msgs.
 func (msgs Messages) LineageAnswerKindMapped() string { return msgs.text(textLineageAnswerKindMapped) }
 
 // LineageAnswerUpstream says "Upstream inventory data"
 // in the language the app shows under cx.
-func LineageAnswerUpstream(cx *core.Scope) string { return For(cx).LineageAnswerUpstream() }
+func LineageAnswerUpstream(cx *core.Scope) string { return textFor(cx, textLineageAnswerUpstream) }
 
 // LineageAnswerUpstream is the package's LineageAnswerUpstream in the language of msgs.
 func (msgs Messages) LineageAnswerUpstream() string { return msgs.text(textLineageAnswerUpstream) }
 
 // LineageDrawerClose says "Close lineage panel"
 // in the language the app shows under cx.
-func LineageDrawerClose(cx *core.Scope) string { return For(cx).LineageDrawerClose() }
+func LineageDrawerClose(cx *core.Scope) string { return textFor(cx, textLineageDrawerClose) }
 
 // LineageDrawerClose is the package's LineageDrawerClose in the language of msgs.
 func (msgs Messages) LineageDrawerClose() string { return msgs.text(textLineageDrawerClose) }
 
 // LineageDrawerTitle says "Data lineage"
 // in the language the app shows under cx.
-func LineageDrawerTitle(cx *core.Scope) string { return For(cx).LineageDrawerTitle() }
+func LineageDrawerTitle(cx *core.Scope) string { return textFor(cx, textLineageDrawerTitle) }
 
 // LineageDrawerTitle is the package's LineageDrawerTitle in the language of msgs.
 func (msgs Messages) LineageDrawerTitle() string { return msgs.text(textLineageDrawerTitle) }
@@ -17628,105 +12350,105 @@ func (msgs Messages) LineageEfPinnedAt(date string) string {
 
 // LineageHistoryEmpty says "No audit events for this record yet"
 // in the language the app shows under cx.
-func LineageHistoryEmpty(cx *core.Scope) string { return For(cx).LineageHistoryEmpty() }
+func LineageHistoryEmpty(cx *core.Scope) string { return textFor(cx, textLineageHistoryEmpty) }
 
 // LineageHistoryEmpty is the package's LineageHistoryEmpty in the language of msgs.
 func (msgs Messages) LineageHistoryEmpty() string { return msgs.text(textLineageHistoryEmpty) }
 
 // LineageLoadFailed says "Failed to load lineage"
 // in the language the app shows under cx.
-func LineageLoadFailed(cx *core.Scope) string { return For(cx).LineageLoadFailed() }
+func LineageLoadFailed(cx *core.Scope) string { return textFor(cx, textLineageLoadFailed) }
 
 // LineageLoadFailed is the package's LineageLoadFailed in the language of msgs.
 func (msgs Messages) LineageLoadFailed() string { return msgs.text(textLineageLoadFailed) }
 
 // LineageNoDownstream says "Not yet cited by any answer or frozen report"
 // in the language the app shows under cx.
-func LineageNoDownstream(cx *core.Scope) string { return For(cx).LineageNoDownstream() }
+func LineageNoDownstream(cx *core.Scope) string { return textFor(cx, textLineageNoDownstream) }
 
 // LineageNoDownstream is the package's LineageNoDownstream in the language of msgs.
 func (msgs Messages) LineageNoDownstream() string { return msgs.text(textLineageNoDownstream) }
 
 // LineageNodeActivity says "Activity data"
 // in the language the app shows under cx.
-func LineageNodeActivity(cx *core.Scope) string { return For(cx).LineageNodeActivity() }
+func LineageNodeActivity(cx *core.Scope) string { return textFor(cx, textLineageNodeActivity) }
 
 // LineageNodeActivity is the package's LineageNodeActivity in the language of msgs.
 func (msgs Messages) LineageNodeActivity() string { return msgs.text(textLineageNodeActivity) }
 
 // LineageNodeAnswer says "Answer"
 // in the language the app shows under cx.
-func LineageNodeAnswer(cx *core.Scope) string { return For(cx).LineageNodeAnswer() }
+func LineageNodeAnswer(cx *core.Scope) string { return textFor(cx, textLineageNodeAnswer) }
 
 // LineageNodeAnswer is the package's LineageNodeAnswer in the language of msgs.
 func (msgs Messages) LineageNodeAnswer() string { return msgs.text(textLineageNodeAnswer) }
 
 // LineageNodeAnswers says "Answers citing this row"
 // in the language the app shows under cx.
-func LineageNodeAnswers(cx *core.Scope) string { return For(cx).LineageNodeAnswers() }
+func LineageNodeAnswers(cx *core.Scope) string { return textFor(cx, textLineageNodeAnswers) }
 
 // LineageNodeAnswers is the package's LineageNodeAnswers in the language of msgs.
 func (msgs Messages) LineageNodeAnswers() string { return msgs.text(textLineageNodeAnswers) }
 
 // LineageNodeDownstream says "Downstream"
 // in the language the app shows under cx.
-func LineageNodeDownstream(cx *core.Scope) string { return For(cx).LineageNodeDownstream() }
+func LineageNodeDownstream(cx *core.Scope) string { return textFor(cx, textLineageNodeDownstream) }
 
 // LineageNodeDownstream is the package's LineageNodeDownstream in the language of msgs.
 func (msgs Messages) LineageNodeDownstream() string { return msgs.text(textLineageNodeDownstream) }
 
 // LineageNodeEf says "Emission factor (pinned snapshot)"
 // in the language the app shows under cx.
-func LineageNodeEf(cx *core.Scope) string { return For(cx).LineageNodeEf() }
+func LineageNodeEf(cx *core.Scope) string { return textFor(cx, textLineageNodeEf) }
 
 // LineageNodeEf is the package's LineageNodeEf in the language of msgs.
 func (msgs Messages) LineageNodeEf() string { return msgs.text(textLineageNodeEf) }
 
 // LineageNodeQuestion says "Question"
 // in the language the app shows under cx.
-func LineageNodeQuestion(cx *core.Scope) string { return For(cx).LineageNodeQuestion() }
+func LineageNodeQuestion(cx *core.Scope) string { return textFor(cx, textLineageNodeQuestion) }
 
 // LineageNodeQuestion is the package's LineageNodeQuestion in the language of msgs.
 func (msgs Messages) LineageNodeQuestion() string { return msgs.text(textLineageNodeQuestion) }
 
 // LineageNodeSnapshots says "Frozen snapshots"
 // in the language the app shows under cx.
-func LineageNodeSnapshots(cx *core.Scope) string { return For(cx).LineageNodeSnapshots() }
+func LineageNodeSnapshots(cx *core.Scope) string { return textFor(cx, textLineageNodeSnapshots) }
 
 // LineageNodeSnapshots is the package's LineageNodeSnapshots in the language of msgs.
 func (msgs Messages) LineageNodeSnapshots() string { return msgs.text(textLineageNodeSnapshots) }
 
 // LineageOpenButton says "Lineage"
 // in the language the app shows under cx.
-func LineageOpenButton(cx *core.Scope) string { return For(cx).LineageOpenButton() }
+func LineageOpenButton(cx *core.Scope) string { return textFor(cx, textLineageOpenButton) }
 
 // LineageOpenButton is the package's LineageOpenButton in the language of msgs.
 func (msgs Messages) LineageOpenButton() string { return msgs.text(textLineageOpenButton) }
 
 // LineageOpenInActivities says "Show in activities"
 // in the language the app shows under cx.
-func LineageOpenInActivities(cx *core.Scope) string { return For(cx).LineageOpenInActivities() }
+func LineageOpenInActivities(cx *core.Scope) string { return textFor(cx, textLineageOpenInActivities) }
 
 // LineageOpenInActivities is the package's LineageOpenInActivities in the language of msgs.
 func (msgs Messages) LineageOpenInActivities() string { return msgs.text(textLineageOpenInActivities) }
 
 // LineageSectionChain says "Lineage chain"
 // in the language the app shows under cx.
-func LineageSectionChain(cx *core.Scope) string { return For(cx).LineageSectionChain() }
+func LineageSectionChain(cx *core.Scope) string { return textFor(cx, textLineageSectionChain) }
 
 // LineageSectionChain is the package's LineageSectionChain in the language of msgs.
 func (msgs Messages) LineageSectionChain() string { return msgs.text(textLineageSectionChain) }
 
 // LineageSectionEvidence says "Evidence"
 // in the language the app shows under cx.
-func LineageSectionEvidence(cx *core.Scope) string { return For(cx).LineageSectionEvidence() }
+func LineageSectionEvidence(cx *core.Scope) string { return textFor(cx, textLineageSectionEvidence) }
 
 // LineageSectionEvidence is the package's LineageSectionEvidence in the language of msgs.
 func (msgs Messages) LineageSectionEvidence() string { return msgs.text(textLineageSectionEvidence) }
 
 // LineageSectionHistory says "Audit history"
 // in the language the app shows under cx.
-func LineageSectionHistory(cx *core.Scope) string { return For(cx).LineageSectionHistory() }
+func LineageSectionHistory(cx *core.Scope) string { return textFor(cx, textLineageSectionHistory) }
 
 // LineageSectionHistory is the package's LineageSectionHistory in the language of msgs.
 func (msgs Messages) LineageSectionHistory() string { return msgs.text(textLineageSectionHistory) }
@@ -17757,28 +12479,28 @@ func (msgs Messages) LineageSnapshotRevision(revision string, date string) strin
 
 // LineageSourceDocument says "Source document"
 // in the language the app shows under cx.
-func LineageSourceDocument(cx *core.Scope) string { return For(cx).LineageSourceDocument() }
+func LineageSourceDocument(cx *core.Scope) string { return textFor(cx, textLineageSourceDocument) }
 
 // LineageSourceDocument is the package's LineageSourceDocument in the language of msgs.
 func (msgs Messages) LineageSourceDocument() string { return msgs.text(textLineageSourceDocument) }
 
 // LineageSourceInbound says "Supplier disclosure"
 // in the language the app shows under cx.
-func LineageSourceInbound(cx *core.Scope) string { return For(cx).LineageSourceInbound() }
+func LineageSourceInbound(cx *core.Scope) string { return textFor(cx, textLineageSourceInbound) }
 
 // LineageSourceInbound is the package's LineageSourceInbound in the language of msgs.
 func (msgs Messages) LineageSourceInbound() string { return msgs.text(textLineageSourceInbound) }
 
 // LineageSourceManual says "Manual entry"
 // in the language the app shows under cx.
-func LineageSourceManual(cx *core.Scope) string { return For(cx).LineageSourceManual() }
+func LineageSourceManual(cx *core.Scope) string { return textFor(cx, textLineageSourceManual) }
 
 // LineageSourceManual is the package's LineageSourceManual in the language of msgs.
 func (msgs Messages) LineageSourceManual() string { return msgs.text(textLineageSourceManual) }
 
 // LineageSourceManualHint says "Entered by hand — attach evidence below to back it up"
 // in the language the app shows under cx.
-func LineageSourceManualHint(cx *core.Scope) string { return For(cx).LineageSourceManualHint() }
+func LineageSourceManualHint(cx *core.Scope) string { return textFor(cx, textLineageSourceManualHint) }
 
 // LineageSourceManualHint is the package's LineageSourceManualHint in the language of msgs.
 func (msgs Messages) LineageSourceManualHint() string { return msgs.text(textLineageSourceManualHint) }
@@ -17807,84 +12529,84 @@ func (msgs Messages) LineageSourceTier(tier string) string {
 
 // Loading says "Loading…"
 // in the language the app shows under cx.
-func Loading(cx *core.Scope) string { return For(cx).Loading() }
+func Loading(cx *core.Scope) string { return textFor(cx, textLoading) }
 
 // Loading is the package's Loading in the language of msgs.
 func (msgs Messages) Loading() string { return msgs.text(textLoading) }
 
 // NavActivities says "Activities"
 // in the language the app shows under cx.
-func NavActivities(cx *core.Scope) string { return For(cx).NavActivities() }
+func NavActivities(cx *core.Scope) string { return textFor(cx, textNavActivities) }
 
 // NavActivities is the package's NavActivities in the language of msgs.
 func (msgs Messages) NavActivities() string { return msgs.text(textNavActivities) }
 
 // NavDashboard says "Dashboard"
 // in the language the app shows under cx.
-func NavDashboard(cx *core.Scope) string { return For(cx).NavDashboard() }
+func NavDashboard(cx *core.Scope) string { return textFor(cx, textNavDashboard) }
 
 // NavDashboard is the package's NavDashboard in the language of msgs.
 func (msgs Messages) NavDashboard() string { return msgs.text(textNavDashboard) }
 
 // NavDisclosureFilings says "Disclosure filings"
 // in the language the app shows under cx.
-func NavDisclosureFilings(cx *core.Scope) string { return For(cx).NavDisclosureFilings() }
+func NavDisclosureFilings(cx *core.Scope) string { return textFor(cx, textNavDisclosureFilings) }
 
 // NavDisclosureFilings is the package's NavDisclosureFilings in the language of msgs.
 func (msgs Messages) NavDisclosureFilings() string { return msgs.text(textNavDisclosureFilings) }
 
 // NavDisclosures says "Disclosures"
 // in the language the app shows under cx.
-func NavDisclosures(cx *core.Scope) string { return For(cx).NavDisclosures() }
+func NavDisclosures(cx *core.Scope) string { return textFor(cx, textNavDisclosures) }
 
 // NavDisclosures is the package's NavDisclosures in the language of msgs.
 func (msgs Messages) NavDisclosures() string { return msgs.text(textNavDisclosures) }
 
 // NavDocuments says "Documents"
 // in the language the app shows under cx.
-func NavDocuments(cx *core.Scope) string { return For(cx).NavDocuments() }
+func NavDocuments(cx *core.Scope) string { return textFor(cx, textNavDocuments) }
 
 // NavDocuments is the package's NavDocuments in the language of msgs.
 func (msgs Messages) NavDocuments() string { return msgs.text(textNavDocuments) }
 
 // NavDocumentsAll says "All documents"
 // in the language the app shows under cx.
-func NavDocumentsAll(cx *core.Scope) string { return For(cx).NavDocumentsAll() }
+func NavDocumentsAll(cx *core.Scope) string { return textFor(cx, textNavDocumentsAll) }
 
 // NavDocumentsAll is the package's NavDocumentsAll in the language of msgs.
 func (msgs Messages) NavDocumentsAll() string { return msgs.text(textNavDocumentsAll) }
 
 // NavInputs says "Inputs"
 // in the language the app shows under cx.
-func NavInputs(cx *core.Scope) string { return For(cx).NavInputs() }
+func NavInputs(cx *core.Scope) string { return textFor(cx, textNavInputs) }
 
 // NavInputs is the package's NavInputs in the language of msgs.
 func (msgs Messages) NavInputs() string { return msgs.text(textNavInputs) }
 
 // NavInventory says "Inventory"
 // in the language the app shows under cx.
-func NavInventory(cx *core.Scope) string { return For(cx).NavInventory() }
+func NavInventory(cx *core.Scope) string { return textFor(cx, textNavInventory) }
 
 // NavInventory is the package's NavInventory in the language of msgs.
 func (msgs Messages) NavInventory() string { return msgs.text(textNavInventory) }
 
 // NavOverview says "Overview"
 // in the language the app shows under cx.
-func NavOverview(cx *core.Scope) string { return For(cx).NavOverview() }
+func NavOverview(cx *core.Scope) string { return textFor(cx, textNavOverview) }
 
 // NavOverview is the package's NavOverview in the language of msgs.
 func (msgs Messages) NavOverview() string { return msgs.text(textNavOverview) }
 
 // NavQuestionnairesAll says "All questionnaires"
 // in the language the app shows under cx.
-func NavQuestionnairesAll(cx *core.Scope) string { return For(cx).NavQuestionnairesAll() }
+func NavQuestionnairesAll(cx *core.Scope) string { return textFor(cx, textNavQuestionnairesAll) }
 
 // NavQuestionnairesAll is the package's NavQuestionnairesAll in the language of msgs.
 func (msgs Messages) NavQuestionnairesAll() string { return msgs.text(textNavQuestionnairesAll) }
 
 // NavReports says "Reports"
 // in the language the app shows under cx.
-func NavReports(cx *core.Scope) string { return For(cx).NavReports() }
+func NavReports(cx *core.Scope) string { return textFor(cx, textNavReports) }
 
 // NavReports is the package's NavReports in the language of msgs.
 func (msgs Messages) NavReports() string { return msgs.text(textNavReports) }
@@ -17892,7 +12614,7 @@ func (msgs Messages) NavReports() string { return msgs.text(textNavReports) }
 // NavSectionDocumentsQuestionnaires says "Inputs"
 // in the language the app shows under cx.
 func NavSectionDocumentsQuestionnaires(cx *core.Scope) string {
-	return For(cx).NavSectionDocumentsQuestionnaires()
+	return textFor(cx, textNavSectionDocumentsQuestionnaires)
 }
 
 // NavSectionDocumentsQuestionnaires is the package's NavSectionDocumentsQuestionnaires in the language of msgs.
@@ -17902,70 +12624,72 @@ func (msgs Messages) NavSectionDocumentsQuestionnaires() string {
 
 // NavSectionGeneral says "Overview"
 // in the language the app shows under cx.
-func NavSectionGeneral(cx *core.Scope) string { return For(cx).NavSectionGeneral() }
+func NavSectionGeneral(cx *core.Scope) string { return textFor(cx, textNavSectionGeneral) }
 
 // NavSectionGeneral is the package's NavSectionGeneral in the language of msgs.
 func (msgs Messages) NavSectionGeneral() string { return msgs.text(textNavSectionGeneral) }
 
 // NavSectionInventory says "Inventory"
 // in the language the app shows under cx.
-func NavSectionInventory(cx *core.Scope) string { return For(cx).NavSectionInventory() }
+func NavSectionInventory(cx *core.Scope) string { return textFor(cx, textNavSectionInventory) }
 
 // NavSectionInventory is the package's NavSectionInventory in the language of msgs.
 func (msgs Messages) NavSectionInventory() string { return msgs.text(textNavSectionInventory) }
 
 // NavSectionMisc says "More"
 // in the language the app shows under cx.
-func NavSectionMisc(cx *core.Scope) string { return For(cx).NavSectionMisc() }
+func NavSectionMisc(cx *core.Scope) string { return textFor(cx, textNavSectionMisc) }
 
 // NavSectionMisc is the package's NavSectionMisc in the language of msgs.
 func (msgs Messages) NavSectionMisc() string { return msgs.text(textNavSectionMisc) }
 
 // NavSectionSystem says "System"
 // in the language the app shows under cx.
-func NavSectionSystem(cx *core.Scope) string { return For(cx).NavSectionSystem() }
+func NavSectionSystem(cx *core.Scope) string { return textFor(cx, textNavSectionSystem) }
 
 // NavSectionSystem is the package's NavSectionSystem in the language of msgs.
 func (msgs Messages) NavSectionSystem() string { return msgs.text(textNavSectionSystem) }
 
 // NavSettings says "Settings"
 // in the language the app shows under cx.
-func NavSettings(cx *core.Scope) string { return For(cx).NavSettings() }
+func NavSettings(cx *core.Scope) string { return textFor(cx, textNavSettings) }
 
 // NavSettings is the package's NavSettings in the language of msgs.
 func (msgs Messages) NavSettings() string { return msgs.text(textNavSettings) }
 
 // NavSources says "Sources"
 // in the language the app shows under cx.
-func NavSources(cx *core.Scope) string { return For(cx).NavSources() }
+func NavSources(cx *core.Scope) string { return textFor(cx, textNavSources) }
 
 // NavSources is the package's NavSources in the language of msgs.
 func (msgs Messages) NavSources() string { return msgs.text(textNavSources) }
 
 // NavSupplierDisclosures says "Supplier disclosures"
 // in the language the app shows under cx.
-func NavSupplierDisclosures(cx *core.Scope) string { return For(cx).NavSupplierDisclosures() }
+func NavSupplierDisclosures(cx *core.Scope) string { return textFor(cx, textNavSupplierDisclosures) }
 
 // NavSupplierDisclosures is the package's NavSupplierDisclosures in the language of msgs.
 func (msgs Messages) NavSupplierDisclosures() string { return msgs.text(textNavSupplierDisclosures) }
 
 // NavSystem says "System"
 // in the language the app shows under cx.
-func NavSystem(cx *core.Scope) string { return For(cx).NavSystem() }
+func NavSystem(cx *core.Scope) string { return textFor(cx, textNavSystem) }
 
 // NavSystem is the package's NavSystem in the language of msgs.
 func (msgs Messages) NavSystem() string { return msgs.text(textNavSystem) }
 
 // OnboardingBack says "Back"
 // in the language the app shows under cx.
-func OnboardingBack(cx *core.Scope) string { return For(cx).OnboardingBack() }
+func OnboardingBack(cx *core.Scope) string { return textFor(cx, textOnboardingBack) }
 
 // OnboardingBack is the package's OnboardingBack in the language of msgs.
 func (msgs Messages) OnboardingBack() string { return msgs.text(textOnboardingBack) }
 
 // OnboardingCompleteFailed says "Could not complete onboarding."
 // in the language the app shows under cx.
-func OnboardingCompleteFailed(cx *core.Scope) string { return For(cx).OnboardingCompleteFailed() }
+func OnboardingCompleteFailed(cx *core.Scope) string {
+	return textFor(cx, textOnboardingCompleteFailed)
+}
 
 // OnboardingCompleteFailed is the package's OnboardingCompleteFailed in the language of msgs.
 func (msgs Messages) OnboardingCompleteFailed() string {
@@ -17974,7 +12698,7 @@ func (msgs Messages) OnboardingCompleteFailed() string {
 
 // OnboardingCreating says "Creating organization…"
 // in the language the app shows under cx.
-func OnboardingCreating(cx *core.Scope) string { return For(cx).OnboardingCreating() }
+func OnboardingCreating(cx *core.Scope) string { return textFor(cx, textOnboardingCreating) }
 
 // OnboardingCreating is the package's OnboardingCreating in the language of msgs.
 func (msgs Messages) OnboardingCreating() string { return msgs.text(textOnboardingCreating) }
@@ -18005,63 +12729,65 @@ func (msgs Messages) OnboardingEyebrow(current string, total string) string {
 
 // OnboardingFinish says "Finish"
 // in the language the app shows under cx.
-func OnboardingFinish(cx *core.Scope) string { return For(cx).OnboardingFinish() }
+func OnboardingFinish(cx *core.Scope) string { return textFor(cx, textOnboardingFinish) }
 
 // OnboardingFinish is the package's OnboardingFinish in the language of msgs.
 func (msgs Messages) OnboardingFinish() string { return msgs.text(textOnboardingFinish) }
 
 // OnboardingNameHint says "At least one language is required."
 // in the language the app shows under cx.
-func OnboardingNameHint(cx *core.Scope) string { return For(cx).OnboardingNameHint() }
+func OnboardingNameHint(cx *core.Scope) string { return textFor(cx, textOnboardingNameHint) }
 
 // OnboardingNameHint is the package's OnboardingNameHint in the language of msgs.
 func (msgs Messages) OnboardingNameHint() string { return msgs.text(textOnboardingNameHint) }
 
 // OnboardingNext says "Next"
 // in the language the app shows under cx.
-func OnboardingNext(cx *core.Scope) string { return For(cx).OnboardingNext() }
+func OnboardingNext(cx *core.Scope) string { return textFor(cx, textOnboardingNext) }
 
 // OnboardingNext is the package's OnboardingNext in the language of msgs.
 func (msgs Messages) OnboardingNext() string { return msgs.text(textOnboardingNext) }
 
 // OnboardingRequired says "Add a company name, a site name, and a reporting year between 2020 and 2030 to finish."
 // in the language the app shows under cx.
-func OnboardingRequired(cx *core.Scope) string { return For(cx).OnboardingRequired() }
+func OnboardingRequired(cx *core.Scope) string { return textFor(cx, textOnboardingRequired) }
 
 // OnboardingRequired is the package's OnboardingRequired in the language of msgs.
 func (msgs Messages) OnboardingRequired() string { return msgs.text(textOnboardingRequired) }
 
 // OnboardingRequiredNote says "* Required"
 // in the language the app shows under cx.
-func OnboardingRequiredNote(cx *core.Scope) string { return For(cx).OnboardingRequiredNote() }
+func OnboardingRequiredNote(cx *core.Scope) string { return textFor(cx, textOnboardingRequiredNote) }
 
 // OnboardingRequiredNote is the package's OnboardingRequiredNote in the language of msgs.
 func (msgs Messages) OnboardingRequiredNote() string { return msgs.text(textOnboardingRequiredNote) }
 
 // OnboardingStepAiBody says "CarbonInk needs an AI provider to parse documents and answer questionnaires. You can configure this later in Settings; skipping is fine for now."
 // in the language the app shows under cx.
-func OnboardingStepAiBody(cx *core.Scope) string { return For(cx).OnboardingStepAiBody() }
+func OnboardingStepAiBody(cx *core.Scope) string { return textFor(cx, textOnboardingStepAiBody) }
 
 // OnboardingStepAiBody is the package's OnboardingStepAiBody in the language of msgs.
 func (msgs Messages) OnboardingStepAiBody() string { return msgs.text(textOnboardingStepAiBody) }
 
 // OnboardingStepAiByot says "I have an API key (configure in Settings after onboarding)"
 // in the language the app shows under cx.
-func OnboardingStepAiByot(cx *core.Scope) string { return For(cx).OnboardingStepAiByot() }
+func OnboardingStepAiByot(cx *core.Scope) string { return textFor(cx, textOnboardingStepAiByot) }
 
 // OnboardingStepAiByot is the package's OnboardingStepAiByot in the language of msgs.
 func (msgs Messages) OnboardingStepAiByot() string { return msgs.text(textOnboardingStepAiByot) }
 
 // OnboardingStepAiSkip says "Skip for now (configure later in Settings)"
 // in the language the app shows under cx.
-func OnboardingStepAiSkip(cx *core.Scope) string { return For(cx).OnboardingStepAiSkip() }
+func OnboardingStepAiSkip(cx *core.Scope) string { return textFor(cx, textOnboardingStepAiSkip) }
 
 // OnboardingStepAiSkip is the package's OnboardingStepAiSkip in the language of msgs.
 func (msgs Messages) OnboardingStepAiSkip() string { return msgs.text(textOnboardingStepAiSkip) }
 
 // OnboardingStepAiSubtitle says "Document extraction and questionnaire auto-answer rely on an LLM provider. You can skip and configure later."
 // in the language the app shows under cx.
-func OnboardingStepAiSubtitle(cx *core.Scope) string { return For(cx).OnboardingStepAiSubtitle() }
+func OnboardingStepAiSubtitle(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepAiSubtitle)
+}
 
 // OnboardingStepAiSubtitle is the package's OnboardingStepAiSubtitle in the language of msgs.
 func (msgs Messages) OnboardingStepAiSubtitle() string {
@@ -18070,14 +12796,16 @@ func (msgs Messages) OnboardingStepAiSubtitle() string {
 
 // OnboardingStepAiTitle says "AI provider"
 // in the language the app shows under cx.
-func OnboardingStepAiTitle(cx *core.Scope) string { return For(cx).OnboardingStepAiTitle() }
+func OnboardingStepAiTitle(cx *core.Scope) string { return textFor(cx, textOnboardingStepAiTitle) }
 
 // OnboardingStepAiTitle is the package's OnboardingStepAiTitle in the language of msgs.
 func (msgs Messages) OnboardingStepAiTitle() string { return msgs.text(textOnboardingStepAiTitle) }
 
 // OnboardingStepBoundaryBody says "Per GHG Protocol Corporate Standard. Choose how you account for organizational boundaries."
 // in the language the app shows under cx.
-func OnboardingStepBoundaryBody(cx *core.Scope) string { return For(cx).OnboardingStepBoundaryBody() }
+func OnboardingStepBoundaryBody(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepBoundaryBody)
+}
 
 // OnboardingStepBoundaryBody is the package's OnboardingStepBoundaryBody in the language of msgs.
 func (msgs Messages) OnboardingStepBoundaryBody() string {
@@ -18087,7 +12815,7 @@ func (msgs Messages) OnboardingStepBoundaryBody() string {
 // OnboardingStepBoundaryEquityShare says "Equity Share — emissions allocated by ownership share of joint ventures."
 // in the language the app shows under cx.
 func OnboardingStepBoundaryEquityShare(cx *core.Scope) string {
-	return For(cx).OnboardingStepBoundaryEquityShare()
+	return textFor(cx, textOnboardingStepBoundaryEquityShare)
 }
 
 // OnboardingStepBoundaryEquityShare is the package's OnboardingStepBoundaryEquityShare in the language of msgs.
@@ -18098,7 +12826,7 @@ func (msgs Messages) OnboardingStepBoundaryEquityShare() string {
 // OnboardingStepBoundaryFinancialControl says "Financial Control — emissions from operations over which you have financial control."
 // in the language the app shows under cx.
 func OnboardingStepBoundaryFinancialControl(cx *core.Scope) string {
-	return For(cx).OnboardingStepBoundaryFinancialControl()
+	return textFor(cx, textOnboardingStepBoundaryFinancialControl)
 }
 
 // OnboardingStepBoundaryFinancialControl is the package's OnboardingStepBoundaryFinancialControl in the language of msgs.
@@ -18109,7 +12837,7 @@ func (msgs Messages) OnboardingStepBoundaryFinancialControl() string {
 // OnboardingStepBoundaryOperationalControl says "Operational Control — emissions from facilities you operate, regardless of ownership."
 // in the language the app shows under cx.
 func OnboardingStepBoundaryOperationalControl(cx *core.Scope) string {
-	return For(cx).OnboardingStepBoundaryOperationalControl()
+	return textFor(cx, textOnboardingStepBoundaryOperationalControl)
 }
 
 // OnboardingStepBoundaryOperationalControl is the package's OnboardingStepBoundaryOperationalControl in the language of msgs.
@@ -18120,7 +12848,7 @@ func (msgs Messages) OnboardingStepBoundaryOperationalControl() string {
 // OnboardingStepBoundarySubtitle says "Per GHG Protocol — how do you account for emissions from facilities you don't fully own?"
 // in the language the app shows under cx.
 func OnboardingStepBoundarySubtitle(cx *core.Scope) string {
-	return For(cx).OnboardingStepBoundarySubtitle()
+	return textFor(cx, textOnboardingStepBoundarySubtitle)
 }
 
 // OnboardingStepBoundarySubtitle is the package's OnboardingStepBoundarySubtitle in the language of msgs.
@@ -18130,7 +12858,9 @@ func (msgs Messages) OnboardingStepBoundarySubtitle() string {
 
 // OnboardingStepBoundaryTitle says "Organizational boundary"
 // in the language the app shows under cx.
-func OnboardingStepBoundaryTitle(cx *core.Scope) string { return For(cx).OnboardingStepBoundaryTitle() }
+func OnboardingStepBoundaryTitle(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepBoundaryTitle)
+}
 
 // OnboardingStepBoundaryTitle is the package's OnboardingStepBoundaryTitle in the language of msgs.
 func (msgs Messages) OnboardingStepBoundaryTitle() string {
@@ -18140,7 +12870,7 @@ func (msgs Messages) OnboardingStepBoundaryTitle() string {
 // OnboardingStepCompanyCountry says "Country"
 // in the language the app shows under cx.
 func OnboardingStepCompanyCountry(cx *core.Scope) string {
-	return For(cx).OnboardingStepCompanyCountry()
+	return textFor(cx, textOnboardingStepCompanyCountry)
 }
 
 // OnboardingStepCompanyCountry is the package's OnboardingStepCompanyCountry in the language of msgs.
@@ -18151,7 +12881,7 @@ func (msgs Messages) OnboardingStepCompanyCountry() string {
 // OnboardingStepCompanyIndustry says "Industry"
 // in the language the app shows under cx.
 func OnboardingStepCompanyIndustry(cx *core.Scope) string {
-	return For(cx).OnboardingStepCompanyIndustry()
+	return textFor(cx, textOnboardingStepCompanyIndustry)
 }
 
 // OnboardingStepCompanyIndustry is the package's OnboardingStepCompanyIndustry in the language of msgs.
@@ -18162,7 +12892,7 @@ func (msgs Messages) OnboardingStepCompanyIndustry() string {
 // OnboardingStepCompanyIndustryPlaceholder says "Select industry…"
 // in the language the app shows under cx.
 func OnboardingStepCompanyIndustryPlaceholder(cx *core.Scope) string {
-	return For(cx).OnboardingStepCompanyIndustryPlaceholder()
+	return textFor(cx, textOnboardingStepCompanyIndustryPlaceholder)
 }
 
 // OnboardingStepCompanyIndustryPlaceholder is the package's OnboardingStepCompanyIndustryPlaceholder in the language of msgs.
@@ -18172,7 +12902,9 @@ func (msgs Messages) OnboardingStepCompanyIndustryPlaceholder() string {
 
 // OnboardingStepCompanyNameEn says "English name"
 // in the language the app shows under cx.
-func OnboardingStepCompanyNameEn(cx *core.Scope) string { return For(cx).OnboardingStepCompanyNameEn() }
+func OnboardingStepCompanyNameEn(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepCompanyNameEn)
+}
 
 // OnboardingStepCompanyNameEn is the package's OnboardingStepCompanyNameEn in the language of msgs.
 func (msgs Messages) OnboardingStepCompanyNameEn() string {
@@ -18182,7 +12914,7 @@ func (msgs Messages) OnboardingStepCompanyNameEn() string {
 // OnboardingStepCompanyNameHint says "At least one of Chinese / English name is required."
 // in the language the app shows under cx.
 func OnboardingStepCompanyNameHint(cx *core.Scope) string {
-	return For(cx).OnboardingStepCompanyNameHint()
+	return textFor(cx, textOnboardingStepCompanyNameHint)
 }
 
 // OnboardingStepCompanyNameHint is the package's OnboardingStepCompanyNameHint in the language of msgs.
@@ -18192,7 +12924,9 @@ func (msgs Messages) OnboardingStepCompanyNameHint() string {
 
 // OnboardingStepCompanyNameZh says "Chinese name"
 // in the language the app shows under cx.
-func OnboardingStepCompanyNameZh(cx *core.Scope) string { return For(cx).OnboardingStepCompanyNameZh() }
+func OnboardingStepCompanyNameZh(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepCompanyNameZh)
+}
 
 // OnboardingStepCompanyNameZh is the package's OnboardingStepCompanyNameZh in the language of msgs.
 func (msgs Messages) OnboardingStepCompanyNameZh() string {
@@ -18202,7 +12936,7 @@ func (msgs Messages) OnboardingStepCompanyNameZh() string {
 // OnboardingStepCompanySubtitle says "Tell us about your organization. This sets the boundary for the inventory report."
 // in the language the app shows under cx.
 func OnboardingStepCompanySubtitle(cx *core.Scope) string {
-	return For(cx).OnboardingStepCompanySubtitle()
+	return textFor(cx, textOnboardingStepCompanySubtitle)
 }
 
 // OnboardingStepCompanySubtitle is the package's OnboardingStepCompanySubtitle in the language of msgs.
@@ -18212,7 +12946,9 @@ func (msgs Messages) OnboardingStepCompanySubtitle() string {
 
 // OnboardingStepCompanyTitle says "Company info"
 // in the language the app shows under cx.
-func OnboardingStepCompanyTitle(cx *core.Scope) string { return For(cx).OnboardingStepCompanyTitle() }
+func OnboardingStepCompanyTitle(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepCompanyTitle)
+}
 
 // OnboardingStepCompanyTitle is the package's OnboardingStepCompanyTitle in the language of msgs.
 func (msgs Messages) OnboardingStepCompanyTitle() string {
@@ -18221,7 +12957,9 @@ func (msgs Messages) OnboardingStepCompanyTitle() string {
 
 // OnboardingStepSiteAddress says "Address"
 // in the language the app shows under cx.
-func OnboardingStepSiteAddress(cx *core.Scope) string { return For(cx).OnboardingStepSiteAddress() }
+func OnboardingStepSiteAddress(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepSiteAddress)
+}
 
 // OnboardingStepSiteAddress is the package's OnboardingStepSiteAddress in the language of msgs.
 func (msgs Messages) OnboardingStepSiteAddress() string {
@@ -18230,14 +12968,16 @@ func (msgs Messages) OnboardingStepSiteAddress() string {
 
 // OnboardingStepSiteBody says "A site is a physical location (factory, office, warehouse). You'll add more later."
 // in the language the app shows under cx.
-func OnboardingStepSiteBody(cx *core.Scope) string { return For(cx).OnboardingStepSiteBody() }
+func OnboardingStepSiteBody(cx *core.Scope) string { return textFor(cx, textOnboardingStepSiteBody) }
 
 // OnboardingStepSiteBody is the package's OnboardingStepSiteBody in the language of msgs.
 func (msgs Messages) OnboardingStepSiteBody() string { return msgs.text(textOnboardingStepSiteBody) }
 
 // OnboardingStepSiteCountry says "Country code"
 // in the language the app shows under cx.
-func OnboardingStepSiteCountry(cx *core.Scope) string { return For(cx).OnboardingStepSiteCountry() }
+func OnboardingStepSiteCountry(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepSiteCountry)
+}
 
 // OnboardingStepSiteCountry is the package's OnboardingStepSiteCountry in the language of msgs.
 func (msgs Messages) OnboardingStepSiteCountry() string {
@@ -18246,7 +12986,9 @@ func (msgs Messages) OnboardingStepSiteCountry() string {
 
 // OnboardingStepSiteNameEn says "Site name (English)"
 // in the language the app shows under cx.
-func OnboardingStepSiteNameEn(cx *core.Scope) string { return For(cx).OnboardingStepSiteNameEn() }
+func OnboardingStepSiteNameEn(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepSiteNameEn)
+}
 
 // OnboardingStepSiteNameEn is the package's OnboardingStepSiteNameEn in the language of msgs.
 func (msgs Messages) OnboardingStepSiteNameEn() string {
@@ -18255,7 +12997,9 @@ func (msgs Messages) OnboardingStepSiteNameEn() string {
 
 // OnboardingStepSiteNameZh says "Site name (中文)"
 // in the language the app shows under cx.
-func OnboardingStepSiteNameZh(cx *core.Scope) string { return For(cx).OnboardingStepSiteNameZh() }
+func OnboardingStepSiteNameZh(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepSiteNameZh)
+}
 
 // OnboardingStepSiteNameZh is the package's OnboardingStepSiteNameZh in the language of msgs.
 func (msgs Messages) OnboardingStepSiteNameZh() string {
@@ -18264,7 +13008,9 @@ func (msgs Messages) OnboardingStepSiteNameZh() string {
 
 // OnboardingStepSiteSubtitle says "A site is a physical location: factory, office, warehouse. You'll add more after onboarding."
 // in the language the app shows under cx.
-func OnboardingStepSiteSubtitle(cx *core.Scope) string { return For(cx).OnboardingStepSiteSubtitle() }
+func OnboardingStepSiteSubtitle(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepSiteSubtitle)
+}
 
 // OnboardingStepSiteSubtitle is the package's OnboardingStepSiteSubtitle in the language of msgs.
 func (msgs Messages) OnboardingStepSiteSubtitle() string {
@@ -18273,21 +13019,23 @@ func (msgs Messages) OnboardingStepSiteSubtitle() string {
 
 // OnboardingStepSiteTitle says "Add your first site"
 // in the language the app shows under cx.
-func OnboardingStepSiteTitle(cx *core.Scope) string { return For(cx).OnboardingStepSiteTitle() }
+func OnboardingStepSiteTitle(cx *core.Scope) string { return textFor(cx, textOnboardingStepSiteTitle) }
 
 // OnboardingStepSiteTitle is the package's OnboardingStepSiteTitle in the language of msgs.
 func (msgs Messages) OnboardingStepSiteTitle() string { return msgs.text(textOnboardingStepSiteTitle) }
 
 // OnboardingStepYearBody says "Default is the current year. Select the fiscal year you'll be calculating emissions for."
 // in the language the app shows under cx.
-func OnboardingStepYearBody(cx *core.Scope) string { return For(cx).OnboardingStepYearBody() }
+func OnboardingStepYearBody(cx *core.Scope) string { return textFor(cx, textOnboardingStepYearBody) }
 
 // OnboardingStepYearBody is the package's OnboardingStepYearBody in the language of msgs.
 func (msgs Messages) OnboardingStepYearBody() string { return msgs.text(textOnboardingStepYearBody) }
 
 // OnboardingStepYearSubtitle says "Choose the fiscal year you're calculating emissions for. You can add additional years later."
 // in the language the app shows under cx.
-func OnboardingStepYearSubtitle(cx *core.Scope) string { return For(cx).OnboardingStepYearSubtitle() }
+func OnboardingStepYearSubtitle(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepYearSubtitle)
+}
 
 // OnboardingStepYearSubtitle is the package's OnboardingStepYearSubtitle in the language of msgs.
 func (msgs Messages) OnboardingStepYearSubtitle() string {
@@ -18296,28 +13044,30 @@ func (msgs Messages) OnboardingStepYearSubtitle() string {
 
 // OnboardingStepYearTitle says "Reporting year"
 // in the language the app shows under cx.
-func OnboardingStepYearTitle(cx *core.Scope) string { return For(cx).OnboardingStepYearTitle() }
+func OnboardingStepYearTitle(cx *core.Scope) string { return textFor(cx, textOnboardingStepYearTitle) }
 
 // OnboardingStepYearTitle is the package's OnboardingStepYearTitle in the language of msgs.
 func (msgs Messages) OnboardingStepYearTitle() string { return msgs.text(textOnboardingStepYearTitle) }
 
 // OnboardingTitle says "Onboarding"
 // in the language the app shows under cx.
-func OnboardingTitle(cx *core.Scope) string { return For(cx).OnboardingTitle() }
+func OnboardingTitle(cx *core.Scope) string { return textFor(cx, textOnboardingTitle) }
 
 // OnboardingTitle is the package's OnboardingTitle in the language of msgs.
 func (msgs Messages) OnboardingTitle() string { return msgs.text(textOnboardingTitle) }
 
 // PeriodGranularityAnnual says "Annual"
 // in the language the app shows under cx.
-func PeriodGranularityAnnual(cx *core.Scope) string { return For(cx).PeriodGranularityAnnual() }
+func PeriodGranularityAnnual(cx *core.Scope) string { return textFor(cx, textPeriodGranularityAnnual) }
 
 // PeriodGranularityAnnual is the package's PeriodGranularityAnnual in the language of msgs.
 func (msgs Messages) PeriodGranularityAnnual() string { return msgs.text(textPeriodGranularityAnnual) }
 
 // PeriodGranularityMonthly says "Monthly"
 // in the language the app shows under cx.
-func PeriodGranularityMonthly(cx *core.Scope) string { return For(cx).PeriodGranularityMonthly() }
+func PeriodGranularityMonthly(cx *core.Scope) string {
+	return textFor(cx, textPeriodGranularityMonthly)
+}
 
 // PeriodGranularityMonthly is the package's PeriodGranularityMonthly in the language of msgs.
 func (msgs Messages) PeriodGranularityMonthly() string {
@@ -18326,7 +13076,9 @@ func (msgs Messages) PeriodGranularityMonthly() string {
 
 // PeriodGranularityQuarterly says "Quarterly"
 // in the language the app shows under cx.
-func PeriodGranularityQuarterly(cx *core.Scope) string { return For(cx).PeriodGranularityQuarterly() }
+func PeriodGranularityQuarterly(cx *core.Scope) string {
+	return textFor(cx, textPeriodGranularityQuarterly)
+}
 
 // PeriodGranularityQuarterly is the package's PeriodGranularityQuarterly in the language of msgs.
 func (msgs Messages) PeriodGranularityQuarterly() string {
@@ -18335,7 +13087,7 @@ func (msgs Messages) PeriodGranularityQuarterly() string {
 
 // PhaseTwo says "This screen lands in Phase 2."
 // in the language the app shows under cx.
-func PhaseTwo(cx *core.Scope) string { return For(cx).PhaseTwo() }
+func PhaseTwo(cx *core.Scope) string { return textFor(cx, textPhaseTwo) }
 
 // PhaseTwo is the package's PhaseTwo in the language of msgs.
 func (msgs Messages) PhaseTwo() string { return msgs.text(textPhaseTwo) }
@@ -18343,7 +13095,7 @@ func (msgs Messages) PhaseTwo() string { return msgs.text(textPhaseTwo) }
 // ProviderGuidanceAnthropicLatency says "Higher latency from CN"
 // in the language the app shows under cx.
 func ProviderGuidanceAnthropicLatency(cx *core.Scope) string {
-	return For(cx).ProviderGuidanceAnthropicLatency()
+	return textFor(cx, textProviderGuidanceAnthropicLatency)
 }
 
 // ProviderGuidanceAnthropicLatency is the package's ProviderGuidanceAnthropicLatency in the language of msgs.
@@ -18354,7 +13106,7 @@ func (msgs Messages) ProviderGuidanceAnthropicLatency() string {
 // ProviderGuidanceAnthropicNote says "Global endpoint; expect higher latency from China."
 // in the language the app shows under cx.
 func ProviderGuidanceAnthropicNote(cx *core.Scope) string {
-	return For(cx).ProviderGuidanceAnthropicNote()
+	return textFor(cx, textProviderGuidanceAnthropicNote)
 }
 
 // ProviderGuidanceAnthropicNote is the package's ProviderGuidanceAnthropicNote in the language of msgs.
@@ -18365,7 +13117,7 @@ func (msgs Messages) ProviderGuidanceAnthropicNote() string {
 // ProviderGuidanceDeepseekLatency says "Typically faster from CN"
 // in the language the app shows under cx.
 func ProviderGuidanceDeepseekLatency(cx *core.Scope) string {
-	return For(cx).ProviderGuidanceDeepseekLatency()
+	return textFor(cx, textProviderGuidanceDeepseekLatency)
 }
 
 // ProviderGuidanceDeepseekLatency is the package's ProviderGuidanceDeepseekLatency in the language of msgs.
@@ -18376,7 +13128,7 @@ func (msgs Messages) ProviderGuidanceDeepseekLatency() string {
 // ProviderGuidanceDeepseekNote says "Low latency from China. Strong Chinese. Pay-per-token, low cost."
 // in the language the app shows under cx.
 func ProviderGuidanceDeepseekNote(cx *core.Scope) string {
-	return For(cx).ProviderGuidanceDeepseekNote()
+	return textFor(cx, textProviderGuidanceDeepseekNote)
 }
 
 // ProviderGuidanceDeepseekNote is the package's ProviderGuidanceDeepseekNote in the language of msgs.
@@ -18387,7 +13139,7 @@ func (msgs Messages) ProviderGuidanceDeepseekNote() string {
 // ProviderGuidanceOpenaiLatency says "Higher latency from CN"
 // in the language the app shows under cx.
 func ProviderGuidanceOpenaiLatency(cx *core.Scope) string {
-	return For(cx).ProviderGuidanceOpenaiLatency()
+	return textFor(cx, textProviderGuidanceOpenaiLatency)
 }
 
 // ProviderGuidanceOpenaiLatency is the package's ProviderGuidanceOpenaiLatency in the language of msgs.
@@ -18397,7 +13149,9 @@ func (msgs Messages) ProviderGuidanceOpenaiLatency() string {
 
 // ProviderGuidanceOpenaiNote says "Global endpoint; expect higher latency from China."
 // in the language the app shows under cx.
-func ProviderGuidanceOpenaiNote(cx *core.Scope) string { return For(cx).ProviderGuidanceOpenaiNote() }
+func ProviderGuidanceOpenaiNote(cx *core.Scope) string {
+	return textFor(cx, textProviderGuidanceOpenaiNote)
+}
 
 // ProviderGuidanceOpenaiNote is the package's ProviderGuidanceOpenaiNote in the language of msgs.
 func (msgs Messages) ProviderGuidanceOpenaiNote() string {
@@ -18407,7 +13161,7 @@ func (msgs Messages) ProviderGuidanceOpenaiNote() string {
 // QuestionnaireExportPdfButton says "Export PDF"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfButton(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfButton()
+	return textFor(cx, textQuestionnaireExportPdfButton)
 }
 
 // QuestionnaireExportPdfButton is the package's QuestionnaireExportPdfButton in the language of msgs.
@@ -18418,7 +13172,7 @@ func (msgs Messages) QuestionnaireExportPdfButton() string {
 // QuestionnaireExportPdfCancel says "Cancel"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfCancel(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfCancel()
+	return textFor(cx, textQuestionnaireExportPdfCancel)
 }
 
 // QuestionnaireExportPdfCancel is the package's QuestionnaireExportPdfCancel in the language of msgs.
@@ -18429,7 +13183,7 @@ func (msgs Messages) QuestionnaireExportPdfCancel() string {
 // QuestionnaireExportPdfConfirm says "Export"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfConfirm(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfConfirm()
+	return textFor(cx, textQuestionnaireExportPdfConfirm)
 }
 
 // QuestionnaireExportPdfConfirm is the package's QuestionnaireExportPdfConfirm in the language of msgs.
@@ -18440,7 +13194,7 @@ func (msgs Messages) QuestionnaireExportPdfConfirm() string {
 // QuestionnaireExportPdfDialogHeading says "Export questionnaire as PDF"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfDialogHeading(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfDialogHeading()
+	return textFor(cx, textQuestionnaireExportPdfDialogHeading)
 }
 
 // QuestionnaireExportPdfDialogHeading is the package's QuestionnaireExportPdfDialogHeading in the language of msgs.
@@ -18451,7 +13205,7 @@ func (msgs Messages) QuestionnaireExportPdfDialogHeading() string {
 // QuestionnaireExportPdfDialogSubheading says "Pick the export language."
 // in the language the app shows under cx.
 func QuestionnaireExportPdfDialogSubheading(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfDialogSubheading()
+	return textFor(cx, textQuestionnaireExportPdfDialogSubheading)
 }
 
 // QuestionnaireExportPdfDialogSubheading is the package's QuestionnaireExportPdfDialogSubheading in the language of msgs.
@@ -18486,7 +13240,7 @@ func (msgs Messages) QuestionnaireExportPdfFailed(message string) string {
 // QuestionnaireExportPdfLangEn says "English"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfLangEn(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfLangEn()
+	return textFor(cx, textQuestionnaireExportPdfLangEn)
 }
 
 // QuestionnaireExportPdfLangEn is the package's QuestionnaireExportPdfLangEn in the language of msgs.
@@ -18497,7 +13251,7 @@ func (msgs Messages) QuestionnaireExportPdfLangEn() string {
 // QuestionnaireExportPdfLangLabel says "Language"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfLangLabel(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfLangLabel()
+	return textFor(cx, textQuestionnaireExportPdfLangLabel)
 }
 
 // QuestionnaireExportPdfLangLabel is the package's QuestionnaireExportPdfLangLabel in the language of msgs.
@@ -18508,7 +13262,7 @@ func (msgs Messages) QuestionnaireExportPdfLangLabel() string {
 // QuestionnaireExportPdfLangZh says "Chinese (zh-CN)"
 // in the language the app shows under cx.
 func QuestionnaireExportPdfLangZh(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfLangZh()
+	return textFor(cx, textQuestionnaireExportPdfLangZh)
 }
 
 // QuestionnaireExportPdfLangZh is the package's QuestionnaireExportPdfLangZh in the language of msgs.
@@ -18519,7 +13273,7 @@ func (msgs Messages) QuestionnaireExportPdfLangZh() string {
 // QuestionnaireExportPdfPending says "Generating PDF..."
 // in the language the app shows under cx.
 func QuestionnaireExportPdfPending(cx *core.Scope) string {
-	return For(cx).QuestionnaireExportPdfPending()
+	return textFor(cx, textQuestionnaireExportPdfPending)
 }
 
 // QuestionnaireExportPdfPending is the package's QuestionnaireExportPdfPending in the language of msgs.
@@ -18554,7 +13308,7 @@ func (msgs Messages) QuestionnaireExportPdfSuccess(path string) string {
 // QuestionnairePdfCoverDueDate says "Due date"
 // in the language the app shows under cx.
 func QuestionnairePdfCoverDueDate(cx *core.Scope) string {
-	return For(cx).QuestionnairePdfCoverDueDate()
+	return textFor(cx, textQuestionnairePdfCoverDueDate)
 }
 
 // QuestionnairePdfCoverDueDate is the package's QuestionnairePdfCoverDueDate in the language of msgs.
@@ -18565,7 +13319,7 @@ func (msgs Messages) QuestionnairePdfCoverDueDate() string {
 // QuestionnairePdfCoverGeneratedAt says "Generated"
 // in the language the app shows under cx.
 func QuestionnairePdfCoverGeneratedAt(cx *core.Scope) string {
-	return For(cx).QuestionnairePdfCoverGeneratedAt()
+	return textFor(cx, textQuestionnairePdfCoverGeneratedAt)
 }
 
 // QuestionnairePdfCoverGeneratedAt is the package's QuestionnairePdfCoverGeneratedAt in the language of msgs.
@@ -18575,14 +13329,16 @@ func (msgs Messages) QuestionnairePdfCoverGeneratedAt() string {
 
 // QuestionnairePdfDraft says "DRAFT"
 // in the language the app shows under cx.
-func QuestionnairePdfDraft(cx *core.Scope) string { return For(cx).QuestionnairePdfDraft() }
+func QuestionnairePdfDraft(cx *core.Scope) string { return textFor(cx, textQuestionnairePdfDraft) }
 
 // QuestionnairePdfDraft is the package's QuestionnairePdfDraft in the language of msgs.
 func (msgs Messages) QuestionnairePdfDraft() string { return msgs.text(textQuestionnairePdfDraft) }
 
 // QuestionnairePdfFinalized says "Finalized"
 // in the language the app shows under cx.
-func QuestionnairePdfFinalized(cx *core.Scope) string { return For(cx).QuestionnairePdfFinalized() }
+func QuestionnairePdfFinalized(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairePdfFinalized)
+}
 
 // QuestionnairePdfFinalized is the package's QuestionnairePdfFinalized in the language of msgs.
 func (msgs Messages) QuestionnairePdfFinalized() string {
@@ -18592,7 +13348,7 @@ func (msgs Messages) QuestionnairePdfFinalized() string {
 // QuestionnairePdfSourceSummary says "Source"
 // in the language the app shows under cx.
 func QuestionnairePdfSourceSummary(cx *core.Scope) string {
-	return For(cx).QuestionnairePdfSourceSummary()
+	return textFor(cx, textQuestionnairePdfSourceSummary)
 }
 
 // QuestionnairePdfSourceSummary is the package's QuestionnairePdfSourceSummary in the language of msgs.
@@ -18602,7 +13358,9 @@ func (msgs Messages) QuestionnairePdfSourceSummary() string {
 
 // QuestionnairePdfTocHeading says "Table of contents"
 // in the language the app shows under cx.
-func QuestionnairePdfTocHeading(cx *core.Scope) string { return For(cx).QuestionnairePdfTocHeading() }
+func QuestionnairePdfTocHeading(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairePdfTocHeading)
+}
 
 // QuestionnairePdfTocHeading is the package's QuestionnairePdfTocHeading in the language of msgs.
 func (msgs Messages) QuestionnairePdfTocHeading() string {
@@ -18611,7 +13369,9 @@ func (msgs Messages) QuestionnairePdfTocHeading() string {
 
 // QuestionnairePdfUnanswered says "(Unanswered)"
 // in the language the app shows under cx.
-func QuestionnairePdfUnanswered(cx *core.Scope) string { return For(cx).QuestionnairePdfUnanswered() }
+func QuestionnairePdfUnanswered(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairePdfUnanswered)
+}
 
 // QuestionnairePdfUnanswered is the package's QuestionnairePdfUnanswered in the language of msgs.
 func (msgs Messages) QuestionnairePdfUnanswered() string {
@@ -18620,7 +13380,9 @@ func (msgs Messages) QuestionnairePdfUnanswered() string {
 
 // QuestionnairePdfUnspecified says "Unspecified"
 // in the language the app shows under cx.
-func QuestionnairePdfUnspecified(cx *core.Scope) string { return For(cx).QuestionnairePdfUnspecified() }
+func QuestionnairePdfUnspecified(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairePdfUnspecified)
+}
 
 // QuestionnairePdfUnspecified is the package's QuestionnairePdfUnspecified in the language of msgs.
 func (msgs Messages) QuestionnairePdfUnspecified() string {
@@ -18654,7 +13416,7 @@ func (msgs Messages) QuestionnairesAnswerProgress(answered string, count string)
 // QuestionnairesAnswerSaveFailed says "Could not save the answer"
 // in the language the app shows under cx.
 func QuestionnairesAnswerSaveFailed(cx *core.Scope) string {
-	return For(cx).QuestionnairesAnswerSaveFailed()
+	return textFor(cx, textQuestionnairesAnswerSaveFailed)
 }
 
 // QuestionnairesAnswerSaveFailed is the package's QuestionnairesAnswerSaveFailed in the language of msgs.
@@ -18664,7 +13426,9 @@ func (msgs Messages) QuestionnairesAnswerSaveFailed() string {
 
 // QuestionnairesAnswerSaved says "Answer saved"
 // in the language the app shows under cx.
-func QuestionnairesAnswerSaved(cx *core.Scope) string { return For(cx).QuestionnairesAnswerSaved() }
+func QuestionnairesAnswerSaved(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesAnswerSaved)
+}
 
 // QuestionnairesAnswerSaved is the package's QuestionnairesAnswerSaved in the language of msgs.
 func (msgs Messages) QuestionnairesAnswerSaved() string {
@@ -18674,7 +13438,7 @@ func (msgs Messages) QuestionnairesAnswerSaved() string {
 // QuestionnairesDetailAnswerPending says "Phase 2.2b will generate answers here."
 // in the language the app shows under cx.
 func QuestionnairesDetailAnswerPending(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailAnswerPending()
+	return textFor(cx, textQuestionnairesDetailAnswerPending)
 }
 
 // QuestionnairesDetailAnswerPending is the package's QuestionnairesDetailAnswerPending in the language of msgs.
@@ -18684,7 +13448,9 @@ func (msgs Messages) QuestionnairesDetailAnswerPending() string {
 
 // QuestionnairesDetailBack says "← Disclosure filings"
 // in the language the app shows under cx.
-func QuestionnairesDetailBack(cx *core.Scope) string { return For(cx).QuestionnairesDetailBack() }
+func QuestionnairesDetailBack(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesDetailBack)
+}
 
 // QuestionnairesDetailBack is the package's QuestionnairesDetailBack in the language of msgs.
 func (msgs Messages) QuestionnairesDetailBack() string {
@@ -18694,7 +13460,7 @@ func (msgs Messages) QuestionnairesDetailBack() string {
 // QuestionnairesDetailCategorical says "Short answer"
 // in the language the app shows under cx.
 func QuestionnairesDetailCategorical(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailCategorical()
+	return textFor(cx, textQuestionnairesDetailCategorical)
 }
 
 // QuestionnairesDetailCategorical is the package's QuestionnairesDetailCategorical in the language of msgs.
@@ -18704,7 +13470,9 @@ func (msgs Messages) QuestionnairesDetailCategorical() string {
 
 // QuestionnairesDetailClose says "Close"
 // in the language the app shows under cx.
-func QuestionnairesDetailClose(cx *core.Scope) string { return For(cx).QuestionnairesDetailClose() }
+func QuestionnairesDetailClose(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesDetailClose)
+}
 
 // QuestionnairesDetailClose is the package's QuestionnairesDetailClose in the language of msgs.
 func (msgs Messages) QuestionnairesDetailClose() string {
@@ -18714,7 +13482,7 @@ func (msgs Messages) QuestionnairesDetailClose() string {
 // QuestionnairesDetailInventoryEmptyBody says "Record electricity, fuel, freight, etc. for that year first so the AI has a basis to draft answers from."
 // in the language the app shows under cx.
 func QuestionnairesDetailInventoryEmptyBody(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailInventoryEmptyBody()
+	return textFor(cx, textQuestionnairesDetailInventoryEmptyBody)
 }
 
 // QuestionnairesDetailInventoryEmptyBody is the package's QuestionnairesDetailInventoryEmptyBody in the language of msgs.
@@ -18725,7 +13493,7 @@ func (msgs Messages) QuestionnairesDetailInventoryEmptyBody() string {
 // QuestionnairesDetailInventoryEmptyCta says "Add activity data →"
 // in the language the app shows under cx.
 func QuestionnairesDetailInventoryEmptyCta(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailInventoryEmptyCta()
+	return textFor(cx, textQuestionnairesDetailInventoryEmptyCta)
 }
 
 // QuestionnairesDetailInventoryEmptyCta is the package's QuestionnairesDetailInventoryEmptyCta in the language of msgs.
@@ -18759,7 +13527,9 @@ func (msgs Messages) QuestionnairesDetailInventoryEmptyTitle(year string) string
 
 // QuestionnairesDetailKind says "Type"
 // in the language the app shows under cx.
-func QuestionnairesDetailKind(cx *core.Scope) string { return For(cx).QuestionnairesDetailKind() }
+func QuestionnairesDetailKind(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesDetailKind)
+}
 
 // QuestionnairesDetailKind is the package's QuestionnairesDetailKind in the language of msgs.
 func (msgs Messages) QuestionnairesDetailKind() string {
@@ -18769,7 +13539,7 @@ func (msgs Messages) QuestionnairesDetailKind() string {
 // QuestionnairesDetailNarrative says "Narrative"
 // in the language the app shows under cx.
 func QuestionnairesDetailNarrative(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailNarrative()
+	return textFor(cx, textQuestionnairesDetailNarrative)
 }
 
 // QuestionnairesDetailNarrative is the package's QuestionnairesDetailNarrative in the language of msgs.
@@ -18780,7 +13550,7 @@ func (msgs Messages) QuestionnairesDetailNarrative() string {
 // QuestionnairesDetailNotFound says "Disclosure filing not found"
 // in the language the app shows under cx.
 func QuestionnairesDetailNotFound(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailNotFound()
+	return textFor(cx, textQuestionnairesDetailNotFound)
 }
 
 // QuestionnairesDetailNotFound is the package's QuestionnairesDetailNotFound in the language of msgs.
@@ -18791,7 +13561,7 @@ func (msgs Messages) QuestionnairesDetailNotFound() string {
 // QuestionnairesDetailNumerical says "Numeric"
 // in the language the app shows under cx.
 func QuestionnairesDetailNumerical(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailNumerical()
+	return textFor(cx, textQuestionnairesDetailNumerical)
 }
 
 // QuestionnairesDetailNumerical is the package's QuestionnairesDetailNumerical in the language of msgs.
@@ -18802,7 +13572,7 @@ func (msgs Messages) QuestionnairesDetailNumerical() string {
 // QuestionnairesDetailPosition says "Cell"
 // in the language the app shows under cx.
 func QuestionnairesDetailPosition(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailPosition()
+	return textFor(cx, textQuestionnairesDetailPosition)
 }
 
 // QuestionnairesDetailPosition is the package's QuestionnairesDetailPosition in the language of msgs.
@@ -18813,7 +13583,7 @@ func (msgs Messages) QuestionnairesDetailPosition() string {
 // QuestionnairesDetailQuestion says "Question"
 // in the language the app shows under cx.
 func QuestionnairesDetailQuestion(cx *core.Scope) string {
-	return For(cx).QuestionnairesDetailQuestion()
+	return textFor(cx, textQuestionnairesDetailQuestion)
 }
 
 // QuestionnairesDetailQuestion is the package's QuestionnairesDetailQuestion in the language of msgs.
@@ -18823,7 +13593,9 @@ func (msgs Messages) QuestionnairesDetailQuestion() string {
 
 // QuestionnairesDetailSelect says "Pick a question to edit its answer."
 // in the language the app shows under cx.
-func QuestionnairesDetailSelect(cx *core.Scope) string { return For(cx).QuestionnairesDetailSelect() }
+func QuestionnairesDetailSelect(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesDetailSelect)
+}
 
 // QuestionnairesDetailSelect is the package's QuestionnairesDetailSelect in the language of msgs.
 func (msgs Messages) QuestionnairesDetailSelect() string {
@@ -18832,7 +13604,9 @@ func (msgs Messages) QuestionnairesDetailSelect() string {
 
 // QuestionnairesDetailUnit says "Unit"
 // in the language the app shows under cx.
-func QuestionnairesDetailUnit(cx *core.Scope) string { return For(cx).QuestionnairesDetailUnit() }
+func QuestionnairesDetailUnit(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesDetailUnit)
+}
 
 // QuestionnairesDetailUnit is the package's QuestionnairesDetailUnit in the language of msgs.
 func (msgs Messages) QuestionnairesDetailUnit() string {
@@ -18865,21 +13639,23 @@ func (msgs Messages) QuestionnairesDueDate(date string) string {
 
 // QuestionnairesEmpty says "No disclosure filings yet"
 // in the language the app shows under cx.
-func QuestionnairesEmpty(cx *core.Scope) string { return For(cx).QuestionnairesEmpty() }
+func QuestionnairesEmpty(cx *core.Scope) string { return textFor(cx, textQuestionnairesEmpty) }
 
 // QuestionnairesEmpty is the package's QuestionnairesEmpty in the language of msgs.
 func (msgs Messages) QuestionnairesEmpty() string { return msgs.text(textQuestionnairesEmpty) }
 
 // QuestionnairesEmptyBody says "A disclosure filing starts from a customer's .xlsx worksheet: import it, review the answers, then export the finished workbook."
 // in the language the app shows under cx.
-func QuestionnairesEmptyBody(cx *core.Scope) string { return For(cx).QuestionnairesEmptyBody() }
+func QuestionnairesEmptyBody(cx *core.Scope) string { return textFor(cx, textQuestionnairesEmptyBody) }
 
 // QuestionnairesEmptyBody is the package's QuestionnairesEmptyBody in the language of msgs.
 func (msgs Messages) QuestionnairesEmptyBody() string { return msgs.text(textQuestionnairesEmptyBody) }
 
 // QuestionnairesFilterClear says "Clear filters"
 // in the language the app shows under cx.
-func QuestionnairesFilterClear(cx *core.Scope) string { return For(cx).QuestionnairesFilterClear() }
+func QuestionnairesFilterClear(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesFilterClear)
+}
 
 // QuestionnairesFilterClear is the package's QuestionnairesFilterClear in the language of msgs.
 func (msgs Messages) QuestionnairesFilterClear() string {
@@ -18888,7 +13664,9 @@ func (msgs Messages) QuestionnairesFilterClear() string {
 
 // QuestionnairesFilterEmpty says "No matching disclosure filings"
 // in the language the app shows under cx.
-func QuestionnairesFilterEmpty(cx *core.Scope) string { return For(cx).QuestionnairesFilterEmpty() }
+func QuestionnairesFilterEmpty(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesFilterEmpty)
+}
 
 // QuestionnairesFilterEmpty is the package's QuestionnairesFilterEmpty in the language of msgs.
 func (msgs Messages) QuestionnairesFilterEmpty() string {
@@ -18898,7 +13676,7 @@ func (msgs Messages) QuestionnairesFilterEmpty() string {
 // QuestionnairesFilterStatusAll says "All statuses"
 // in the language the app shows under cx.
 func QuestionnairesFilterStatusAll(cx *core.Scope) string {
-	return For(cx).QuestionnairesFilterStatusAll()
+	return textFor(cx, textQuestionnairesFilterStatusAll)
 }
 
 // QuestionnairesFilterStatusAll is the package's QuestionnairesFilterStatusAll in the language of msgs.
@@ -18909,7 +13687,7 @@ func (msgs Messages) QuestionnairesFilterStatusAll() string {
 // QuestionnairesFinalizeButton says "Finalize answers"
 // in the language the app shows under cx.
 func QuestionnairesFinalizeButton(cx *core.Scope) string {
-	return For(cx).QuestionnairesFinalizeButton()
+	return textFor(cx, textQuestionnairesFinalizeButton)
 }
 
 // QuestionnairesFinalizeButton is the package's QuestionnairesFinalizeButton in the language of msgs.
@@ -18967,7 +13745,7 @@ func (msgs Messages) QuestionnairesListCountOne(count string) string {
 
 // QuestionnairesNewButton says "New disclosure filing"
 // in the language the app shows under cx.
-func QuestionnairesNewButton(cx *core.Scope) string { return For(cx).QuestionnairesNewButton() }
+func QuestionnairesNewButton(cx *core.Scope) string { return textFor(cx, textQuestionnairesNewButton) }
 
 // QuestionnairesNewButton is the package's QuestionnairesNewButton in the language of msgs.
 func (msgs Messages) QuestionnairesNewButton() string { return msgs.text(textQuestionnairesNewButton) }
@@ -18999,7 +13777,7 @@ func (msgs Messages) QuestionnairesQuestionCount(count string) string {
 // QuestionnairesSearchPlaceholder says "Search customer name"
 // in the language the app shows under cx.
 func QuestionnairesSearchPlaceholder(cx *core.Scope) string {
-	return For(cx).QuestionnairesSearchPlaceholder()
+	return textFor(cx, textQuestionnairesSearchPlaceholder)
 }
 
 // QuestionnairesSearchPlaceholder is the package's QuestionnairesSearchPlaceholder in the language of msgs.
@@ -19009,7 +13787,9 @@ func (msgs Messages) QuestionnairesSearchPlaceholder() string {
 
 // QuestionnairesSelectDetail says "Select a disclosure filing to inspect and answer its questions."
 // in the language the app shows under cx.
-func QuestionnairesSelectDetail(cx *core.Scope) string { return For(cx).QuestionnairesSelectDetail() }
+func QuestionnairesSelectDetail(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesSelectDetail)
+}
 
 // QuestionnairesSelectDetail is the package's QuestionnairesSelectDetail in the language of msgs.
 func (msgs Messages) QuestionnairesSelectDetail() string {
@@ -19018,7 +13798,9 @@ func (msgs Messages) QuestionnairesSelectDetail() string {
 
 // QuestionnairesSortCustomer says "Customer A→Z"
 // in the language the app shows under cx.
-func QuestionnairesSortCustomer(cx *core.Scope) string { return For(cx).QuestionnairesSortCustomer() }
+func QuestionnairesSortCustomer(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesSortCustomer)
+}
 
 // QuestionnairesSortCustomer is the package's QuestionnairesSortCustomer in the language of msgs.
 func (msgs Messages) QuestionnairesSortCustomer() string {
@@ -19027,14 +13809,16 @@ func (msgs Messages) QuestionnairesSortCustomer() string {
 
 // QuestionnairesSortDue says "Due date"
 // in the language the app shows under cx.
-func QuestionnairesSortDue(cx *core.Scope) string { return For(cx).QuestionnairesSortDue() }
+func QuestionnairesSortDue(cx *core.Scope) string { return textFor(cx, textQuestionnairesSortDue) }
 
 // QuestionnairesSortDue is the package's QuestionnairesSortDue in the language of msgs.
 func (msgs Messages) QuestionnairesSortDue() string { return msgs.text(textQuestionnairesSortDue) }
 
 // QuestionnairesSortOldest says "Oldest first"
 // in the language the app shows under cx.
-func QuestionnairesSortOldest(cx *core.Scope) string { return For(cx).QuestionnairesSortOldest() }
+func QuestionnairesSortOldest(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesSortOldest)
+}
 
 // QuestionnairesSortOldest is the package's QuestionnairesSortOldest in the language of msgs.
 func (msgs Messages) QuestionnairesSortOldest() string {
@@ -19043,7 +13827,9 @@ func (msgs Messages) QuestionnairesSortOldest() string {
 
 // QuestionnairesSortQuestions says "Question count"
 // in the language the app shows under cx.
-func QuestionnairesSortQuestions(cx *core.Scope) string { return For(cx).QuestionnairesSortQuestions() }
+func QuestionnairesSortQuestions(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesSortQuestions)
+}
 
 // QuestionnairesSortQuestions is the package's QuestionnairesSortQuestions in the language of msgs.
 func (msgs Messages) QuestionnairesSortQuestions() string {
@@ -19052,7 +13838,9 @@ func (msgs Messages) QuestionnairesSortQuestions() string {
 
 // QuestionnairesSortRecent says "Most recent"
 // in the language the app shows under cx.
-func QuestionnairesSortRecent(cx *core.Scope) string { return For(cx).QuestionnairesSortRecent() }
+func QuestionnairesSortRecent(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesSortRecent)
+}
 
 // QuestionnairesSortRecent is the package's QuestionnairesSortRecent in the language of msgs.
 func (msgs Messages) QuestionnairesSortRecent() string {
@@ -19062,7 +13850,7 @@ func (msgs Messages) QuestionnairesSortRecent() string {
 // QuestionnairesStatusAnswering says "Answering"
 // in the language the app shows under cx.
 func QuestionnairesStatusAnswering(cx *core.Scope) string {
-	return For(cx).QuestionnairesStatusAnswering()
+	return textFor(cx, textQuestionnairesStatusAnswering)
 }
 
 // QuestionnairesStatusAnswering is the package's QuestionnairesStatusAnswering in the language of msgs.
@@ -19073,7 +13861,7 @@ func (msgs Messages) QuestionnairesStatusAnswering() string {
 // QuestionnairesStatusExported says "Exported"
 // in the language the app shows under cx.
 func QuestionnairesStatusExported(cx *core.Scope) string {
-	return For(cx).QuestionnairesStatusExported()
+	return textFor(cx, textQuestionnairesStatusExported)
 }
 
 // QuestionnairesStatusExported is the package's QuestionnairesStatusExported in the language of msgs.
@@ -19084,7 +13872,7 @@ func (msgs Messages) QuestionnairesStatusExported() string {
 // QuestionnairesStatusFinalized says "Finalized"
 // in the language the app shows under cx.
 func QuestionnairesStatusFinalized(cx *core.Scope) string {
-	return For(cx).QuestionnairesStatusFinalized()
+	return textFor(cx, textQuestionnairesStatusFinalized)
 }
 
 // QuestionnairesStatusFinalized is the package's QuestionnairesStatusFinalized in the language of msgs.
@@ -19094,7 +13882,9 @@ func (msgs Messages) QuestionnairesStatusFinalized() string {
 
 // QuestionnairesStatusMapping says "Draft"
 // in the language the app shows under cx.
-func QuestionnairesStatusMapping(cx *core.Scope) string { return For(cx).QuestionnairesStatusMapping() }
+func QuestionnairesStatusMapping(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesStatusMapping)
+}
 
 // QuestionnairesStatusMapping is the package's QuestionnairesStatusMapping in the language of msgs.
 func (msgs Messages) QuestionnairesStatusMapping() string {
@@ -19103,7 +13893,9 @@ func (msgs Messages) QuestionnairesStatusMapping() string {
 
 // QuestionnairesStatusParsing says "Parsing"
 // in the language the app shows under cx.
-func QuestionnairesStatusParsing(cx *core.Scope) string { return For(cx).QuestionnairesStatusParsing() }
+func QuestionnairesStatusParsing(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesStatusParsing)
+}
 
 // QuestionnairesStatusParsing is the package's QuestionnairesStatusParsing in the language of msgs.
 func (msgs Messages) QuestionnairesStatusParsing() string {
@@ -19112,14 +13904,16 @@ func (msgs Messages) QuestionnairesStatusParsing() string {
 
 // QuestionnairesSubtitle says "Filings you send to customers, answered from this inventory."
 // in the language the app shows under cx.
-func QuestionnairesSubtitle(cx *core.Scope) string { return For(cx).QuestionnairesSubtitle() }
+func QuestionnairesSubtitle(cx *core.Scope) string { return textFor(cx, textQuestionnairesSubtitle) }
 
 // QuestionnairesSubtitle is the package's QuestionnairesSubtitle in the language of msgs.
 func (msgs Messages) QuestionnairesSubtitle() string { return msgs.text(textQuestionnairesSubtitle) }
 
 // QuestionnairesTableCustomer says "Customer"
 // in the language the app shows under cx.
-func QuestionnairesTableCustomer(cx *core.Scope) string { return For(cx).QuestionnairesTableCustomer() }
+func QuestionnairesTableCustomer(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesTableCustomer)
+}
 
 // QuestionnairesTableCustomer is the package's QuestionnairesTableCustomer in the language of msgs.
 func (msgs Messages) QuestionnairesTableCustomer() string {
@@ -19128,7 +13922,7 @@ func (msgs Messages) QuestionnairesTableCustomer() string {
 
 // QuestionnairesTableDue says "Due date"
 // in the language the app shows under cx.
-func QuestionnairesTableDue(cx *core.Scope) string { return For(cx).QuestionnairesTableDue() }
+func QuestionnairesTableDue(cx *core.Scope) string { return textFor(cx, textQuestionnairesTableDue) }
 
 // QuestionnairesTableDue is the package's QuestionnairesTableDue in the language of msgs.
 func (msgs Messages) QuestionnairesTableDue() string { return msgs.text(textQuestionnairesTableDue) }
@@ -19136,7 +13930,7 @@ func (msgs Messages) QuestionnairesTableDue() string { return msgs.text(textQues
 // QuestionnairesTableQuestions says "Questions"
 // in the language the app shows under cx.
 func QuestionnairesTableQuestions(cx *core.Scope) string {
-	return For(cx).QuestionnairesTableQuestions()
+	return textFor(cx, textQuestionnairesTableQuestions)
 }
 
 // QuestionnairesTableQuestions is the package's QuestionnairesTableQuestions in the language of msgs.
@@ -19146,7 +13940,9 @@ func (msgs Messages) QuestionnairesTableQuestions() string {
 
 // QuestionnairesTableStatus says "Status"
 // in the language the app shows under cx.
-func QuestionnairesTableStatus(cx *core.Scope) string { return For(cx).QuestionnairesTableStatus() }
+func QuestionnairesTableStatus(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesTableStatus)
+}
 
 // QuestionnairesTableStatus is the package's QuestionnairesTableStatus in the language of msgs.
 func (msgs Messages) QuestionnairesTableStatus() string {
@@ -19155,7 +13951,7 @@ func (msgs Messages) QuestionnairesTableStatus() string {
 
 // QuestionnairesTableYear says "Reporting year"
 // in the language the app shows under cx.
-func QuestionnairesTableYear(cx *core.Scope) string { return For(cx).QuestionnairesTableYear() }
+func QuestionnairesTableYear(cx *core.Scope) string { return textFor(cx, textQuestionnairesTableYear) }
 
 // QuestionnairesTableYear is the package's QuestionnairesTableYear in the language of msgs.
 func (msgs Messages) QuestionnairesTableYear() string { return msgs.text(textQuestionnairesTableYear) }
@@ -19163,7 +13959,7 @@ func (msgs Messages) QuestionnairesTableYear() string { return msgs.text(textQue
 // QuestionnairesWizardCustomer says "Customer name"
 // in the language the app shows under cx.
 func QuestionnairesWizardCustomer(cx *core.Scope) string {
-	return For(cx).QuestionnairesWizardCustomer()
+	return textFor(cx, textQuestionnairesWizardCustomer)
 }
 
 // QuestionnairesWizardCustomer is the package's QuestionnairesWizardCustomer in the language of msgs.
@@ -19173,14 +13969,16 @@ func (msgs Messages) QuestionnairesWizardCustomer() string {
 
 // QuestionnairesWizardDue says "Due date (optional)"
 // in the language the app shows under cx.
-func QuestionnairesWizardDue(cx *core.Scope) string { return For(cx).QuestionnairesWizardDue() }
+func QuestionnairesWizardDue(cx *core.Scope) string { return textFor(cx, textQuestionnairesWizardDue) }
 
 // QuestionnairesWizardDue is the package's QuestionnairesWizardDue in the language of msgs.
 func (msgs Messages) QuestionnairesWizardDue() string { return msgs.text(textQuestionnairesWizardDue) }
 
 // QuestionnairesWizardFailed says "Parsing failed"
 // in the language the app shows under cx.
-func QuestionnairesWizardFailed(cx *core.Scope) string { return For(cx).QuestionnairesWizardFailed() }
+func QuestionnairesWizardFailed(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesWizardFailed)
+}
 
 // QuestionnairesWizardFailed is the package's QuestionnairesWizardFailed in the language of msgs.
 func (msgs Messages) QuestionnairesWizardFailed() string {
@@ -19190,7 +13988,7 @@ func (msgs Messages) QuestionnairesWizardFailed() string {
 // QuestionnairesWizardFileChoose says "Click or drop a .xlsx file here"
 // in the language the app shows under cx.
 func QuestionnairesWizardFileChoose(cx *core.Scope) string {
-	return For(cx).QuestionnairesWizardFileChoose()
+	return textFor(cx, textQuestionnairesWizardFileChoose)
 }
 
 // QuestionnairesWizardFileChoose is the package's QuestionnairesWizardFileChoose in the language of msgs.
@@ -19225,7 +14023,7 @@ func (msgs Messages) QuestionnairesWizardFileChosen(filename string) string {
 // QuestionnairesWizardHintRequired says "Customer name and .xlsx file are required"
 // in the language the app shows under cx.
 func QuestionnairesWizardHintRequired(cx *core.Scope) string {
-	return For(cx).QuestionnairesWizardHintRequired()
+	return textFor(cx, textQuestionnairesWizardHintRequired)
 }
 
 // QuestionnairesWizardHintRequired is the package's QuestionnairesWizardHintRequired in the language of msgs.
@@ -19235,7 +14033,9 @@ func (msgs Messages) QuestionnairesWizardHintRequired() string {
 
 // QuestionnairesWizardParsing says "Parsing questionnaire…"
 // in the language the app shows under cx.
-func QuestionnairesWizardParsing(cx *core.Scope) string { return For(cx).QuestionnairesWizardParsing() }
+func QuestionnairesWizardParsing(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesWizardParsing)
+}
 
 // QuestionnairesWizardParsing is the package's QuestionnairesWizardParsing in the language of msgs.
 func (msgs Messages) QuestionnairesWizardParsing() string {
@@ -19292,7 +14092,9 @@ func (msgs Messages) QuestionnairesWizardSuccessWithReused(count string, reused 
 
 // QuestionnairesWizardTitle says "New disclosure filing"
 // in the language the app shows under cx.
-func QuestionnairesWizardTitle(cx *core.Scope) string { return For(cx).QuestionnairesWizardTitle() }
+func QuestionnairesWizardTitle(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesWizardTitle)
+}
 
 // QuestionnairesWizardTitle is the package's QuestionnairesWizardTitle in the language of msgs.
 func (msgs Messages) QuestionnairesWizardTitle() string {
@@ -19301,7 +14103,9 @@ func (msgs Messages) QuestionnairesWizardTitle() string {
 
 // QuestionnairesWizardUpload says "Upload .xlsx and parse"
 // in the language the app shows under cx.
-func QuestionnairesWizardUpload(cx *core.Scope) string { return For(cx).QuestionnairesWizardUpload() }
+func QuestionnairesWizardUpload(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesWizardUpload)
+}
 
 // QuestionnairesWizardUpload is the package's QuestionnairesWizardUpload in the language of msgs.
 func (msgs Messages) QuestionnairesWizardUpload() string {
@@ -19310,7 +14114,9 @@ func (msgs Messages) QuestionnairesWizardUpload() string {
 
 // QuestionnairesWizardYear says "Reporting year"
 // in the language the app shows under cx.
-func QuestionnairesWizardYear(cx *core.Scope) string { return For(cx).QuestionnairesWizardYear() }
+func QuestionnairesWizardYear(cx *core.Scope) string {
+	return textFor(cx, textQuestionnairesWizardYear)
+}
 
 // QuestionnairesWizardYear is the package's QuestionnairesWizardYear in the language of msgs.
 func (msgs Messages) QuestionnairesWizardYear() string {
@@ -19319,14 +14125,16 @@ func (msgs Messages) QuestionnairesWizardYear() string {
 
 // ReadinessAgentHint says "Uses your configured AI provider to look for classification problems no rule can express."
 // in the language the app shows under cx.
-func ReadinessAgentHint(cx *core.Scope) string { return For(cx).ReadinessAgentHint() }
+func ReadinessAgentHint(cx *core.Scope) string { return textFor(cx, textReadinessAgentHint) }
 
 // ReadinessAgentHint is the package's ReadinessAgentHint in the language of msgs.
 func (msgs Messages) ReadinessAgentHint() string { return msgs.text(textReadinessAgentHint) }
 
 // ReadinessAgentUnavailable says "No AI provider configured — the deterministic checks above still ran."
 // in the language the app shows under cx.
-func ReadinessAgentUnavailable(cx *core.Scope) string { return For(cx).ReadinessAgentUnavailable() }
+func ReadinessAgentUnavailable(cx *core.Scope) string {
+	return textFor(cx, textReadinessAgentUnavailable)
+}
 
 // ReadinessAgentUnavailable is the package's ReadinessAgentUnavailable in the language of msgs.
 func (msgs Messages) ReadinessAgentUnavailable() string {
@@ -19359,7 +14167,7 @@ func (msgs Messages) ReadinessAllClearBody(count string) string {
 
 // ReadinessAllClearTitle says "Nothing to flag"
 // in the language the app shows under cx.
-func ReadinessAllClearTitle(cx *core.Scope) string { return For(cx).ReadinessAllClearTitle() }
+func ReadinessAllClearTitle(cx *core.Scope) string { return textFor(cx, textReadinessAllClearTitle) }
 
 // ReadinessAllClearTitle is the package's ReadinessAllClearTitle in the language of msgs.
 func (msgs Messages) ReadinessAllClearTitle() string { return msgs.text(textReadinessAllClearTitle) }
@@ -19390,7 +14198,7 @@ func (msgs Messages) ReadinessCheckC1Detail(source_name string, scope string, ye
 
 // ReadinessCheckC1Title says "Emission source has no data"
 // in the language the app shows under cx.
-func ReadinessCheckC1Title(cx *core.Scope) string { return For(cx).ReadinessCheckC1Title() }
+func ReadinessCheckC1Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckC1Title) }
 
 // ReadinessCheckC1Title is the package's ReadinessCheckC1Title in the language of msgs.
 func (msgs Messages) ReadinessCheckC1Title() string { return msgs.text(textReadinessCheckC1Title) }
@@ -19421,7 +14229,7 @@ func (msgs Messages) ReadinessCheckC3Detail(source_name string, occurred string,
 
 // ReadinessCheckC3Title says "Activity dated outside its reporting period"
 // in the language the app shows under cx.
-func ReadinessCheckC3Title(cx *core.Scope) string { return For(cx).ReadinessCheckC3Title() }
+func ReadinessCheckC3Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckC3Title) }
 
 // ReadinessCheckC3Title is the package's ReadinessCheckC3Title in the language of msgs.
 func (msgs Messages) ReadinessCheckC3Title() string { return msgs.text(textReadinessCheckC3Title) }
@@ -19452,7 +14260,7 @@ func (msgs Messages) ReadinessCheckC5Detail(customer_name string, question_text 
 
 // ReadinessCheckC5Title says "Question has no answer"
 // in the language the app shows under cx.
-func ReadinessCheckC5Title(cx *core.Scope) string { return For(cx).ReadinessCheckC5Title() }
+func ReadinessCheckC5Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckC5Title) }
 
 // ReadinessCheckC5Title is the package's ReadinessCheckC5Title in the language of msgs.
 func (msgs Messages) ReadinessCheckC5Title() string { return msgs.text(textReadinessCheckC5Title) }
@@ -19483,21 +14291,21 @@ func (msgs Messages) ReadinessCheckC6Detail(observation string) string {
 
 // ReadinessCheckC6Title says "An expected emission source may be missing"
 // in the language the app shows under cx.
-func ReadinessCheckC6Title(cx *core.Scope) string { return For(cx).ReadinessCheckC6Title() }
+func ReadinessCheckC6Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckC6Title) }
 
 // ReadinessCheckC6Title is the package's ReadinessCheckC6Title in the language of msgs.
 func (msgs Messages) ReadinessCheckC6Title() string { return msgs.text(textReadinessCheckC6Title) }
 
 // ReadinessCheckD1Detail says "Year-over-year comparison has nothing to anchor to."
 // in the language the app shows under cx.
-func ReadinessCheckD1Detail(cx *core.Scope) string { return For(cx).ReadinessCheckD1Detail() }
+func ReadinessCheckD1Detail(cx *core.Scope) string { return textFor(cx, textReadinessCheckD1Detail) }
 
 // ReadinessCheckD1Detail is the package's ReadinessCheckD1Detail in the language of msgs.
 func (msgs Messages) ReadinessCheckD1Detail() string { return msgs.text(textReadinessCheckD1Detail) }
 
 // ReadinessCheckD1Title says "No base year set"
 // in the language the app shows under cx.
-func ReadinessCheckD1Title(cx *core.Scope) string { return For(cx).ReadinessCheckD1Title() }
+func ReadinessCheckD1Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckD1Title) }
 
 // ReadinessCheckD1Title is the package's ReadinessCheckD1Title in the language of msgs.
 func (msgs Messages) ReadinessCheckD1Title() string { return msgs.text(textReadinessCheckD1Title) }
@@ -19552,7 +14360,7 @@ func (msgs Messages) ReadinessCheckD2DetailEdited(source_name string, frozen_co2
 
 // ReadinessCheckD2Title says "Delivered figure no longer matches the ledger"
 // in the language the app shows under cx.
-func ReadinessCheckD2Title(cx *core.Scope) string { return For(cx).ReadinessCheckD2Title() }
+func ReadinessCheckD2Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckD2Title) }
 
 // ReadinessCheckD2Title is the package's ReadinessCheckD2Title in the language of msgs.
 func (msgs Messages) ReadinessCheckD2Title() string { return msgs.text(textReadinessCheckD2Title) }
@@ -19583,7 +14391,7 @@ func (msgs Messages) ReadinessCheckD3Detail(supplier_name string, due_date strin
 
 // ReadinessCheckD3Title says "Supplier disclosure is overdue"
 // in the language the app shows under cx.
-func ReadinessCheckD3Title(cx *core.Scope) string { return For(cx).ReadinessCheckD3Title() }
+func ReadinessCheckD3Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckD3Title) }
 
 // ReadinessCheckD3Title is the package's ReadinessCheckD3Title in the language of msgs.
 func (msgs Messages) ReadinessCheckD3Title() string { return msgs.text(textReadinessCheckD3Title) }
@@ -19614,7 +14422,7 @@ func (msgs Messages) ReadinessCheckN1Detail(source_name string, amount string, u
 
 // ReadinessCheckN1Title says "Unit does not match the emission factor"
 // in the language the app shows under cx.
-func ReadinessCheckN1Title(cx *core.Scope) string { return For(cx).ReadinessCheckN1Title() }
+func ReadinessCheckN1Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckN1Title) }
 
 // ReadinessCheckN1Title is the package's ReadinessCheckN1Title in the language of msgs.
 func (msgs Messages) ReadinessCheckN1Title() string { return msgs.text(textReadinessCheckN1Title) }
@@ -19645,7 +14453,7 @@ func (msgs Messages) ReadinessCheckN2Detail(source_name string, amount string, u
 
 // ReadinessCheckN2Title says "Amount far from comparable rows"
 // in the language the app shows under cx.
-func ReadinessCheckN2Title(cx *core.Scope) string { return For(cx).ReadinessCheckN2Title() }
+func ReadinessCheckN2Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckN2Title) }
 
 // ReadinessCheckN2Title is the package's ReadinessCheckN2Title in the language of msgs.
 func (msgs Messages) ReadinessCheckN2Title() string { return msgs.text(textReadinessCheckN2Title) }
@@ -19676,7 +14484,7 @@ func (msgs Messages) ReadinessCheckN3Detail(source_name string, amount string, u
 
 // ReadinessCheckN3Title says "Possible duplicate row"
 // in the language the app shows under cx.
-func ReadinessCheckN3Title(cx *core.Scope) string { return For(cx).ReadinessCheckN3Title() }
+func ReadinessCheckN3Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckN3Title) }
 
 // ReadinessCheckN3Title is the package's ReadinessCheckN3Title in the language of msgs.
 func (msgs Messages) ReadinessCheckN3Title() string { return msgs.text(textReadinessCheckN3Title) }
@@ -19707,7 +14515,7 @@ func (msgs Messages) ReadinessCheckN5Detail(year string, bases string) string {
 
 // ReadinessCheckN5Title says "Mixed GWP bases in one period"
 // in the language the app shows under cx.
-func ReadinessCheckN5Title(cx *core.Scope) string { return For(cx).ReadinessCheckN5Title() }
+func ReadinessCheckN5Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckN5Title) }
 
 // ReadinessCheckN5Title is the package's ReadinessCheckN5Title in the language of msgs.
 func (msgs Messages) ReadinessCheckN5Title() string { return msgs.text(textReadinessCheckN5Title) }
@@ -19738,7 +14546,7 @@ func (msgs Messages) ReadinessCheckN6Detail(observation string) string {
 
 // ReadinessCheckN6Title says "Source classification looks inconsistent with its name"
 // in the language the app shows under cx.
-func ReadinessCheckN6Title(cx *core.Scope) string { return For(cx).ReadinessCheckN6Title() }
+func ReadinessCheckN6Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckN6Title) }
 
 // ReadinessCheckN6Title is the package's ReadinessCheckN6Title in the language of msgs.
 func (msgs Messages) ReadinessCheckN6Title() string { return msgs.text(textReadinessCheckN6Title) }
@@ -19769,7 +14577,7 @@ func (msgs Messages) ReadinessCheckT1Detail(unevidenced_count string, total_coun
 
 // ReadinessCheckT1Title says "Rows with no attached evidence"
 // in the language the app shows under cx.
-func ReadinessCheckT1Title(cx *core.Scope) string { return For(cx).ReadinessCheckT1Title() }
+func ReadinessCheckT1Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckT1Title) }
 
 // ReadinessCheckT1Title is the package's ReadinessCheckT1Title in the language of msgs.
 func (msgs Messages) ReadinessCheckT1Title() string { return msgs.text(textReadinessCheckT1Title) }
@@ -19800,7 +14608,7 @@ func (msgs Messages) ReadinessCheckT2Detail(source_name string, created_at strin
 
 // ReadinessCheckT2Title says "Row has no audit trail"
 // in the language the app shows under cx.
-func ReadinessCheckT2Title(cx *core.Scope) string { return For(cx).ReadinessCheckT2Title() }
+func ReadinessCheckT2Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckT2Title) }
 
 // ReadinessCheckT2Title is the package's ReadinessCheckT2Title in the language of msgs.
 func (msgs Messages) ReadinessCheckT2Title() string { return msgs.text(textReadinessCheckT2Title) }
@@ -19831,7 +14639,7 @@ func (msgs Messages) ReadinessCheckT3Detail(source_name string, factor_code stri
 
 // ReadinessCheckT3Title says "Factor vintage is far from the reporting year"
 // in the language the app shows under cx.
-func ReadinessCheckT3Title(cx *core.Scope) string { return For(cx).ReadinessCheckT3Title() }
+func ReadinessCheckT3Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckT3Title) }
 
 // ReadinessCheckT3Title is the package's ReadinessCheckT3Title in the language of msgs.
 func (msgs Messages) ReadinessCheckT3Title() string { return msgs.text(textReadinessCheckT3Title) }
@@ -19862,7 +14670,7 @@ func (msgs Messages) ReadinessCheckT4Detail(source_name string, factor_code stri
 
 // ReadinessCheckT4Title says "Factor library no longer exists"
 // in the language the app shows under cx.
-func ReadinessCheckT4Title(cx *core.Scope) string { return For(cx).ReadinessCheckT4Title() }
+func ReadinessCheckT4Title(cx *core.Scope) string { return textFor(cx, textReadinessCheckT4Title) }
 
 // ReadinessCheckT4Title is the package's ReadinessCheckT4Title in the language of msgs.
 func (msgs Messages) ReadinessCheckT4Title() string { return msgs.text(textReadinessCheckT4Title) }
@@ -19893,14 +14701,14 @@ func (msgs Messages) ReadinessCounts(blocker string, warning string, info string
 
 // ReadinessDescription says "Deterministic checks over this reporting period. No AI provider required."
 // in the language the app shows under cx.
-func ReadinessDescription(cx *core.Scope) string { return For(cx).ReadinessDescription() }
+func ReadinessDescription(cx *core.Scope) string { return textFor(cx, textReadinessDescription) }
 
 // ReadinessDescription is the package's ReadinessDescription in the language of msgs.
 func (msgs Messages) ReadinessDescription() string { return msgs.text(textReadinessDescription) }
 
 // ReadinessDismiss says "Dismiss"
 // in the language the app shows under cx.
-func ReadinessDismiss(cx *core.Scope) string { return For(cx).ReadinessDismiss() }
+func ReadinessDismiss(cx *core.Scope) string { return textFor(cx, textReadinessDismiss) }
 
 // ReadinessDismiss is the package's ReadinessDismiss in the language of msgs.
 func (msgs Messages) ReadinessDismiss() string { return msgs.text(textReadinessDismiss) }
@@ -19931,14 +14739,14 @@ func (msgs Messages) ReadinessDismissedNote(count string) string {
 
 // ReadinessHomeCardCta says "Review this period"
 // in the language the app shows under cx.
-func ReadinessHomeCardCta(cx *core.Scope) string { return For(cx).ReadinessHomeCardCta() }
+func ReadinessHomeCardCta(cx *core.Scope) string { return textFor(cx, textReadinessHomeCardCta) }
 
 // ReadinessHomeCardCta is the package's ReadinessHomeCardCta in the language of msgs.
 func (msgs Messages) ReadinessHomeCardCta() string { return msgs.text(textReadinessHomeCardCta) }
 
 // ReadinessHomeCardTitle says "Readiness review"
 // in the language the app shows under cx.
-func ReadinessHomeCardTitle(cx *core.Scope) string { return For(cx).ReadinessHomeCardTitle() }
+func ReadinessHomeCardTitle(cx *core.Scope) string { return textFor(cx, textReadinessHomeCardTitle) }
 
 // ReadinessHomeCardTitle is the package's ReadinessHomeCardTitle in the language of msgs.
 func (msgs Messages) ReadinessHomeCardTitle() string { return msgs.text(textReadinessHomeCardTitle) }
@@ -19969,56 +14777,58 @@ func (msgs Messages) ReadinessLastChecked(time_ string) string {
 
 // ReadinessNoPeriod says "Create a reporting period before running a readiness review."
 // in the language the app shows under cx.
-func ReadinessNoPeriod(cx *core.Scope) string { return For(cx).ReadinessNoPeriod() }
+func ReadinessNoPeriod(cx *core.Scope) string { return textFor(cx, textReadinessNoPeriod) }
 
 // ReadinessNoPeriod is the package's ReadinessNoPeriod in the language of msgs.
 func (msgs Messages) ReadinessNoPeriod() string { return msgs.text(textReadinessNoPeriod) }
 
 // ReadinessOpen says "Open"
 // in the language the app shows under cx.
-func ReadinessOpen(cx *core.Scope) string { return For(cx).ReadinessOpen() }
+func ReadinessOpen(cx *core.Scope) string { return textFor(cx, textReadinessOpen) }
 
 // ReadinessOpen is the package's ReadinessOpen in the language of msgs.
 func (msgs Messages) ReadinessOpen() string { return msgs.text(textReadinessOpen) }
 
 // ReadinessRerun says "Re-run"
 // in the language the app shows under cx.
-func ReadinessRerun(cx *core.Scope) string { return For(cx).ReadinessRerun() }
+func ReadinessRerun(cx *core.Scope) string { return textFor(cx, textReadinessRerun) }
 
 // ReadinessRerun is the package's ReadinessRerun in the language of msgs.
 func (msgs Messages) ReadinessRerun() string { return msgs.text(textReadinessRerun) }
 
 // ReadinessReviewAgent says "Deeper review (AI)"
 // in the language the app shows under cx.
-func ReadinessReviewAgent(cx *core.Scope) string { return For(cx).ReadinessReviewAgent() }
+func ReadinessReviewAgent(cx *core.Scope) string { return textFor(cx, textReadinessReviewAgent) }
 
 // ReadinessReviewAgent is the package's ReadinessReviewAgent in the language of msgs.
 func (msgs Messages) ReadinessReviewAgent() string { return msgs.text(textReadinessReviewAgent) }
 
 // ReadinessReviewingAgent says "Reviewing…"
 // in the language the app shows under cx.
-func ReadinessReviewingAgent(cx *core.Scope) string { return For(cx).ReadinessReviewingAgent() }
+func ReadinessReviewingAgent(cx *core.Scope) string { return textFor(cx, textReadinessReviewingAgent) }
 
 // ReadinessReviewingAgent is the package's ReadinessReviewingAgent in the language of msgs.
 func (msgs Messages) ReadinessReviewingAgent() string { return msgs.text(textReadinessReviewingAgent) }
 
 // ReadinessRun says "Run review"
 // in the language the app shows under cx.
-func ReadinessRun(cx *core.Scope) string { return For(cx).ReadinessRun() }
+func ReadinessRun(cx *core.Scope) string { return textFor(cx, textReadinessRun) }
 
 // ReadinessRun is the package's ReadinessRun in the language of msgs.
 func (msgs Messages) ReadinessRun() string { return msgs.text(textReadinessRun) }
 
 // ReadinessRunning says "Reviewing…"
 // in the language the app shows under cx.
-func ReadinessRunning(cx *core.Scope) string { return For(cx).ReadinessRunning() }
+func ReadinessRunning(cx *core.Scope) string { return textFor(cx, textReadinessRunning) }
 
 // ReadinessRunning is the package's ReadinessRunning in the language of msgs.
 func (msgs Messages) ReadinessRunning() string { return msgs.text(textReadinessRunning) }
 
 // ReadinessSeverityBlocker says "Blocker"
 // in the language the app shows under cx.
-func ReadinessSeverityBlocker(cx *core.Scope) string { return For(cx).ReadinessSeverityBlocker() }
+func ReadinessSeverityBlocker(cx *core.Scope) string {
+	return textFor(cx, textReadinessSeverityBlocker)
+}
 
 // ReadinessSeverityBlocker is the package's ReadinessSeverityBlocker in the language of msgs.
 func (msgs Messages) ReadinessSeverityBlocker() string {
@@ -20027,14 +14837,16 @@ func (msgs Messages) ReadinessSeverityBlocker() string {
 
 // ReadinessSeverityInfo says "For information"
 // in the language the app shows under cx.
-func ReadinessSeverityInfo(cx *core.Scope) string { return For(cx).ReadinessSeverityInfo() }
+func ReadinessSeverityInfo(cx *core.Scope) string { return textFor(cx, textReadinessSeverityInfo) }
 
 // ReadinessSeverityInfo is the package's ReadinessSeverityInfo in the language of msgs.
 func (msgs Messages) ReadinessSeverityInfo() string { return msgs.text(textReadinessSeverityInfo) }
 
 // ReadinessSeverityWarning says "Warning"
 // in the language the app shows under cx.
-func ReadinessSeverityWarning(cx *core.Scope) string { return For(cx).ReadinessSeverityWarning() }
+func ReadinessSeverityWarning(cx *core.Scope) string {
+	return textFor(cx, textReadinessSeverityWarning)
+}
 
 // ReadinessSeverityWarning is the package's ReadinessSeverityWarning in the language of msgs.
 func (msgs Messages) ReadinessSeverityWarning() string {
@@ -20043,42 +14855,42 @@ func (msgs Messages) ReadinessSeverityWarning() string {
 
 // ReadinessTitle says "Readiness review"
 // in the language the app shows under cx.
-func ReadinessTitle(cx *core.Scope) string { return For(cx).ReadinessTitle() }
+func ReadinessTitle(cx *core.Scope) string { return textFor(cx, textReadinessTitle) }
 
 // ReadinessTitle is the package's ReadinessTitle in the language of msgs.
 func (msgs Messages) ReadinessTitle() string { return msgs.text(textReadinessTitle) }
 
 // RebindButton says "Rebind"
 // in the language the app shows under cx.
-func RebindButton(cx *core.Scope) string { return For(cx).RebindButton() }
+func RebindButton(cx *core.Scope) string { return textFor(cx, textRebindButton) }
 
 // RebindButton is the package's RebindButton in the language of msgs.
 func (msgs Messages) RebindButton() string { return msgs.text(textRebindButton) }
 
 // RebindCancel says "Cancel"
 // in the language the app shows under cx.
-func RebindCancel(cx *core.Scope) string { return For(cx).RebindCancel() }
+func RebindCancel(cx *core.Scope) string { return textFor(cx, textRebindCancel) }
 
 // RebindCancel is the package's RebindCancel in the language of msgs.
 func (msgs Messages) RebindCancel() string { return msgs.text(textRebindCancel) }
 
 // RebindConfirm says "Confirm rebind"
 // in the language the app shows under cx.
-func RebindConfirm(cx *core.Scope) string { return For(cx).RebindConfirm() }
+func RebindConfirm(cx *core.Scope) string { return textFor(cx, textRebindConfirm) }
 
 // RebindConfirm is the package's RebindConfirm in the language of msgs.
 func (msgs Messages) RebindConfirm() string { return msgs.text(textRebindConfirm) }
 
 // RebindCurrentCo2e says "Current emissions"
 // in the language the app shows under cx.
-func RebindCurrentCo2e(cx *core.Scope) string { return For(cx).RebindCurrentCo2e() }
+func RebindCurrentCo2e(cx *core.Scope) string { return textFor(cx, textRebindCurrentCo2e) }
 
 // RebindCurrentCo2e is the package's RebindCurrentCo2e in the language of msgs.
 func (msgs Messages) RebindCurrentCo2e() string { return msgs.text(textRebindCurrentCo2e) }
 
 // RebindCurrentLabel says "Current"
 // in the language the app shows under cx.
-func RebindCurrentLabel(cx *core.Scope) string { return For(cx).RebindCurrentLabel() }
+func RebindCurrentLabel(cx *core.Scope) string { return textFor(cx, textRebindCurrentLabel) }
 
 // RebindCurrentLabel is the package's RebindCurrentLabel in the language of msgs.
 func (msgs Messages) RebindCurrentLabel() string { return msgs.text(textRebindCurrentLabel) }
@@ -20109,7 +14921,7 @@ func (msgs Messages) RebindDelta(delta_signed string, pct_signed string) string 
 
 // RebindDrawerHeading says "Rebind emission factor"
 // in the language the app shows under cx.
-func RebindDrawerHeading(cx *core.Scope) string { return For(cx).RebindDrawerHeading() }
+func RebindDrawerHeading(cx *core.Scope) string { return textFor(cx, textRebindDrawerHeading) }
 
 // RebindDrawerHeading is the package's RebindDrawerHeading in the language of msgs.
 func (msgs Messages) RebindDrawerHeading() string { return msgs.text(textRebindDrawerHeading) }
@@ -20140,7 +14952,7 @@ func (msgs Messages) RebindErrorToast(message string) string {
 
 // RebindNewCo2e says "New emissions"
 // in the language the app shows under cx.
-func RebindNewCo2e(cx *core.Scope) string { return For(cx).RebindNewCo2e() }
+func RebindNewCo2e(cx *core.Scope) string { return textFor(cx, textRebindNewCo2e) }
 
 // RebindNewCo2e is the package's RebindNewCo2e in the language of msgs.
 func (msgs Messages) RebindNewCo2e() string { return msgs.text(textRebindNewCo2e) }
@@ -20195,14 +15007,14 @@ func (msgs Messages) RebindOverrideAmountPlaceholder(unit string) string {
 
 // RebindPickerHeading says "Pick a new emission factor"
 // in the language the app shows under cx.
-func RebindPickerHeading(cx *core.Scope) string { return For(cx).RebindPickerHeading() }
+func RebindPickerHeading(cx *core.Scope) string { return textFor(cx, textRebindPickerHeading) }
 
 // RebindPickerHeading is the package's RebindPickerHeading in the language of msgs.
 func (msgs Messages) RebindPickerHeading() string { return msgs.text(textRebindPickerHeading) }
 
 // RebindPreviewHeading says "Preview"
 // in the language the app shows under cx.
-func RebindPreviewHeading(cx *core.Scope) string { return For(cx).RebindPreviewHeading() }
+func RebindPreviewHeading(cx *core.Scope) string { return textFor(cx, textRebindPreviewHeading) }
 
 // RebindPreviewHeading is the package's RebindPreviewHeading in the language of msgs.
 func (msgs Messages) RebindPreviewHeading() string { return msgs.text(textRebindPreviewHeading) }
@@ -20281,28 +15093,28 @@ func (msgs Messages) RebindUnitCrossFamily(from string, to string) string {
 
 // Redo says "Redo"
 // in the language the app shows under cx.
-func Redo(cx *core.Scope) string { return For(cx).Redo() }
+func Redo(cx *core.Scope) string { return textFor(cx, textRedo) }
 
 // Redo is the package's Redo in the language of msgs.
 func (msgs Messages) Redo() string { return msgs.text(textRedo) }
 
 // RedoDone says "Redone"
 // in the language the app shows under cx.
-func RedoDone(cx *core.Scope) string { return For(cx).RedoDone() }
+func RedoDone(cx *core.Scope) string { return textFor(cx, textRedoDone) }
 
 // RedoDone is the package's RedoDone in the language of msgs.
 func (msgs Messages) RedoDone() string { return msgs.text(textRedoDone) }
 
 // RedoFailed says "Could not redo the last action."
 // in the language the app shows under cx.
-func RedoFailed(cx *core.Scope) string { return For(cx).RedoFailed() }
+func RedoFailed(cx *core.Scope) string { return textFor(cx, textRedoFailed) }
 
 // RedoFailed is the package's RedoFailed in the language of msgs.
 func (msgs Messages) RedoFailed() string { return msgs.text(textRedoFailed) }
 
 // ReportsCancelButton says "Cancel"
 // in the language the app shows under cx.
-func ReportsCancelButton(cx *core.Scope) string { return For(cx).ReportsCancelButton() }
+func ReportsCancelButton(cx *core.Scope) string { return textFor(cx, textReportsCancelButton) }
 
 // ReportsCancelButton is the package's ReportsCancelButton in the language of msgs.
 func (msgs Messages) ReportsCancelButton() string { return msgs.text(textReportsCancelButton) }
@@ -20357,7 +15169,7 @@ func (msgs Messages) ReportsDeliverableSuccessMissing(path string, missing strin
 
 // ReportsExportBothButton says "Confirm and export (PDF + Excel)"
 // in the language the app shows under cx.
-func ReportsExportBothButton(cx *core.Scope) string { return For(cx).ReportsExportBothButton() }
+func ReportsExportBothButton(cx *core.Scope) string { return textFor(cx, textReportsExportBothButton) }
 
 // ReportsExportBothButton is the package's ReportsExportBothButton in the language of msgs.
 func (msgs Messages) ReportsExportBothButton() string { return msgs.text(textReportsExportBothButton) }
@@ -20365,7 +15177,7 @@ func (msgs Messages) ReportsExportBothButton() string { return msgs.text(textRep
 // ReportsExportDeliverableButton says "Export deliverable bundle (ZIP)"
 // in the language the app shows under cx.
 func ReportsExportDeliverableButton(cx *core.Scope) string {
-	return For(cx).ReportsExportDeliverableButton()
+	return textFor(cx, textReportsExportDeliverableButton)
 }
 
 // ReportsExportDeliverableButton is the package's ReportsExportDeliverableButton in the language of msgs.
@@ -20399,7 +15211,7 @@ func (msgs Messages) ReportsExportFailed(message string) string {
 
 // ReportsExportPdfButton says "Export PDF"
 // in the language the app shows under cx.
-func ReportsExportPdfButton(cx *core.Scope) string { return For(cx).ReportsExportPdfButton() }
+func ReportsExportPdfButton(cx *core.Scope) string { return textFor(cx, textReportsExportPdfButton) }
 
 // ReportsExportPdfButton is the package's ReportsExportPdfButton in the language of msgs.
 func (msgs Messages) ReportsExportPdfButton() string { return msgs.text(textReportsExportPdfButton) }
@@ -20430,21 +15242,21 @@ func (msgs Messages) ReportsExportSuccess(kind string, path string) string {
 
 // ReportsExportXlsxButton says "Export Excel appendix"
 // in the language the app shows under cx.
-func ReportsExportXlsxButton(cx *core.Scope) string { return For(cx).ReportsExportXlsxButton() }
+func ReportsExportXlsxButton(cx *core.Scope) string { return textFor(cx, textReportsExportXlsxButton) }
 
 // ReportsExportXlsxButton is the package's ReportsExportXlsxButton in the language of msgs.
 func (msgs Messages) ReportsExportXlsxButton() string { return msgs.text(textReportsExportXlsxButton) }
 
 // ReportsGenerateButton says "Generate report"
 // in the language the app shows under cx.
-func ReportsGenerateButton(cx *core.Scope) string { return For(cx).ReportsGenerateButton() }
+func ReportsGenerateButton(cx *core.Scope) string { return textFor(cx, textReportsGenerateButton) }
 
 // ReportsGenerateButton is the package's ReportsGenerateButton in the language of msgs.
 func (msgs Messages) ReportsGenerateButton() string { return msgs.text(textReportsGenerateButton) }
 
 // ReportsGenerateCanceled says "Report generation canceled."
 // in the language the app shows under cx.
-func ReportsGenerateCanceled(cx *core.Scope) string { return For(cx).ReportsGenerateCanceled() }
+func ReportsGenerateCanceled(cx *core.Scope) string { return textFor(cx, textReportsGenerateCanceled) }
 
 // ReportsGenerateCanceled is the package's ReportsGenerateCanceled in the language of msgs.
 func (msgs Messages) ReportsGenerateCanceled() string { return msgs.text(textReportsGenerateCanceled) }
@@ -20497,147 +15309,149 @@ func (msgs Messages) ReportsGeneratedAt(date string) string {
 
 // ReportsKindIso says "ISO 14064-1 inventory report"
 // in the language the app shows under cx.
-func ReportsKindIso(cx *core.Scope) string { return For(cx).ReportsKindIso() }
+func ReportsKindIso(cx *core.Scope) string { return textFor(cx, textReportsKindIso) }
 
 // ReportsKindIso is the package's ReportsKindIso in the language of msgs.
 func (msgs Messages) ReportsKindIso() string { return msgs.text(textReportsKindIso) }
 
 // ReportsKindLabel says "Report type"
 // in the language the app shows under cx.
-func ReportsKindLabel(cx *core.Scope) string { return For(cx).ReportsKindLabel() }
+func ReportsKindLabel(cx *core.Scope) string { return textFor(cx, textReportsKindLabel) }
 
 // ReportsKindLabel is the package's ReportsKindLabel in the language of msgs.
 func (msgs Messages) ReportsKindLabel() string { return msgs.text(textReportsKindLabel) }
 
 // ReportsKindTcfd says "TCFD climate disclosure (four pillars)"
 // in the language the app shows under cx.
-func ReportsKindTcfd(cx *core.Scope) string { return For(cx).ReportsKindTcfd() }
+func ReportsKindTcfd(cx *core.Scope) string { return textFor(cx, textReportsKindTcfd) }
 
 // ReportsKindTcfd is the package's ReportsKindTcfd in the language of msgs.
 func (msgs Messages) ReportsKindTcfd() string { return msgs.text(textReportsKindTcfd) }
 
 // ReportsLangEn says "English"
 // in the language the app shows under cx.
-func ReportsLangEn(cx *core.Scope) string { return For(cx).ReportsLangEn() }
+func ReportsLangEn(cx *core.Scope) string { return textFor(cx, textReportsLangEn) }
 
 // ReportsLangEn is the package's ReportsLangEn in the language of msgs.
 func (msgs Messages) ReportsLangEn() string { return msgs.text(textReportsLangEn) }
 
 // ReportsLangLabel says "Language"
 // in the language the app shows under cx.
-func ReportsLangLabel(cx *core.Scope) string { return For(cx).ReportsLangLabel() }
+func ReportsLangLabel(cx *core.Scope) string { return textFor(cx, textReportsLangLabel) }
 
 // ReportsLangLabel is the package's ReportsLangLabel in the language of msgs.
 func (msgs Messages) ReportsLangLabel() string { return msgs.text(textReportsLangLabel) }
 
 // ReportsLangZh says "Chinese (zh-CN)"
 // in the language the app shows under cx.
-func ReportsLangZh(cx *core.Scope) string { return For(cx).ReportsLangZh() }
+func ReportsLangZh(cx *core.Scope) string { return textFor(cx, textReportsLangZh) }
 
 // ReportsLangZh is the package's ReportsLangZh in the language of msgs.
 func (msgs Messages) ReportsLangZh() string { return msgs.text(textReportsLangZh) }
 
 // ReportsListHeading says "Inventory reports"
 // in the language the app shows under cx.
-func ReportsListHeading(cx *core.Scope) string { return For(cx).ReportsListHeading() }
+func ReportsListHeading(cx *core.Scope) string { return textFor(cx, textReportsListHeading) }
 
 // ReportsListHeading is the package's ReportsListHeading in the language of msgs.
 func (msgs Messages) ReportsListHeading() string { return msgs.text(textReportsListHeading) }
 
 // ReportsListSubheading says "Generate ISO 14064-1-style reports."
 // in the language the app shows under cx.
-func ReportsListSubheading(cx *core.Scope) string { return For(cx).ReportsListSubheading() }
+func ReportsListSubheading(cx *core.Scope) string { return textFor(cx, textReportsListSubheading) }
 
 // ReportsListSubheading is the package's ReportsListSubheading in the language of msgs.
 func (msgs Messages) ReportsListSubheading() string { return msgs.text(textReportsListSubheading) }
 
 // ReportsNav says "Reports"
 // in the language the app shows under cx.
-func ReportsNav(cx *core.Scope) string { return For(cx).ReportsNav() }
+func ReportsNav(cx *core.Scope) string { return textFor(cx, textReportsNav) }
 
 // ReportsNav is the package's ReportsNav in the language of msgs.
 func (msgs Messages) ReportsNav() string { return msgs.text(textReportsNav) }
 
 // ReportsNewCta says "New report"
 // in the language the app shows under cx.
-func ReportsNewCta(cx *core.Scope) string { return For(cx).ReportsNewCta() }
+func ReportsNewCta(cx *core.Scope) string { return textFor(cx, textReportsNewCta) }
 
 // ReportsNewCta is the package's ReportsNewCta in the language of msgs.
 func (msgs Messages) ReportsNewCta() string { return msgs.text(textReportsNewCta) }
 
 // ReportsNoActivity says "No activity data for this reporting period."
 // in the language the app shows under cx.
-func ReportsNoActivity(cx *core.Scope) string { return For(cx).ReportsNoActivity() }
+func ReportsNoActivity(cx *core.Scope) string { return textFor(cx, textReportsNoActivity) }
 
 // ReportsNoActivity is the package's ReportsNoActivity in the language of msgs.
 func (msgs Messages) ReportsNoActivity() string { return msgs.text(textReportsNoActivity) }
 
 // ReportsNoPeriods says "No reporting periods yet."
 // in the language the app shows under cx.
-func ReportsNoPeriods(cx *core.Scope) string { return For(cx).ReportsNoPeriods() }
+func ReportsNoPeriods(cx *core.Scope) string { return textFor(cx, textReportsNoPeriods) }
 
 // ReportsNoPeriods is the package's ReportsNoPeriods in the language of msgs.
 func (msgs Messages) ReportsNoPeriods() string { return msgs.text(textReportsNoPeriods) }
 
 // ReportsNoProvider says "No LLM provider configured. Open Settings."
 // in the language the app shows under cx.
-func ReportsNoProvider(cx *core.Scope) string { return For(cx).ReportsNoProvider() }
+func ReportsNoProvider(cx *core.Scope) string { return textFor(cx, textReportsNoProvider) }
 
 // ReportsNoProvider is the package's ReportsNoProvider in the language of msgs.
 func (msgs Messages) ReportsNoProvider() string { return msgs.text(textReportsNoProvider) }
 
 // ReportsPeriodLabel says "Reporting period"
 // in the language the app shows under cx.
-func ReportsPeriodLabel(cx *core.Scope) string { return For(cx).ReportsPeriodLabel() }
+func ReportsPeriodLabel(cx *core.Scope) string { return textFor(cx, textReportsPeriodLabel) }
 
 // ReportsPeriodLabel is the package's ReportsPeriodLabel in the language of msgs.
 func (msgs Messages) ReportsPeriodLabel() string { return msgs.text(textReportsPeriodLabel) }
 
 // ReportsPillarGovernance says "Governance"
 // in the language the app shows under cx.
-func ReportsPillarGovernance(cx *core.Scope) string { return For(cx).ReportsPillarGovernance() }
+func ReportsPillarGovernance(cx *core.Scope) string { return textFor(cx, textReportsPillarGovernance) }
 
 // ReportsPillarGovernance is the package's ReportsPillarGovernance in the language of msgs.
 func (msgs Messages) ReportsPillarGovernance() string { return msgs.text(textReportsPillarGovernance) }
 
 // ReportsPillarMetrics says "Metrics and targets"
 // in the language the app shows under cx.
-func ReportsPillarMetrics(cx *core.Scope) string { return For(cx).ReportsPillarMetrics() }
+func ReportsPillarMetrics(cx *core.Scope) string { return textFor(cx, textReportsPillarMetrics) }
 
 // ReportsPillarMetrics is the package's ReportsPillarMetrics in the language of msgs.
 func (msgs Messages) ReportsPillarMetrics() string { return msgs.text(textReportsPillarMetrics) }
 
 // ReportsPillarRisk says "Risk management"
 // in the language the app shows under cx.
-func ReportsPillarRisk(cx *core.Scope) string { return For(cx).ReportsPillarRisk() }
+func ReportsPillarRisk(cx *core.Scope) string { return textFor(cx, textReportsPillarRisk) }
 
 // ReportsPillarRisk is the package's ReportsPillarRisk in the language of msgs.
 func (msgs Messages) ReportsPillarRisk() string { return msgs.text(textReportsPillarRisk) }
 
 // ReportsPillarStrategy says "Strategy"
 // in the language the app shows under cx.
-func ReportsPillarStrategy(cx *core.Scope) string { return For(cx).ReportsPillarStrategy() }
+func ReportsPillarStrategy(cx *core.Scope) string { return textFor(cx, textReportsPillarStrategy) }
 
 // ReportsPillarStrategy is the package's ReportsPillarStrategy in the language of msgs.
 func (msgs Messages) ReportsPillarStrategy() string { return msgs.text(textReportsPillarStrategy) }
 
 // ReportsPreviewHeading says "Preview"
 // in the language the app shows under cx.
-func ReportsPreviewHeading(cx *core.Scope) string { return For(cx).ReportsPreviewHeading() }
+func ReportsPreviewHeading(cx *core.Scope) string { return textFor(cx, textReportsPreviewHeading) }
 
 // ReportsPreviewHeading is the package's ReportsPreviewHeading in the language of msgs.
 func (msgs Messages) ReportsPreviewHeading() string { return msgs.text(textReportsPreviewHeading) }
 
 // ReportsPreviewHint says "Generate a report to preview it here."
 // in the language the app shows under cx.
-func ReportsPreviewHint(cx *core.Scope) string { return For(cx).ReportsPreviewHint() }
+func ReportsPreviewHint(cx *core.Scope) string { return textFor(cx, textReportsPreviewHint) }
 
 // ReportsPreviewHint is the package's ReportsPreviewHint in the language of msgs.
 func (msgs Messages) ReportsPreviewHint() string { return msgs.text(textReportsPreviewHint) }
 
 // ReportsProgressAssembling says "Assembling inventory data..."
 // in the language the app shows under cx.
-func ReportsProgressAssembling(cx *core.Scope) string { return For(cx).ReportsProgressAssembling() }
+func ReportsProgressAssembling(cx *core.Scope) string {
+	return textFor(cx, textReportsProgressAssembling)
+}
 
 // ReportsProgressAssembling is the package's ReportsProgressAssembling in the language of msgs.
 func (msgs Messages) ReportsProgressAssembling() string {
@@ -20646,21 +15460,23 @@ func (msgs Messages) ReportsProgressAssembling() string {
 
 // ReportsProgressBoundary says "Writing organizational boundary..."
 // in the language the app shows under cx.
-func ReportsProgressBoundary(cx *core.Scope) string { return For(cx).ReportsProgressBoundary() }
+func ReportsProgressBoundary(cx *core.Scope) string { return textFor(cx, textReportsProgressBoundary) }
 
 // ReportsProgressBoundary is the package's ReportsProgressBoundary in the language of msgs.
 func (msgs Messages) ReportsProgressBoundary() string { return msgs.text(textReportsProgressBoundary) }
 
 // ReportsProgressChanges says "Writing significant changes..."
 // in the language the app shows under cx.
-func ReportsProgressChanges(cx *core.Scope) string { return For(cx).ReportsProgressChanges() }
+func ReportsProgressChanges(cx *core.Scope) string { return textFor(cx, textReportsProgressChanges) }
 
 // ReportsProgressChanges is the package's ReportsProgressChanges in the language of msgs.
 func (msgs Messages) ReportsProgressChanges() string { return msgs.text(textReportsProgressChanges) }
 
 // ReportsProgressEmissions says "Writing emissions summary..."
 // in the language the app shows under cx.
-func ReportsProgressEmissions(cx *core.Scope) string { return For(cx).ReportsProgressEmissions() }
+func ReportsProgressEmissions(cx *core.Scope) string {
+	return textFor(cx, textReportsProgressEmissions)
+}
 
 // ReportsProgressEmissions is the package's ReportsProgressEmissions in the language of msgs.
 func (msgs Messages) ReportsProgressEmissions() string {
@@ -20669,7 +15485,9 @@ func (msgs Messages) ReportsProgressEmissions() string {
 
 // ReportsProgressFinalizing says "Finalizing..."
 // in the language the app shows under cx.
-func ReportsProgressFinalizing(cx *core.Scope) string { return For(cx).ReportsProgressFinalizing() }
+func ReportsProgressFinalizing(cx *core.Scope) string {
+	return textFor(cx, textReportsProgressFinalizing)
+}
 
 // ReportsProgressFinalizing is the package's ReportsProgressFinalizing in the language of msgs.
 func (msgs Messages) ReportsProgressFinalizing() string {
@@ -20678,7 +15496,9 @@ func (msgs Messages) ReportsProgressFinalizing() string {
 
 // ReportsProgressMethodology says "Writing methodology..."
 // in the language the app shows under cx.
-func ReportsProgressMethodology(cx *core.Scope) string { return For(cx).ReportsProgressMethodology() }
+func ReportsProgressMethodology(cx *core.Scope) string {
+	return textFor(cx, textReportsProgressMethodology)
+}
 
 // ReportsProgressMethodology is the package's ReportsProgressMethodology in the language of msgs.
 func (msgs Messages) ReportsProgressMethodology() string {
@@ -20687,7 +15507,9 @@ func (msgs Messages) ReportsProgressMethodology() string {
 
 // ReportsProgressObservations says "Writing notable observations..."
 // in the language the app shows under cx.
-func ReportsProgressObservations(cx *core.Scope) string { return For(cx).ReportsProgressObservations() }
+func ReportsProgressObservations(cx *core.Scope) string {
+	return textFor(cx, textReportsProgressObservations)
+}
 
 // ReportsProgressObservations is the package's ReportsProgressObservations in the language of msgs.
 func (msgs Messages) ReportsProgressObservations() string {
@@ -20697,7 +15519,7 @@ func (msgs Messages) ReportsProgressObservations() string {
 // ReportsProgressReportingBoundary says "Writing reporting boundary..."
 // in the language the app shows under cx.
 func ReportsProgressReportingBoundary(cx *core.Scope) string {
-	return For(cx).ReportsProgressReportingBoundary()
+	return textFor(cx, textReportsProgressReportingBoundary)
 }
 
 // ReportsProgressReportingBoundary is the package's ReportsProgressReportingBoundary in the language of msgs.
@@ -20707,14 +15529,16 @@ func (msgs Messages) ReportsProgressReportingBoundary() string {
 
 // ReportsRegenerateButton says "Regenerate"
 // in the language the app shows under cx.
-func ReportsRegenerateButton(cx *core.Scope) string { return For(cx).ReportsRegenerateButton() }
+func ReportsRegenerateButton(cx *core.Scope) string { return textFor(cx, textReportsRegenerateButton) }
 
 // ReportsRegenerateButton is the package's ReportsRegenerateButton in the language of msgs.
 func (msgs Messages) ReportsRegenerateButton() string { return msgs.text(textReportsRegenerateButton) }
 
 // ReportsRegenerateWarning says "Regenerating will discard unsaved edits. Continue?"
 // in the language the app shows under cx.
-func ReportsRegenerateWarning(cx *core.Scope) string { return For(cx).ReportsRegenerateWarning() }
+func ReportsRegenerateWarning(cx *core.Scope) string {
+	return textFor(cx, textReportsRegenerateWarning)
+}
 
 // ReportsRegenerateWarning is the package's ReportsRegenerateWarning in the language of msgs.
 func (msgs Messages) ReportsRegenerateWarning() string {
@@ -20723,35 +15547,37 @@ func (msgs Messages) ReportsRegenerateWarning() string {
 
 // ReportsSectionBoundary says "Organizational boundary"
 // in the language the app shows under cx.
-func ReportsSectionBoundary(cx *core.Scope) string { return For(cx).ReportsSectionBoundary() }
+func ReportsSectionBoundary(cx *core.Scope) string { return textFor(cx, textReportsSectionBoundary) }
 
 // ReportsSectionBoundary is the package's ReportsSectionBoundary in the language of msgs.
 func (msgs Messages) ReportsSectionBoundary() string { return msgs.text(textReportsSectionBoundary) }
 
 // ReportsSectionChanges says "Significant changes"
 // in the language the app shows under cx.
-func ReportsSectionChanges(cx *core.Scope) string { return For(cx).ReportsSectionChanges() }
+func ReportsSectionChanges(cx *core.Scope) string { return textFor(cx, textReportsSectionChanges) }
 
 // ReportsSectionChanges is the package's ReportsSectionChanges in the language of msgs.
 func (msgs Messages) ReportsSectionChanges() string { return msgs.text(textReportsSectionChanges) }
 
 // ReportsSectionInventory says "Emissions summary"
 // in the language the app shows under cx.
-func ReportsSectionInventory(cx *core.Scope) string { return For(cx).ReportsSectionInventory() }
+func ReportsSectionInventory(cx *core.Scope) string { return textFor(cx, textReportsSectionInventory) }
 
 // ReportsSectionInventory is the package's ReportsSectionInventory in the language of msgs.
 func (msgs Messages) ReportsSectionInventory() string { return msgs.text(textReportsSectionInventory) }
 
 // ReportsSectionMethod says "Methodology"
 // in the language the app shows under cx.
-func ReportsSectionMethod(cx *core.Scope) string { return For(cx).ReportsSectionMethod() }
+func ReportsSectionMethod(cx *core.Scope) string { return textFor(cx, textReportsSectionMethod) }
 
 // ReportsSectionMethod is the package's ReportsSectionMethod in the language of msgs.
 func (msgs Messages) ReportsSectionMethod() string { return msgs.text(textReportsSectionMethod) }
 
 // ReportsSectionObservations says "Notable observations"
 // in the language the app shows under cx.
-func ReportsSectionObservations(cx *core.Scope) string { return For(cx).ReportsSectionObservations() }
+func ReportsSectionObservations(cx *core.Scope) string {
+	return textFor(cx, textReportsSectionObservations)
+}
 
 // ReportsSectionObservations is the package's ReportsSectionObservations in the language of msgs.
 func (msgs Messages) ReportsSectionObservations() string {
@@ -20760,21 +15586,21 @@ func (msgs Messages) ReportsSectionObservations() string {
 
 // ReportsSectionReporting says "Reporting boundary"
 // in the language the app shows under cx.
-func ReportsSectionReporting(cx *core.Scope) string { return For(cx).ReportsSectionReporting() }
+func ReportsSectionReporting(cx *core.Scope) string { return textFor(cx, textReportsSectionReporting) }
 
 // ReportsSectionReporting is the package's ReportsSectionReporting in the language of msgs.
 func (msgs Messages) ReportsSectionReporting() string { return msgs.text(textReportsSectionReporting) }
 
 // ReportsSetupRequired says "Set organization profile in Settings first."
 // in the language the app shows under cx.
-func ReportsSetupRequired(cx *core.Scope) string { return For(cx).ReportsSetupRequired() }
+func ReportsSetupRequired(cx *core.Scope) string { return textFor(cx, textReportsSetupRequired) }
 
 // ReportsSetupRequired is the package's ReportsSetupRequired in the language of msgs.
 func (msgs Messages) ReportsSetupRequired() string { return msgs.text(textReportsSetupRequired) }
 
 // RequiredField says "Required"
 // in the language the app shows under cx.
-func RequiredField(cx *core.Scope) string { return For(cx).RequiredField() }
+func RequiredField(cx *core.Scope) string { return textFor(cx, textRequiredField) }
 
 // RequiredField is the package's RequiredField in the language of msgs.
 func (msgs Messages) RequiredField() string { return msgs.text(textRequiredField) }
@@ -20805,28 +15631,30 @@ func (msgs Messages) RoutingErrorAirportUnknown(iata string) string {
 
 // RoutingErrorApi says "AMap API error. Check the address format and try again."
 // in the language the app shows under cx.
-func RoutingErrorApi(cx *core.Scope) string { return For(cx).RoutingErrorApi() }
+func RoutingErrorApi(cx *core.Scope) string { return textFor(cx, textRoutingErrorApi) }
 
 // RoutingErrorApi is the package's RoutingErrorApi in the language of msgs.
 func (msgs Messages) RoutingErrorApi() string { return msgs.text(textRoutingErrorApi) }
 
 // RoutingErrorKeyMissing says "AMap API key not configured. Open Settings to set it up."
 // in the language the app shows under cx.
-func RoutingErrorKeyMissing(cx *core.Scope) string { return For(cx).RoutingErrorKeyMissing() }
+func RoutingErrorKeyMissing(cx *core.Scope) string { return textFor(cx, textRoutingErrorKeyMissing) }
 
 // RoutingErrorKeyMissing is the package's RoutingErrorKeyMissing in the language of msgs.
 func (msgs Messages) RoutingErrorKeyMissing() string { return msgs.text(textRoutingErrorKeyMissing) }
 
 // RoutingErrorRateLimited says "AMap rate limit reached. Try again later."
 // in the language the app shows under cx.
-func RoutingErrorRateLimited(cx *core.Scope) string { return For(cx).RoutingErrorRateLimited() }
+func RoutingErrorRateLimited(cx *core.Scope) string { return textFor(cx, textRoutingErrorRateLimited) }
 
 // RoutingErrorRateLimited is the package's RoutingErrorRateLimited in the language of msgs.
 func (msgs Messages) RoutingErrorRateLimited() string { return msgs.text(textRoutingErrorRateLimited) }
 
 // RoutingErrorRouteNotFound says "AMap could not find a route between these locations."
 // in the language the app shows under cx.
-func RoutingErrorRouteNotFound(cx *core.Scope) string { return For(cx).RoutingErrorRouteNotFound() }
+func RoutingErrorRouteNotFound(cx *core.Scope) string {
+	return textFor(cx, textRoutingErrorRouteNotFound)
+}
 
 // RoutingErrorRouteNotFound is the package's RoutingErrorRouteNotFound in the language of msgs.
 func (msgs Messages) RoutingErrorRouteNotFound() string {
@@ -20835,7 +15663,7 @@ func (msgs Messages) RoutingErrorRouteNotFound() string {
 
 // RoutingLookupButton says "Look up distance"
 // in the language the app shows under cx.
-func RoutingLookupButton(cx *core.Scope) string { return For(cx).RoutingLookupButton() }
+func RoutingLookupButton(cx *core.Scope) string { return textFor(cx, textRoutingLookupButton) }
 
 // RoutingLookupButton is the package's RoutingLookupButton in the language of msgs.
 func (msgs Messages) RoutingLookupButton() string { return msgs.text(textRoutingLookupButton) }
@@ -20890,49 +15718,51 @@ func (msgs Messages) RoutingLookupDoneHaversine(km string) string {
 
 // RoutingLookupRunning says "Looking up…"
 // in the language the app shows under cx.
-func RoutingLookupRunning(cx *core.Scope) string { return For(cx).RoutingLookupRunning() }
+func RoutingLookupRunning(cx *core.Scope) string { return textFor(cx, textRoutingLookupRunning) }
 
 // RoutingLookupRunning is the package's RoutingLookupRunning in the language of msgs.
 func (msgs Messages) RoutingLookupRunning() string { return msgs.text(textRoutingLookupRunning) }
 
 // SettingsAboutAppId says "App ID"
 // in the language the app shows under cx.
-func SettingsAboutAppId(cx *core.Scope) string { return For(cx).SettingsAboutAppId() }
+func SettingsAboutAppId(cx *core.Scope) string { return textFor(cx, textSettingsAboutAppId) }
 
 // SettingsAboutAppId is the package's SettingsAboutAppId in the language of msgs.
 func (msgs Messages) SettingsAboutAppId() string { return msgs.text(textSettingsAboutAppId) }
 
 // SettingsAboutAppName says "App"
 // in the language the app shows under cx.
-func SettingsAboutAppName(cx *core.Scope) string { return For(cx).SettingsAboutAppName() }
+func SettingsAboutAppName(cx *core.Scope) string { return textFor(cx, textSettingsAboutAppName) }
 
 // SettingsAboutAppName is the package's SettingsAboutAppName in the language of msgs.
 func (msgs Messages) SettingsAboutAppName() string { return msgs.text(textSettingsAboutAppName) }
 
 // SettingsAboutChrome says "Chromium"
 // in the language the app shows under cx.
-func SettingsAboutChrome(cx *core.Scope) string { return For(cx).SettingsAboutChrome() }
+func SettingsAboutChrome(cx *core.Scope) string { return textFor(cx, textSettingsAboutChrome) }
 
 // SettingsAboutChrome is the package's SettingsAboutChrome in the language of msgs.
 func (msgs Messages) SettingsAboutChrome() string { return msgs.text(textSettingsAboutChrome) }
 
 // SettingsAboutCopied says "Copied to clipboard"
 // in the language the app shows under cx.
-func SettingsAboutCopied(cx *core.Scope) string { return For(cx).SettingsAboutCopied() }
+func SettingsAboutCopied(cx *core.Scope) string { return textFor(cx, textSettingsAboutCopied) }
 
 // SettingsAboutCopied is the package's SettingsAboutCopied in the language of msgs.
 func (msgs Messages) SettingsAboutCopied() string { return msgs.text(textSettingsAboutCopied) }
 
 // SettingsAboutCopy says "Copy"
 // in the language the app shows under cx.
-func SettingsAboutCopy(cx *core.Scope) string { return For(cx).SettingsAboutCopy() }
+func SettingsAboutCopy(cx *core.Scope) string { return textFor(cx, textSettingsAboutCopy) }
 
 // SettingsAboutCopy is the package's SettingsAboutCopy in the language of msgs.
 func (msgs Messages) SettingsAboutCopy() string { return msgs.text(textSettingsAboutCopy) }
 
 // SettingsAboutDevelopment says "Development"
 // in the language the app shows under cx.
-func SettingsAboutDevelopment(cx *core.Scope) string { return For(cx).SettingsAboutDevelopment() }
+func SettingsAboutDevelopment(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutDevelopment)
+}
 
 // SettingsAboutDevelopment is the package's SettingsAboutDevelopment in the language of msgs.
 func (msgs Messages) SettingsAboutDevelopment() string {
@@ -20941,28 +15771,30 @@ func (msgs Messages) SettingsAboutDevelopment() string {
 
 // SettingsAboutElectron says "Electron"
 // in the language the app shows under cx.
-func SettingsAboutElectron(cx *core.Scope) string { return For(cx).SettingsAboutElectron() }
+func SettingsAboutElectron(cx *core.Scope) string { return textFor(cx, textSettingsAboutElectron) }
 
 // SettingsAboutElectron is the package's SettingsAboutElectron in the language of msgs.
 func (msgs Messages) SettingsAboutElectron() string { return msgs.text(textSettingsAboutElectron) }
 
 // SettingsAboutNode says "Node"
 // in the language the app shows under cx.
-func SettingsAboutNode(cx *core.Scope) string { return For(cx).SettingsAboutNode() }
+func SettingsAboutNode(cx *core.Scope) string { return textFor(cx, textSettingsAboutNode) }
 
 // SettingsAboutNode is the package's SettingsAboutNode in the language of msgs.
 func (msgs Messages) SettingsAboutNode() string { return msgs.text(textSettingsAboutNode) }
 
 // SettingsAboutNsgo says "NSGo"
 // in the language the app shows under cx.
-func SettingsAboutNsgo(cx *core.Scope) string { return For(cx).SettingsAboutNsgo() }
+func SettingsAboutNsgo(cx *core.Scope) string { return textFor(cx, textSettingsAboutNsgo) }
 
 // SettingsAboutNsgo is the package's SettingsAboutNsgo in the language of msgs.
 func (msgs Messages) SettingsAboutNsgo() string { return msgs.text(textSettingsAboutNsgo) }
 
 // SettingsAboutOpenDataDir says "Open data folder"
 // in the language the app shows under cx.
-func SettingsAboutOpenDataDir(cx *core.Scope) string { return For(cx).SettingsAboutOpenDataDir() }
+func SettingsAboutOpenDataDir(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutOpenDataDir)
+}
 
 // SettingsAboutOpenDataDir is the package's SettingsAboutOpenDataDir in the language of msgs.
 func (msgs Messages) SettingsAboutOpenDataDir() string {
@@ -20972,7 +15804,7 @@ func (msgs Messages) SettingsAboutOpenDataDir() string {
 // SettingsAboutOpenDataDirFailed says "Could not open the data folder."
 // in the language the app shows under cx.
 func SettingsAboutOpenDataDirFailed(cx *core.Scope) string {
-	return For(cx).SettingsAboutOpenDataDirFailed()
+	return textFor(cx, textSettingsAboutOpenDataDirFailed)
 }
 
 // SettingsAboutOpenDataDirFailed is the package's SettingsAboutOpenDataDirFailed in the language of msgs.
@@ -20983,7 +15815,7 @@ func (msgs Messages) SettingsAboutOpenDataDirFailed() string {
 // SettingsAboutOpenDataDirHint says "Reveals the app's data folder (sqlite database, attachments, settings)."
 // in the language the app shows under cx.
 func SettingsAboutOpenDataDirHint(cx *core.Scope) string {
-	return For(cx).SettingsAboutOpenDataDirHint()
+	return textFor(cx, textSettingsAboutOpenDataDirHint)
 }
 
 // SettingsAboutOpenDataDirHint is the package's SettingsAboutOpenDataDirHint in the language of msgs.
@@ -20993,7 +15825,7 @@ func (msgs Messages) SettingsAboutOpenDataDirHint() string {
 
 // SettingsAboutOpenLogDir says "Open log folder"
 // in the language the app shows under cx.
-func SettingsAboutOpenLogDir(cx *core.Scope) string { return For(cx).SettingsAboutOpenLogDir() }
+func SettingsAboutOpenLogDir(cx *core.Scope) string { return textFor(cx, textSettingsAboutOpenLogDir) }
 
 // SettingsAboutOpenLogDir is the package's SettingsAboutOpenLogDir in the language of msgs.
 func (msgs Messages) SettingsAboutOpenLogDir() string { return msgs.text(textSettingsAboutOpenLogDir) }
@@ -21001,7 +15833,7 @@ func (msgs Messages) SettingsAboutOpenLogDir() string { return msgs.text(textSet
 // SettingsAboutOpenLogDirFailed says "Could not open the log folder."
 // in the language the app shows under cx.
 func SettingsAboutOpenLogDirFailed(cx *core.Scope) string {
-	return For(cx).SettingsAboutOpenLogDirFailed()
+	return textFor(cx, textSettingsAboutOpenLogDirFailed)
 }
 
 // SettingsAboutOpenLogDirFailed is the package's SettingsAboutOpenLogDirFailed in the language of msgs.
@@ -21011,7 +15843,9 @@ func (msgs Messages) SettingsAboutOpenLogDirFailed() string {
 
 // SettingsAboutOpenLogDirHint says "Daily log files for support. Last 14 days are kept."
 // in the language the app shows under cx.
-func SettingsAboutOpenLogDirHint(cx *core.Scope) string { return For(cx).SettingsAboutOpenLogDirHint() }
+func SettingsAboutOpenLogDirHint(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutOpenLogDirHint)
+}
 
 // SettingsAboutOpenLogDirHint is the package's SettingsAboutOpenLogDirHint in the language of msgs.
 func (msgs Messages) SettingsAboutOpenLogDirHint() string {
@@ -21021,7 +15855,7 @@ func (msgs Messages) SettingsAboutOpenLogDirHint() string {
 // SettingsAboutOpenSupportFailed says "Could not open the support address."
 // in the language the app shows under cx.
 func SettingsAboutOpenSupportFailed(cx *core.Scope) string {
-	return For(cx).SettingsAboutOpenSupportFailed()
+	return textFor(cx, textSettingsAboutOpenSupportFailed)
 }
 
 // SettingsAboutOpenSupportFailed is the package's SettingsAboutOpenSupportFailed in the language of msgs.
@@ -21031,7 +15865,9 @@ func (msgs Messages) SettingsAboutOpenSupportFailed() string {
 
 // SettingsAboutOpenWebsite says "Open website"
 // in the language the app shows under cx.
-func SettingsAboutOpenWebsite(cx *core.Scope) string { return For(cx).SettingsAboutOpenWebsite() }
+func SettingsAboutOpenWebsite(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutOpenWebsite)
+}
 
 // SettingsAboutOpenWebsite is the package's SettingsAboutOpenWebsite in the language of msgs.
 func (msgs Messages) SettingsAboutOpenWebsite() string {
@@ -21041,7 +15877,7 @@ func (msgs Messages) SettingsAboutOpenWebsite() string {
 // SettingsAboutOpenWebsiteFailed says "Could not open the website."
 // in the language the app shows under cx.
 func SettingsAboutOpenWebsiteFailed(cx *core.Scope) string {
-	return For(cx).SettingsAboutOpenWebsiteFailed()
+	return textFor(cx, textSettingsAboutOpenWebsiteFailed)
 }
 
 // SettingsAboutOpenWebsiteFailed is the package's SettingsAboutOpenWebsiteFailed in the language of msgs.
@@ -21051,21 +15887,23 @@ func (msgs Messages) SettingsAboutOpenWebsiteFailed() string {
 
 // SettingsAboutPlatform says "Platform"
 // in the language the app shows under cx.
-func SettingsAboutPlatform(cx *core.Scope) string { return For(cx).SettingsAboutPlatform() }
+func SettingsAboutPlatform(cx *core.Scope) string { return textFor(cx, textSettingsAboutPlatform) }
 
 // SettingsAboutPlatform is the package's SettingsAboutPlatform in the language of msgs.
 func (msgs Messages) SettingsAboutPlatform() string { return msgs.text(textSettingsAboutPlatform) }
 
 // SettingsAboutRuntime says "Runtime"
 // in the language the app shows under cx.
-func SettingsAboutRuntime(cx *core.Scope) string { return For(cx).SettingsAboutRuntime() }
+func SettingsAboutRuntime(cx *core.Scope) string { return textFor(cx, textSettingsAboutRuntime) }
 
 // SettingsAboutRuntime is the package's SettingsAboutRuntime in the language of msgs.
 func (msgs Messages) SettingsAboutRuntime() string { return msgs.text(textSettingsAboutRuntime) }
 
 // SettingsAboutSupportEmail says "support@carbonink.xyz"
 // in the language the app shows under cx.
-func SettingsAboutSupportEmail(cx *core.Scope) string { return For(cx).SettingsAboutSupportEmail() }
+func SettingsAboutSupportEmail(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutSupportEmail)
+}
 
 // SettingsAboutSupportEmail is the package's SettingsAboutSupportEmail in the language of msgs.
 func (msgs Messages) SettingsAboutSupportEmail() string {
@@ -21074,7 +15912,9 @@ func (msgs Messages) SettingsAboutSupportEmail() string {
 
 // SettingsAboutSupportLabel says "Support"
 // in the language the app shows under cx.
-func SettingsAboutSupportLabel(cx *core.Scope) string { return For(cx).SettingsAboutSupportLabel() }
+func SettingsAboutSupportLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutSupportLabel)
+}
 
 // SettingsAboutSupportLabel is the package's SettingsAboutSupportLabel in the language of msgs.
 func (msgs Messages) SettingsAboutSupportLabel() string {
@@ -21083,21 +15923,23 @@ func (msgs Messages) SettingsAboutSupportLabel() string {
 
 // SettingsAboutUserData says "Data folder"
 // in the language the app shows under cx.
-func SettingsAboutUserData(cx *core.Scope) string { return For(cx).SettingsAboutUserData() }
+func SettingsAboutUserData(cx *core.Scope) string { return textFor(cx, textSettingsAboutUserData) }
 
 // SettingsAboutUserData is the package's SettingsAboutUserData in the language of msgs.
 func (msgs Messages) SettingsAboutUserData() string { return msgs.text(textSettingsAboutUserData) }
 
 // SettingsAboutVersion says "Version"
 // in the language the app shows under cx.
-func SettingsAboutVersion(cx *core.Scope) string { return For(cx).SettingsAboutVersion() }
+func SettingsAboutVersion(cx *core.Scope) string { return textFor(cx, textSettingsAboutVersion) }
 
 // SettingsAboutVersion is the package's SettingsAboutVersion in the language of msgs.
 func (msgs Messages) SettingsAboutVersion() string { return msgs.text(textSettingsAboutVersion) }
 
 // SettingsAboutWebsiteLabel says "Website"
 // in the language the app shows under cx.
-func SettingsAboutWebsiteLabel(cx *core.Scope) string { return For(cx).SettingsAboutWebsiteLabel() }
+func SettingsAboutWebsiteLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsAboutWebsiteLabel)
+}
 
 // SettingsAboutWebsiteLabel is the package's SettingsAboutWebsiteLabel in the language of msgs.
 func (msgs Messages) SettingsAboutWebsiteLabel() string {
@@ -21106,28 +15948,30 @@ func (msgs Messages) SettingsAboutWebsiteLabel() string {
 
 // SettingsAboutWebsiteUrl says "carbonink.xyz"
 // in the language the app shows under cx.
-func SettingsAboutWebsiteUrl(cx *core.Scope) string { return For(cx).SettingsAboutWebsiteUrl() }
+func SettingsAboutWebsiteUrl(cx *core.Scope) string { return textFor(cx, textSettingsAboutWebsiteUrl) }
 
 // SettingsAboutWebsiteUrl is the package's SettingsAboutWebsiteUrl in the language of msgs.
 func (msgs Messages) SettingsAboutWebsiteUrl() string { return msgs.text(textSettingsAboutWebsiteUrl) }
 
 // SettingsAgentBusy says "Working…"
 // in the language the app shows under cx.
-func SettingsAgentBusy(cx *core.Scope) string { return For(cx).SettingsAgentBusy() }
+func SettingsAgentBusy(cx *core.Scope) string { return textFor(cx, textSettingsAgentBusy) }
 
 // SettingsAgentBusy is the package's SettingsAgentBusy in the language of msgs.
 func (msgs Messages) SettingsAgentBusy() string { return msgs.text(textSettingsAgentBusy) }
 
 // SettingsAgentClaudeCode says "Claude Code"
 // in the language the app shows under cx.
-func SettingsAgentClaudeCode(cx *core.Scope) string { return For(cx).SettingsAgentClaudeCode() }
+func SettingsAgentClaudeCode(cx *core.Scope) string { return textFor(cx, textSettingsAgentClaudeCode) }
 
 // SettingsAgentClaudeCode is the package's SettingsAgentClaudeCode in the language of msgs.
 func (msgs Messages) SettingsAgentClaudeCode() string { return msgs.text(textSettingsAgentClaudeCode) }
 
 // SettingsAgentClaudeDesktop says "Claude Desktop"
 // in the language the app shows under cx.
-func SettingsAgentClaudeDesktop(cx *core.Scope) string { return For(cx).SettingsAgentClaudeDesktop() }
+func SettingsAgentClaudeDesktop(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentClaudeDesktop)
+}
 
 // SettingsAgentClaudeDesktop is the package's SettingsAgentClaudeDesktop in the language of msgs.
 func (msgs Messages) SettingsAgentClaudeDesktop() string {
@@ -21184,21 +16028,21 @@ func (msgs Messages) SettingsAgentClientRemoved(client string) string {
 
 // SettingsAgentConfigure says "Configure"
 // in the language the app shows under cx.
-func SettingsAgentConfigure(cx *core.Scope) string { return For(cx).SettingsAgentConfigure() }
+func SettingsAgentConfigure(cx *core.Scope) string { return textFor(cx, textSettingsAgentConfigure) }
 
 // SettingsAgentConfigure is the package's SettingsAgentConfigure in the language of msgs.
 func (msgs Messages) SettingsAgentConfigure() string { return msgs.text(textSettingsAgentConfigure) }
 
 // SettingsAgentConfigured says "Configured"
 // in the language the app shows under cx.
-func SettingsAgentConfigured(cx *core.Scope) string { return For(cx).SettingsAgentConfigured() }
+func SettingsAgentConfigured(cx *core.Scope) string { return textFor(cx, textSettingsAgentConfigured) }
 
 // SettingsAgentConfigured is the package's SettingsAgentConfigured in the language of msgs.
 func (msgs Messages) SettingsAgentConfigured() string { return msgs.text(textSettingsAgentConfigured) }
 
 // SettingsAgentCursor says "Cursor"
 // in the language the app shows under cx.
-func SettingsAgentCursor(cx *core.Scope) string { return For(cx).SettingsAgentCursor() }
+func SettingsAgentCursor(cx *core.Scope) string { return textFor(cx, textSettingsAgentCursor) }
 
 // SettingsAgentCursor is the package's SettingsAgentCursor in the language of msgs.
 func (msgs Messages) SettingsAgentCursor() string { return msgs.text(textSettingsAgentCursor) }
@@ -21229,21 +16073,23 @@ func (msgs Messages) SettingsAgentFailed(message string) string {
 
 // SettingsAgentHint says "Give Claude Code, Codex, Cursor, and Claude Desktop access to this workspace through the CarbonInk MCP server. Writes still go through CarbonInk's own store, EF pinning, and audit trail."
 // in the language the app shows under cx.
-func SettingsAgentHint(cx *core.Scope) string { return For(cx).SettingsAgentHint() }
+func SettingsAgentHint(cx *core.Scope) string { return textFor(cx, textSettingsAgentHint) }
 
 // SettingsAgentHint is the package's SettingsAgentHint in the language of msgs.
 func (msgs Messages) SettingsAgentHint() string { return msgs.text(textSettingsAgentHint) }
 
 // SettingsAgentInstall says "Install skill"
 // in the language the app shows under cx.
-func SettingsAgentInstall(cx *core.Scope) string { return For(cx).SettingsAgentInstall() }
+func SettingsAgentInstall(cx *core.Scope) string { return textFor(cx, textSettingsAgentInstall) }
 
 // SettingsAgentInstall is the package's SettingsAgentInstall in the language of msgs.
 func (msgs Messages) SettingsAgentInstall() string { return msgs.text(textSettingsAgentInstall) }
 
 // SettingsAgentNotConfigured says "Not configured"
 // in the language the app shows under cx.
-func SettingsAgentNotConfigured(cx *core.Scope) string { return For(cx).SettingsAgentNotConfigured() }
+func SettingsAgentNotConfigured(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentNotConfigured)
+}
 
 // SettingsAgentNotConfigured is the package's SettingsAgentNotConfigured in the language of msgs.
 func (msgs Messages) SettingsAgentNotConfigured() string {
@@ -21252,7 +16098,9 @@ func (msgs Messages) SettingsAgentNotConfigured() string {
 
 // SettingsAgentNotInstalled says "Not detected"
 // in the language the app shows under cx.
-func SettingsAgentNotInstalled(cx *core.Scope) string { return For(cx).SettingsAgentNotInstalled() }
+func SettingsAgentNotInstalled(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentNotInstalled)
+}
 
 // SettingsAgentNotInstalled is the package's SettingsAgentNotInstalled in the language of msgs.
 func (msgs Messages) SettingsAgentNotInstalled() string {
@@ -21261,21 +16109,23 @@ func (msgs Messages) SettingsAgentNotInstalled() string {
 
 // SettingsAgentPiHint says "Pi: install pi-mcporter — it discovers the carbonink server from ~/.claude.json."
 // in the language the app shows under cx.
-func SettingsAgentPiHint(cx *core.Scope) string { return For(cx).SettingsAgentPiHint() }
+func SettingsAgentPiHint(cx *core.Scope) string { return textFor(cx, textSettingsAgentPiHint) }
 
 // SettingsAgentPiHint is the package's SettingsAgentPiHint in the language of msgs.
 func (msgs Messages) SettingsAgentPiHint() string { return msgs.text(textSettingsAgentPiHint) }
 
 // SettingsAgentRemove says "Remove"
 // in the language the app shows under cx.
-func SettingsAgentRemove(cx *core.Scope) string { return For(cx).SettingsAgentRemove() }
+func SettingsAgentRemove(cx *core.Scope) string { return textFor(cx, textSettingsAgentRemove) }
 
 // SettingsAgentRemove is the package's SettingsAgentRemove in the language of msgs.
 func (msgs Messages) SettingsAgentRemove() string { return msgs.text(textSettingsAgentRemove) }
 
 // SettingsAgentRestartHint says "Restart the agent host (or start a new session) after changing these."
 // in the language the app shows under cx.
-func SettingsAgentRestartHint(cx *core.Scope) string { return For(cx).SettingsAgentRestartHint() }
+func SettingsAgentRestartHint(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentRestartHint)
+}
 
 // SettingsAgentRestartHint is the package's SettingsAgentRestartHint in the language of msgs.
 func (msgs Messages) SettingsAgentRestartHint() string {
@@ -21284,21 +16134,23 @@ func (msgs Messages) SettingsAgentRestartHint() string {
 
 // SettingsAgentSkill says "Agent skill"
 // in the language the app shows under cx.
-func SettingsAgentSkill(cx *core.Scope) string { return For(cx).SettingsAgentSkill() }
+func SettingsAgentSkill(cx *core.Scope) string { return textFor(cx, textSettingsAgentSkill) }
 
 // SettingsAgentSkill is the package's SettingsAgentSkill in the language of msgs.
 func (msgs Messages) SettingsAgentSkill() string { return msgs.text(textSettingsAgentSkill) }
 
 // SettingsAgentSkillDone says "Agent skill installed."
 // in the language the app shows under cx.
-func SettingsAgentSkillDone(cx *core.Scope) string { return For(cx).SettingsAgentSkillDone() }
+func SettingsAgentSkillDone(cx *core.Scope) string { return textFor(cx, textSettingsAgentSkillDone) }
 
 // SettingsAgentSkillDone is the package's SettingsAgentSkillDone in the language of msgs.
 func (msgs Messages) SettingsAgentSkillDone() string { return msgs.text(textSettingsAgentSkillDone) }
 
 // SettingsAgentSkillInstalled says "Installed"
 // in the language the app shows under cx.
-func SettingsAgentSkillInstalled(cx *core.Scope) string { return For(cx).SettingsAgentSkillInstalled() }
+func SettingsAgentSkillInstalled(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentSkillInstalled)
+}
 
 // SettingsAgentSkillInstalled is the package's SettingsAgentSkillInstalled in the language of msgs.
 func (msgs Messages) SettingsAgentSkillInstalled() string {
@@ -21307,7 +16159,9 @@ func (msgs Messages) SettingsAgentSkillInstalled() string {
 
 // SettingsAgentSkillMissing says "Not installed"
 // in the language the app shows under cx.
-func SettingsAgentSkillMissing(cx *core.Scope) string { return For(cx).SettingsAgentSkillMissing() }
+func SettingsAgentSkillMissing(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentSkillMissing)
+}
 
 // SettingsAgentSkillMissing is the package's SettingsAgentSkillMissing in the language of msgs.
 func (msgs Messages) SettingsAgentSkillMissing() string {
@@ -21316,7 +16170,9 @@ func (msgs Messages) SettingsAgentSkillMissing() string {
 
 // SettingsAgentSkillRemoved says "Agent skill removed."
 // in the language the app shows under cx.
-func SettingsAgentSkillRemoved(cx *core.Scope) string { return For(cx).SettingsAgentSkillRemoved() }
+func SettingsAgentSkillRemoved(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentSkillRemoved)
+}
 
 // SettingsAgentSkillRemoved is the package's SettingsAgentSkillRemoved in the language of msgs.
 func (msgs Messages) SettingsAgentSkillRemoved() string {
@@ -21325,7 +16181,9 @@ func (msgs Messages) SettingsAgentSkillRemoved() string {
 
 // SettingsAgentSkillUpdate says "Update available"
 // in the language the app shows under cx.
-func SettingsAgentSkillUpdate(cx *core.Scope) string { return For(cx).SettingsAgentSkillUpdate() }
+func SettingsAgentSkillUpdate(cx *core.Scope) string {
+	return textFor(cx, textSettingsAgentSkillUpdate)
+}
 
 // SettingsAgentSkillUpdate is the package's SettingsAgentSkillUpdate in the language of msgs.
 func (msgs Messages) SettingsAgentSkillUpdate() string {
@@ -21334,28 +16192,30 @@ func (msgs Messages) SettingsAgentSkillUpdate() string {
 
 // SettingsAgentTitle says "Agent integration"
 // in the language the app shows under cx.
-func SettingsAgentTitle(cx *core.Scope) string { return For(cx).SettingsAgentTitle() }
+func SettingsAgentTitle(cx *core.Scope) string { return textFor(cx, textSettingsAgentTitle) }
 
 // SettingsAgentTitle is the package's SettingsAgentTitle in the language of msgs.
 func (msgs Messages) SettingsAgentTitle() string { return msgs.text(textSettingsAgentTitle) }
 
 // SettingsAgentUpdate says "Update"
 // in the language the app shows under cx.
-func SettingsAgentUpdate(cx *core.Scope) string { return For(cx).SettingsAgentUpdate() }
+func SettingsAgentUpdate(cx *core.Scope) string { return textFor(cx, textSettingsAgentUpdate) }
 
 // SettingsAgentUpdate is the package's SettingsAgentUpdate in the language of msgs.
 func (msgs Messages) SettingsAgentUpdate() string { return msgs.text(textSettingsAgentUpdate) }
 
 // SettingsAiCacheClear says "Clear AI cache"
 // in the language the app shows under cx.
-func SettingsAiCacheClear(cx *core.Scope) string { return For(cx).SettingsAiCacheClear() }
+func SettingsAiCacheClear(cx *core.Scope) string { return textFor(cx, textSettingsAiCacheClear) }
 
 // SettingsAiCacheClear is the package's SettingsAiCacheClear in the language of msgs.
 func (msgs Messages) SettingsAiCacheClear() string { return msgs.text(textSettingsAiCacheClear) }
 
 // SettingsAiCacheClearFailed says "Failed to clear AI cache"
 // in the language the app shows under cx.
-func SettingsAiCacheClearFailed(cx *core.Scope) string { return For(cx).SettingsAiCacheClearFailed() }
+func SettingsAiCacheClearFailed(cx *core.Scope) string {
+	return textFor(cx, textSettingsAiCacheClearFailed)
+}
 
 // SettingsAiCacheClearFailed is the package's SettingsAiCacheClearFailed in the language of msgs.
 func (msgs Messages) SettingsAiCacheClearFailed() string {
@@ -21388,77 +16248,79 @@ func (msgs Messages) SettingsAiCacheCleared(count string) string {
 
 // SettingsAiCacheClearing says "Clearing…"
 // in the language the app shows under cx.
-func SettingsAiCacheClearing(cx *core.Scope) string { return For(cx).SettingsAiCacheClearing() }
+func SettingsAiCacheClearing(cx *core.Scope) string { return textFor(cx, textSettingsAiCacheClearing) }
 
 // SettingsAiCacheClearing is the package's SettingsAiCacheClearing in the language of msgs.
 func (msgs Messages) SettingsAiCacheClearing() string { return msgs.text(textSettingsAiCacheClearing) }
 
 // SettingsAiCacheHint says "Keeps repeat AI answers (EF matches, readiness) so re-runs don't re-pay. Safe to clear any time."
 // in the language the app shows under cx.
-func SettingsAiCacheHint(cx *core.Scope) string { return For(cx).SettingsAiCacheHint() }
+func SettingsAiCacheHint(cx *core.Scope) string { return textFor(cx, textSettingsAiCacheHint) }
 
 // SettingsAiCacheHint is the package's SettingsAiCacheHint in the language of msgs.
 func (msgs Messages) SettingsAiCacheHint() string { return msgs.text(textSettingsAiCacheHint) }
 
 // SettingsAiCacheLabel says "AI cache"
 // in the language the app shows under cx.
-func SettingsAiCacheLabel(cx *core.Scope) string { return For(cx).SettingsAiCacheLabel() }
+func SettingsAiCacheLabel(cx *core.Scope) string { return textFor(cx, textSettingsAiCacheLabel) }
 
 // SettingsAiCacheLabel is the package's SettingsAiCacheLabel in the language of msgs.
 func (msgs Messages) SettingsAiCacheLabel() string { return msgs.text(textSettingsAiCacheLabel) }
 
 // SettingsAiHint says "Used for document extraction. The API key is kept in the system keychain, never in the workspace file."
 // in the language the app shows under cx.
-func SettingsAiHint(cx *core.Scope) string { return For(cx).SettingsAiHint() }
+func SettingsAiHint(cx *core.Scope) string { return textFor(cx, textSettingsAiHint) }
 
 // SettingsAiHint is the package's SettingsAiHint in the language of msgs.
 func (msgs Messages) SettingsAiHint() string { return msgs.text(textSettingsAiHint) }
 
 // SettingsAmapBody says "Used by \"Look up distance\" on freight and travel rows. Get a free key at https://lbs.amap.com/dev/ (100,000 requests/day). Stored in this workspace, not the keychain."
 // in the language the app shows under cx.
-func SettingsAmapBody(cx *core.Scope) string { return For(cx).SettingsAmapBody() }
+func SettingsAmapBody(cx *core.Scope) string { return textFor(cx, textSettingsAmapBody) }
 
 // SettingsAmapBody is the package's SettingsAmapBody in the language of msgs.
 func (msgs Messages) SettingsAmapBody() string { return msgs.text(textSettingsAmapBody) }
 
 // SettingsAmapHeading says "AMap routing key"
 // in the language the app shows under cx.
-func SettingsAmapHeading(cx *core.Scope) string { return For(cx).SettingsAmapHeading() }
+func SettingsAmapHeading(cx *core.Scope) string { return textFor(cx, textSettingsAmapHeading) }
 
 // SettingsAmapHeading is the package's SettingsAmapHeading in the language of msgs.
 func (msgs Messages) SettingsAmapHeading() string { return msgs.text(textSettingsAmapHeading) }
 
 // SettingsAmapLabel says "API key (optional)"
 // in the language the app shows under cx.
-func SettingsAmapLabel(cx *core.Scope) string { return For(cx).SettingsAmapLabel() }
+func SettingsAmapLabel(cx *core.Scope) string { return textFor(cx, textSettingsAmapLabel) }
 
 // SettingsAmapLabel is the package's SettingsAmapLabel in the language of msgs.
 func (msgs Messages) SettingsAmapLabel() string { return msgs.text(textSettingsAmapLabel) }
 
 // SettingsAmapPlaceholder says "AMap web-service key"
 // in the language the app shows under cx.
-func SettingsAmapPlaceholder(cx *core.Scope) string { return For(cx).SettingsAmapPlaceholder() }
+func SettingsAmapPlaceholder(cx *core.Scope) string { return textFor(cx, textSettingsAmapPlaceholder) }
 
 // SettingsAmapPlaceholder is the package's SettingsAmapPlaceholder in the language of msgs.
 func (msgs Messages) SettingsAmapPlaceholder() string { return msgs.text(textSettingsAmapPlaceholder) }
 
 // SettingsAmapSaved says "AMap key saved"
 // in the language the app shows under cx.
-func SettingsAmapSaved(cx *core.Scope) string { return For(cx).SettingsAmapSaved() }
+func SettingsAmapSaved(cx *core.Scope) string { return textFor(cx, textSettingsAmapSaved) }
 
 // SettingsAmapSaved is the package's SettingsAmapSaved in the language of msgs.
 func (msgs Messages) SettingsAmapSaved() string { return msgs.text(textSettingsAmapSaved) }
 
 // SettingsApikeyLabel says "API key"
 // in the language the app shows under cx.
-func SettingsApikeyLabel(cx *core.Scope) string { return For(cx).SettingsApikeyLabel() }
+func SettingsApikeyLabel(cx *core.Scope) string { return textFor(cx, textSettingsApikeyLabel) }
 
 // SettingsApikeyLabel is the package's SettingsApikeyLabel in the language of msgs.
 func (msgs Messages) SettingsApikeyLabel() string { return msgs.text(textSettingsApikeyLabel) }
 
 // SettingsApikeyPlaceholder says "Leave empty to keep the saved key"
 // in the language the app shows under cx.
-func SettingsApikeyPlaceholder(cx *core.Scope) string { return For(cx).SettingsApikeyPlaceholder() }
+func SettingsApikeyPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textSettingsApikeyPlaceholder)
+}
 
 // SettingsApikeyPlaceholder is the package's SettingsApikeyPlaceholder in the language of msgs.
 func (msgs Messages) SettingsApikeyPlaceholder() string {
@@ -21467,21 +16329,23 @@ func (msgs Messages) SettingsApikeyPlaceholder() string {
 
 // SettingsApikeyReplace says "Replace"
 // in the language the app shows under cx.
-func SettingsApikeyReplace(cx *core.Scope) string { return For(cx).SettingsApikeyReplace() }
+func SettingsApikeyReplace(cx *core.Scope) string { return textFor(cx, textSettingsApikeyReplace) }
 
 // SettingsApikeyReplace is the package's SettingsApikeyReplace in the language of msgs.
 func (msgs Messages) SettingsApikeyReplace() string { return msgs.text(textSettingsApikeyReplace) }
 
 // SettingsApikeySaved says "Saved"
 // in the language the app shows under cx.
-func SettingsApikeySaved(cx *core.Scope) string { return For(cx).SettingsApikeySaved() }
+func SettingsApikeySaved(cx *core.Scope) string { return textFor(cx, textSettingsApikeySaved) }
 
 // SettingsApikeySaved is the package's SettingsApikeySaved in the language of msgs.
 func (msgs Messages) SettingsApikeySaved() string { return msgs.text(textSettingsApikeySaved) }
 
 // SettingsApikeyUnavailable says "This system has no secure store, so the key cannot be saved here."
 // in the language the app shows under cx.
-func SettingsApikeyUnavailable(cx *core.Scope) string { return For(cx).SettingsApikeyUnavailable() }
+func SettingsApikeyUnavailable(cx *core.Scope) string {
+	return textFor(cx, textSettingsApikeyUnavailable)
+}
 
 // SettingsApikeyUnavailable is the package's SettingsApikeyUnavailable in the language of msgs.
 func (msgs Messages) SettingsApikeyUnavailable() string {
@@ -21490,28 +16354,30 @@ func (msgs Messages) SettingsApikeyUnavailable() string {
 
 // SettingsAppearance says "Appearance"
 // in the language the app shows under cx.
-func SettingsAppearance(cx *core.Scope) string { return For(cx).SettingsAppearance() }
+func SettingsAppearance(cx *core.Scope) string { return textFor(cx, textSettingsAppearance) }
 
 // SettingsAppearance is the package's SettingsAppearance in the language of msgs.
 func (msgs Messages) SettingsAppearance() string { return msgs.text(textSettingsAppearance) }
 
 // SettingsBaseYearLabel says "Base year"
 // in the language the app shows under cx.
-func SettingsBaseYearLabel(cx *core.Scope) string { return For(cx).SettingsBaseYearLabel() }
+func SettingsBaseYearLabel(cx *core.Scope) string { return textFor(cx, textSettingsBaseYearLabel) }
 
 // SettingsBaseYearLabel is the package's SettingsBaseYearLabel in the language of msgs.
 func (msgs Messages) SettingsBaseYearLabel() string { return msgs.text(textSettingsBaseYearLabel) }
 
 // SettingsBaseYearNone says "(not selected)"
 // in the language the app shows under cx.
-func SettingsBaseYearNone(cx *core.Scope) string { return For(cx).SettingsBaseYearNone() }
+func SettingsBaseYearNone(cx *core.Scope) string { return textFor(cx, textSettingsBaseYearNone) }
 
 // SettingsBaseYearNone is the package's SettingsBaseYearNone in the language of msgs.
 func (msgs Messages) SettingsBaseYearNone() string { return msgs.text(textSettingsBaseYearNone) }
 
 // SettingsBoundaryEquityShare says "Equity share"
 // in the language the app shows under cx.
-func SettingsBoundaryEquityShare(cx *core.Scope) string { return For(cx).SettingsBoundaryEquityShare() }
+func SettingsBoundaryEquityShare(cx *core.Scope) string {
+	return textFor(cx, textSettingsBoundaryEquityShare)
+}
 
 // SettingsBoundaryEquityShare is the package's SettingsBoundaryEquityShare in the language of msgs.
 func (msgs Messages) SettingsBoundaryEquityShare() string {
@@ -21521,7 +16387,7 @@ func (msgs Messages) SettingsBoundaryEquityShare() string {
 // SettingsBoundaryFinancialControl says "Financial control"
 // in the language the app shows under cx.
 func SettingsBoundaryFinancialControl(cx *core.Scope) string {
-	return For(cx).SettingsBoundaryFinancialControl()
+	return textFor(cx, textSettingsBoundaryFinancialControl)
 }
 
 // SettingsBoundaryFinancialControl is the package's SettingsBoundaryFinancialControl in the language of msgs.
@@ -21531,7 +16397,7 @@ func (msgs Messages) SettingsBoundaryFinancialControl() string {
 
 // SettingsBoundaryLabel says "Consolidation approach"
 // in the language the app shows under cx.
-func SettingsBoundaryLabel(cx *core.Scope) string { return For(cx).SettingsBoundaryLabel() }
+func SettingsBoundaryLabel(cx *core.Scope) string { return textFor(cx, textSettingsBoundaryLabel) }
 
 // SettingsBoundaryLabel is the package's SettingsBoundaryLabel in the language of msgs.
 func (msgs Messages) SettingsBoundaryLabel() string { return msgs.text(textSettingsBoundaryLabel) }
@@ -21539,7 +16405,7 @@ func (msgs Messages) SettingsBoundaryLabel() string { return msgs.text(textSetti
 // SettingsBoundaryOperationalControl says "Operational control"
 // in the language the app shows under cx.
 func SettingsBoundaryOperationalControl(cx *core.Scope) string {
-	return For(cx).SettingsBoundaryOperationalControl()
+	return textFor(cx, textSettingsBoundaryOperationalControl)
 }
 
 // SettingsBoundaryOperationalControl is the package's SettingsBoundaryOperationalControl in the language of msgs.
@@ -21549,7 +16415,7 @@ func (msgs Messages) SettingsBoundaryOperationalControl() string {
 
 // SettingsCancel says "Cancel"
 // in the language the app shows under cx.
-func SettingsCancel(cx *core.Scope) string { return For(cx).SettingsCancel() }
+func SettingsCancel(cx *core.Scope) string { return textFor(cx, textSettingsCancel) }
 
 // SettingsCancel is the package's SettingsCancel in the language of msgs.
 func (msgs Messages) SettingsCancel() string { return msgs.text(textSettingsCancel) }
@@ -21578,7 +16444,9 @@ func (msgs Messages) SettingsCurrent(value string) string {
 
 // SettingsDataAutoBackupBody says "When CarbonInk launches, it makes a daily backup to the app's auto-backup folder. The last 7 are kept."
 // in the language the app shows under cx.
-func SettingsDataAutoBackupBody(cx *core.Scope) string { return For(cx).SettingsDataAutoBackupBody() }
+func SettingsDataAutoBackupBody(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataAutoBackupBody)
+}
 
 // SettingsDataAutoBackupBody is the package's SettingsDataAutoBackupBody in the language of msgs.
 func (msgs Messages) SettingsDataAutoBackupBody() string {
@@ -21588,7 +16456,7 @@ func (msgs Messages) SettingsDataAutoBackupBody() string {
 // SettingsDataAutoBackupHeading says "Auto-backup"
 // in the language the app shows under cx.
 func SettingsDataAutoBackupHeading(cx *core.Scope) string {
-	return For(cx).SettingsDataAutoBackupHeading()
+	return textFor(cx, textSettingsDataAutoBackupHeading)
 }
 
 // SettingsDataAutoBackupHeading is the package's SettingsDataAutoBackupHeading in the language of msgs.
@@ -21598,7 +16466,9 @@ func (msgs Messages) SettingsDataAutoBackupHeading() string {
 
 // SettingsDataAutoBackupOpen says "Open auto-backup folder"
 // in the language the app shows under cx.
-func SettingsDataAutoBackupOpen(cx *core.Scope) string { return For(cx).SettingsDataAutoBackupOpen() }
+func SettingsDataAutoBackupOpen(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataAutoBackupOpen)
+}
 
 // SettingsDataAutoBackupOpen is the package's SettingsDataAutoBackupOpen in the language of msgs.
 func (msgs Messages) SettingsDataAutoBackupOpen() string {
@@ -21608,7 +16478,7 @@ func (msgs Messages) SettingsDataAutoBackupOpen() string {
 // SettingsDataAutoBackupOpenFailed says "Could not open the auto-backup folder."
 // in the language the app shows under cx.
 func SettingsDataAutoBackupOpenFailed(cx *core.Scope) string {
-	return For(cx).SettingsDataAutoBackupOpenFailed()
+	return textFor(cx, textSettingsDataAutoBackupOpenFailed)
 }
 
 // SettingsDataAutoBackupOpenFailed is the package's SettingsDataAutoBackupOpenFailed in the language of msgs.
@@ -21619,7 +16489,7 @@ func (msgs Messages) SettingsDataAutoBackupOpenFailed() string {
 // SettingsDataAutoBackupToggleFailed says "Could not save the auto-backup setting."
 // in the language the app shows under cx.
 func SettingsDataAutoBackupToggleFailed(cx *core.Scope) string {
-	return For(cx).SettingsDataAutoBackupToggleFailed()
+	return textFor(cx, textSettingsDataAutoBackupToggleFailed)
 }
 
 // SettingsDataAutoBackupToggleFailed is the package's SettingsDataAutoBackupToggleFailed in the language of msgs.
@@ -21630,7 +16500,7 @@ func (msgs Messages) SettingsDataAutoBackupToggleFailed() string {
 // SettingsDataAutoBackupToggleLabel says "Auto-backup enabled"
 // in the language the app shows under cx.
 func SettingsDataAutoBackupToggleLabel(cx *core.Scope) string {
-	return For(cx).SettingsDataAutoBackupToggleLabel()
+	return textFor(cx, textSettingsDataAutoBackupToggleLabel)
 }
 
 // SettingsDataAutoBackupToggleLabel is the package's SettingsDataAutoBackupToggleLabel in the language of msgs.
@@ -21640,14 +16510,16 @@ func (msgs Messages) SettingsDataAutoBackupToggleLabel() string {
 
 // SettingsDataBackupBody says "Backups are a single .carbonink-backup file (a SQLite database). Attachments (PDFs) are NOT included in v1 — they can be re-uploaded after restoring."
 // in the language the app shows under cx.
-func SettingsDataBackupBody(cx *core.Scope) string { return For(cx).SettingsDataBackupBody() }
+func SettingsDataBackupBody(cx *core.Scope) string { return textFor(cx, textSettingsDataBackupBody) }
 
 // SettingsDataBackupBody is the package's SettingsDataBackupBody in the language of msgs.
 func (msgs Messages) SettingsDataBackupBody() string { return msgs.text(textSettingsDataBackupBody) }
 
 // SettingsDataBackupHeading says "Data & storage"
 // in the language the app shows under cx.
-func SettingsDataBackupHeading(cx *core.Scope) string { return For(cx).SettingsDataBackupHeading() }
+func SettingsDataBackupHeading(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataBackupHeading)
+}
 
 // SettingsDataBackupHeading is the package's SettingsDataBackupHeading in the language of msgs.
 func (msgs Messages) SettingsDataBackupHeading() string {
@@ -21656,7 +16528,7 @@ func (msgs Messages) SettingsDataBackupHeading() string {
 
 // SettingsDataCacheBody says "Cached LLM responses (already-confirmed extractions) accumulate over time. Clearing them is safe — it does not affect activities, reports, or any user data."
 // in the language the app shows under cx.
-func SettingsDataCacheBody(cx *core.Scope) string { return For(cx).SettingsDataCacheBody() }
+func SettingsDataCacheBody(cx *core.Scope) string { return textFor(cx, textSettingsDataCacheBody) }
 
 // SettingsDataCacheBody is the package's SettingsDataCacheBody in the language of msgs.
 func (msgs Messages) SettingsDataCacheBody() string { return msgs.text(textSettingsDataCacheBody) }
@@ -21664,7 +16536,7 @@ func (msgs Messages) SettingsDataCacheBody() string { return msgs.text(textSetti
 // SettingsDataCacheClearButton says "Clear LLM cache"
 // in the language the app shows under cx.
 func SettingsDataCacheClearButton(cx *core.Scope) string {
-	return For(cx).SettingsDataCacheClearButton()
+	return textFor(cx, textSettingsDataCacheClearButton)
 }
 
 // SettingsDataCacheClearButton is the package's SettingsDataCacheClearButton in the language of msgs.
@@ -21699,7 +16571,7 @@ func (msgs Messages) SettingsDataCacheClearSuccess(rows string, size string) str
 // SettingsDataCacheExtractionEmpty says "No cached LLM responses."
 // in the language the app shows under cx.
 func SettingsDataCacheExtractionEmpty(cx *core.Scope) string {
-	return For(cx).SettingsDataCacheExtractionEmpty()
+	return textFor(cx, textSettingsDataCacheExtractionEmpty)
 }
 
 // SettingsDataCacheExtractionEmpty is the package's SettingsDataCacheExtractionEmpty in the language of msgs.
@@ -21733,7 +16605,9 @@ func (msgs Messages) SettingsDataCacheExtractionSummary(count string, size strin
 
 // SettingsDataCacheHeading says "Cache"
 // in the language the app shows under cx.
-func SettingsDataCacheHeading(cx *core.Scope) string { return For(cx).SettingsDataCacheHeading() }
+func SettingsDataCacheHeading(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataCacheHeading)
+}
 
 // SettingsDataCacheHeading is the package's SettingsDataCacheHeading in the language of msgs.
 func (msgs Messages) SettingsDataCacheHeading() string {
@@ -21742,21 +16616,23 @@ func (msgs Messages) SettingsDataCacheHeading() string {
 
 // SettingsDataDbSize says "Database size"
 // in the language the app shows under cx.
-func SettingsDataDbSize(cx *core.Scope) string { return For(cx).SettingsDataDbSize() }
+func SettingsDataDbSize(cx *core.Scope) string { return textFor(cx, textSettingsDataDbSize) }
 
 // SettingsDataDbSize is the package's SettingsDataDbSize in the language of msgs.
 func (msgs Messages) SettingsDataDbSize() string { return msgs.text(textSettingsDataDbSize) }
 
 // SettingsDataDir says "Data directory"
 // in the language the app shows under cx.
-func SettingsDataDir(cx *core.Scope) string { return For(cx).SettingsDataDir() }
+func SettingsDataDir(cx *core.Scope) string { return textFor(cx, textSettingsDataDir) }
 
 // SettingsDataDir is the package's SettingsDataDir in the language of msgs.
 func (msgs Messages) SettingsDataDir() string { return msgs.text(textSettingsDataDir) }
 
 // SettingsDataExportButton says "Export backup"
 // in the language the app shows under cx.
-func SettingsDataExportButton(cx *core.Scope) string { return For(cx).SettingsDataExportButton() }
+func SettingsDataExportButton(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataExportButton)
+}
 
 // SettingsDataExportButton is the package's SettingsDataExportButton in the language of msgs.
 func (msgs Messages) SettingsDataExportButton() string {
@@ -21765,7 +16641,9 @@ func (msgs Messages) SettingsDataExportButton() string {
 
 // SettingsDataExportFailed says "Backup failed"
 // in the language the app shows under cx.
-func SettingsDataExportFailed(cx *core.Scope) string { return For(cx).SettingsDataExportFailed() }
+func SettingsDataExportFailed(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataExportFailed)
+}
 
 // SettingsDataExportFailed is the package's SettingsDataExportFailed in the language of msgs.
 func (msgs Messages) SettingsDataExportFailed() string {
@@ -21774,7 +16652,9 @@ func (msgs Messages) SettingsDataExportFailed() string {
 
 // SettingsDataExportSuccess says "Backup saved"
 // in the language the app shows under cx.
-func SettingsDataExportSuccess(cx *core.Scope) string { return For(cx).SettingsDataExportSuccess() }
+func SettingsDataExportSuccess(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataExportSuccess)
+}
 
 // SettingsDataExportSuccess is the package's SettingsDataExportSuccess in the language of msgs.
 func (msgs Messages) SettingsDataExportSuccess() string {
@@ -21783,7 +16663,9 @@ func (msgs Messages) SettingsDataExportSuccess() string {
 
 // SettingsDataImportButton says "Import backup"
 // in the language the app shows under cx.
-func SettingsDataImportButton(cx *core.Scope) string { return For(cx).SettingsDataImportButton() }
+func SettingsDataImportButton(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataImportButton)
+}
 
 // SettingsDataImportButton is the package's SettingsDataImportButton in the language of msgs.
 func (msgs Messages) SettingsDataImportButton() string {
@@ -21792,7 +16674,9 @@ func (msgs Messages) SettingsDataImportButton() string {
 
 // SettingsDataImportConfirm says "Importing will REPLACE all current data with the backup. The app will restart. Continue?"
 // in the language the app shows under cx.
-func SettingsDataImportConfirm(cx *core.Scope) string { return For(cx).SettingsDataImportConfirm() }
+func SettingsDataImportConfirm(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataImportConfirm)
+}
 
 // SettingsDataImportConfirm is the package's SettingsDataImportConfirm in the language of msgs.
 func (msgs Messages) SettingsDataImportConfirm() string {
@@ -21801,7 +16685,9 @@ func (msgs Messages) SettingsDataImportConfirm() string {
 
 // SettingsDataImportFailed says "Restore failed"
 // in the language the app shows under cx.
-func SettingsDataImportFailed(cx *core.Scope) string { return For(cx).SettingsDataImportFailed() }
+func SettingsDataImportFailed(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataImportFailed)
+}
 
 // SettingsDataImportFailed is the package's SettingsDataImportFailed in the language of msgs.
 func (msgs Messages) SettingsDataImportFailed() string {
@@ -21810,7 +16696,9 @@ func (msgs Messages) SettingsDataImportFailed() string {
 
 // SettingsDataImportSuccess says "Backup restored — restarting…"
 // in the language the app shows under cx.
-func SettingsDataImportSuccess(cx *core.Scope) string { return For(cx).SettingsDataImportSuccess() }
+func SettingsDataImportSuccess(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataImportSuccess)
+}
 
 // SettingsDataImportSuccess is the package's SettingsDataImportSuccess in the language of msgs.
 func (msgs Messages) SettingsDataImportSuccess() string {
@@ -21819,21 +16707,23 @@ func (msgs Messages) SettingsDataImportSuccess() string {
 
 // SettingsDataResetBody says "Deletes everything — organization, sites, activities, documents, extractions, audit log. The app will restart and run the onboarding wizard."
 // in the language the app shows under cx.
-func SettingsDataResetBody(cx *core.Scope) string { return For(cx).SettingsDataResetBody() }
+func SettingsDataResetBody(cx *core.Scope) string { return textFor(cx, textSettingsDataResetBody) }
 
 // SettingsDataResetBody is the package's SettingsDataResetBody in the language of msgs.
 func (msgs Messages) SettingsDataResetBody() string { return msgs.text(textSettingsDataResetBody) }
 
 // SettingsDataResetButton says "Reset all data"
 // in the language the app shows under cx.
-func SettingsDataResetButton(cx *core.Scope) string { return For(cx).SettingsDataResetButton() }
+func SettingsDataResetButton(cx *core.Scope) string { return textFor(cx, textSettingsDataResetButton) }
 
 // SettingsDataResetButton is the package's SettingsDataResetButton in the language of msgs.
 func (msgs Messages) SettingsDataResetButton() string { return msgs.text(textSettingsDataResetButton) }
 
 // SettingsDataResetConfirm says "Reset and restart"
 // in the language the app shows under cx.
-func SettingsDataResetConfirm(cx *core.Scope) string { return For(cx).SettingsDataResetConfirm() }
+func SettingsDataResetConfirm(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataResetConfirm)
+}
 
 // SettingsDataResetConfirm is the package's SettingsDataResetConfirm in the language of msgs.
 func (msgs Messages) SettingsDataResetConfirm() string {
@@ -21843,7 +16733,7 @@ func (msgs Messages) SettingsDataResetConfirm() string {
 // SettingsDataResetConfirmInput says "Type RESET to confirm"
 // in the language the app shows under cx.
 func SettingsDataResetConfirmInput(cx *core.Scope) string {
-	return For(cx).SettingsDataResetConfirmInput()
+	return textFor(cx, textSettingsDataResetConfirmInput)
 }
 
 // SettingsDataResetConfirmInput is the package's SettingsDataResetConfirmInput in the language of msgs.
@@ -21853,7 +16743,9 @@ func (msgs Messages) SettingsDataResetConfirmInput() string {
 
 // SettingsDataResetHeading says "Reset all data"
 // in the language the app shows under cx.
-func SettingsDataResetHeading(cx *core.Scope) string { return For(cx).SettingsDataResetHeading() }
+func SettingsDataResetHeading(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataResetHeading)
+}
 
 // SettingsDataResetHeading is the package's SettingsDataResetHeading in the language of msgs.
 func (msgs Messages) SettingsDataResetHeading() string {
@@ -21862,7 +16754,9 @@ func (msgs Messages) SettingsDataResetHeading() string {
 
 // SettingsDataResetInflight says "Resetting — restarting…"
 // in the language the app shows under cx.
-func SettingsDataResetInflight(cx *core.Scope) string { return For(cx).SettingsDataResetInflight() }
+func SettingsDataResetInflight(cx *core.Scope) string {
+	return textFor(cx, textSettingsDataResetInflight)
+}
 
 // SettingsDataResetInflight is the package's SettingsDataResetInflight in the language of msgs.
 func (msgs Messages) SettingsDataResetInflight() string {
@@ -21872,7 +16766,7 @@ func (msgs Messages) SettingsDataResetInflight() string {
 // SettingsGeneralAppearanceHeading says "Language & theme"
 // in the language the app shows under cx.
 func SettingsGeneralAppearanceHeading(cx *core.Scope) string {
-	return For(cx).SettingsGeneralAppearanceHeading()
+	return textFor(cx, textSettingsGeneralAppearanceHeading)
 }
 
 // SettingsGeneralAppearanceHeading is the package's SettingsGeneralAppearanceHeading in the language of msgs.
@@ -21883,7 +16777,7 @@ func (msgs Messages) SettingsGeneralAppearanceHeading() string {
 // SettingsGeneralExperienceHeading says "Guidance & cache"
 // in the language the app shows under cx.
 func SettingsGeneralExperienceHeading(cx *core.Scope) string {
-	return For(cx).SettingsGeneralExperienceHeading()
+	return textFor(cx, textSettingsGeneralExperienceHeading)
 }
 
 // SettingsGeneralExperienceHeading is the package's SettingsGeneralExperienceHeading in the language of msgs.
@@ -21893,7 +16787,9 @@ func (msgs Messages) SettingsGeneralExperienceHeading() string {
 
 // SettingsGeneralGuidanceHint says "Short walkthroughs that play once, the first time you open a screen."
 // in the language the app shows under cx.
-func SettingsGeneralGuidanceHint(cx *core.Scope) string { return For(cx).SettingsGeneralGuidanceHint() }
+func SettingsGeneralGuidanceHint(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralGuidanceHint)
+}
 
 // SettingsGeneralGuidanceHint is the package's SettingsGeneralGuidanceHint in the language of msgs.
 func (msgs Messages) SettingsGeneralGuidanceHint() string {
@@ -21903,7 +16799,7 @@ func (msgs Messages) SettingsGeneralGuidanceHint() string {
 // SettingsGeneralGuidanceLabel says "Guided tours"
 // in the language the app shows under cx.
 func SettingsGeneralGuidanceLabel(cx *core.Scope) string {
-	return For(cx).SettingsGeneralGuidanceLabel()
+	return textFor(cx, textSettingsGeneralGuidanceLabel)
 }
 
 // SettingsGeneralGuidanceLabel is the package's SettingsGeneralGuidanceLabel in the language of msgs.
@@ -21913,7 +16809,9 @@ func (msgs Messages) SettingsGeneralGuidanceLabel() string {
 
 // SettingsGeneralGuidanceOff says "Off"
 // in the language the app shows under cx.
-func SettingsGeneralGuidanceOff(cx *core.Scope) string { return For(cx).SettingsGeneralGuidanceOff() }
+func SettingsGeneralGuidanceOff(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralGuidanceOff)
+}
 
 // SettingsGeneralGuidanceOff is the package's SettingsGeneralGuidanceOff in the language of msgs.
 func (msgs Messages) SettingsGeneralGuidanceOff() string {
@@ -21922,7 +16820,9 @@ func (msgs Messages) SettingsGeneralGuidanceOff() string {
 
 // SettingsGeneralGuidanceOn says "On"
 // in the language the app shows under cx.
-func SettingsGeneralGuidanceOn(cx *core.Scope) string { return For(cx).SettingsGeneralGuidanceOn() }
+func SettingsGeneralGuidanceOn(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralGuidanceOn)
+}
 
 // SettingsGeneralGuidanceOn is the package's SettingsGeneralGuidanceOn in the language of msgs.
 func (msgs Messages) SettingsGeneralGuidanceOn() string {
@@ -21932,7 +16832,7 @@ func (msgs Messages) SettingsGeneralGuidanceOn() string {
 // SettingsGeneralGuidanceReplay says "Replay all tours"
 // in the language the app shows under cx.
 func SettingsGeneralGuidanceReplay(cx *core.Scope) string {
-	return For(cx).SettingsGeneralGuidanceReplay()
+	return textFor(cx, textSettingsGeneralGuidanceReplay)
 }
 
 // SettingsGeneralGuidanceReplay is the package's SettingsGeneralGuidanceReplay in the language of msgs.
@@ -21943,7 +16843,7 @@ func (msgs Messages) SettingsGeneralGuidanceReplay() string {
 // SettingsGeneralGuidanceReplayDone says "Guided tours will play again the next time you open each screen."
 // in the language the app shows under cx.
 func SettingsGeneralGuidanceReplayDone(cx *core.Scope) string {
-	return For(cx).SettingsGeneralGuidanceReplayDone()
+	return textFor(cx, textSettingsGeneralGuidanceReplayDone)
 }
 
 // SettingsGeneralGuidanceReplayDone is the package's SettingsGeneralGuidanceReplayDone in the language of msgs.
@@ -21953,7 +16853,9 @@ func (msgs Messages) SettingsGeneralGuidanceReplayDone() string {
 
 // SettingsGeneralLanguageEn says "English"
 // in the language the app shows under cx.
-func SettingsGeneralLanguageEn(cx *core.Scope) string { return For(cx).SettingsGeneralLanguageEn() }
+func SettingsGeneralLanguageEn(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralLanguageEn)
+}
 
 // SettingsGeneralLanguageEn is the package's SettingsGeneralLanguageEn in the language of msgs.
 func (msgs Messages) SettingsGeneralLanguageEn() string {
@@ -21962,7 +16864,9 @@ func (msgs Messages) SettingsGeneralLanguageEn() string {
 
 // SettingsGeneralLanguageHint says "Affects the entire app — sidebar, dialogs, exports. Reports keep their author-locale."
 // in the language the app shows under cx.
-func SettingsGeneralLanguageHint(cx *core.Scope) string { return For(cx).SettingsGeneralLanguageHint() }
+func SettingsGeneralLanguageHint(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralLanguageHint)
+}
 
 // SettingsGeneralLanguageHint is the package's SettingsGeneralLanguageHint in the language of msgs.
 func (msgs Messages) SettingsGeneralLanguageHint() string {
@@ -21972,7 +16876,7 @@ func (msgs Messages) SettingsGeneralLanguageHint() string {
 // SettingsGeneralLanguageLabel says "Display language"
 // in the language the app shows under cx.
 func SettingsGeneralLanguageLabel(cx *core.Scope) string {
-	return For(cx).SettingsGeneralLanguageLabel()
+	return textFor(cx, textSettingsGeneralLanguageLabel)
 }
 
 // SettingsGeneralLanguageLabel is the package's SettingsGeneralLanguageLabel in the language of msgs.
@@ -21982,7 +16886,9 @@ func (msgs Messages) SettingsGeneralLanguageLabel() string {
 
 // SettingsGeneralLanguageZh says "简体中文"
 // in the language the app shows under cx.
-func SettingsGeneralLanguageZh(cx *core.Scope) string { return For(cx).SettingsGeneralLanguageZh() }
+func SettingsGeneralLanguageZh(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralLanguageZh)
+}
 
 // SettingsGeneralLanguageZh is the package's SettingsGeneralLanguageZh in the language of msgs.
 func (msgs Messages) SettingsGeneralLanguageZh() string {
@@ -21991,7 +16897,9 @@ func (msgs Messages) SettingsGeneralLanguageZh() string {
 
 // SettingsGeneralThemeDark says "Dark"
 // in the language the app shows under cx.
-func SettingsGeneralThemeDark(cx *core.Scope) string { return For(cx).SettingsGeneralThemeDark() }
+func SettingsGeneralThemeDark(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralThemeDark)
+}
 
 // SettingsGeneralThemeDark is the package's SettingsGeneralThemeDark in the language of msgs.
 func (msgs Messages) SettingsGeneralThemeDark() string {
@@ -22000,7 +16908,9 @@ func (msgs Messages) SettingsGeneralThemeDark() string {
 
 // SettingsGeneralThemeHint says "Follow the system, force light, or force dark."
 // in the language the app shows under cx.
-func SettingsGeneralThemeHint(cx *core.Scope) string { return For(cx).SettingsGeneralThemeHint() }
+func SettingsGeneralThemeHint(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralThemeHint)
+}
 
 // SettingsGeneralThemeHint is the package's SettingsGeneralThemeHint in the language of msgs.
 func (msgs Messages) SettingsGeneralThemeHint() string {
@@ -22009,7 +16919,9 @@ func (msgs Messages) SettingsGeneralThemeHint() string {
 
 // SettingsGeneralThemeLabel says "Appearance"
 // in the language the app shows under cx.
-func SettingsGeneralThemeLabel(cx *core.Scope) string { return For(cx).SettingsGeneralThemeLabel() }
+func SettingsGeneralThemeLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralThemeLabel)
+}
 
 // SettingsGeneralThemeLabel is the package's SettingsGeneralThemeLabel in the language of msgs.
 func (msgs Messages) SettingsGeneralThemeLabel() string {
@@ -22018,7 +16930,9 @@ func (msgs Messages) SettingsGeneralThemeLabel() string {
 
 // SettingsGeneralThemeLight says "Light"
 // in the language the app shows under cx.
-func SettingsGeneralThemeLight(cx *core.Scope) string { return For(cx).SettingsGeneralThemeLight() }
+func SettingsGeneralThemeLight(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralThemeLight)
+}
 
 // SettingsGeneralThemeLight is the package's SettingsGeneralThemeLight in the language of msgs.
 func (msgs Messages) SettingsGeneralThemeLight() string {
@@ -22027,7 +16941,9 @@ func (msgs Messages) SettingsGeneralThemeLight() string {
 
 // SettingsGeneralThemeSystem says "System"
 // in the language the app shows under cx.
-func SettingsGeneralThemeSystem(cx *core.Scope) string { return For(cx).SettingsGeneralThemeSystem() }
+func SettingsGeneralThemeSystem(cx *core.Scope) string {
+	return textFor(cx, textSettingsGeneralThemeSystem)
+}
 
 // SettingsGeneralThemeSystem is the package's SettingsGeneralThemeSystem in the language of msgs.
 func (msgs Messages) SettingsGeneralThemeSystem() string {
@@ -22036,28 +16952,30 @@ func (msgs Messages) SettingsGeneralThemeSystem() string {
 
 // SettingsGroupAbout says "About"
 // in the language the app shows under cx.
-func SettingsGroupAbout(cx *core.Scope) string { return For(cx).SettingsGroupAbout() }
+func SettingsGroupAbout(cx *core.Scope) string { return textFor(cx, textSettingsGroupAbout) }
 
 // SettingsGroupAbout is the package's SettingsGroupAbout in the language of msgs.
 func (msgs Messages) SettingsGroupAbout() string { return msgs.text(textSettingsGroupAbout) }
 
 // SettingsGroupData says "Data"
 // in the language the app shows under cx.
-func SettingsGroupData(cx *core.Scope) string { return For(cx).SettingsGroupData() }
+func SettingsGroupData(cx *core.Scope) string { return textFor(cx, textSettingsGroupData) }
 
 // SettingsGroupData is the package's SettingsGroupData in the language of msgs.
 func (msgs Messages) SettingsGroupData() string { return msgs.text(textSettingsGroupData) }
 
 // SettingsGroupGeneral says "General"
 // in the language the app shows under cx.
-func SettingsGroupGeneral(cx *core.Scope) string { return For(cx).SettingsGroupGeneral() }
+func SettingsGroupGeneral(cx *core.Scope) string { return textFor(cx, textSettingsGroupGeneral) }
 
 // SettingsGroupGeneral is the package's SettingsGroupGeneral in the language of msgs.
 func (msgs Messages) SettingsGroupGeneral() string { return msgs.text(textSettingsGroupGeneral) }
 
 // SettingsGroupIntegrations says "Integrations"
 // in the language the app shows under cx.
-func SettingsGroupIntegrations(cx *core.Scope) string { return For(cx).SettingsGroupIntegrations() }
+func SettingsGroupIntegrations(cx *core.Scope) string {
+	return textFor(cx, textSettingsGroupIntegrations)
+}
 
 // SettingsGroupIntegrations is the package's SettingsGroupIntegrations in the language of msgs.
 func (msgs Messages) SettingsGroupIntegrations() string {
@@ -22066,7 +16984,9 @@ func (msgs Messages) SettingsGroupIntegrations() string {
 
 // SettingsGroupOrganization says "Organization"
 // in the language the app shows under cx.
-func SettingsGroupOrganization(cx *core.Scope) string { return For(cx).SettingsGroupOrganization() }
+func SettingsGroupOrganization(cx *core.Scope) string {
+	return textFor(cx, textSettingsGroupOrganization)
+}
 
 // SettingsGroupOrganization is the package's SettingsGroupOrganization in the language of msgs.
 func (msgs Messages) SettingsGroupOrganization() string {
@@ -22075,7 +16995,9 @@ func (msgs Messages) SettingsGroupOrganization() string {
 
 // SettingsImportOutlierBody says "During batch ledger import, a row is flagged as a suspected outlier when its amount is more than N× away from its group's median (both directions). Applies to this workspace only; warnings never block the import."
 // in the language the app shows under cx.
-func SettingsImportOutlierBody(cx *core.Scope) string { return For(cx).SettingsImportOutlierBody() }
+func SettingsImportOutlierBody(cx *core.Scope) string {
+	return textFor(cx, textSettingsImportOutlierBody)
+}
 
 // SettingsImportOutlierBody is the package's SettingsImportOutlierBody in the language of msgs.
 func (msgs Messages) SettingsImportOutlierBody() string {
@@ -22085,7 +17007,7 @@ func (msgs Messages) SettingsImportOutlierBody() string {
 // SettingsImportOutlierHeading says "Batch-import anomaly detection"
 // in the language the app shows under cx.
 func SettingsImportOutlierHeading(cx *core.Scope) string {
-	return For(cx).SettingsImportOutlierHeading()
+	return textFor(cx, textSettingsImportOutlierHeading)
 }
 
 // SettingsImportOutlierHeading is the package's SettingsImportOutlierHeading in the language of msgs.
@@ -22096,7 +17018,7 @@ func (msgs Messages) SettingsImportOutlierHeading() string {
 // SettingsImportOutlierInvalid says "Enter a number between 2 and 1000"
 // in the language the app shows under cx.
 func SettingsImportOutlierInvalid(cx *core.Scope) string {
-	return For(cx).SettingsImportOutlierInvalid()
+	return textFor(cx, textSettingsImportOutlierInvalid)
 }
 
 // SettingsImportOutlierInvalid is the package's SettingsImportOutlierInvalid in the language of msgs.
@@ -22106,7 +17028,9 @@ func (msgs Messages) SettingsImportOutlierInvalid() string {
 
 // SettingsImportOutlierLabel says "Outlier multiplier (2–1000)"
 // in the language the app shows under cx.
-func SettingsImportOutlierLabel(cx *core.Scope) string { return For(cx).SettingsImportOutlierLabel() }
+func SettingsImportOutlierLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsImportOutlierLabel)
+}
 
 // SettingsImportOutlierLabel is the package's SettingsImportOutlierLabel in the language of msgs.
 func (msgs Messages) SettingsImportOutlierLabel() string {
@@ -22115,7 +17039,9 @@ func (msgs Messages) SettingsImportOutlierLabel() string {
 
 // SettingsImportOutlierSave says "Save threshold"
 // in the language the app shows under cx.
-func SettingsImportOutlierSave(cx *core.Scope) string { return For(cx).SettingsImportOutlierSave() }
+func SettingsImportOutlierSave(cx *core.Scope) string {
+	return textFor(cx, textSettingsImportOutlierSave)
+}
 
 // SettingsImportOutlierSave is the package's SettingsImportOutlierSave in the language of msgs.
 func (msgs Messages) SettingsImportOutlierSave() string {
@@ -22124,7 +17050,9 @@ func (msgs Messages) SettingsImportOutlierSave() string {
 
 // SettingsImportOutlierSaved says "Outlier multiplier saved"
 // in the language the app shows under cx.
-func SettingsImportOutlierSaved(cx *core.Scope) string { return For(cx).SettingsImportOutlierSaved() }
+func SettingsImportOutlierSaved(cx *core.Scope) string {
+	return textFor(cx, textSettingsImportOutlierSaved)
+}
 
 // SettingsImportOutlierSaved is the package's SettingsImportOutlierSaved in the language of msgs.
 func (msgs Messages) SettingsImportOutlierSaved() string {
@@ -22133,42 +17061,44 @@ func (msgs Messages) SettingsImportOutlierSaved() string {
 
 // SettingsLanguage says "Language"
 // in the language the app shows under cx.
-func SettingsLanguage(cx *core.Scope) string { return For(cx).SettingsLanguage() }
+func SettingsLanguage(cx *core.Scope) string { return textFor(cx, textSettingsLanguage) }
 
 // SettingsLanguage is the package's SettingsLanguage in the language of msgs.
 func (msgs Messages) SettingsLanguage() string { return msgs.text(textSettingsLanguage) }
 
 // SettingsLanguageChinese says "中文"
 // in the language the app shows under cx.
-func SettingsLanguageChinese(cx *core.Scope) string { return For(cx).SettingsLanguageChinese() }
+func SettingsLanguageChinese(cx *core.Scope) string { return textFor(cx, textSettingsLanguageChinese) }
 
 // SettingsLanguageChinese is the package's SettingsLanguageChinese in the language of msgs.
 func (msgs Messages) SettingsLanguageChinese() string { return msgs.text(textSettingsLanguageChinese) }
 
 // SettingsLanguageEnglish says "English"
 // in the language the app shows under cx.
-func SettingsLanguageEnglish(cx *core.Scope) string { return For(cx).SettingsLanguageEnglish() }
+func SettingsLanguageEnglish(cx *core.Scope) string { return textFor(cx, textSettingsLanguageEnglish) }
 
 // SettingsLanguageEnglish is the package's SettingsLanguageEnglish in the language of msgs.
 func (msgs Messages) SettingsLanguageEnglish() string { return msgs.text(textSettingsLanguageEnglish) }
 
 // SettingsLanguageSystem says "System"
 // in the language the app shows under cx.
-func SettingsLanguageSystem(cx *core.Scope) string { return For(cx).SettingsLanguageSystem() }
+func SettingsLanguageSystem(cx *core.Scope) string { return textFor(cx, textSettingsLanguageSystem) }
 
 // SettingsLanguageSystem is the package's SettingsLanguageSystem in the language of msgs.
 func (msgs Messages) SettingsLanguageSystem() string { return msgs.text(textSettingsLanguageSystem) }
 
 // SettingsLoadFailed says "Failed to load settings"
 // in the language the app shows under cx.
-func SettingsLoadFailed(cx *core.Scope) string { return For(cx).SettingsLoadFailed() }
+func SettingsLoadFailed(cx *core.Scope) string { return textFor(cx, textSettingsLoadFailed) }
 
 // SettingsLoadFailed is the package's SettingsLoadFailed in the language of msgs.
 func (msgs Messages) SettingsLoadFailed() string { return msgs.text(textSettingsLoadFailed) }
 
 // SettingsMcpActionConfigure says "Configure"
 // in the language the app shows under cx.
-func SettingsMcpActionConfigure(cx *core.Scope) string { return For(cx).SettingsMcpActionConfigure() }
+func SettingsMcpActionConfigure(cx *core.Scope) string {
+	return textFor(cx, textSettingsMcpActionConfigure)
+}
 
 // SettingsMcpActionConfigure is the package's SettingsMcpActionConfigure in the language of msgs.
 func (msgs Messages) SettingsMcpActionConfigure() string {
@@ -22178,7 +17108,7 @@ func (msgs Messages) SettingsMcpActionConfigure() string {
 // SettingsMcpActionReconfigure says "Reconfigure"
 // in the language the app shows under cx.
 func SettingsMcpActionReconfigure(cx *core.Scope) string {
-	return For(cx).SettingsMcpActionReconfigure()
+	return textFor(cx, textSettingsMcpActionReconfigure)
 }
 
 // SettingsMcpActionReconfigure is the package's SettingsMcpActionReconfigure in the language of msgs.
@@ -22188,7 +17118,7 @@ func (msgs Messages) SettingsMcpActionReconfigure() string {
 
 // SettingsMcpActionRemove says "Remove"
 // in the language the app shows under cx.
-func SettingsMcpActionRemove(cx *core.Scope) string { return For(cx).SettingsMcpActionRemove() }
+func SettingsMcpActionRemove(cx *core.Scope) string { return textFor(cx, textSettingsMcpActionRemove) }
 
 // SettingsMcpActionRemove is the package's SettingsMcpActionRemove in the language of msgs.
 func (msgs Messages) SettingsMcpActionRemove() string { return msgs.text(textSettingsMcpActionRemove) }
@@ -22196,7 +17126,7 @@ func (msgs Messages) SettingsMcpActionRemove() string { return msgs.text(textSet
 // SettingsMcpActionUnavailable says "—"
 // in the language the app shows under cx.
 func SettingsMcpActionUnavailable(cx *core.Scope) string {
-	return For(cx).SettingsMcpActionUnavailable()
+	return textFor(cx, textSettingsMcpActionUnavailable)
 }
 
 // SettingsMcpActionUnavailable is the package's SettingsMcpActionUnavailable in the language of msgs.
@@ -22207,7 +17137,7 @@ func (msgs Messages) SettingsMcpActionUnavailable() string {
 // SettingsMcpActionViewPiGuide says "View setup guide"
 // in the language the app shows under cx.
 func SettingsMcpActionViewPiGuide(cx *core.Scope) string {
-	return For(cx).SettingsMcpActionViewPiGuide()
+	return textFor(cx, textSettingsMcpActionViewPiGuide)
 }
 
 // SettingsMcpActionViewPiGuide is the package's SettingsMcpActionViewPiGuide in the language of msgs.
@@ -22217,14 +17147,16 @@ func (msgs Messages) SettingsMcpActionViewPiGuide() string {
 
 // SettingsMcpBinaryLabel says "Server binary"
 // in the language the app shows under cx.
-func SettingsMcpBinaryLabel(cx *core.Scope) string { return For(cx).SettingsMcpBinaryLabel() }
+func SettingsMcpBinaryLabel(cx *core.Scope) string { return textFor(cx, textSettingsMcpBinaryLabel) }
 
 // SettingsMcpBinaryLabel is the package's SettingsMcpBinaryLabel in the language of msgs.
 func (msgs Messages) SettingsMcpBinaryLabel() string { return msgs.text(textSettingsMcpBinaryLabel) }
 
 // SettingsMcpClientClaudeCode says "Claude Code"
 // in the language the app shows under cx.
-func SettingsMcpClientClaudeCode(cx *core.Scope) string { return For(cx).SettingsMcpClientClaudeCode() }
+func SettingsMcpClientClaudeCode(cx *core.Scope) string {
+	return textFor(cx, textSettingsMcpClientClaudeCode)
+}
 
 // SettingsMcpClientClaudeCode is the package's SettingsMcpClientClaudeCode in the language of msgs.
 func (msgs Messages) SettingsMcpClientClaudeCode() string {
@@ -22234,7 +17166,7 @@ func (msgs Messages) SettingsMcpClientClaudeCode() string {
 // SettingsMcpClientClaudeDesktop says "Claude Desktop"
 // in the language the app shows under cx.
 func SettingsMcpClientClaudeDesktop(cx *core.Scope) string {
-	return For(cx).SettingsMcpClientClaudeDesktop()
+	return textFor(cx, textSettingsMcpClientClaudeDesktop)
 }
 
 // SettingsMcpClientClaudeDesktop is the package's SettingsMcpClientClaudeDesktop in the language of msgs.
@@ -22244,21 +17176,23 @@ func (msgs Messages) SettingsMcpClientClaudeDesktop() string {
 
 // SettingsMcpClientCursor says "Cursor"
 // in the language the app shows under cx.
-func SettingsMcpClientCursor(cx *core.Scope) string { return For(cx).SettingsMcpClientCursor() }
+func SettingsMcpClientCursor(cx *core.Scope) string { return textFor(cx, textSettingsMcpClientCursor) }
 
 // SettingsMcpClientCursor is the package's SettingsMcpClientCursor in the language of msgs.
 func (msgs Messages) SettingsMcpClientCursor() string { return msgs.text(textSettingsMcpClientCursor) }
 
 // SettingsMcpClientPi says "Pi"
 // in the language the app shows under cx.
-func SettingsMcpClientPi(cx *core.Scope) string { return For(cx).SettingsMcpClientPi() }
+func SettingsMcpClientPi(cx *core.Scope) string { return textFor(cx, textSettingsMcpClientPi) }
 
 // SettingsMcpClientPi is the package's SettingsMcpClientPi in the language of msgs.
 func (msgs Messages) SettingsMcpClientPi() string { return msgs.text(textSettingsMcpClientPi) }
 
 // SettingsMcpConfigureFailed says "Failed to write config"
 // in the language the app shows under cx.
-func SettingsMcpConfigureFailed(cx *core.Scope) string { return For(cx).SettingsMcpConfigureFailed() }
+func SettingsMcpConfigureFailed(cx *core.Scope) string {
+	return textFor(cx, textSettingsMcpConfigureFailed)
+}
 
 // SettingsMcpConfigureFailed is the package's SettingsMcpConfigureFailed in the language of msgs.
 func (msgs Messages) SettingsMcpConfigureFailed() string {
@@ -22291,21 +17225,23 @@ func (msgs Messages) SettingsMcpConfigured(client string) string {
 
 // SettingsMcpInvalidJson says "Config file is not valid JSON"
 // in the language the app shows under cx.
-func SettingsMcpInvalidJson(cx *core.Scope) string { return For(cx).SettingsMcpInvalidJson() }
+func SettingsMcpInvalidJson(cx *core.Scope) string { return textFor(cx, textSettingsMcpInvalidJson) }
 
 // SettingsMcpInvalidJson is the package's SettingsMcpInvalidJson in the language of msgs.
 func (msgs Messages) SettingsMcpInvalidJson() string { return msgs.text(textSettingsMcpInvalidJson) }
 
 // SettingsMcpMasterToggle says "Enable MCP integration"
 // in the language the app shows under cx.
-func SettingsMcpMasterToggle(cx *core.Scope) string { return For(cx).SettingsMcpMasterToggle() }
+func SettingsMcpMasterToggle(cx *core.Scope) string { return textFor(cx, textSettingsMcpMasterToggle) }
 
 // SettingsMcpMasterToggle is the package's SettingsMcpMasterToggle in the language of msgs.
 func (msgs Messages) SettingsMcpMasterToggle() string { return msgs.text(textSettingsMcpMasterToggle) }
 
 // SettingsMcpMasterToggleHelp says "When off, the buttons below are disabled. Already-configured clients keep working until you click Remove."
 // in the language the app shows under cx.
-func SettingsMcpMasterToggleHelp(cx *core.Scope) string { return For(cx).SettingsMcpMasterToggleHelp() }
+func SettingsMcpMasterToggleHelp(cx *core.Scope) string {
+	return textFor(cx, textSettingsMcpMasterToggleHelp)
+}
 
 // SettingsMcpMasterToggleHelp is the package's SettingsMcpMasterToggleHelp in the language of msgs.
 func (msgs Messages) SettingsMcpMasterToggleHelp() string {
@@ -22314,35 +17250,35 @@ func (msgs Messages) SettingsMcpMasterToggleHelp() string {
 
 // SettingsMcpPiGuideIntro says "Pi doesn't ship a native mcpServers config yet. Use the pi-mcporter bridge extension:"
 // in the language the app shows under cx.
-func SettingsMcpPiGuideIntro(cx *core.Scope) string { return For(cx).SettingsMcpPiGuideIntro() }
+func SettingsMcpPiGuideIntro(cx *core.Scope) string { return textFor(cx, textSettingsMcpPiGuideIntro) }
 
 // SettingsMcpPiGuideIntro is the package's SettingsMcpPiGuideIntro in the language of msgs.
 func (msgs Messages) SettingsMcpPiGuideIntro() string { return msgs.text(textSettingsMcpPiGuideIntro) }
 
 // SettingsMcpPiGuideStep1 says "1. Install the bridge extension in Pi:"
 // in the language the app shows under cx.
-func SettingsMcpPiGuideStep1(cx *core.Scope) string { return For(cx).SettingsMcpPiGuideStep1() }
+func SettingsMcpPiGuideStep1(cx *core.Scope) string { return textFor(cx, textSettingsMcpPiGuideStep1) }
 
 // SettingsMcpPiGuideStep1 is the package's SettingsMcpPiGuideStep1 in the language of msgs.
 func (msgs Messages) SettingsMcpPiGuideStep1() string { return msgs.text(textSettingsMcpPiGuideStep1) }
 
 // SettingsMcpPiGuideStep2 says "2. Restart Pi. The carbonink MCP server will be auto-detected."
 // in the language the app shows under cx.
-func SettingsMcpPiGuideStep2(cx *core.Scope) string { return For(cx).SettingsMcpPiGuideStep2() }
+func SettingsMcpPiGuideStep2(cx *core.Scope) string { return textFor(cx, textSettingsMcpPiGuideStep2) }
 
 // SettingsMcpPiGuideStep2 is the package's SettingsMcpPiGuideStep2 in the language of msgs.
 func (msgs Messages) SettingsMcpPiGuideStep2() string { return msgs.text(textSettingsMcpPiGuideStep2) }
 
 // SettingsMcpPiGuideTitle says "Connect CarbonInk to Pi"
 // in the language the app shows under cx.
-func SettingsMcpPiGuideTitle(cx *core.Scope) string { return For(cx).SettingsMcpPiGuideTitle() }
+func SettingsMcpPiGuideTitle(cx *core.Scope) string { return textFor(cx, textSettingsMcpPiGuideTitle) }
 
 // SettingsMcpPiGuideTitle is the package's SettingsMcpPiGuideTitle in the language of msgs.
 func (msgs Messages) SettingsMcpPiGuideTitle() string { return msgs.text(textSettingsMcpPiGuideTitle) }
 
 // SettingsMcpRemoveFailed says "Failed to remove config"
 // in the language the app shows under cx.
-func SettingsMcpRemoveFailed(cx *core.Scope) string { return For(cx).SettingsMcpRemoveFailed() }
+func SettingsMcpRemoveFailed(cx *core.Scope) string { return textFor(cx, textSettingsMcpRemoveFailed) }
 
 // SettingsMcpRemoveFailed is the package's SettingsMcpRemoveFailed in the language of msgs.
 func (msgs Messages) SettingsMcpRemoveFailed() string { return msgs.text(textSettingsMcpRemoveFailed) }
@@ -22373,14 +17309,16 @@ func (msgs Messages) SettingsMcpRemoved(client string) string {
 
 // SettingsMcpScriptLabel says "Server script"
 // in the language the app shows under cx.
-func SettingsMcpScriptLabel(cx *core.Scope) string { return For(cx).SettingsMcpScriptLabel() }
+func SettingsMcpScriptLabel(cx *core.Scope) string { return textFor(cx, textSettingsMcpScriptLabel) }
 
 // SettingsMcpScriptLabel is the package's SettingsMcpScriptLabel in the language of msgs.
 func (msgs Messages) SettingsMcpScriptLabel() string { return msgs.text(textSettingsMcpScriptLabel) }
 
 // SettingsMcpStatusConfigured says "Configured ✓"
 // in the language the app shows under cx.
-func SettingsMcpStatusConfigured(cx *core.Scope) string { return For(cx).SettingsMcpStatusConfigured() }
+func SettingsMcpStatusConfigured(cx *core.Scope) string {
+	return textFor(cx, textSettingsMcpStatusConfigured)
+}
 
 // SettingsMcpStatusConfigured is the package's SettingsMcpStatusConfigured in the language of msgs.
 func (msgs Messages) SettingsMcpStatusConfigured() string {
@@ -22390,7 +17328,7 @@ func (msgs Messages) SettingsMcpStatusConfigured() string {
 // SettingsMcpStatusInvalidJson says "Config file is not valid JSON — open and fix manually"
 // in the language the app shows under cx.
 func SettingsMcpStatusInvalidJson(cx *core.Scope) string {
-	return For(cx).SettingsMcpStatusInvalidJson()
+	return textFor(cx, textSettingsMcpStatusInvalidJson)
 }
 
 // SettingsMcpStatusInvalidJson is the package's SettingsMcpStatusInvalidJson in the language of msgs.
@@ -22401,7 +17339,7 @@ func (msgs Messages) SettingsMcpStatusInvalidJson() string {
 // SettingsMcpStatusNeedsReconfigure says "Configured but path is stale — click Reconfigure"
 // in the language the app shows under cx.
 func SettingsMcpStatusNeedsReconfigure(cx *core.Scope) string {
-	return For(cx).SettingsMcpStatusNeedsReconfigure()
+	return textFor(cx, textSettingsMcpStatusNeedsReconfigure)
 }
 
 // SettingsMcpStatusNeedsReconfigure is the package's SettingsMcpStatusNeedsReconfigure in the language of msgs.
@@ -22412,7 +17350,7 @@ func (msgs Messages) SettingsMcpStatusNeedsReconfigure() string {
 // SettingsMcpStatusNotConfigured says "Detected, not configured"
 // in the language the app shows under cx.
 func SettingsMcpStatusNotConfigured(cx *core.Scope) string {
-	return For(cx).SettingsMcpStatusNotConfigured()
+	return textFor(cx, textSettingsMcpStatusNotConfigured)
 }
 
 // SettingsMcpStatusNotConfigured is the package's SettingsMcpStatusNotConfigured in the language of msgs.
@@ -22423,7 +17361,7 @@ func (msgs Messages) SettingsMcpStatusNotConfigured() string {
 // SettingsMcpStatusNotInstalled says "Not detected"
 // in the language the app shows under cx.
 func SettingsMcpStatusNotInstalled(cx *core.Scope) string {
-	return For(cx).SettingsMcpStatusNotInstalled()
+	return textFor(cx, textSettingsMcpStatusNotInstalled)
 }
 
 // SettingsMcpStatusNotInstalled is the package's SettingsMcpStatusNotInstalled in the language of msgs.
@@ -22433,28 +17371,30 @@ func (msgs Messages) SettingsMcpStatusNotInstalled() string {
 
 // SettingsMcpStepHelp says "The Skill above tells agents WHEN to query CarbonInk. The MCP configuration below tells them HOW (which server, what tools)."
 // in the language the app shows under cx.
-func SettingsMcpStepHelp(cx *core.Scope) string { return For(cx).SettingsMcpStepHelp() }
+func SettingsMcpStepHelp(cx *core.Scope) string { return textFor(cx, textSettingsMcpStepHelp) }
 
 // SettingsMcpStepHelp is the package's SettingsMcpStepHelp in the language of msgs.
 func (msgs Messages) SettingsMcpStepHelp() string { return msgs.text(textSettingsMcpStepHelp) }
 
 // SettingsMcpStepTitle says "Step 2 · Configure MCP Clients"
 // in the language the app shows under cx.
-func SettingsMcpStepTitle(cx *core.Scope) string { return For(cx).SettingsMcpStepTitle() }
+func SettingsMcpStepTitle(cx *core.Scope) string { return textFor(cx, textSettingsMcpStepTitle) }
 
 // SettingsMcpStepTitle is the package's SettingsMcpStepTitle in the language of msgs.
 func (msgs Messages) SettingsMcpStepTitle() string { return msgs.text(textSettingsMcpStepTitle) }
 
 // SettingsMcpTitle says "MCP integration"
 // in the language the app shows under cx.
-func SettingsMcpTitle(cx *core.Scope) string { return For(cx).SettingsMcpTitle() }
+func SettingsMcpTitle(cx *core.Scope) string { return textFor(cx, textSettingsMcpTitle) }
 
 // SettingsMcpTitle is the package's SettingsMcpTitle in the language of msgs.
 func (msgs Messages) SettingsMcpTitle() string { return msgs.text(textSettingsMcpTitle) }
 
 // SettingsMigrationAvailable says "A CarbonInk 1.x data folder was found. Its workspaces are imported the first time the new app starts."
 // in the language the app shows under cx.
-func SettingsMigrationAvailable(cx *core.Scope) string { return For(cx).SettingsMigrationAvailable() }
+func SettingsMigrationAvailable(cx *core.Scope) string {
+	return textFor(cx, textSettingsMigrationAvailable)
+}
 
 // SettingsMigrationAvailable is the package's SettingsMigrationAvailable in the language of msgs.
 func (msgs Messages) SettingsMigrationAvailable() string {
@@ -22463,7 +17403,9 @@ func (msgs Messages) SettingsMigrationAvailable() string {
 
 // SettingsMigrationBackups says "The 1.x files are copied, never moved. Backups and attachments are copied too, and the originals stay where they are."
 // in the language the app shows under cx.
-func SettingsMigrationBackups(cx *core.Scope) string { return For(cx).SettingsMigrationBackups() }
+func SettingsMigrationBackups(cx *core.Scope) string {
+	return textFor(cx, textSettingsMigrationBackups)
+}
 
 // SettingsMigrationBackups is the package's SettingsMigrationBackups in the language of msgs.
 func (msgs Messages) SettingsMigrationBackups() string {
@@ -22473,7 +17415,7 @@ func (msgs Messages) SettingsMigrationBackups() string {
 // SettingsMigrationCurrentLabel says "Current data folder"
 // in the language the app shows under cx.
 func SettingsMigrationCurrentLabel(cx *core.Scope) string {
-	return For(cx).SettingsMigrationCurrentLabel()
+	return textFor(cx, textSettingsMigrationCurrentLabel)
 }
 
 // SettingsMigrationCurrentLabel is the package's SettingsMigrationCurrentLabel in the language of msgs.
@@ -22507,7 +17449,9 @@ func (msgs Messages) SettingsMigrationCurrentPath(path string) string {
 
 // SettingsMigrationImported says "Imported from CarbonInk 1.x — this workspace now lives in the new data folder."
 // in the language the app shows under cx.
-func SettingsMigrationImported(cx *core.Scope) string { return For(cx).SettingsMigrationImported() }
+func SettingsMigrationImported(cx *core.Scope) string {
+	return textFor(cx, textSettingsMigrationImported)
+}
 
 // SettingsMigrationImported is the package's SettingsMigrationImported in the language of msgs.
 func (msgs Messages) SettingsMigrationImported() string {
@@ -22517,7 +17461,7 @@ func (msgs Messages) SettingsMigrationImported() string {
 // SettingsMigrationLegacyLabel says "CarbonInk 1.x data folder"
 // in the language the app shows under cx.
 func SettingsMigrationLegacyLabel(cx *core.Scope) string {
-	return For(cx).SettingsMigrationLegacyLabel()
+	return textFor(cx, textSettingsMigrationLegacyLabel)
 }
 
 // SettingsMigrationLegacyLabel is the package's SettingsMigrationLegacyLabel in the language of msgs.
@@ -22551,7 +17495,7 @@ func (msgs Messages) SettingsMigrationLegacyPath(path string) string {
 
 // SettingsMigrationNone says "No CarbonInk 1.x data folder was found on this computer."
 // in the language the app shows under cx.
-func SettingsMigrationNone(cx *core.Scope) string { return For(cx).SettingsMigrationNone() }
+func SettingsMigrationNone(cx *core.Scope) string { return textFor(cx, textSettingsMigrationNone) }
 
 // SettingsMigrationNone is the package's SettingsMigrationNone in the language of msgs.
 func (msgs Messages) SettingsMigrationNone() string { return msgs.text(textSettingsMigrationNone) }
@@ -22559,7 +17503,7 @@ func (msgs Messages) SettingsMigrationNone() string { return msgs.text(textSetti
 // SettingsMigrationProviderImported says "The AI provider setting was imported from 1.x. Re-enter the API key in AI provider above to keep using document extraction."
 // in the language the app shows under cx.
 func SettingsMigrationProviderImported(cx *core.Scope) string {
-	return For(cx).SettingsMigrationProviderImported()
+	return textFor(cx, textSettingsMigrationProviderImported)
 }
 
 // SettingsMigrationProviderImported is the package's SettingsMigrationProviderImported in the language of msgs.
@@ -22570,7 +17514,7 @@ func (msgs Messages) SettingsMigrationProviderImported() string {
 // SettingsMigrationRevealCurrent says "Reveal current folder"
 // in the language the app shows under cx.
 func SettingsMigrationRevealCurrent(cx *core.Scope) string {
-	return For(cx).SettingsMigrationRevealCurrent()
+	return textFor(cx, textSettingsMigrationRevealCurrent)
 }
 
 // SettingsMigrationRevealCurrent is the package's SettingsMigrationRevealCurrent in the language of msgs.
@@ -22581,7 +17525,7 @@ func (msgs Messages) SettingsMigrationRevealCurrent() string {
 // SettingsMigrationRevealLegacy says "Reveal 1.x folder"
 // in the language the app shows under cx.
 func SettingsMigrationRevealLegacy(cx *core.Scope) string {
-	return For(cx).SettingsMigrationRevealLegacy()
+	return textFor(cx, textSettingsMigrationRevealLegacy)
 }
 
 // SettingsMigrationRevealLegacy is the package's SettingsMigrationRevealLegacy in the language of msgs.
@@ -22591,7 +17535,7 @@ func (msgs Messages) SettingsMigrationRevealLegacy() string {
 
 // SettingsMigrationTitle says "Migration from CarbonInk 1.x"
 // in the language the app shows under cx.
-func SettingsMigrationTitle(cx *core.Scope) string { return For(cx).SettingsMigrationTitle() }
+func SettingsMigrationTitle(cx *core.Scope) string { return textFor(cx, textSettingsMigrationTitle) }
 
 // SettingsMigrationTitle is the package's SettingsMigrationTitle in the language of msgs.
 func (msgs Messages) SettingsMigrationTitle() string { return msgs.text(textSettingsMigrationTitle) }
@@ -22599,7 +17543,7 @@ func (msgs Messages) SettingsMigrationTitle() string { return msgs.text(textSett
 // SettingsModelCapabilityImage says "Image"
 // in the language the app shows under cx.
 func SettingsModelCapabilityImage(cx *core.Scope) string {
-	return For(cx).SettingsModelCapabilityImage()
+	return textFor(cx, textSettingsModelCapabilityImage)
 }
 
 // SettingsModelCapabilityImage is the package's SettingsModelCapabilityImage in the language of msgs.
@@ -22610,7 +17554,7 @@ func (msgs Messages) SettingsModelCapabilityImage() string {
 // SettingsModelCapabilityReasoning says "Reasoning"
 // in the language the app shows under cx.
 func SettingsModelCapabilityReasoning(cx *core.Scope) string {
-	return For(cx).SettingsModelCapabilityReasoning()
+	return textFor(cx, textSettingsModelCapabilityReasoning)
 }
 
 // SettingsModelCapabilityReasoning is the package's SettingsModelCapabilityReasoning in the language of msgs.
@@ -22620,7 +17564,7 @@ func (msgs Messages) SettingsModelCapabilityReasoning() string {
 
 // SettingsModelCustomHint says "Custom id: not in the bundled catalog. Test the connection before saving."
 // in the language the app shows under cx.
-func SettingsModelCustomHint(cx *core.Scope) string { return For(cx).SettingsModelCustomHint() }
+func SettingsModelCustomHint(cx *core.Scope) string { return textFor(cx, textSettingsModelCustomHint) }
 
 // SettingsModelCustomHint is the package's SettingsModelCustomHint in the language of msgs.
 func (msgs Messages) SettingsModelCustomHint() string { return msgs.text(textSettingsModelCustomHint) }
@@ -22675,7 +17619,9 @@ func (msgs Messages) SettingsModelFetchFailed(message string) string {
 
 // SettingsModelFetchLatest says "Fetch latest"
 // in the language the app shows under cx.
-func SettingsModelFetchLatest(cx *core.Scope) string { return For(cx).SettingsModelFetchLatest() }
+func SettingsModelFetchLatest(cx *core.Scope) string {
+	return textFor(cx, textSettingsModelFetchLatest)
+}
 
 // SettingsModelFetchLatest is the package's SettingsModelFetchLatest in the language of msgs.
 func (msgs Messages) SettingsModelFetchLatest() string {
@@ -22684,14 +17630,16 @@ func (msgs Messages) SettingsModelFetchLatest() string {
 
 // SettingsModelFetchNoKey says "Enter an API key first (or save one), then fetch."
 // in the language the app shows under cx.
-func SettingsModelFetchNoKey(cx *core.Scope) string { return For(cx).SettingsModelFetchNoKey() }
+func SettingsModelFetchNoKey(cx *core.Scope) string { return textFor(cx, textSettingsModelFetchNoKey) }
 
 // SettingsModelFetchNoKey is the package's SettingsModelFetchNoKey in the language of msgs.
 func (msgs Messages) SettingsModelFetchNoKey() string { return msgs.text(textSettingsModelFetchNoKey) }
 
 // SettingsModelFetchSuccess says "Model list updated."
 // in the language the app shows under cx.
-func SettingsModelFetchSuccess(cx *core.Scope) string { return For(cx).SettingsModelFetchSuccess() }
+func SettingsModelFetchSuccess(cx *core.Scope) string {
+	return textFor(cx, textSettingsModelFetchSuccess)
+}
 
 // SettingsModelFetchSuccess is the package's SettingsModelFetchSuccess in the language of msgs.
 func (msgs Messages) SettingsModelFetchSuccess() string {
@@ -22700,7 +17648,7 @@ func (msgs Messages) SettingsModelFetchSuccess() string {
 
 // SettingsModelFetching says "Fetching…"
 // in the language the app shows under cx.
-func SettingsModelFetching(cx *core.Scope) string { return For(cx).SettingsModelFetching() }
+func SettingsModelFetching(cx *core.Scope) string { return textFor(cx, textSettingsModelFetching) }
 
 // SettingsModelFetching is the package's SettingsModelFetching in the language of msgs.
 func (msgs Messages) SettingsModelFetching() string { return msgs.text(textSettingsModelFetching) }
@@ -22708,7 +17656,7 @@ func (msgs Messages) SettingsModelFetching() string { return msgs.text(textSetti
 // SettingsModelPickerPlaceholder says "Select a model…"
 // in the language the app shows under cx.
 func SettingsModelPickerPlaceholder(cx *core.Scope) string {
-	return For(cx).SettingsModelPickerPlaceholder()
+	return textFor(cx, textSettingsModelPickerPlaceholder)
 }
 
 // SettingsModelPickerPlaceholder is the package's SettingsModelPickerPlaceholder in the language of msgs.
@@ -22719,7 +17667,7 @@ func (msgs Messages) SettingsModelPickerPlaceholder() string {
 // SettingsModelSearchPlaceholder says "Search models…"
 // in the language the app shows under cx.
 func SettingsModelSearchPlaceholder(cx *core.Scope) string {
-	return For(cx).SettingsModelSearchPlaceholder()
+	return textFor(cx, textSettingsModelSearchPlaceholder)
 }
 
 // SettingsModelSearchPlaceholder is the package's SettingsModelSearchPlaceholder in the language of msgs.
@@ -22729,14 +17677,16 @@ func (msgs Messages) SettingsModelSearchPlaceholder() string {
 
 // SettingsModelStale says "List may be outdated."
 // in the language the app shows under cx.
-func SettingsModelStale(cx *core.Scope) string { return For(cx).SettingsModelStale() }
+func SettingsModelStale(cx *core.Scope) string { return textFor(cx, textSettingsModelStale) }
 
 // SettingsModelStale is the package's SettingsModelStale in the language of msgs.
 func (msgs Messages) SettingsModelStale() string { return msgs.text(textSettingsModelStale) }
 
 // SettingsModelSuggestedLabel says "Suggested models"
 // in the language the app shows under cx.
-func SettingsModelSuggestedLabel(cx *core.Scope) string { return For(cx).SettingsModelSuggestedLabel() }
+func SettingsModelSuggestedLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsModelSuggestedLabel)
+}
 
 // SettingsModelSuggestedLabel is the package's SettingsModelSuggestedLabel in the language of msgs.
 func (msgs Messages) SettingsModelSuggestedLabel() string {
@@ -22745,28 +17695,30 @@ func (msgs Messages) SettingsModelSuggestedLabel() string {
 
 // SettingsNavLabel says "Settings categories"
 // in the language the app shows under cx.
-func SettingsNavLabel(cx *core.Scope) string { return For(cx).SettingsNavLabel() }
+func SettingsNavLabel(cx *core.Scope) string { return textFor(cx, textSettingsNavLabel) }
 
 // SettingsNavLabel is the package's SettingsNavLabel in the language of msgs.
 func (msgs Messages) SettingsNavLabel() string { return msgs.text(textSettingsNavLabel) }
 
 // SettingsOrgBasicHeading says "Company identity"
 // in the language the app shows under cx.
-func SettingsOrgBasicHeading(cx *core.Scope) string { return For(cx).SettingsOrgBasicHeading() }
+func SettingsOrgBasicHeading(cx *core.Scope) string { return textFor(cx, textSettingsOrgBasicHeading) }
 
 // SettingsOrgBasicHeading is the package's SettingsOrgBasicHeading in the language of msgs.
 func (msgs Messages) SettingsOrgBasicHeading() string { return msgs.text(textSettingsOrgBasicHeading) }
 
 // SettingsOrgBasicSave says "Save identity"
 // in the language the app shows under cx.
-func SettingsOrgBasicSave(cx *core.Scope) string { return For(cx).SettingsOrgBasicSave() }
+func SettingsOrgBasicSave(cx *core.Scope) string { return textFor(cx, textSettingsOrgBasicSave) }
 
 // SettingsOrgBasicSave is the package's SettingsOrgBasicSave in the language of msgs.
 func (msgs Messages) SettingsOrgBasicSave() string { return msgs.text(textSettingsOrgBasicSave) }
 
 // SettingsOrgProfileHeading says "Organization Profile (ISO 14064-1)"
 // in the language the app shows under cx.
-func SettingsOrgProfileHeading(cx *core.Scope) string { return For(cx).SettingsOrgProfileHeading() }
+func SettingsOrgProfileHeading(cx *core.Scope) string {
+	return textFor(cx, textSettingsOrgProfileHeading)
+}
 
 // SettingsOrgProfileHeading is the package's SettingsOrgProfileHeading in the language of msgs.
 func (msgs Messages) SettingsOrgProfileHeading() string {
@@ -22776,7 +17728,7 @@ func (msgs Messages) SettingsOrgProfileHeading() string {
 // SettingsOrgProfileSubheading says "Used by the inventory report."
 // in the language the app shows under cx.
 func SettingsOrgProfileSubheading(cx *core.Scope) string {
-	return For(cx).SettingsOrgProfileSubheading()
+	return textFor(cx, textSettingsOrgProfileSubheading)
 }
 
 // SettingsOrgProfileSubheading is the package's SettingsOrgProfileSubheading in the language of msgs.
@@ -22786,7 +17738,9 @@ func (msgs Messages) SettingsOrgProfileSubheading() string {
 
 // SettingsOrgReportingHeading says "Reporting profile"
 // in the language the app shows under cx.
-func SettingsOrgReportingHeading(cx *core.Scope) string { return For(cx).SettingsOrgReportingHeading() }
+func SettingsOrgReportingHeading(cx *core.Scope) string {
+	return textFor(cx, textSettingsOrgReportingHeading)
+}
 
 // SettingsOrgReportingHeading is the package's SettingsOrgReportingHeading in the language of msgs.
 func (msgs Messages) SettingsOrgReportingHeading() string {
@@ -22795,7 +17749,9 @@ func (msgs Messages) SettingsOrgReportingHeading() string {
 
 // SettingsOrgReportingSave says "Save reporting profile"
 // in the language the app shows under cx.
-func SettingsOrgReportingSave(cx *core.Scope) string { return For(cx).SettingsOrgReportingSave() }
+func SettingsOrgReportingSave(cx *core.Scope) string {
+	return textFor(cx, textSettingsOrgReportingSave)
+}
 
 // SettingsOrgReportingSave is the package's SettingsOrgReportingSave in the language of msgs.
 func (msgs Messages) SettingsOrgReportingSave() string {
@@ -22804,7 +17760,7 @@ func (msgs Messages) SettingsOrgReportingSave() string {
 
 // SettingsPickerNoMatch says "No matches"
 // in the language the app shows under cx.
-func SettingsPickerNoMatch(cx *core.Scope) string { return For(cx).SettingsPickerNoMatch() }
+func SettingsPickerNoMatch(cx *core.Scope) string { return textFor(cx, textSettingsPickerNoMatch) }
 
 // SettingsPickerNoMatch is the package's SettingsPickerNoMatch in the language of msgs.
 func (msgs Messages) SettingsPickerNoMatch() string { return msgs.text(textSettingsPickerNoMatch) }
@@ -22812,7 +17768,7 @@ func (msgs Messages) SettingsPickerNoMatch() string { return msgs.text(textSetti
 // SettingsProviderBaseUrlLabelAdvanced says "Override base URL (advanced)"
 // in the language the app shows under cx.
 func SettingsProviderBaseUrlLabelAdvanced(cx *core.Scope) string {
-	return For(cx).SettingsProviderBaseUrlLabelAdvanced()
+	return textFor(cx, textSettingsProviderBaseUrlLabelAdvanced)
 }
 
 // SettingsProviderBaseUrlLabelAdvanced is the package's SettingsProviderBaseUrlLabelAdvanced in the language of msgs.
@@ -22822,14 +17778,16 @@ func (msgs Messages) SettingsProviderBaseUrlLabelAdvanced() string {
 
 // SettingsProviderCustom says "Custom (OpenAI-compatible)"
 // in the language the app shows under cx.
-func SettingsProviderCustom(cx *core.Scope) string { return For(cx).SettingsProviderCustom() }
+func SettingsProviderCustom(cx *core.Scope) string { return textFor(cx, textSettingsProviderCustom) }
 
 // SettingsProviderCustom is the package's SettingsProviderCustom in the language of msgs.
 func (msgs Messages) SettingsProviderCustom() string { return msgs.text(textSettingsProviderCustom) }
 
 // SettingsProviderGroupAll says "All providers"
 // in the language the app shows under cx.
-func SettingsProviderGroupAll(cx *core.Scope) string { return For(cx).SettingsProviderGroupAll() }
+func SettingsProviderGroupAll(cx *core.Scope) string {
+	return textFor(cx, textSettingsProviderGroupAll)
+}
 
 // SettingsProviderGroupAll is the package's SettingsProviderGroupAll in the language of msgs.
 func (msgs Messages) SettingsProviderGroupAll() string {
@@ -22839,7 +17797,7 @@ func (msgs Messages) SettingsProviderGroupAll() string {
 // SettingsProviderGroupRecommended says "Recommended"
 // in the language the app shows under cx.
 func SettingsProviderGroupRecommended(cx *core.Scope) string {
-	return For(cx).SettingsProviderGroupRecommended()
+	return textFor(cx, textSettingsProviderGroupRecommended)
 }
 
 // SettingsProviderGroupRecommended is the package's SettingsProviderGroupRecommended in the language of msgs.
@@ -22850,7 +17808,7 @@ func (msgs Messages) SettingsProviderGroupRecommended() string {
 // SettingsProviderGuidanceAccount says "Get an account"
 // in the language the app shows under cx.
 func SettingsProviderGuidanceAccount(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceAccount()
+	return textFor(cx, textSettingsProviderGuidanceAccount)
 }
 
 // SettingsProviderGuidanceAccount is the package's SettingsProviderGuidanceAccount in the language of msgs.
@@ -22861,7 +17819,7 @@ func (msgs Messages) SettingsProviderGuidanceAccount() string {
 // SettingsProviderGuidanceAnthropic says "Global endpoint; expect higher latency from China. Strong long-form writing."
 // in the language the app shows under cx.
 func SettingsProviderGuidanceAnthropic(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceAnthropic()
+	return textFor(cx, textSettingsProviderGuidanceAnthropic)
 }
 
 // SettingsProviderGuidanceAnthropic is the package's SettingsProviderGuidanceAnthropic in the language of msgs.
@@ -22872,7 +17830,7 @@ func (msgs Messages) SettingsProviderGuidanceAnthropic() string {
 // SettingsProviderGuidanceCustom says "Any OpenAI-compatible endpoint. Models are typed by hand."
 // in the language the app shows under cx.
 func SettingsProviderGuidanceCustom(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceCustom()
+	return textFor(cx, textSettingsProviderGuidanceCustom)
 }
 
 // SettingsProviderGuidanceCustom is the package's SettingsProviderGuidanceCustom in the language of msgs.
@@ -22883,7 +17841,7 @@ func (msgs Messages) SettingsProviderGuidanceCustom() string {
 // SettingsProviderGuidanceDeepseek says "Low latency from China. Strong Chinese. Pay-per-token, low cost."
 // in the language the app shows under cx.
 func SettingsProviderGuidanceDeepseek(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceDeepseek()
+	return textFor(cx, textSettingsProviderGuidanceDeepseek)
 }
 
 // SettingsProviderGuidanceDeepseek is the package's SettingsProviderGuidanceDeepseek in the language of msgs.
@@ -22894,7 +17852,7 @@ func (msgs Messages) SettingsProviderGuidanceDeepseek() string {
 // SettingsProviderGuidanceGemini says "Global endpoint via Google AI Studio; expect higher latency from China."
 // in the language the app shows under cx.
 func SettingsProviderGuidanceGemini(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceGemini()
+	return textFor(cx, textSettingsProviderGuidanceGemini)
 }
 
 // SettingsProviderGuidanceGemini is the package's SettingsProviderGuidanceGemini in the language of msgs.
@@ -22905,7 +17863,7 @@ func (msgs Messages) SettingsProviderGuidanceGemini() string {
 // SettingsProviderGuidanceMoonshot says "China-hosted Kimi models with good Chinese support."
 // in the language the app shows under cx.
 func SettingsProviderGuidanceMoonshot(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceMoonshot()
+	return textFor(cx, textSettingsProviderGuidanceMoonshot)
 }
 
 // SettingsProviderGuidanceMoonshot is the package's SettingsProviderGuidanceMoonshot in the language of msgs.
@@ -22916,7 +17874,7 @@ func (msgs Messages) SettingsProviderGuidanceMoonshot() string {
 // SettingsProviderGuidanceOpenai says "Global endpoint; expect higher latency from China."
 // in the language the app shows under cx.
 func SettingsProviderGuidanceOpenai(cx *core.Scope) string {
-	return For(cx).SettingsProviderGuidanceOpenai()
+	return textFor(cx, textSettingsProviderGuidanceOpenai)
 }
 
 // SettingsProviderGuidanceOpenai is the package's SettingsProviderGuidanceOpenai in the language of msgs.
@@ -22926,7 +17884,9 @@ func (msgs Messages) SettingsProviderGuidanceOpenai() string {
 
 // SettingsProviderModelLabel says "Model"
 // in the language the app shows under cx.
-func SettingsProviderModelLabel(cx *core.Scope) string { return For(cx).SettingsProviderModelLabel() }
+func SettingsProviderModelLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsProviderModelLabel)
+}
 
 // SettingsProviderModelLabel is the package's SettingsProviderModelLabel in the language of msgs.
 func (msgs Messages) SettingsProviderModelLabel() string {
@@ -22935,7 +17895,9 @@ func (msgs Messages) SettingsProviderModelLabel() string {
 
 // SettingsProviderPickerLabel says "Provider"
 // in the language the app shows under cx.
-func SettingsProviderPickerLabel(cx *core.Scope) string { return For(cx).SettingsProviderPickerLabel() }
+func SettingsProviderPickerLabel(cx *core.Scope) string {
+	return textFor(cx, textSettingsProviderPickerLabel)
+}
 
 // SettingsProviderPickerLabel is the package's SettingsProviderPickerLabel in the language of msgs.
 func (msgs Messages) SettingsProviderPickerLabel() string {
@@ -22945,7 +17907,7 @@ func (msgs Messages) SettingsProviderPickerLabel() string {
 // SettingsProviderPickerPlaceholder says "Select a provider…"
 // in the language the app shows under cx.
 func SettingsProviderPickerPlaceholder(cx *core.Scope) string {
-	return For(cx).SettingsProviderPickerPlaceholder()
+	return textFor(cx, textSettingsProviderPickerPlaceholder)
 }
 
 // SettingsProviderPickerPlaceholder is the package's SettingsProviderPickerPlaceholder in the language of msgs.
@@ -22956,7 +17918,7 @@ func (msgs Messages) SettingsProviderPickerPlaceholder() string {
 // SettingsProviderSearchPlaceholder says "Search providers…"
 // in the language the app shows under cx.
 func SettingsProviderSearchPlaceholder(cx *core.Scope) string {
-	return For(cx).SettingsProviderSearchPlaceholder()
+	return textFor(cx, textSettingsProviderSearchPlaceholder)
 }
 
 // SettingsProviderSearchPlaceholder is the package's SettingsProviderSearchPlaceholder in the language of msgs.
@@ -22990,21 +17952,23 @@ func (msgs Messages) SettingsProviderUnknownWarning(provider string) string {
 
 // SettingsReportLogoBody says "Shown on the ISO 14064-1 and TCFD report covers. Stored per workspace — set each client's own logo. PNG/JPEG, up to 512 KB."
 // in the language the app shows under cx.
-func SettingsReportLogoBody(cx *core.Scope) string { return For(cx).SettingsReportLogoBody() }
+func SettingsReportLogoBody(cx *core.Scope) string { return textFor(cx, textSettingsReportLogoBody) }
 
 // SettingsReportLogoBody is the package's SettingsReportLogoBody in the language of msgs.
 func (msgs Messages) SettingsReportLogoBody() string { return msgs.text(textSettingsReportLogoBody) }
 
 // SettingsReportLogoClear says "Remove"
 // in the language the app shows under cx.
-func SettingsReportLogoClear(cx *core.Scope) string { return For(cx).SettingsReportLogoClear() }
+func SettingsReportLogoClear(cx *core.Scope) string { return textFor(cx, textSettingsReportLogoClear) }
 
 // SettingsReportLogoClear is the package's SettingsReportLogoClear in the language of msgs.
 func (msgs Messages) SettingsReportLogoClear() string { return msgs.text(textSettingsReportLogoClear) }
 
 // SettingsReportLogoCleared says "Report logo removed"
 // in the language the app shows under cx.
-func SettingsReportLogoCleared(cx *core.Scope) string { return For(cx).SettingsReportLogoCleared() }
+func SettingsReportLogoCleared(cx *core.Scope) string {
+	return textFor(cx, textSettingsReportLogoCleared)
+}
 
 // SettingsReportLogoCleared is the package's SettingsReportLogoCleared in the language of msgs.
 func (msgs Messages) SettingsReportLogoCleared() string {
@@ -23013,7 +17977,9 @@ func (msgs Messages) SettingsReportLogoCleared() string {
 
 // SettingsReportLogoHeading says "Report logo"
 // in the language the app shows under cx.
-func SettingsReportLogoHeading(cx *core.Scope) string { return For(cx).SettingsReportLogoHeading() }
+func SettingsReportLogoHeading(cx *core.Scope) string {
+	return textFor(cx, textSettingsReportLogoHeading)
+}
 
 // SettingsReportLogoHeading is the package's SettingsReportLogoHeading in the language of msgs.
 func (msgs Messages) SettingsReportLogoHeading() string {
@@ -23022,7 +17988,9 @@ func (msgs Messages) SettingsReportLogoHeading() string {
 
 // SettingsReportLogoInvalid says "Unsupported image — use PNG or JPEG"
 // in the language the app shows under cx.
-func SettingsReportLogoInvalid(cx *core.Scope) string { return For(cx).SettingsReportLogoInvalid() }
+func SettingsReportLogoInvalid(cx *core.Scope) string {
+	return textFor(cx, textSettingsReportLogoInvalid)
+}
 
 // SettingsReportLogoInvalid is the package's SettingsReportLogoInvalid in the language of msgs.
 func (msgs Messages) SettingsReportLogoInvalid() string {
@@ -23031,14 +17999,16 @@ func (msgs Messages) SettingsReportLogoInvalid() string {
 
 // SettingsReportLogoPick says "Choose logo"
 // in the language the app shows under cx.
-func SettingsReportLogoPick(cx *core.Scope) string { return For(cx).SettingsReportLogoPick() }
+func SettingsReportLogoPick(cx *core.Scope) string { return textFor(cx, textSettingsReportLogoPick) }
 
 // SettingsReportLogoPick is the package's SettingsReportLogoPick in the language of msgs.
 func (msgs Messages) SettingsReportLogoPick() string { return msgs.text(textSettingsReportLogoPick) }
 
 // SettingsReportLogoReplace says "Replace"
 // in the language the app shows under cx.
-func SettingsReportLogoReplace(cx *core.Scope) string { return For(cx).SettingsReportLogoReplace() }
+func SettingsReportLogoReplace(cx *core.Scope) string {
+	return textFor(cx, textSettingsReportLogoReplace)
+}
 
 // SettingsReportLogoReplace is the package's SettingsReportLogoReplace in the language of msgs.
 func (msgs Messages) SettingsReportLogoReplace() string {
@@ -23047,14 +18017,16 @@ func (msgs Messages) SettingsReportLogoReplace() string {
 
 // SettingsReportLogoSaved says "Report logo saved"
 // in the language the app shows under cx.
-func SettingsReportLogoSaved(cx *core.Scope) string { return For(cx).SettingsReportLogoSaved() }
+func SettingsReportLogoSaved(cx *core.Scope) string { return textFor(cx, textSettingsReportLogoSaved) }
 
 // SettingsReportLogoSaved is the package's SettingsReportLogoSaved in the language of msgs.
 func (msgs Messages) SettingsReportLogoSaved() string { return msgs.text(textSettingsReportLogoSaved) }
 
 // SettingsReportLogoTooLarge says "Image too large — 512 KB max"
 // in the language the app shows under cx.
-func SettingsReportLogoTooLarge(cx *core.Scope) string { return For(cx).SettingsReportLogoTooLarge() }
+func SettingsReportLogoTooLarge(cx *core.Scope) string {
+	return textFor(cx, textSettingsReportLogoTooLarge)
+}
 
 // SettingsReportLogoTooLarge is the package's SettingsReportLogoTooLarge in the language of msgs.
 func (msgs Messages) SettingsReportLogoTooLarge() string {
@@ -23064,7 +18036,7 @@ func (msgs Messages) SettingsReportLogoTooLarge() string {
 // SettingsReportingProfileSave says "Save profile"
 // in the language the app shows under cx.
 func SettingsReportingProfileSave(cx *core.Scope) string {
-	return For(cx).SettingsReportingProfileSave()
+	return textFor(cx, textSettingsReportingProfileSave)
 }
 
 // SettingsReportingProfileSave is the package's SettingsReportingProfileSave in the language of msgs.
@@ -23075,7 +18047,7 @@ func (msgs Messages) SettingsReportingProfileSave() string {
 // SettingsReportingProfileSaved says "Organization profile updated."
 // in the language the app shows under cx.
 func SettingsReportingProfileSaved(cx *core.Scope) string {
-	return For(cx).SettingsReportingProfileSaved()
+	return textFor(cx, textSettingsReportingProfileSaved)
 }
 
 // SettingsReportingProfileSaved is the package's SettingsReportingProfileSaved in the language of msgs.
@@ -23086,7 +18058,7 @@ func (msgs Messages) SettingsReportingProfileSaved() string {
 // SettingsResponsibleNameLabel says "Responsible person — name"
 // in the language the app shows under cx.
 func SettingsResponsibleNameLabel(cx *core.Scope) string {
-	return For(cx).SettingsResponsibleNameLabel()
+	return textFor(cx, textSettingsResponsibleNameLabel)
 }
 
 // SettingsResponsibleNameLabel is the package's SettingsResponsibleNameLabel in the language of msgs.
@@ -23097,7 +18069,7 @@ func (msgs Messages) SettingsResponsibleNameLabel() string {
 // SettingsResponsibleRoleLabel says "Responsible person — role"
 // in the language the app shows under cx.
 func SettingsResponsibleRoleLabel(cx *core.Scope) string {
-	return For(cx).SettingsResponsibleRoleLabel()
+	return textFor(cx, textSettingsResponsibleRoleLabel)
 }
 
 // SettingsResponsibleRoleLabel is the package's SettingsResponsibleRoleLabel in the language of msgs.
@@ -23107,35 +18079,35 @@ func (msgs Messages) SettingsResponsibleRoleLabel() string {
 
 // SettingsSave says "Save"
 // in the language the app shows under cx.
-func SettingsSave(cx *core.Scope) string { return For(cx).SettingsSave() }
+func SettingsSave(cx *core.Scope) string { return textFor(cx, textSettingsSave) }
 
 // SettingsSave is the package's SettingsSave in the language of msgs.
 func (msgs Messages) SettingsSave() string { return msgs.text(textSettingsSave) }
 
 // SettingsSaveFailed says "Failed to save settings"
 // in the language the app shows under cx.
-func SettingsSaveFailed(cx *core.Scope) string { return For(cx).SettingsSaveFailed() }
+func SettingsSaveFailed(cx *core.Scope) string { return textFor(cx, textSettingsSaveFailed) }
 
 // SettingsSaveFailed is the package's SettingsSaveFailed in the language of msgs.
 func (msgs Messages) SettingsSaveFailed() string { return msgs.text(textSettingsSaveFailed) }
 
 // SettingsSaveSuccess says "Settings saved"
 // in the language the app shows under cx.
-func SettingsSaveSuccess(cx *core.Scope) string { return For(cx).SettingsSaveSuccess() }
+func SettingsSaveSuccess(cx *core.Scope) string { return textFor(cx, textSettingsSaveSuccess) }
 
 // SettingsSaveSuccess is the package's SettingsSaveSuccess in the language of msgs.
 func (msgs Messages) SettingsSaveSuccess() string { return msgs.text(textSettingsSaveSuccess) }
 
 // SettingsSaving says "Saving…"
 // in the language the app shows under cx.
-func SettingsSaving(cx *core.Scope) string { return For(cx).SettingsSaving() }
+func SettingsSaving(cx *core.Scope) string { return textFor(cx, textSettingsSaving) }
 
 // SettingsSaving is the package's SettingsSaving in the language of msgs.
 func (msgs Messages) SettingsSaving() string { return msgs.text(textSettingsSaving) }
 
 // SettingsSectionAbout says "About"
 // in the language the app shows under cx.
-func SettingsSectionAbout(cx *core.Scope) string { return For(cx).SettingsSectionAbout() }
+func SettingsSectionAbout(cx *core.Scope) string { return textFor(cx, textSettingsSectionAbout) }
 
 // SettingsSectionAbout is the package's SettingsSectionAbout in the language of msgs.
 func (msgs Messages) SettingsSectionAbout() string { return msgs.text(textSettingsSectionAbout) }
@@ -23143,7 +18115,7 @@ func (msgs Messages) SettingsSectionAbout() string { return msgs.text(textSettin
 // SettingsSectionAboutDescription says "Version, runtime info, and support links."
 // in the language the app shows under cx.
 func SettingsSectionAboutDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionAboutDescription()
+	return textFor(cx, textSettingsSectionAboutDescription)
 }
 
 // SettingsSectionAboutDescription is the package's SettingsSectionAboutDescription in the language of msgs.
@@ -23153,7 +18125,7 @@ func (msgs Messages) SettingsSectionAboutDescription() string {
 
 // SettingsSectionAi says "AI provider"
 // in the language the app shows under cx.
-func SettingsSectionAi(cx *core.Scope) string { return For(cx).SettingsSectionAi() }
+func SettingsSectionAi(cx *core.Scope) string { return textFor(cx, textSettingsSectionAi) }
 
 // SettingsSectionAi is the package's SettingsSectionAi in the language of msgs.
 func (msgs Messages) SettingsSectionAi() string { return msgs.text(textSettingsSectionAi) }
@@ -23161,7 +18133,7 @@ func (msgs Messages) SettingsSectionAi() string { return msgs.text(textSettingsS
 // SettingsSectionAiDescription says "Configure the LLM provider and API key. Document extraction, questionnaire auto-answer, and report narrative all rely on this."
 // in the language the app shows under cx.
 func SettingsSectionAiDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionAiDescription()
+	return textFor(cx, textSettingsSectionAiDescription)
 }
 
 // SettingsSectionAiDescription is the package's SettingsSectionAiDescription in the language of msgs.
@@ -23171,7 +18143,7 @@ func (msgs Messages) SettingsSectionAiDescription() string {
 
 // SettingsSectionAmap says "AMap routing"
 // in the language the app shows under cx.
-func SettingsSectionAmap(cx *core.Scope) string { return For(cx).SettingsSectionAmap() }
+func SettingsSectionAmap(cx *core.Scope) string { return textFor(cx, textSettingsSectionAmap) }
 
 // SettingsSectionAmap is the package's SettingsSectionAmap in the language of msgs.
 func (msgs Messages) SettingsSectionAmap() string { return msgs.text(textSettingsSectionAmap) }
@@ -23179,7 +18151,7 @@ func (msgs Messages) SettingsSectionAmap() string { return msgs.text(textSetting
 // SettingsSectionAmapDescription says "Used by the distance lookup on travel + freight activities (optional)."
 // in the language the app shows under cx.
 func SettingsSectionAmapDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionAmapDescription()
+	return textFor(cx, textSettingsSectionAmapDescription)
 }
 
 // SettingsSectionAmapDescription is the package's SettingsSectionAmapDescription in the language of msgs.
@@ -23189,7 +18161,7 @@ func (msgs Messages) SettingsSectionAmapDescription() string {
 
 // SettingsSectionData says "Data"
 // in the language the app shows under cx.
-func SettingsSectionData(cx *core.Scope) string { return For(cx).SettingsSectionData() }
+func SettingsSectionData(cx *core.Scope) string { return textFor(cx, textSettingsSectionData) }
 
 // SettingsSectionData is the package's SettingsSectionData in the language of msgs.
 func (msgs Messages) SettingsSectionData() string { return msgs.text(textSettingsSectionData) }
@@ -23197,7 +18169,7 @@ func (msgs Messages) SettingsSectionData() string { return msgs.text(textSetting
 // SettingsSectionDataDescription says "Backup, restore, reset, and cache cleanup."
 // in the language the app shows under cx.
 func SettingsSectionDataDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionDataDescription()
+	return textFor(cx, textSettingsSectionDataDescription)
 }
 
 // SettingsSectionDataDescription is the package's SettingsSectionDataDescription in the language of msgs.
@@ -23207,7 +18179,9 @@ func (msgs Messages) SettingsSectionDataDescription() string {
 
 // SettingsSectionEfLibrary says "EF libraries"
 // in the language the app shows under cx.
-func SettingsSectionEfLibrary(cx *core.Scope) string { return For(cx).SettingsSectionEfLibrary() }
+func SettingsSectionEfLibrary(cx *core.Scope) string {
+	return textFor(cx, textSettingsSectionEfLibrary)
+}
 
 // SettingsSectionEfLibrary is the package's SettingsSectionEfLibrary in the language of msgs.
 func (msgs Messages) SettingsSectionEfLibrary() string {
@@ -23217,7 +18191,7 @@ func (msgs Messages) SettingsSectionEfLibrary() string {
 // SettingsSectionEfLibraryDescription says "Import and manage your own emission-factor libraries"
 // in the language the app shows under cx.
 func SettingsSectionEfLibraryDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionEfLibraryDescription()
+	return textFor(cx, textSettingsSectionEfLibraryDescription)
 }
 
 // SettingsSectionEfLibraryDescription is the package's SettingsSectionEfLibraryDescription in the language of msgs.
@@ -23227,7 +18201,7 @@ func (msgs Messages) SettingsSectionEfLibraryDescription() string {
 
 // SettingsSectionGeneral says "General"
 // in the language the app shows under cx.
-func SettingsSectionGeneral(cx *core.Scope) string { return For(cx).SettingsSectionGeneral() }
+func SettingsSectionGeneral(cx *core.Scope) string { return textFor(cx, textSettingsSectionGeneral) }
 
 // SettingsSectionGeneral is the package's SettingsSectionGeneral in the language of msgs.
 func (msgs Messages) SettingsSectionGeneral() string { return msgs.text(textSettingsSectionGeneral) }
@@ -23235,7 +18209,7 @@ func (msgs Messages) SettingsSectionGeneral() string { return msgs.text(textSett
 // SettingsSectionGeneralDescription says "Language, display, and other preferences that apply across the whole app."
 // in the language the app shows under cx.
 func SettingsSectionGeneralDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionGeneralDescription()
+	return textFor(cx, textSettingsSectionGeneralDescription)
 }
 
 // SettingsSectionGeneralDescription is the package's SettingsSectionGeneralDescription in the language of msgs.
@@ -23245,7 +18219,7 @@ func (msgs Messages) SettingsSectionGeneralDescription() string {
 
 // SettingsSectionMcp says "MCP server"
 // in the language the app shows under cx.
-func SettingsSectionMcp(cx *core.Scope) string { return For(cx).SettingsSectionMcp() }
+func SettingsSectionMcp(cx *core.Scope) string { return textFor(cx, textSettingsSectionMcp) }
 
 // SettingsSectionMcp is the package's SettingsSectionMcp in the language of msgs.
 func (msgs Messages) SettingsSectionMcp() string { return msgs.text(textSettingsSectionMcp) }
@@ -23253,7 +18227,7 @@ func (msgs Messages) SettingsSectionMcp() string { return msgs.text(textSettings
 // SettingsSectionMcpDescription says "Integrate CarbonInk into Claude Desktop — query sources and activities directly from chat."
 // in the language the app shows under cx.
 func SettingsSectionMcpDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionMcpDescription()
+	return textFor(cx, textSettingsSectionMcpDescription)
 }
 
 // SettingsSectionMcpDescription is the package's SettingsSectionMcpDescription in the language of msgs.
@@ -23263,7 +18237,7 @@ func (msgs Messages) SettingsSectionMcpDescription() string {
 
 // SettingsSectionOrg says "Organization"
 // in the language the app shows under cx.
-func SettingsSectionOrg(cx *core.Scope) string { return For(cx).SettingsSectionOrg() }
+func SettingsSectionOrg(cx *core.Scope) string { return textFor(cx, textSettingsSectionOrg) }
 
 // SettingsSectionOrg is the package's SettingsSectionOrg in the language of msgs.
 func (msgs Messages) SettingsSectionOrg() string { return msgs.text(textSettingsSectionOrg) }
@@ -23271,7 +18245,7 @@ func (msgs Messages) SettingsSectionOrg() string { return msgs.text(textSettings
 // SettingsSectionOrgDescription says "Metadata required by the ISO 14064-1 report: boundary, responsible person, base year."
 // in the language the app shows under cx.
 func SettingsSectionOrgDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionOrgDescription()
+	return textFor(cx, textSettingsSectionOrgDescription)
 }
 
 // SettingsSectionOrgDescription is the package's SettingsSectionOrgDescription in the language of msgs.
@@ -23281,7 +18255,7 @@ func (msgs Messages) SettingsSectionOrgDescription() string {
 
 // SettingsSectionUpdates says "Software updates"
 // in the language the app shows under cx.
-func SettingsSectionUpdates(cx *core.Scope) string { return For(cx).SettingsSectionUpdates() }
+func SettingsSectionUpdates(cx *core.Scope) string { return textFor(cx, textSettingsSectionUpdates) }
 
 // SettingsSectionUpdates is the package's SettingsSectionUpdates in the language of msgs.
 func (msgs Messages) SettingsSectionUpdates() string { return msgs.text(textSettingsSectionUpdates) }
@@ -23289,7 +18263,7 @@ func (msgs Messages) SettingsSectionUpdates() string { return msgs.text(textSett
 // SettingsSectionUpdatesDescription says "View current version and download new releases."
 // in the language the app shows under cx.
 func SettingsSectionUpdatesDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionUpdatesDescription()
+	return textFor(cx, textSettingsSectionUpdatesDescription)
 }
 
 // SettingsSectionUpdatesDescription is the package's SettingsSectionUpdatesDescription in the language of msgs.
@@ -23299,7 +18273,9 @@ func (msgs Messages) SettingsSectionUpdatesDescription() string {
 
 // SettingsSectionWorkspaces says "Workspaces"
 // in the language the app shows under cx.
-func SettingsSectionWorkspaces(cx *core.Scope) string { return For(cx).SettingsSectionWorkspaces() }
+func SettingsSectionWorkspaces(cx *core.Scope) string {
+	return textFor(cx, textSettingsSectionWorkspaces)
+}
 
 // SettingsSectionWorkspaces is the package's SettingsSectionWorkspaces in the language of msgs.
 func (msgs Messages) SettingsSectionWorkspaces() string {
@@ -23309,7 +18285,7 @@ func (msgs Messages) SettingsSectionWorkspaces() string {
 // SettingsSectionWorkspacesDescription says "One database file per client"
 // in the language the app shows under cx.
 func SettingsSectionWorkspacesDescription(cx *core.Scope) string {
-	return For(cx).SettingsSectionWorkspacesDescription()
+	return textFor(cx, textSettingsSectionWorkspacesDescription)
 }
 
 // SettingsSectionWorkspacesDescription is the package's SettingsSectionWorkspacesDescription in the language of msgs.
@@ -23319,7 +18295,9 @@ func (msgs Messages) SettingsSectionWorkspacesDescription() string {
 
 // SettingsSkillActionInstall says "Install"
 // in the language the app shows under cx.
-func SettingsSkillActionInstall(cx *core.Scope) string { return For(cx).SettingsSkillActionInstall() }
+func SettingsSkillActionInstall(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillActionInstall)
+}
 
 // SettingsSkillActionInstall is the package's SettingsSkillActionInstall in the language of msgs.
 func (msgs Messages) SettingsSkillActionInstall() string {
@@ -23328,7 +18306,9 @@ func (msgs Messages) SettingsSkillActionInstall() string {
 
 // SettingsSkillActionRemove says "Remove"
 // in the language the app shows under cx.
-func SettingsSkillActionRemove(cx *core.Scope) string { return For(cx).SettingsSkillActionRemove() }
+func SettingsSkillActionRemove(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillActionRemove)
+}
 
 // SettingsSkillActionRemove is the package's SettingsSkillActionRemove in the language of msgs.
 func (msgs Messages) SettingsSkillActionRemove() string {
@@ -23337,7 +18317,9 @@ func (msgs Messages) SettingsSkillActionRemove() string {
 
 // SettingsSkillActionUpdate says "Update"
 // in the language the app shows under cx.
-func SettingsSkillActionUpdate(cx *core.Scope) string { return For(cx).SettingsSkillActionUpdate() }
+func SettingsSkillActionUpdate(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillActionUpdate)
+}
 
 // SettingsSkillActionUpdate is the package's SettingsSkillActionUpdate in the language of msgs.
 func (msgs Messages) SettingsSkillActionUpdate() string {
@@ -23346,7 +18328,9 @@ func (msgs Messages) SettingsSkillActionUpdate() string {
 
 // SettingsSkillInstallFailed says "Skill operation failed"
 // in the language the app shows under cx.
-func SettingsSkillInstallFailed(cx *core.Scope) string { return For(cx).SettingsSkillInstallFailed() }
+func SettingsSkillInstallFailed(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillInstallFailed)
+}
 
 // SettingsSkillInstallFailed is the package's SettingsSkillInstallFailed in the language of msgs.
 func (msgs Messages) SettingsSkillInstallFailed() string {
@@ -23379,7 +18363,9 @@ func (msgs Messages) SettingsSkillInstalled(count string) string {
 
 // SettingsSkillHostClaudeCode says "Claude Code (~/.claude/skills/)"
 // in the language the app shows under cx.
-func SettingsSkillHostClaudeCode(cx *core.Scope) string { return For(cx).SettingsSkillHostClaudeCode() }
+func SettingsSkillHostClaudeCode(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillHostClaudeCode)
+}
 
 // SettingsSkillHostClaudeCode is the package's SettingsSkillHostClaudeCode in the language of msgs.
 func (msgs Messages) SettingsSkillHostClaudeCode() string {
@@ -23389,7 +18375,7 @@ func (msgs Messages) SettingsSkillHostClaudeCode() string {
 // SettingsSkillHostClaudeDesktop says "Claude Desktop (Claude/skills/)"
 // in the language the app shows under cx.
 func SettingsSkillHostClaudeDesktop(cx *core.Scope) string {
-	return For(cx).SettingsSkillHostClaudeDesktop()
+	return textFor(cx, textSettingsSkillHostClaudeDesktop)
 }
 
 // SettingsSkillHostClaudeDesktop is the package's SettingsSkillHostClaudeDesktop in the language of msgs.
@@ -23399,28 +18385,30 @@ func (msgs Messages) SettingsSkillHostClaudeDesktop() string {
 
 // SettingsSkillHostCodex says "Codex (~/.codex/skills/)"
 // in the language the app shows under cx.
-func SettingsSkillHostCodex(cx *core.Scope) string { return For(cx).SettingsSkillHostCodex() }
+func SettingsSkillHostCodex(cx *core.Scope) string { return textFor(cx, textSettingsSkillHostCodex) }
 
 // SettingsSkillHostCodex is the package's SettingsSkillHostCodex in the language of msgs.
 func (msgs Messages) SettingsSkillHostCodex() string { return msgs.text(textSettingsSkillHostCodex) }
 
 // SettingsSkillHostCursor says "Cursor (~/.cursor/skills/)"
 // in the language the app shows under cx.
-func SettingsSkillHostCursor(cx *core.Scope) string { return For(cx).SettingsSkillHostCursor() }
+func SettingsSkillHostCursor(cx *core.Scope) string { return textFor(cx, textSettingsSkillHostCursor) }
 
 // SettingsSkillHostCursor is the package's SettingsSkillHostCursor in the language of msgs.
 func (msgs Messages) SettingsSkillHostCursor() string { return msgs.text(textSettingsSkillHostCursor) }
 
 // SettingsSkillHostPi says "Pi (~/.pi/agent/skills/)"
 // in the language the app shows under cx.
-func SettingsSkillHostPi(cx *core.Scope) string { return For(cx).SettingsSkillHostPi() }
+func SettingsSkillHostPi(cx *core.Scope) string { return textFor(cx, textSettingsSkillHostPi) }
 
 // SettingsSkillHostPi is the package's SettingsSkillHostPi in the language of msgs.
 func (msgs Messages) SettingsSkillHostPi() string { return msgs.text(textSettingsSkillHostPi) }
 
 // SettingsSkillLaunchButton says "Launch agent session"
 // in the language the app shows under cx.
-func SettingsSkillLaunchButton(cx *core.Scope) string { return For(cx).SettingsSkillLaunchButton() }
+func SettingsSkillLaunchButton(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillLaunchButton)
+}
 
 // SettingsSkillLaunchButton is the package's SettingsSkillLaunchButton in the language of msgs.
 func (msgs Messages) SettingsSkillLaunchButton() string {
@@ -23429,7 +18417,7 @@ func (msgs Messages) SettingsSkillLaunchButton() string {
 
 // SettingsSkillLaunchHost says "Launch host"
 // in the language the app shows under cx.
-func SettingsSkillLaunchHost(cx *core.Scope) string { return For(cx).SettingsSkillLaunchHost() }
+func SettingsSkillLaunchHost(cx *core.Scope) string { return textFor(cx, textSettingsSkillLaunchHost) }
 
 // SettingsSkillLaunchHost is the package's SettingsSkillLaunchHost in the language of msgs.
 func (msgs Messages) SettingsSkillLaunchHost() string { return msgs.text(textSettingsSkillLaunchHost) }
@@ -23484,21 +18472,21 @@ func (msgs Messages) SettingsSkillLaunched(host string) string {
 
 // SettingsSkillLoading says "Detecting…"
 // in the language the app shows under cx.
-func SettingsSkillLoading(cx *core.Scope) string { return For(cx).SettingsSkillLoading() }
+func SettingsSkillLoading(cx *core.Scope) string { return textFor(cx, textSettingsSkillLoading) }
 
 // SettingsSkillLoading is the package's SettingsSkillLoading in the language of msgs.
 func (msgs Messages) SettingsSkillLoading() string { return msgs.text(textSettingsSkillLoading) }
 
 // SettingsSkillNoHosts says "no agent hosts detected (only ~/.agents/skills/)"
 // in the language the app shows under cx.
-func SettingsSkillNoHosts(cx *core.Scope) string { return For(cx).SettingsSkillNoHosts() }
+func SettingsSkillNoHosts(cx *core.Scope) string { return textFor(cx, textSettingsSkillNoHosts) }
 
 // SettingsSkillNoHosts is the package's SettingsSkillNoHosts in the language of msgs.
 func (msgs Messages) SettingsSkillNoHosts() string { return msgs.text(textSettingsSkillNoHosts) }
 
 // SettingsSkillRemoved says "Skill removed."
 // in the language the app shows under cx.
-func SettingsSkillRemoved(cx *core.Scope) string { return For(cx).SettingsSkillRemoved() }
+func SettingsSkillRemoved(cx *core.Scope) string { return textFor(cx, textSettingsSkillRemoved) }
 
 // SettingsSkillRemoved is the package's SettingsSkillRemoved in the language of msgs.
 func (msgs Messages) SettingsSkillRemoved() string { return msgs.text(textSettingsSkillRemoved) }
@@ -23530,7 +18518,7 @@ func (msgs Messages) SettingsSkillStatusInstalled(count string) string {
 // SettingsSkillStatusNotInstalled says "Not installed"
 // in the language the app shows under cx.
 func SettingsSkillStatusNotInstalled(cx *core.Scope) string {
-	return For(cx).SettingsSkillStatusNotInstalled()
+	return textFor(cx, textSettingsSkillStatusNotInstalled)
 }
 
 // SettingsSkillStatusNotInstalled is the package's SettingsSkillStatusNotInstalled in the language of msgs.
@@ -23540,7 +18528,9 @@ func (msgs Messages) SettingsSkillStatusNotInstalled() string {
 
 // SettingsSkillStatusOutdated says "Installed — update available"
 // in the language the app shows under cx.
-func SettingsSkillStatusOutdated(cx *core.Scope) string { return For(cx).SettingsSkillStatusOutdated() }
+func SettingsSkillStatusOutdated(cx *core.Scope) string {
+	return textFor(cx, textSettingsSkillStatusOutdated)
+}
 
 // SettingsSkillStatusOutdated is the package's SettingsSkillStatusOutdated in the language of msgs.
 func (msgs Messages) SettingsSkillStatusOutdated() string {
@@ -23549,21 +18539,21 @@ func (msgs Messages) SettingsSkillStatusOutdated() string {
 
 // SettingsSkillStepHelp says "Lets AI agents know when to query your CarbonInk data. One copy goes to ~/.agents/skills/; symlinks are created for each detected agent host."
 // in the language the app shows under cx.
-func SettingsSkillStepHelp(cx *core.Scope) string { return For(cx).SettingsSkillStepHelp() }
+func SettingsSkillStepHelp(cx *core.Scope) string { return textFor(cx, textSettingsSkillStepHelp) }
 
 // SettingsSkillStepHelp is the package's SettingsSkillStepHelp in the language of msgs.
 func (msgs Messages) SettingsSkillStepHelp() string { return msgs.text(textSettingsSkillStepHelp) }
 
 // SettingsSkillStepTitle says "Step 1 · Install Agent Skill"
 // in the language the app shows under cx.
-func SettingsSkillStepTitle(cx *core.Scope) string { return For(cx).SettingsSkillStepTitle() }
+func SettingsSkillStepTitle(cx *core.Scope) string { return textFor(cx, textSettingsSkillStepTitle) }
 
 // SettingsSkillStepTitle is the package's SettingsSkillStepTitle in the language of msgs.
 func (msgs Messages) SettingsSkillStepTitle() string { return msgs.text(textSettingsSkillStepTitle) }
 
 // SettingsSkillUpdated says "Skill updated."
 // in the language the app shows under cx.
-func SettingsSkillUpdated(cx *core.Scope) string { return For(cx).SettingsSkillUpdated() }
+func SettingsSkillUpdated(cx *core.Scope) string { return textFor(cx, textSettingsSkillUpdated) }
 
 // SettingsSkillUpdated is the package's SettingsSkillUpdated in the language of msgs.
 func (msgs Messages) SettingsSkillUpdated() string { return msgs.text(textSettingsSkillUpdated) }
@@ -23594,77 +18584,79 @@ func (msgs Messages) SettingsSkillWillInstallTo(hosts string) string {
 
 // SettingsTestConnection says "Test connection"
 // in the language the app shows under cx.
-func SettingsTestConnection(cx *core.Scope) string { return For(cx).SettingsTestConnection() }
+func SettingsTestConnection(cx *core.Scope) string { return textFor(cx, textSettingsTestConnection) }
 
 // SettingsTestConnection is the package's SettingsTestConnection in the language of msgs.
 func (msgs Messages) SettingsTestConnection() string { return msgs.text(textSettingsTestConnection) }
 
 // SettingsTestFailed says "Connection failed"
 // in the language the app shows under cx.
-func SettingsTestFailed(cx *core.Scope) string { return For(cx).SettingsTestFailed() }
+func SettingsTestFailed(cx *core.Scope) string { return textFor(cx, textSettingsTestFailed) }
 
 // SettingsTestFailed is the package's SettingsTestFailed in the language of msgs.
 func (msgs Messages) SettingsTestFailed() string { return msgs.text(textSettingsTestFailed) }
 
 // SettingsTestSuccess says "Connection successful"
 // in the language the app shows under cx.
-func SettingsTestSuccess(cx *core.Scope) string { return For(cx).SettingsTestSuccess() }
+func SettingsTestSuccess(cx *core.Scope) string { return textFor(cx, textSettingsTestSuccess) }
 
 // SettingsTestSuccess is the package's SettingsTestSuccess in the language of msgs.
 func (msgs Messages) SettingsTestSuccess() string { return msgs.text(textSettingsTestSuccess) }
 
 // SettingsTesting says "Testing…"
 // in the language the app shows under cx.
-func SettingsTesting(cx *core.Scope) string { return For(cx).SettingsTesting() }
+func SettingsTesting(cx *core.Scope) string { return textFor(cx, textSettingsTesting) }
 
 // SettingsTesting is the package's SettingsTesting in the language of msgs.
 func (msgs Messages) SettingsTesting() string { return msgs.text(textSettingsTesting) }
 
 // SettingsThemeDark says "Dark"
 // in the language the app shows under cx.
-func SettingsThemeDark(cx *core.Scope) string { return For(cx).SettingsThemeDark() }
+func SettingsThemeDark(cx *core.Scope) string { return textFor(cx, textSettingsThemeDark) }
 
 // SettingsThemeDark is the package's SettingsThemeDark in the language of msgs.
 func (msgs Messages) SettingsThemeDark() string { return msgs.text(textSettingsThemeDark) }
 
 // SettingsThemeLight says "Light"
 // in the language the app shows under cx.
-func SettingsThemeLight(cx *core.Scope) string { return For(cx).SettingsThemeLight() }
+func SettingsThemeLight(cx *core.Scope) string { return textFor(cx, textSettingsThemeLight) }
 
 // SettingsThemeLight is the package's SettingsThemeLight in the language of msgs.
 func (msgs Messages) SettingsThemeLight() string { return msgs.text(textSettingsThemeLight) }
 
 // SettingsThemeSystem says "System"
 // in the language the app shows under cx.
-func SettingsThemeSystem(cx *core.Scope) string { return For(cx).SettingsThemeSystem() }
+func SettingsThemeSystem(cx *core.Scope) string { return textFor(cx, textSettingsThemeSystem) }
 
 // SettingsThemeSystem is the package's SettingsThemeSystem in the language of msgs.
 func (msgs Messages) SettingsThemeSystem() string { return msgs.text(textSettingsThemeSystem) }
 
 // SettingsTitle says "Settings"
 // in the language the app shows under cx.
-func SettingsTitle(cx *core.Scope) string { return For(cx).SettingsTitle() }
+func SettingsTitle(cx *core.Scope) string { return textFor(cx, textSettingsTitle) }
 
 // SettingsTitle is the package's SettingsTitle in the language of msgs.
 func (msgs Messages) SettingsTitle() string { return msgs.text(textSettingsTitle) }
 
 // SettingsWindowNote says "The window frame is saved when you quit."
 // in the language the app shows under cx.
-func SettingsWindowNote(cx *core.Scope) string { return For(cx).SettingsWindowNote() }
+func SettingsWindowNote(cx *core.Scope) string { return textFor(cx, textSettingsWindowNote) }
 
 // SettingsWindowNote is the package's SettingsWindowNote in the language of msgs.
 func (msgs Messages) SettingsWindowNote() string { return msgs.text(textSettingsWindowNote) }
 
 // SettingsWorkspace says "Workspace"
 // in the language the app shows under cx.
-func SettingsWorkspace(cx *core.Scope) string { return For(cx).SettingsWorkspace() }
+func SettingsWorkspace(cx *core.Scope) string { return textFor(cx, textSettingsWorkspace) }
 
 // SettingsWorkspace is the package's SettingsWorkspace in the language of msgs.
 func (msgs Messages) SettingsWorkspace() string { return msgs.text(textSettingsWorkspace) }
 
 // SidebarMcpLabelAvailable says "MCP"
 // in the language the app shows under cx.
-func SidebarMcpLabelAvailable(cx *core.Scope) string { return For(cx).SidebarMcpLabelAvailable() }
+func SidebarMcpLabelAvailable(cx *core.Scope) string {
+	return textFor(cx, textSidebarMcpLabelAvailable)
+}
 
 // SidebarMcpLabelAvailable is the package's SidebarMcpLabelAvailable in the language of msgs.
 func (msgs Messages) SidebarMcpLabelAvailable() string {
@@ -23673,119 +18665,121 @@ func (msgs Messages) SidebarMcpLabelAvailable() string {
 
 // SidebarMcpLabelNotBuilt says "MCP · Not built"
 // in the language the app shows under cx.
-func SidebarMcpLabelNotBuilt(cx *core.Scope) string { return For(cx).SidebarMcpLabelNotBuilt() }
+func SidebarMcpLabelNotBuilt(cx *core.Scope) string { return textFor(cx, textSidebarMcpLabelNotBuilt) }
 
 // SidebarMcpLabelNotBuilt is the package's SidebarMcpLabelNotBuilt in the language of msgs.
 func (msgs Messages) SidebarMcpLabelNotBuilt() string { return msgs.text(textSidebarMcpLabelNotBuilt) }
 
 // SidebarMcpLabelPending says "MCP · Not configured"
 // in the language the app shows under cx.
-func SidebarMcpLabelPending(cx *core.Scope) string { return For(cx).SidebarMcpLabelPending() }
+func SidebarMcpLabelPending(cx *core.Scope) string { return textFor(cx, textSidebarMcpLabelPending) }
 
 // SidebarMcpLabelPending is the package's SidebarMcpLabelPending in the language of msgs.
 func (msgs Messages) SidebarMcpLabelPending() string { return msgs.text(textSidebarMcpLabelPending) }
 
 // SidebarToggle says "Toggle sidebar"
 // in the language the app shows under cx.
-func SidebarToggle(cx *core.Scope) string { return For(cx).SidebarToggle() }
+func SidebarToggle(cx *core.Scope) string { return textFor(cx, textSidebarToggle) }
 
 // SidebarToggle is the package's SidebarToggle in the language of msgs.
 func (msgs Messages) SidebarToggle() string { return msgs.text(textSidebarToggle) }
 
 // SortLabel says "Sort"
 // in the language the app shows under cx.
-func SortLabel(cx *core.Scope) string { return For(cx).SortLabel() }
+func SortLabel(cx *core.Scope) string { return textFor(cx, textSortLabel) }
 
 // SortLabel is the package's SortLabel in the language of msgs.
 func (msgs Messages) SortLabel() string { return msgs.text(textSortLabel) }
 
 // SourceEditActiveLabel says "Active"
 // in the language the app shows under cx.
-func SourceEditActiveLabel(cx *core.Scope) string { return For(cx).SourceEditActiveLabel() }
+func SourceEditActiveLabel(cx *core.Scope) string { return textFor(cx, textSourceEditActiveLabel) }
 
 // SourceEditActiveLabel is the package's SourceEditActiveLabel in the language of msgs.
 func (msgs Messages) SourceEditActiveLabel() string { return msgs.text(textSourceEditActiveLabel) }
 
 // SourceEditCancel says "Cancel"
 // in the language the app shows under cx.
-func SourceEditCancel(cx *core.Scope) string { return For(cx).SourceEditCancel() }
+func SourceEditCancel(cx *core.Scope) string { return textFor(cx, textSourceEditCancel) }
 
 // SourceEditCancel is the package's SourceEditCancel in the language of msgs.
 func (msgs Messages) SourceEditCancel() string { return msgs.text(textSourceEditCancel) }
 
 // SourceEditFailed says "Update failed"
 // in the language the app shows under cx.
-func SourceEditFailed(cx *core.Scope) string { return For(cx).SourceEditFailed() }
+func SourceEditFailed(cx *core.Scope) string { return textFor(cx, textSourceEditFailed) }
 
 // SourceEditFailed is the package's SourceEditFailed in the language of msgs.
 func (msgs Messages) SourceEditFailed() string { return msgs.text(textSourceEditFailed) }
 
 // SourceEditSave says "Save"
 // in the language the app shows under cx.
-func SourceEditSave(cx *core.Scope) string { return For(cx).SourceEditSave() }
+func SourceEditSave(cx *core.Scope) string { return textFor(cx, textSourceEditSave) }
 
 // SourceEditSave is the package's SourceEditSave in the language of msgs.
 func (msgs Messages) SourceEditSave() string { return msgs.text(textSourceEditSave) }
 
 // SourceEditSuccess says "Source updated"
 // in the language the app shows under cx.
-func SourceEditSuccess(cx *core.Scope) string { return For(cx).SourceEditSuccess() }
+func SourceEditSuccess(cx *core.Scope) string { return textFor(cx, textSourceEditSuccess) }
 
 // SourceEditSuccess is the package's SourceEditSuccess in the language of msgs.
 func (msgs Messages) SourceEditSuccess() string { return msgs.text(textSourceEditSuccess) }
 
 // SourceEditTitle says "Edit emission source"
 // in the language the app shows under cx.
-func SourceEditTitle(cx *core.Scope) string { return For(cx).SourceEditTitle() }
+func SourceEditTitle(cx *core.Scope) string { return textFor(cx, textSourceEditTitle) }
 
 // SourceEditTitle is the package's SourceEditTitle in the language of msgs.
 func (msgs Messages) SourceEditTitle() string { return msgs.text(textSourceEditTitle) }
 
 // SourcesActiveNo says "No"
 // in the language the app shows under cx.
-func SourcesActiveNo(cx *core.Scope) string { return For(cx).SourcesActiveNo() }
+func SourcesActiveNo(cx *core.Scope) string { return textFor(cx, textSourcesActiveNo) }
 
 // SourcesActiveNo is the package's SourcesActiveNo in the language of msgs.
 func (msgs Messages) SourcesActiveNo() string { return msgs.text(textSourcesActiveNo) }
 
 // SourcesActiveYes says "Yes"
 // in the language the app shows under cx.
-func SourcesActiveYes(cx *core.Scope) string { return For(cx).SourcesActiveYes() }
+func SourcesActiveYes(cx *core.Scope) string { return textFor(cx, textSourcesActiveYes) }
 
 // SourcesActiveYes is the package's SourcesActiveYes in the language of msgs.
 func (msgs Messages) SourcesActiveYes() string { return msgs.text(textSourcesActiveYes) }
 
 // SourcesAddButton says "Add Source"
 // in the language the app shows under cx.
-func SourcesAddButton(cx *core.Scope) string { return For(cx).SourcesAddButton() }
+func SourcesAddButton(cx *core.Scope) string { return textFor(cx, textSourcesAddButton) }
 
 // SourcesAddButton is the package's SourcesAddButton in the language of msgs.
 func (msgs Messages) SourcesAddButton() string { return msgs.text(textSourcesAddButton) }
 
 // SourcesCancelButton says "Cancel"
 // in the language the app shows under cx.
-func SourcesCancelButton(cx *core.Scope) string { return For(cx).SourcesCancelButton() }
+func SourcesCancelButton(cx *core.Scope) string { return textFor(cx, textSourcesCancelButton) }
 
 // SourcesCancelButton is the package's SourcesCancelButton in the language of msgs.
 func (msgs Messages) SourcesCancelButton() string { return msgs.text(textSourcesCancelButton) }
 
 // SourcesCatalogAdd says "Add"
 // in the language the app shows under cx.
-func SourcesCatalogAdd(cx *core.Scope) string { return For(cx).SourcesCatalogAdd() }
+func SourcesCatalogAdd(cx *core.Scope) string { return textFor(cx, textSourcesCatalogAdd) }
 
 // SourcesCatalogAdd is the package's SourcesCatalogAdd in the language of msgs.
 func (msgs Messages) SourcesCatalogAdd() string { return msgs.text(textSourcesCatalogAdd) }
 
 // SourcesCatalogAddFailed says "Add failed"
 // in the language the app shows under cx.
-func SourcesCatalogAddFailed(cx *core.Scope) string { return For(cx).SourcesCatalogAddFailed() }
+func SourcesCatalogAddFailed(cx *core.Scope) string { return textFor(cx, textSourcesCatalogAddFailed) }
 
 // SourcesCatalogAddFailed is the package's SourcesCatalogAddFailed in the language of msgs.
 func (msgs Messages) SourcesCatalogAddFailed() string { return msgs.text(textSourcesCatalogAddFailed) }
 
 // SourcesCatalogAddSuccess says "Added to your sources"
 // in the language the app shows under cx.
-func SourcesCatalogAddSuccess(cx *core.Scope) string { return For(cx).SourcesCatalogAddSuccess() }
+func SourcesCatalogAddSuccess(cx *core.Scope) string {
+	return textFor(cx, textSourcesCatalogAddSuccess)
+}
 
 // SourcesCatalogAddSuccess is the package's SourcesCatalogAddSuccess in the language of msgs.
 func (msgs Messages) SourcesCatalogAddSuccess() string {
@@ -23794,7 +18788,7 @@ func (msgs Messages) SourcesCatalogAddSuccess() string {
 
 // SourcesCatalogAdded says "Added"
 // in the language the app shows under cx.
-func SourcesCatalogAdded(cx *core.Scope) string { return For(cx).SourcesCatalogAdded() }
+func SourcesCatalogAdded(cx *core.Scope) string { return textFor(cx, textSourcesCatalogAdded) }
 
 // SourcesCatalogAdded is the package's SourcesCatalogAdded in the language of msgs.
 func (msgs Messages) SourcesCatalogAdded() string { return msgs.text(textSourcesCatalogAdded) }
@@ -23826,7 +18820,7 @@ func (msgs Messages) SourcesCatalogBatchAdd(count string) string {
 // SourcesCatalogBatchAddFailed says "Batch add failed"
 // in the language the app shows under cx.
 func SourcesCatalogBatchAddFailed(cx *core.Scope) string {
-	return For(cx).SourcesCatalogBatchAddFailed()
+	return textFor(cx, textSourcesCatalogBatchAddFailed)
 }
 
 // SourcesCatalogBatchAddFailed is the package's SourcesCatalogBatchAddFailed in the language of msgs.
@@ -23837,7 +18831,7 @@ func (msgs Messages) SourcesCatalogBatchAddFailed() string {
 // SourcesCatalogBatchAddPending says "Adding…"
 // in the language the app shows under cx.
 func SourcesCatalogBatchAddPending(cx *core.Scope) string {
-	return For(cx).SourcesCatalogBatchAddPending()
+	return textFor(cx, textSourcesCatalogBatchAddPending)
 }
 
 // SourcesCatalogBatchAddPending is the package's SourcesCatalogBatchAddPending in the language of msgs.
@@ -23871,14 +18865,16 @@ func (msgs Messages) SourcesCatalogBatchAddSuccess(count string) string {
 
 // SourcesCatalogButton says "Add from catalog"
 // in the language the app shows under cx.
-func SourcesCatalogButton(cx *core.Scope) string { return For(cx).SourcesCatalogButton() }
+func SourcesCatalogButton(cx *core.Scope) string { return textFor(cx, textSourcesCatalogButton) }
 
 // SourcesCatalogButton is the package's SourcesCatalogButton in the language of msgs.
 func (msgs Messages) SourcesCatalogButton() string { return msgs.text(textSourcesCatalogButton) }
 
 // SourcesCatalogCategoryAll says "All categories"
 // in the language the app shows under cx.
-func SourcesCatalogCategoryAll(cx *core.Scope) string { return For(cx).SourcesCatalogCategoryAll() }
+func SourcesCatalogCategoryAll(cx *core.Scope) string {
+	return textFor(cx, textSourcesCatalogCategoryAll)
+}
 
 // SourcesCatalogCategoryAll is the package's SourcesCatalogCategoryAll in the language of msgs.
 func (msgs Messages) SourcesCatalogCategoryAll() string {
@@ -23911,7 +18907,9 @@ func (msgs Messages) SourcesCatalogCount(shown string, total string) string {
 
 // SourcesCatalogDeselectAll says "Clear selection"
 // in the language the app shows under cx.
-func SourcesCatalogDeselectAll(cx *core.Scope) string { return For(cx).SourcesCatalogDeselectAll() }
+func SourcesCatalogDeselectAll(cx *core.Scope) string {
+	return textFor(cx, textSourcesCatalogDeselectAll)
+}
 
 // SourcesCatalogDeselectAll is the package's SourcesCatalogDeselectAll in the language of msgs.
 func (msgs Messages) SourcesCatalogDeselectAll() string {
@@ -23920,42 +18918,44 @@ func (msgs Messages) SourcesCatalogDeselectAll() string {
 
 // SourcesCatalogEmpty says "Catalog is empty."
 // in the language the app shows under cx.
-func SourcesCatalogEmpty(cx *core.Scope) string { return For(cx).SourcesCatalogEmpty() }
+func SourcesCatalogEmpty(cx *core.Scope) string { return textFor(cx, textSourcesCatalogEmpty) }
 
 // SourcesCatalogEmpty is the package's SourcesCatalogEmpty in the language of msgs.
 func (msgs Messages) SourcesCatalogEmpty() string { return msgs.text(textSourcesCatalogEmpty) }
 
 // SourcesCatalogLoadMore says "Load more"
 // in the language the app shows under cx.
-func SourcesCatalogLoadMore(cx *core.Scope) string { return For(cx).SourcesCatalogLoadMore() }
+func SourcesCatalogLoadMore(cx *core.Scope) string { return textFor(cx, textSourcesCatalogLoadMore) }
 
 // SourcesCatalogLoadMore is the package's SourcesCatalogLoadMore in the language of msgs.
 func (msgs Messages) SourcesCatalogLoadMore() string { return msgs.text(textSourcesCatalogLoadMore) }
 
 // SourcesCatalogNoResults says "No matching emission sources"
 // in the language the app shows under cx.
-func SourcesCatalogNoResults(cx *core.Scope) string { return For(cx).SourcesCatalogNoResults() }
+func SourcesCatalogNoResults(cx *core.Scope) string { return textFor(cx, textSourcesCatalogNoResults) }
 
 // SourcesCatalogNoResults is the package's SourcesCatalogNoResults in the language of msgs.
 func (msgs Messages) SourcesCatalogNoResults() string { return msgs.text(textSourcesCatalogNoResults) }
 
 // SourcesCatalogNoSite says "Create a site first."
 // in the language the app shows under cx.
-func SourcesCatalogNoSite(cx *core.Scope) string { return For(cx).SourcesCatalogNoSite() }
+func SourcesCatalogNoSite(cx *core.Scope) string { return textFor(cx, textSourcesCatalogNoSite) }
 
 // SourcesCatalogNoSite is the package's SourcesCatalogNoSite in the language of msgs.
 func (msgs Messages) SourcesCatalogNoSite() string { return msgs.text(textSourcesCatalogNoSite) }
 
 // SourcesCatalogScope1 says "Scope 1 — Direct emissions"
 // in the language the app shows under cx.
-func SourcesCatalogScope1(cx *core.Scope) string { return For(cx).SourcesCatalogScope1() }
+func SourcesCatalogScope1(cx *core.Scope) string { return textFor(cx, textSourcesCatalogScope1) }
 
 // SourcesCatalogScope1 is the package's SourcesCatalogScope1 in the language of msgs.
 func (msgs Messages) SourcesCatalogScope1() string { return msgs.text(textSourcesCatalogScope1) }
 
 // SourcesCatalogScope1Short says "Scope 1"
 // in the language the app shows under cx.
-func SourcesCatalogScope1Short(cx *core.Scope) string { return For(cx).SourcesCatalogScope1Short() }
+func SourcesCatalogScope1Short(cx *core.Scope) string {
+	return textFor(cx, textSourcesCatalogScope1Short)
+}
 
 // SourcesCatalogScope1Short is the package's SourcesCatalogScope1Short in the language of msgs.
 func (msgs Messages) SourcesCatalogScope1Short() string {
@@ -23964,14 +18964,16 @@ func (msgs Messages) SourcesCatalogScope1Short() string {
 
 // SourcesCatalogScope2 says "Scope 2 — Energy indirect emissions"
 // in the language the app shows under cx.
-func SourcesCatalogScope2(cx *core.Scope) string { return For(cx).SourcesCatalogScope2() }
+func SourcesCatalogScope2(cx *core.Scope) string { return textFor(cx, textSourcesCatalogScope2) }
 
 // SourcesCatalogScope2 is the package's SourcesCatalogScope2 in the language of msgs.
 func (msgs Messages) SourcesCatalogScope2() string { return msgs.text(textSourcesCatalogScope2) }
 
 // SourcesCatalogScope2Short says "Scope 2"
 // in the language the app shows under cx.
-func SourcesCatalogScope2Short(cx *core.Scope) string { return For(cx).SourcesCatalogScope2Short() }
+func SourcesCatalogScope2Short(cx *core.Scope) string {
+	return textFor(cx, textSourcesCatalogScope2Short)
+}
 
 // SourcesCatalogScope2Short is the package's SourcesCatalogScope2Short in the language of msgs.
 func (msgs Messages) SourcesCatalogScope2Short() string {
@@ -23980,14 +18982,16 @@ func (msgs Messages) SourcesCatalogScope2Short() string {
 
 // SourcesCatalogScope3 says "Scope 3 — Other indirect emissions"
 // in the language the app shows under cx.
-func SourcesCatalogScope3(cx *core.Scope) string { return For(cx).SourcesCatalogScope3() }
+func SourcesCatalogScope3(cx *core.Scope) string { return textFor(cx, textSourcesCatalogScope3) }
 
 // SourcesCatalogScope3 is the package's SourcesCatalogScope3 in the language of msgs.
 func (msgs Messages) SourcesCatalogScope3() string { return msgs.text(textSourcesCatalogScope3) }
 
 // SourcesCatalogScope3Short says "Scope 3"
 // in the language the app shows under cx.
-func SourcesCatalogScope3Short(cx *core.Scope) string { return For(cx).SourcesCatalogScope3Short() }
+func SourcesCatalogScope3Short(cx *core.Scope) string {
+	return textFor(cx, textSourcesCatalogScope3Short)
+}
 
 // SourcesCatalogScope3Short is the package's SourcesCatalogScope3Short in the language of msgs.
 func (msgs Messages) SourcesCatalogScope3Short() string {
@@ -23996,7 +19000,7 @@ func (msgs Messages) SourcesCatalogScope3Short() string {
 
 // SourcesCatalogScopeAll says "All"
 // in the language the app shows under cx.
-func SourcesCatalogScopeAll(cx *core.Scope) string { return For(cx).SourcesCatalogScopeAll() }
+func SourcesCatalogScopeAll(cx *core.Scope) string { return textFor(cx, textSourcesCatalogScopeAll) }
 
 // SourcesCatalogScopeAll is the package's SourcesCatalogScopeAll in the language of msgs.
 func (msgs Messages) SourcesCatalogScopeAll() string { return msgs.text(textSourcesCatalogScopeAll) }
@@ -24004,7 +19008,7 @@ func (msgs Messages) SourcesCatalogScopeAll() string { return msgs.text(textSour
 // SourcesCatalogSearchPlaceholder says "Search by name, category, or source"
 // in the language the app shows under cx.
 func SourcesCatalogSearchPlaceholder(cx *core.Scope) string {
-	return For(cx).SourcesCatalogSearchPlaceholder()
+	return textFor(cx, textSourcesCatalogSearchPlaceholder)
 }
 
 // SourcesCatalogSearchPlaceholder is the package's SourcesCatalogSearchPlaceholder in the language of msgs.
@@ -24062,49 +19066,49 @@ func (msgs Messages) SourcesCatalogSelectedCount(count string) string {
 
 // SourcesCatalogTitle says "Emission source catalog"
 // in the language the app shows under cx.
-func SourcesCatalogTitle(cx *core.Scope) string { return For(cx).SourcesCatalogTitle() }
+func SourcesCatalogTitle(cx *core.Scope) string { return textFor(cx, textSourcesCatalogTitle) }
 
 // SourcesCatalogTitle is the package's SourcesCatalogTitle in the language of msgs.
 func (msgs Messages) SourcesCatalogTitle() string { return msgs.text(textSourcesCatalogTitle) }
 
 // SourcesCreateFailed says "Failed to create source"
 // in the language the app shows under cx.
-func SourcesCreateFailed(cx *core.Scope) string { return For(cx).SourcesCreateFailed() }
+func SourcesCreateFailed(cx *core.Scope) string { return textFor(cx, textSourcesCreateFailed) }
 
 // SourcesCreateFailed is the package's SourcesCreateFailed in the language of msgs.
 func (msgs Messages) SourcesCreateFailed() string { return msgs.text(textSourcesCreateFailed) }
 
 // SourcesEmptyBody says "Emission sources are the skeleton of the inventory — every activity row hangs off one. Start from the catalog to get scope, category and emission factor filled in for you, or define one by hand."
 // in the language the app shows under cx.
-func SourcesEmptyBody(cx *core.Scope) string { return For(cx).SourcesEmptyBody() }
+func SourcesEmptyBody(cx *core.Scope) string { return textFor(cx, textSourcesEmptyBody) }
 
 // SourcesEmptyBody is the package's SourcesEmptyBody in the language of msgs.
 func (msgs Messages) SourcesEmptyBody() string { return msgs.text(textSourcesEmptyBody) }
 
 // SourcesEmptyTitle says "No emission sources yet"
 // in the language the app shows under cx.
-func SourcesEmptyTitle(cx *core.Scope) string { return For(cx).SourcesEmptyTitle() }
+func SourcesEmptyTitle(cx *core.Scope) string { return textFor(cx, textSourcesEmptyTitle) }
 
 // SourcesEmptyTitle is the package's SourcesEmptyTitle in the language of msgs.
 func (msgs Messages) SourcesEmptyTitle() string { return msgs.text(textSourcesEmptyTitle) }
 
 // SourcesFilterClear says "Clear filters"
 // in the language the app shows under cx.
-func SourcesFilterClear(cx *core.Scope) string { return For(cx).SourcesFilterClear() }
+func SourcesFilterClear(cx *core.Scope) string { return textFor(cx, textSourcesFilterClear) }
 
 // SourcesFilterClear is the package's SourcesFilterClear in the language of msgs.
 func (msgs Messages) SourcesFilterClear() string { return msgs.text(textSourcesFilterClear) }
 
 // SourcesFilterEmpty says "No matching sources"
 // in the language the app shows under cx.
-func SourcesFilterEmpty(cx *core.Scope) string { return For(cx).SourcesFilterEmpty() }
+func SourcesFilterEmpty(cx *core.Scope) string { return textFor(cx, textSourcesFilterEmpty) }
 
 // SourcesFilterEmpty is the package's SourcesFilterEmpty in the language of msgs.
 func (msgs Messages) SourcesFilterEmpty() string { return msgs.text(textSourcesFilterEmpty) }
 
 // SourcesFormCategory says "Category (optional)"
 // in the language the app shows under cx.
-func SourcesFormCategory(cx *core.Scope) string { return For(cx).SourcesFormCategory() }
+func SourcesFormCategory(cx *core.Scope) string { return textFor(cx, textSourcesFormCategory) }
 
 // SourcesFormCategory is the package's SourcesFormCategory in the language of msgs.
 func (msgs Messages) SourcesFormCategory() string { return msgs.text(textSourcesFormCategory) }
@@ -24136,7 +19140,7 @@ func (msgs Messages) SourcesFormCategoryCustom(query string) string {
 // SourcesFormCategoryCustomOption says "Custom value…"
 // in the language the app shows under cx.
 func SourcesFormCategoryCustomOption(cx *core.Scope) string {
-	return For(cx).SourcesFormCategoryCustomOption()
+	return textFor(cx, textSourcesFormCategoryCustomOption)
 }
 
 // SourcesFormCategoryCustomOption is the package's SourcesFormCategoryCustomOption in the language of msgs.
@@ -24146,7 +19150,9 @@ func (msgs Messages) SourcesFormCategoryCustomOption() string {
 
 // SourcesFormCategoryEmpty says "No matching category"
 // in the language the app shows under cx.
-func SourcesFormCategoryEmpty(cx *core.Scope) string { return For(cx).SourcesFormCategoryEmpty() }
+func SourcesFormCategoryEmpty(cx *core.Scope) string {
+	return textFor(cx, textSourcesFormCategoryEmpty)
+}
 
 // SourcesFormCategoryEmpty is the package's SourcesFormCategoryEmpty in the language of msgs.
 func (msgs Messages) SourcesFormCategoryEmpty() string {
@@ -24156,7 +19162,7 @@ func (msgs Messages) SourcesFormCategoryEmpty() string {
 // SourcesFormCategoryGroupCurrent says "Current value"
 // in the language the app shows under cx.
 func SourcesFormCategoryGroupCurrent(cx *core.Scope) string {
-	return For(cx).SourcesFormCategoryGroupCurrent()
+	return textFor(cx, textSourcesFormCategoryGroupCurrent)
 }
 
 // SourcesFormCategoryGroupCurrent is the package's SourcesFormCategoryGroupCurrent in the language of msgs.
@@ -24167,7 +19173,7 @@ func (msgs Messages) SourcesFormCategoryGroupCurrent() string {
 // SourcesFormCategoryGroupDownstream says "Downstream (3.9–3.15)"
 // in the language the app shows under cx.
 func SourcesFormCategoryGroupDownstream(cx *core.Scope) string {
-	return For(cx).SourcesFormCategoryGroupDownstream()
+	return textFor(cx, textSourcesFormCategoryGroupDownstream)
 }
 
 // SourcesFormCategoryGroupDownstream is the package's SourcesFormCategoryGroupDownstream in the language of msgs.
@@ -24178,7 +19184,7 @@ func (msgs Messages) SourcesFormCategoryGroupDownstream() string {
 // SourcesFormCategoryGroupUpstream says "Upstream (3.1–3.8)"
 // in the language the app shows under cx.
 func SourcesFormCategoryGroupUpstream(cx *core.Scope) string {
-	return For(cx).SourcesFormCategoryGroupUpstream()
+	return textFor(cx, textSourcesFormCategoryGroupUpstream)
 }
 
 // SourcesFormCategoryGroupUpstream is the package's SourcesFormCategoryGroupUpstream in the language of msgs.
@@ -24188,14 +19194,14 @@ func (msgs Messages) SourcesFormCategoryGroupUpstream() string {
 
 // SourcesFormCategoryHint says "GHG Protocol category. Determines which emission factors are suggested."
 // in the language the app shows under cx.
-func SourcesFormCategoryHint(cx *core.Scope) string { return For(cx).SourcesFormCategoryHint() }
+func SourcesFormCategoryHint(cx *core.Scope) string { return textFor(cx, textSourcesFormCategoryHint) }
 
 // SourcesFormCategoryHint is the package's SourcesFormCategoryHint in the language of msgs.
 func (msgs Messages) SourcesFormCategoryHint() string { return msgs.text(textSourcesFormCategoryHint) }
 
 // SourcesFormCategoryNone says "Not set"
 // in the language the app shows under cx.
-func SourcesFormCategoryNone(cx *core.Scope) string { return For(cx).SourcesFormCategoryNone() }
+func SourcesFormCategoryNone(cx *core.Scope) string { return textFor(cx, textSourcesFormCategoryNone) }
 
 // SourcesFormCategoryNone is the package's SourcesFormCategoryNone in the language of msgs.
 func (msgs Messages) SourcesFormCategoryNone() string { return msgs.text(textSourcesFormCategoryNone) }
@@ -24203,7 +19209,7 @@ func (msgs Messages) SourcesFormCategoryNone() string { return msgs.text(textSou
 // SourcesFormCategoryNonstandard says "Non-standard"
 // in the language the app shows under cx.
 func SourcesFormCategoryNonstandard(cx *core.Scope) string {
-	return For(cx).SourcesFormCategoryNonstandard()
+	return textFor(cx, textSourcesFormCategoryNonstandard)
 }
 
 // SourcesFormCategoryNonstandard is the package's SourcesFormCategoryNonstandard in the language of msgs.
@@ -24214,7 +19220,7 @@ func (msgs Messages) SourcesFormCategoryNonstandard() string {
 // SourcesFormCategoryPlaceholder says "Select a category…"
 // in the language the app shows under cx.
 func SourcesFormCategoryPlaceholder(cx *core.Scope) string {
-	return For(cx).SourcesFormCategoryPlaceholder()
+	return textFor(cx, textSourcesFormCategoryPlaceholder)
 }
 
 // SourcesFormCategoryPlaceholder is the package's SourcesFormCategoryPlaceholder in the language of msgs.
@@ -24224,7 +19230,9 @@ func (msgs Messages) SourcesFormCategoryPlaceholder() string {
 
 // SourcesFormCategorySearch says "Search categories…"
 // in the language the app shows under cx.
-func SourcesFormCategorySearch(cx *core.Scope) string { return For(cx).SourcesFormCategorySearch() }
+func SourcesFormCategorySearch(cx *core.Scope) string {
+	return textFor(cx, textSourcesFormCategorySearch)
+}
 
 // SourcesFormCategorySearch is the package's SourcesFormCategorySearch in the language of msgs.
 func (msgs Messages) SourcesFormCategorySearch() string {
@@ -24233,56 +19241,56 @@ func (msgs Messages) SourcesFormCategorySearch() string {
 
 // SourcesFormName says "Name"
 // in the language the app shows under cx.
-func SourcesFormName(cx *core.Scope) string { return For(cx).SourcesFormName() }
+func SourcesFormName(cx *core.Scope) string { return textFor(cx, textSourcesFormName) }
 
 // SourcesFormName is the package's SourcesFormName in the language of msgs.
 func (msgs Messages) SourcesFormName() string { return msgs.text(textSourcesFormName) }
 
 // SourcesFormScope says "Scope"
 // in the language the app shows under cx.
-func SourcesFormScope(cx *core.Scope) string { return For(cx).SourcesFormScope() }
+func SourcesFormScope(cx *core.Scope) string { return textFor(cx, textSourcesFormScope) }
 
 // SourcesFormScope is the package's SourcesFormScope in the language of msgs.
 func (msgs Messages) SourcesFormScope() string { return msgs.text(textSourcesFormScope) }
 
 // SourcesFormScope1 says "Scope 1 — direct emissions"
 // in the language the app shows under cx.
-func SourcesFormScope1(cx *core.Scope) string { return For(cx).SourcesFormScope1() }
+func SourcesFormScope1(cx *core.Scope) string { return textFor(cx, textSourcesFormScope1) }
 
 // SourcesFormScope1 is the package's SourcesFormScope1 in the language of msgs.
 func (msgs Messages) SourcesFormScope1() string { return msgs.text(textSourcesFormScope1) }
 
 // SourcesFormScope2 says "Scope 2 — purchased energy"
 // in the language the app shows under cx.
-func SourcesFormScope2(cx *core.Scope) string { return For(cx).SourcesFormScope2() }
+func SourcesFormScope2(cx *core.Scope) string { return textFor(cx, textSourcesFormScope2) }
 
 // SourcesFormScope2 is the package's SourcesFormScope2 in the language of msgs.
 func (msgs Messages) SourcesFormScope2() string { return msgs.text(textSourcesFormScope2) }
 
 // SourcesFormScope3 says "Scope 3 — value chain"
 // in the language the app shows under cx.
-func SourcesFormScope3(cx *core.Scope) string { return For(cx).SourcesFormScope3() }
+func SourcesFormScope3(cx *core.Scope) string { return textFor(cx, textSourcesFormScope3) }
 
 // SourcesFormScope3 is the package's SourcesFormScope3 in the language of msgs.
 func (msgs Messages) SourcesFormScope3() string { return msgs.text(textSourcesFormScope3) }
 
 // SourcesFormSite says "Site"
 // in the language the app shows under cx.
-func SourcesFormSite(cx *core.Scope) string { return For(cx).SourcesFormSite() }
+func SourcesFormSite(cx *core.Scope) string { return textFor(cx, textSourcesFormSite) }
 
 // SourcesFormSite is the package's SourcesFormSite in the language of msgs.
 func (msgs Messages) SourcesFormSite() string { return msgs.text(textSourcesFormSite) }
 
 // SourcesFormSubmit says "Create source"
 // in the language the app shows under cx.
-func SourcesFormSubmit(cx *core.Scope) string { return For(cx).SourcesFormSubmit() }
+func SourcesFormSubmit(cx *core.Scope) string { return textFor(cx, textSourcesFormSubmit) }
 
 // SourcesFormSubmit is the package's SourcesFormSubmit in the language of msgs.
 func (msgs Messages) SourcesFormSubmit() string { return msgs.text(textSourcesFormSubmit) }
 
 // SourcesFormSubmitting says "Creating…"
 // in the language the app shows under cx.
-func SourcesFormSubmitting(cx *core.Scope) string { return For(cx).SourcesFormSubmitting() }
+func SourcesFormSubmitting(cx *core.Scope) string { return textFor(cx, textSourcesFormSubmitting) }
 
 // SourcesFormSubmitting is the package's SourcesFormSubmitting in the language of msgs.
 func (msgs Messages) SourcesFormSubmitting() string { return msgs.text(textSourcesFormSubmitting) }
@@ -24313,21 +19321,23 @@ func (msgs Messages) SourcesFromCatalog(origin string) string {
 
 // SourcesInactiveChip says "Inactive"
 // in the language the app shows under cx.
-func SourcesInactiveChip(cx *core.Scope) string { return For(cx).SourcesInactiveChip() }
+func SourcesInactiveChip(cx *core.Scope) string { return textFor(cx, textSourcesInactiveChip) }
 
 // SourcesInactiveChip is the package's SourcesInactiveChip in the language of msgs.
 func (msgs Messages) SourcesInactiveChip() string { return msgs.text(textSourcesInactiveChip) }
 
 // SourcesLoadFailed says "Failed to load sources"
 // in the language the app shows under cx.
-func SourcesLoadFailed(cx *core.Scope) string { return For(cx).SourcesLoadFailed() }
+func SourcesLoadFailed(cx *core.Scope) string { return textFor(cx, textSourcesLoadFailed) }
 
 // SourcesLoadFailed is the package's SourcesLoadFailed in the language of msgs.
 func (msgs Messages) SourcesLoadFailed() string { return msgs.text(textSourcesLoadFailed) }
 
 // SourcesSearchPlaceholder says "Search by name, category, or GHG path"
 // in the language the app shows under cx.
-func SourcesSearchPlaceholder(cx *core.Scope) string { return For(cx).SourcesSearchPlaceholder() }
+func SourcesSearchPlaceholder(cx *core.Scope) string {
+	return textFor(cx, textSourcesSearchPlaceholder)
+}
 
 // SourcesSearchPlaceholder is the package's SourcesSearchPlaceholder in the language of msgs.
 func (msgs Messages) SourcesSearchPlaceholder() string {
@@ -24428,35 +19438,35 @@ func (msgs Messages) SourcesStatsTotal(value string) string {
 
 // SourcesStatsUnused says "Not used yet"
 // in the language the app shows under cx.
-func SourcesStatsUnused(cx *core.Scope) string { return For(cx).SourcesStatsUnused() }
+func SourcesStatsUnused(cx *core.Scope) string { return textFor(cx, textSourcesStatsUnused) }
 
 // SourcesStatsUnused is the package's SourcesStatsUnused in the language of msgs.
 func (msgs Messages) SourcesStatsUnused() string { return msgs.text(textSourcesStatsUnused) }
 
 // SourcesTableActive says "Active"
 // in the language the app shows under cx.
-func SourcesTableActive(cx *core.Scope) string { return For(cx).SourcesTableActive() }
+func SourcesTableActive(cx *core.Scope) string { return textFor(cx, textSourcesTableActive) }
 
 // SourcesTableActive is the package's SourcesTableActive in the language of msgs.
 func (msgs Messages) SourcesTableActive() string { return msgs.text(textSourcesTableActive) }
 
 // SourcesTableCategory says "Category"
 // in the language the app shows under cx.
-func SourcesTableCategory(cx *core.Scope) string { return For(cx).SourcesTableCategory() }
+func SourcesTableCategory(cx *core.Scope) string { return textFor(cx, textSourcesTableCategory) }
 
 // SourcesTableCategory is the package's SourcesTableCategory in the language of msgs.
 func (msgs Messages) SourcesTableCategory() string { return msgs.text(textSourcesTableCategory) }
 
 // SourcesTableName says "Name"
 // in the language the app shows under cx.
-func SourcesTableName(cx *core.Scope) string { return For(cx).SourcesTableName() }
+func SourcesTableName(cx *core.Scope) string { return textFor(cx, textSourcesTableName) }
 
 // SourcesTableName is the package's SourcesTableName in the language of msgs.
 func (msgs Messages) SourcesTableName() string { return msgs.text(textSourcesTableName) }
 
 // SourcesTableScope says "Scope"
 // in the language the app shows under cx.
-func SourcesTableScope(cx *core.Scope) string { return For(cx).SourcesTableScope() }
+func SourcesTableScope(cx *core.Scope) string { return textFor(cx, textSourcesTableScope) }
 
 // SourcesTableScope is the package's SourcesTableScope in the language of msgs.
 func (msgs Messages) SourcesTableScope() string { return msgs.text(textSourcesTableScope) }
@@ -24512,7 +19522,7 @@ func (msgs Messages) SupplierDisclosuresCountOne(count string) string {
 // SupplierDisclosuresDetailClose says "Close"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailClose(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailClose()
+	return textFor(cx, textSupplierDisclosuresDetailClose)
 }
 
 // SupplierDisclosuresDetailClose is the package's SupplierDisclosuresDetailClose in the language of msgs.
@@ -24523,7 +19533,7 @@ func (msgs Messages) SupplierDisclosuresDetailClose() string {
 // SupplierDisclosuresDetailDelete says "Delete disclosure"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailDelete(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailDelete()
+	return textFor(cx, textSupplierDisclosuresDetailDelete)
 }
 
 // SupplierDisclosuresDetailDelete is the package's SupplierDisclosuresDetailDelete in the language of msgs.
@@ -24534,7 +19544,7 @@ func (msgs Messages) SupplierDisclosuresDetailDelete() string {
 // SupplierDisclosuresDetailDeleteBody says "Delete this disclosure? Inventory rows ingested from it are removed too."
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailDeleteBody(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailDeleteBody()
+	return textFor(cx, textSupplierDisclosuresDetailDeleteBody)
 }
 
 // SupplierDisclosuresDetailDeleteBody is the package's SupplierDisclosuresDetailDeleteBody in the language of msgs.
@@ -24545,7 +19555,7 @@ func (msgs Messages) SupplierDisclosuresDetailDeleteBody() string {
 // SupplierDisclosuresDetailDeleteCancel says "Cancel"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailDeleteCancel(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailDeleteCancel()
+	return textFor(cx, textSupplierDisclosuresDetailDeleteCancel)
 }
 
 // SupplierDisclosuresDetailDeleteCancel is the package's SupplierDisclosuresDetailDeleteCancel in the language of msgs.
@@ -24556,7 +19566,7 @@ func (msgs Messages) SupplierDisclosuresDetailDeleteCancel() string {
 // SupplierDisclosuresDetailDeleteConfirm says "Delete"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailDeleteConfirm(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailDeleteConfirm()
+	return textFor(cx, textSupplierDisclosuresDetailDeleteConfirm)
 }
 
 // SupplierDisclosuresDetailDeleteConfirm is the package's SupplierDisclosuresDetailDeleteConfirm in the language of msgs.
@@ -24567,7 +19577,7 @@ func (msgs Messages) SupplierDisclosuresDetailDeleteConfirm() string {
 // SupplierDisclosuresDetailEmail says "Contact email"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailEmail(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailEmail()
+	return textFor(cx, textSupplierDisclosuresDetailEmail)
 }
 
 // SupplierDisclosuresDetailEmail is the package's SupplierDisclosuresDetailEmail in the language of msgs.
@@ -24578,7 +19588,7 @@ func (msgs Messages) SupplierDisclosuresDetailEmail() string {
 // SupplierDisclosuresDetailEmailMissing says "Add an email before sending a reminder."
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailEmailMissing(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailEmailMissing()
+	return textFor(cx, textSupplierDisclosuresDetailEmailMissing)
 }
 
 // SupplierDisclosuresDetailEmailMissing is the package's SupplierDisclosuresDetailEmailMissing in the language of msgs.
@@ -24589,7 +19599,7 @@ func (msgs Messages) SupplierDisclosuresDetailEmailMissing() string {
 // SupplierDisclosuresDetailEmailSave says "Save email"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailEmailSave(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailEmailSave()
+	return textFor(cx, textSupplierDisclosuresDetailEmailSave)
 }
 
 // SupplierDisclosuresDetailEmailSave is the package's SupplierDisclosuresDetailEmailSave in the language of msgs.
@@ -24600,7 +19610,7 @@ func (msgs Messages) SupplierDisclosuresDetailEmailSave() string {
 // SupplierDisclosuresDetailEmailSaveFailed says "Could not save the email"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailEmailSaveFailed(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailEmailSaveFailed()
+	return textFor(cx, textSupplierDisclosuresDetailEmailSaveFailed)
 }
 
 // SupplierDisclosuresDetailEmailSaveFailed is the package's SupplierDisclosuresDetailEmailSaveFailed in the language of msgs.
@@ -24611,7 +19621,7 @@ func (msgs Messages) SupplierDisclosuresDetailEmailSaveFailed() string {
 // SupplierDisclosuresDetailEmailSaved says "Email saved"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailEmailSaved(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailEmailSaved()
+	return textFor(cx, textSupplierDisclosuresDetailEmailSaved)
 }
 
 // SupplierDisclosuresDetailEmailSaved is the package's SupplierDisclosuresDetailEmailSaved in the language of msgs.
@@ -24622,7 +19632,7 @@ func (msgs Messages) SupplierDisclosuresDetailEmailSaved() string {
 // SupplierDisclosuresDetailExport says "Export blank XLSX"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailExport(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailExport()
+	return textFor(cx, textSupplierDisclosuresDetailExport)
 }
 
 // SupplierDisclosuresDetailExport is the package's SupplierDisclosuresDetailExport in the language of msgs.
@@ -24681,7 +19691,7 @@ func (msgs Messages) SupplierDisclosuresDetailExportSuccess(path string) string 
 // SupplierDisclosuresDetailExporting says "Generating workbook..."
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailExporting(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailExporting()
+	return textFor(cx, textSupplierDisclosuresDetailExporting)
 }
 
 // SupplierDisclosuresDetailExporting is the package's SupplierDisclosuresDetailExporting in the language of msgs.
@@ -24692,7 +19702,7 @@ func (msgs Messages) SupplierDisclosuresDetailExporting() string {
 // SupplierDisclosuresDetailFinalized says "Finalized"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailFinalized(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailFinalized()
+	return textFor(cx, textSupplierDisclosuresDetailFinalized)
 }
 
 // SupplierDisclosuresDetailFinalized is the package's SupplierDisclosuresDetailFinalized in the language of msgs.
@@ -24703,7 +19713,7 @@ func (msgs Messages) SupplierDisclosuresDetailFinalized() string {
 // SupplierDisclosuresDetailImport says "Import filled XLSX"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailImport(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailImport()
+	return textFor(cx, textSupplierDisclosuresDetailImport)
 }
 
 // SupplierDisclosuresDetailImport is the package's SupplierDisclosuresDetailImport in the language of msgs.
@@ -24714,7 +19724,7 @@ func (msgs Messages) SupplierDisclosuresDetailImport() string {
 // SupplierDisclosuresDetailImportChoose says "Choose file"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailImportChoose(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailImportChoose()
+	return textFor(cx, textSupplierDisclosuresDetailImportChoose)
 }
 
 // SupplierDisclosuresDetailImportChoose is the package's SupplierDisclosuresDetailImportChoose in the language of msgs.
@@ -24773,7 +19783,7 @@ func (msgs Messages) SupplierDisclosuresDetailImportSuccess(count string) string
 // SupplierDisclosuresDetailImporting says "Reading the supplier file..."
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailImporting(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailImporting()
+	return textFor(cx, textSupplierDisclosuresDetailImporting)
 }
 
 // SupplierDisclosuresDetailImporting is the package's SupplierDisclosuresDetailImporting in the language of msgs.
@@ -24808,7 +19818,7 @@ func (msgs Messages) SupplierDisclosuresDetailIngestFailed(message string) strin
 // SupplierDisclosuresDetailIngestNoData says "No usable tier in this reply — nothing was ingested."
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailIngestNoData(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailIngestNoData()
+	return textFor(cx, textSupplierDisclosuresDetailIngestNoData)
 }
 
 // SupplierDisclosuresDetailIngestNoData is the package's SupplierDisclosuresDetailIngestNoData in the language of msgs.
@@ -24843,7 +19853,7 @@ func (msgs Messages) SupplierDisclosuresDetailIngestSuccess(total string) string
 // SupplierDisclosuresDetailOpenMail says "Open mail client"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailOpenMail(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailOpenMail()
+	return textFor(cx, textSupplierDisclosuresDetailOpenMail)
 }
 
 // SupplierDisclosuresDetailOpenMail is the package's SupplierDisclosuresDetailOpenMail in the language of msgs.
@@ -24854,7 +19864,7 @@ func (msgs Messages) SupplierDisclosuresDetailOpenMail() string {
 // SupplierDisclosuresDetailRemind says "Remind supplier"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailRemind(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailRemind()
+	return textFor(cx, textSupplierDisclosuresDetailRemind)
 }
 
 // SupplierDisclosuresDetailRemind is the package's SupplierDisclosuresDetailRemind in the language of msgs.
@@ -24865,7 +19875,7 @@ func (msgs Messages) SupplierDisclosuresDetailRemind() string {
 // SupplierDisclosuresDetailRemindBody says "The reminder opens your default mail client with a pre-filled message."
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailRemindBody(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailRemindBody()
+	return textFor(cx, textSupplierDisclosuresDetailRemindBody)
 }
 
 // SupplierDisclosuresDetailRemindBody is the package's SupplierDisclosuresDetailRemindBody in the language of msgs.
@@ -24876,7 +19886,7 @@ func (msgs Messages) SupplierDisclosuresDetailRemindBody() string {
 // SupplierDisclosuresDetailReview says "Review import"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailReview(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailReview()
+	return textFor(cx, textSupplierDisclosuresDetailReview)
 }
 
 // SupplierDisclosuresDetailReview is the package's SupplierDisclosuresDetailReview in the language of msgs.
@@ -24911,7 +19921,7 @@ func (msgs Messages) SupplierDisclosuresDetailTier(tier string) string {
 // SupplierDisclosuresDetailTitle says "Supplier disclosure"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailTitle(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailTitle()
+	return textFor(cx, textSupplierDisclosuresDetailTitle)
 }
 
 // SupplierDisclosuresDetailTitle is the package's SupplierDisclosuresDetailTitle in the language of msgs.
@@ -24922,7 +19932,7 @@ func (msgs Messages) SupplierDisclosuresDetailTitle() string {
 // SupplierDisclosuresDetailUnanswered says "(Unanswered)"
 // in the language the app shows under cx.
 func SupplierDisclosuresDetailUnanswered(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresDetailUnanswered()
+	return textFor(cx, textSupplierDisclosuresDetailUnanswered)
 }
 
 // SupplierDisclosuresDetailUnanswered is the package's SupplierDisclosuresDetailUnanswered in the language of msgs.
@@ -24956,7 +19966,9 @@ func (msgs Messages) SupplierDisclosuresDue(date string) string {
 
 // SupplierDisclosuresEmpty says "No supplier disclosures yet. Click \"+ New disclosure\" (top right) to start collecting Scope 3 data from upstream suppliers."
 // in the language the app shows under cx.
-func SupplierDisclosuresEmpty(cx *core.Scope) string { return For(cx).SupplierDisclosuresEmpty() }
+func SupplierDisclosuresEmpty(cx *core.Scope) string {
+	return textFor(cx, textSupplierDisclosuresEmpty)
+}
 
 // SupplierDisclosuresEmpty is the package's SupplierDisclosuresEmpty in the language of msgs.
 func (msgs Messages) SupplierDisclosuresEmpty() string {
@@ -24966,7 +19978,7 @@ func (msgs Messages) SupplierDisclosuresEmpty() string {
 // SupplierDisclosuresEmptyBody says "Send a supplier a questionnaire, then track what comes back. Inbound answers can become ledger rows."
 // in the language the app shows under cx.
 func SupplierDisclosuresEmptyBody(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresEmptyBody()
+	return textFor(cx, textSupplierDisclosuresEmptyBody)
 }
 
 // SupplierDisclosuresEmptyBody is the package's SupplierDisclosuresEmptyBody in the language of msgs.
@@ -24977,7 +19989,7 @@ func (msgs Messages) SupplierDisclosuresEmptyBody() string {
 // SupplierDisclosuresFileTooLarge says "File is too large."
 // in the language the app shows under cx.
 func SupplierDisclosuresFileTooLarge(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresFileTooLarge()
+	return textFor(cx, textSupplierDisclosuresFileTooLarge)
 }
 
 // SupplierDisclosuresFileTooLarge is the package's SupplierDisclosuresFileTooLarge in the language of msgs.
@@ -24988,7 +20000,7 @@ func (msgs Messages) SupplierDisclosuresFileTooLarge() string {
 // SupplierDisclosuresImportNotTemplate says "This workbook is not a CarbonInk disclosure template."
 // in the language the app shows under cx.
 func SupplierDisclosuresImportNotTemplate(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresImportNotTemplate()
+	return textFor(cx, textSupplierDisclosuresImportNotTemplate)
 }
 
 // SupplierDisclosuresImportNotTemplate is the package's SupplierDisclosuresImportNotTemplate in the language of msgs.
@@ -24999,7 +20011,7 @@ func (msgs Messages) SupplierDisclosuresImportNotTemplate() string {
 // SupplierDisclosuresImportWrongPeriod says "This workbook was issued for a different reporting year."
 // in the language the app shows under cx.
 func SupplierDisclosuresImportWrongPeriod(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresImportWrongPeriod()
+	return textFor(cx, textSupplierDisclosuresImportWrongPeriod)
 }
 
 // SupplierDisclosuresImportWrongPeriod is the package's SupplierDisclosuresImportWrongPeriod in the language of msgs.
@@ -25010,7 +20022,7 @@ func (msgs Messages) SupplierDisclosuresImportWrongPeriod() string {
 // SupplierDisclosuresImportWrongQuestionnaire says "This workbook belongs to a different disclosure."
 // in the language the app shows under cx.
 func SupplierDisclosuresImportWrongQuestionnaire(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresImportWrongQuestionnaire()
+	return textFor(cx, textSupplierDisclosuresImportWrongQuestionnaire)
 }
 
 // SupplierDisclosuresImportWrongQuestionnaire is the package's SupplierDisclosuresImportWrongQuestionnaire in the language of msgs.
@@ -25021,7 +20033,7 @@ func (msgs Messages) SupplierDisclosuresImportWrongQuestionnaire() string {
 // SupplierDisclosuresNewButton says "New disclosure"
 // in the language the app shows under cx.
 func SupplierDisclosuresNewButton(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresNewButton()
+	return textFor(cx, textSupplierDisclosuresNewButton)
 }
 
 // SupplierDisclosuresNewButton is the package's SupplierDisclosuresNewButton in the language of msgs.
@@ -25080,7 +20092,7 @@ func (msgs Messages) SupplierDisclosuresNotifyOne(name string) string {
 // SupplierDisclosuresNotifyTitle says "Supplier disclosures overdue"
 // in the language the app shows under cx.
 func SupplierDisclosuresNotifyTitle(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresNotifyTitle()
+	return textFor(cx, textSupplierDisclosuresNotifyTitle)
 }
 
 // SupplierDisclosuresNotifyTitle is the package's SupplierDisclosuresNotifyTitle in the language of msgs.
@@ -25090,7 +20102,9 @@ func (msgs Messages) SupplierDisclosuresNotifyTitle() string {
 
 // SupplierDisclosuresOverdue says "Overdue"
 // in the language the app shows under cx.
-func SupplierDisclosuresOverdue(cx *core.Scope) string { return For(cx).SupplierDisclosuresOverdue() }
+func SupplierDisclosuresOverdue(cx *core.Scope) string {
+	return textFor(cx, textSupplierDisclosuresOverdue)
+}
 
 // SupplierDisclosuresOverdue is the package's SupplierDisclosuresOverdue in the language of msgs.
 func (msgs Messages) SupplierDisclosuresOverdue() string {
@@ -25220,7 +20234,7 @@ func (msgs Messages) SupplierDisclosuresRemindSubject(year string) string {
 // SupplierDisclosuresReviewAcceptAll says "Accept filled"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewAcceptAll(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewAcceptAll()
+	return textFor(cx, textSupplierDisclosuresReviewAcceptAll)
 }
 
 // SupplierDisclosuresReviewAcceptAll is the package's SupplierDisclosuresReviewAcceptAll in the language of msgs.
@@ -25231,7 +20245,7 @@ func (msgs Messages) SupplierDisclosuresReviewAcceptAll() string {
 // SupplierDisclosuresReviewCancel says "Cancel"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewCancel(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewCancel()
+	return textFor(cx, textSupplierDisclosuresReviewCancel)
 }
 
 // SupplierDisclosuresReviewCancel is the package's SupplierDisclosuresReviewCancel in the language of msgs.
@@ -25241,7 +20255,9 @@ func (msgs Messages) SupplierDisclosuresReviewCancel() string {
 
 // SupplierDisclosuresReviewEF says "Emission factor (Tier 3)"
 // in the language the app shows under cx.
-func SupplierDisclosuresReviewEF(cx *core.Scope) string { return For(cx).SupplierDisclosuresReviewEF() }
+func SupplierDisclosuresReviewEF(cx *core.Scope) string {
+	return textFor(cx, textSupplierDisclosuresReviewEF)
+}
 
 // SupplierDisclosuresReviewEF is the package's SupplierDisclosuresReviewEF in the language of msgs.
 func (msgs Messages) SupplierDisclosuresReviewEF() string {
@@ -25251,7 +20267,7 @@ func (msgs Messages) SupplierDisclosuresReviewEF() string {
 // SupplierDisclosuresReviewEFNone says "No compatible emission factor found"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewEFNone(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewEFNone()
+	return textFor(cx, textSupplierDisclosuresReviewEFNone)
 }
 
 // SupplierDisclosuresReviewEFNone is the package's SupplierDisclosuresReviewEFNone in the language of msgs.
@@ -25262,7 +20278,7 @@ func (msgs Messages) SupplierDisclosuresReviewEFNone() string {
 // SupplierDisclosuresReviewEFRequired says "Choose a compatible emission factor for Tier 3."
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewEFRequired(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewEFRequired()
+	return textFor(cx, textSupplierDisclosuresReviewEFRequired)
 }
 
 // SupplierDisclosuresReviewEFRequired is the package's SupplierDisclosuresReviewEFRequired in the language of msgs.
@@ -25273,7 +20289,7 @@ func (msgs Messages) SupplierDisclosuresReviewEFRequired() string {
 // SupplierDisclosuresReviewHint says "Check the values, then ingest the accepted rows. Unchecked rows stay in the disclosure only."
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewHint(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewHint()
+	return textFor(cx, textSupplierDisclosuresReviewHint)
 }
 
 // SupplierDisclosuresReviewHint is the package's SupplierDisclosuresReviewHint in the language of msgs.
@@ -25332,7 +20348,7 @@ func (msgs Messages) SupplierDisclosuresReviewInferredMatched(rows string, amoun
 // SupplierDisclosuresReviewIngest says "Ingest into inventory"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewIngest(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewIngest()
+	return textFor(cx, textSupplierDisclosuresReviewIngest)
 }
 
 // SupplierDisclosuresReviewIngest is the package's SupplierDisclosuresReviewIngest in the language of msgs.
@@ -25343,7 +20359,7 @@ func (msgs Messages) SupplierDisclosuresReviewIngest() string {
 // SupplierDisclosuresReviewIngesting says "Writing inventory rows..."
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewIngesting(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewIngesting()
+	return textFor(cx, textSupplierDisclosuresReviewIngesting)
 }
 
 // SupplierDisclosuresReviewIngesting is the package's SupplierDisclosuresReviewIngesting in the language of msgs.
@@ -25378,7 +20394,7 @@ func (msgs Messages) SupplierDisclosuresReviewPlan(rows string, total string) st
 // SupplierDisclosuresReviewQuantity says "Purchased quantity (kg)"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewQuantity(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewQuantity()
+	return textFor(cx, textSupplierDisclosuresReviewQuantity)
 }
 
 // SupplierDisclosuresReviewQuantity is the package's SupplierDisclosuresReviewQuantity in the language of msgs.
@@ -25389,7 +20405,7 @@ func (msgs Messages) SupplierDisclosuresReviewQuantity() string {
 // SupplierDisclosuresReviewQuantityHint says "Required for Tier 1"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewQuantityHint(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewQuantityHint()
+	return textFor(cx, textSupplierDisclosuresReviewQuantityHint)
 }
 
 // SupplierDisclosuresReviewQuantityHint is the package's SupplierDisclosuresReviewQuantityHint in the language of msgs.
@@ -25400,7 +20416,7 @@ func (msgs Messages) SupplierDisclosuresReviewQuantityHint() string {
 // SupplierDisclosuresReviewQuantityInvalid says "Enter a valid quantity."
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewQuantityInvalid(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewQuantityInvalid()
+	return textFor(cx, textSupplierDisclosuresReviewQuantityInvalid)
 }
 
 // SupplierDisclosuresReviewQuantityInvalid is the package's SupplierDisclosuresReviewQuantityInvalid in the language of msgs.
@@ -25411,7 +20427,7 @@ func (msgs Messages) SupplierDisclosuresReviewQuantityInvalid() string {
 // SupplierDisclosuresReviewQuantityRequired says "Tier 1 needs the purchased quantity."
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewQuantityRequired(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewQuantityRequired()
+	return textFor(cx, textSupplierDisclosuresReviewQuantityRequired)
 }
 
 // SupplierDisclosuresReviewQuantityRequired is the package's SupplierDisclosuresReviewQuantityRequired in the language of msgs.
@@ -25446,7 +20462,7 @@ func (msgs Messages) SupplierDisclosuresReviewQuantityUnit(unit string) string {
 // SupplierDisclosuresReviewTier says "Tier to ingest"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewTier(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewTier()
+	return textFor(cx, textSupplierDisclosuresReviewTier)
 }
 
 // SupplierDisclosuresReviewTier is the package's SupplierDisclosuresReviewTier in the language of msgs.
@@ -25457,7 +20473,7 @@ func (msgs Messages) SupplierDisclosuresReviewTier() string {
 // SupplierDisclosuresReviewTierAuto says "Auto (Tier 1 > 2 > 3)"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewTierAuto(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewTierAuto()
+	return textFor(cx, textSupplierDisclosuresReviewTierAuto)
 }
 
 // SupplierDisclosuresReviewTierAuto is the package's SupplierDisclosuresReviewTierAuto in the language of msgs.
@@ -25468,7 +20484,7 @@ func (msgs Messages) SupplierDisclosuresReviewTierAuto() string {
 // SupplierDisclosuresReviewTierOne says "Tier 1 — product PCF"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewTierOne(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewTierOne()
+	return textFor(cx, textSupplierDisclosuresReviewTierOne)
 }
 
 // SupplierDisclosuresReviewTierOne is the package's SupplierDisclosuresReviewTierOne in the language of msgs.
@@ -25479,7 +20495,7 @@ func (msgs Messages) SupplierDisclosuresReviewTierOne() string {
 // SupplierDisclosuresReviewTierThree says "Tier 3 — activity data"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewTierThree(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewTierThree()
+	return textFor(cx, textSupplierDisclosuresReviewTierThree)
 }
 
 // SupplierDisclosuresReviewTierThree is the package's SupplierDisclosuresReviewTierThree in the language of msgs.
@@ -25490,7 +20506,7 @@ func (msgs Messages) SupplierDisclosuresReviewTierThree() string {
 // SupplierDisclosuresReviewTierTwo says "Tier 2 — allocated emissions"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewTierTwo(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewTierTwo()
+	return textFor(cx, textSupplierDisclosuresReviewTierTwo)
 }
 
 // SupplierDisclosuresReviewTierTwo is the package's SupplierDisclosuresReviewTierTwo in the language of msgs.
@@ -25501,7 +20517,7 @@ func (msgs Messages) SupplierDisclosuresReviewTierTwo() string {
 // SupplierDisclosuresReviewTitle says "Review supplier reply"
 // in the language the app shows under cx.
 func SupplierDisclosuresReviewTitle(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresReviewTitle()
+	return textFor(cx, textSupplierDisclosuresReviewTitle)
 }
 
 // SupplierDisclosuresReviewTitle is the package's SupplierDisclosuresReviewTitle in the language of msgs.
@@ -25536,7 +20552,7 @@ func (msgs Messages) SupplierDisclosuresReviewWarnings(count string) string {
 // SupplierDisclosuresSearchPlaceholder says "Search supplier name…"
 // in the language the app shows under cx.
 func SupplierDisclosuresSearchPlaceholder(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresSearchPlaceholder()
+	return textFor(cx, textSupplierDisclosuresSearchPlaceholder)
 }
 
 // SupplierDisclosuresSearchPlaceholder is the package's SupplierDisclosuresSearchPlaceholder in the language of msgs.
@@ -25547,7 +20563,7 @@ func (msgs Messages) SupplierDisclosuresSearchPlaceholder() string {
 // SupplierDisclosuresSelectDetail says "Select a supplier disclosure to inspect responses and status."
 // in the language the app shows under cx.
 func SupplierDisclosuresSelectDetail(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresSelectDetail()
+	return textFor(cx, textSupplierDisclosuresSelectDetail)
 }
 
 // SupplierDisclosuresSelectDetail is the package's SupplierDisclosuresSelectDetail in the language of msgs.
@@ -25558,7 +20574,7 @@ func (msgs Messages) SupplierDisclosuresSelectDetail() string {
 // SupplierDisclosuresStatusAll says "All statuses"
 // in the language the app shows under cx.
 func SupplierDisclosuresStatusAll(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresStatusAll()
+	return textFor(cx, textSupplierDisclosuresStatusAll)
 }
 
 // SupplierDisclosuresStatusAll is the package's SupplierDisclosuresStatusAll in the language of msgs.
@@ -25569,7 +20585,7 @@ func (msgs Messages) SupplierDisclosuresStatusAll() string {
 // SupplierDisclosuresStatusDraft says "Draft"
 // in the language the app shows under cx.
 func SupplierDisclosuresStatusDraft(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresStatusDraft()
+	return textFor(cx, textSupplierDisclosuresStatusDraft)
 }
 
 // SupplierDisclosuresStatusDraft is the package's SupplierDisclosuresStatusDraft in the language of msgs.
@@ -25580,7 +20596,7 @@ func (msgs Messages) SupplierDisclosuresStatusDraft() string {
 // SupplierDisclosuresStatusFilter says "Status"
 // in the language the app shows under cx.
 func SupplierDisclosuresStatusFilter(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresStatusFilter()
+	return textFor(cx, textSupplierDisclosuresStatusFilter)
 }
 
 // SupplierDisclosuresStatusFilter is the package's SupplierDisclosuresStatusFilter in the language of msgs.
@@ -25591,7 +20607,7 @@ func (msgs Messages) SupplierDisclosuresStatusFilter() string {
 // SupplierDisclosuresStatusIngested says "Ingested"
 // in the language the app shows under cx.
 func SupplierDisclosuresStatusIngested(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresStatusIngested()
+	return textFor(cx, textSupplierDisclosuresStatusIngested)
 }
 
 // SupplierDisclosuresStatusIngested is the package's SupplierDisclosuresStatusIngested in the language of msgs.
@@ -25602,7 +20618,7 @@ func (msgs Messages) SupplierDisclosuresStatusIngested() string {
 // SupplierDisclosuresStatusReceived says "Received"
 // in the language the app shows under cx.
 func SupplierDisclosuresStatusReceived(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresStatusReceived()
+	return textFor(cx, textSupplierDisclosuresStatusReceived)
 }
 
 // SupplierDisclosuresStatusReceived is the package's SupplierDisclosuresStatusReceived in the language of msgs.
@@ -25613,7 +20629,7 @@ func (msgs Messages) SupplierDisclosuresStatusReceived() string {
 // SupplierDisclosuresStatusSent says "Sent"
 // in the language the app shows under cx.
 func SupplierDisclosuresStatusSent(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresStatusSent()
+	return textFor(cx, textSupplierDisclosuresStatusSent)
 }
 
 // SupplierDisclosuresStatusSent is the package's SupplierDisclosuresStatusSent in the language of msgs.
@@ -25623,7 +20639,9 @@ func (msgs Messages) SupplierDisclosuresStatusSent() string {
 
 // SupplierDisclosuresSubtitle says "Data requests you send suppliers, and what comes back."
 // in the language the app shows under cx.
-func SupplierDisclosuresSubtitle(cx *core.Scope) string { return For(cx).SupplierDisclosuresSubtitle() }
+func SupplierDisclosuresSubtitle(cx *core.Scope) string {
+	return textFor(cx, textSupplierDisclosuresSubtitle)
+}
 
 // SupplierDisclosuresSubtitle is the package's SupplierDisclosuresSubtitle in the language of msgs.
 func (msgs Messages) SupplierDisclosuresSubtitle() string {
@@ -25657,7 +20675,7 @@ func (msgs Messages) SupplierDisclosuresWizardCreated(count string) string {
 // SupplierDisclosuresWizardEmail says "Contact email"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardEmail(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardEmail()
+	return textFor(cx, textSupplierDisclosuresWizardEmail)
 }
 
 // SupplierDisclosuresWizardEmail is the package's SupplierDisclosuresWizardEmail in the language of msgs.
@@ -25668,7 +20686,7 @@ func (msgs Messages) SupplierDisclosuresWizardEmail() string {
 // SupplierDisclosuresWizardFailed says "Could not create the disclosure"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardFailed(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardFailed()
+	return textFor(cx, textSupplierDisclosuresWizardFailed)
 }
 
 // SupplierDisclosuresWizardFailed is the package's SupplierDisclosuresWizardFailed in the language of msgs.
@@ -25679,7 +20697,7 @@ func (msgs Messages) SupplierDisclosuresWizardFailed() string {
 // SupplierDisclosuresWizardNewSupplier says "Or add a supplier"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardNewSupplier(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardNewSupplier()
+	return textFor(cx, textSupplierDisclosuresWizardNewSupplier)
 }
 
 // SupplierDisclosuresWizardNewSupplier is the package's SupplierDisclosuresWizardNewSupplier in the language of msgs.
@@ -25690,7 +20708,7 @@ func (msgs Messages) SupplierDisclosuresWizardNewSupplier() string {
 // SupplierDisclosuresWizardNewSupplierPlaceholder says "Supplier name"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardNewSupplierPlaceholder(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardNewSupplierPlaceholder()
+	return textFor(cx, textSupplierDisclosuresWizardNewSupplierPlaceholder)
 }
 
 // SupplierDisclosuresWizardNewSupplierPlaceholder is the package's SupplierDisclosuresWizardNewSupplierPlaceholder in the language of msgs.
@@ -25701,7 +20719,7 @@ func (msgs Messages) SupplierDisclosuresWizardNewSupplierPlaceholder() string {
 // SupplierDisclosuresWizardQuestions says "Questions to include"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardQuestions(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardQuestions()
+	return textFor(cx, textSupplierDisclosuresWizardQuestions)
 }
 
 // SupplierDisclosuresWizardQuestions is the package's SupplierDisclosuresWizardQuestions in the language of msgs.
@@ -25712,7 +20730,7 @@ func (msgs Messages) SupplierDisclosuresWizardQuestions() string {
 // SupplierDisclosuresWizardRequired says "Choose a supplier or enter a name, and include at least one question."
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardRequired(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardRequired()
+	return textFor(cx, textSupplierDisclosuresWizardRequired)
 }
 
 // SupplierDisclosuresWizardRequired is the package's SupplierDisclosuresWizardRequired in the language of msgs.
@@ -25723,7 +20741,7 @@ func (msgs Messages) SupplierDisclosuresWizardRequired() string {
 // SupplierDisclosuresWizardSubmit says "Create draft"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardSubmit(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardSubmit()
+	return textFor(cx, textSupplierDisclosuresWizardSubmit)
 }
 
 // SupplierDisclosuresWizardSubmit is the package's SupplierDisclosuresWizardSubmit in the language of msgs.
@@ -25734,7 +20752,7 @@ func (msgs Messages) SupplierDisclosuresWizardSubmit() string {
 // SupplierDisclosuresWizardSupplier says "Supplier"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardSupplier(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardSupplier()
+	return textFor(cx, textSupplierDisclosuresWizardSupplier)
 }
 
 // SupplierDisclosuresWizardSupplier is the package's SupplierDisclosuresWizardSupplier in the language of msgs.
@@ -25745,7 +20763,7 @@ func (msgs Messages) SupplierDisclosuresWizardSupplier() string {
 // SupplierDisclosuresWizardSupplierNone says "Select a supplier"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardSupplierNone(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardSupplierNone()
+	return textFor(cx, textSupplierDisclosuresWizardSupplierNone)
 }
 
 // SupplierDisclosuresWizardSupplierNone is the package's SupplierDisclosuresWizardSupplierNone in the language of msgs.
@@ -25756,7 +20774,7 @@ func (msgs Messages) SupplierDisclosuresWizardSupplierNone() string {
 // SupplierDisclosuresWizardTemplate says "Template"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardTemplate(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardTemplate()
+	return textFor(cx, textSupplierDisclosuresWizardTemplate)
 }
 
 // SupplierDisclosuresWizardTemplate is the package's SupplierDisclosuresWizardTemplate in the language of msgs.
@@ -25767,7 +20785,7 @@ func (msgs Messages) SupplierDisclosuresWizardTemplate() string {
 // SupplierDisclosuresWizardTitle says "New supplier disclosure"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardTitle(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardTitle()
+	return textFor(cx, textSupplierDisclosuresWizardTitle)
 }
 
 // SupplierDisclosuresWizardTitle is the package's SupplierDisclosuresWizardTitle in the language of msgs.
@@ -25778,7 +20796,7 @@ func (msgs Messages) SupplierDisclosuresWizardTitle() string {
 // SupplierDisclosuresWizardYear says "Reporting year"
 // in the language the app shows under cx.
 func SupplierDisclosuresWizardYear(cx *core.Scope) string {
-	return For(cx).SupplierDisclosuresWizardYear()
+	return textFor(cx, textSupplierDisclosuresWizardYear)
 }
 
 // SupplierDisclosuresWizardYear is the package's SupplierDisclosuresWizardYear in the language of msgs.
@@ -25788,7 +20806,9 @@ func (msgs Messages) SupplierDisclosuresWizardYear() string {
 
 // SupplierEmailOptionalLabel says "Supplier email (optional, used for reminders)"
 // in the language the app shows under cx.
-func SupplierEmailOptionalLabel(cx *core.Scope) string { return For(cx).SupplierEmailOptionalLabel() }
+func SupplierEmailOptionalLabel(cx *core.Scope) string {
+	return textFor(cx, textSupplierEmailOptionalLabel)
+}
 
 // SupplierEmailOptionalLabel is the package's SupplierEmailOptionalLabel in the language of msgs.
 func (msgs Messages) SupplierEmailOptionalLabel() string {
@@ -25797,14 +20817,16 @@ func (msgs Messages) SupplierEmailOptionalLabel() string {
 
 // SupplierTemplateBack says "Back"
 // in the language the app shows under cx.
-func SupplierTemplateBack(cx *core.Scope) string { return For(cx).SupplierTemplateBack() }
+func SupplierTemplateBack(cx *core.Scope) string { return textFor(cx, textSupplierTemplateBack) }
 
 // SupplierTemplateBack is the package's SupplierTemplateBack in the language of msgs.
 func (msgs Messages) SupplierTemplateBack() string { return msgs.text(textSupplierTemplateBack) }
 
 // SupplierTemplateCategory says "Scope 3 category"
 // in the language the app shows under cx.
-func SupplierTemplateCategory(cx *core.Scope) string { return For(cx).SupplierTemplateCategory() }
+func SupplierTemplateCategory(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateCategory)
+}
 
 // SupplierTemplateCategory is the package's SupplierTemplateCategory in the language of msgs.
 func (msgs Messages) SupplierTemplateCategory() string {
@@ -25813,7 +20835,7 @@ func (msgs Messages) SupplierTemplateCategory() string {
 
 // SupplierTemplateDeleted says "Template deleted."
 // in the language the app shows under cx.
-func SupplierTemplateDeleted(cx *core.Scope) string { return For(cx).SupplierTemplateDeleted() }
+func SupplierTemplateDeleted(cx *core.Scope) string { return textFor(cx, textSupplierTemplateDeleted) }
 
 // SupplierTemplateDeleted is the package's SupplierTemplateDeleted in the language of msgs.
 func (msgs Messages) SupplierTemplateDeleted() string { return msgs.text(textSupplierTemplateDeleted) }
@@ -25821,7 +20843,7 @@ func (msgs Messages) SupplierTemplateDeleted() string { return msgs.text(textSup
 // SupplierTemplateEditorEditTitle says "Edit custom template"
 // in the language the app shows under cx.
 func SupplierTemplateEditorEditTitle(cx *core.Scope) string {
-	return For(cx).SupplierTemplateEditorEditTitle()
+	return textFor(cx, textSupplierTemplateEditorEditTitle)
 }
 
 // SupplierTemplateEditorEditTitle is the package's SupplierTemplateEditorEditTitle in the language of msgs.
@@ -25832,7 +20854,7 @@ func (msgs Messages) SupplierTemplateEditorEditTitle() string {
 // SupplierTemplateEditorNewTitle says "New custom template"
 // in the language the app shows under cx.
 func SupplierTemplateEditorNewTitle(cx *core.Scope) string {
-	return For(cx).SupplierTemplateEditorNewTitle()
+	return textFor(cx, textSupplierTemplateEditorNewTitle)
 }
 
 // SupplierTemplateEditorNewTitle is the package's SupplierTemplateEditorNewTitle in the language of msgs.
@@ -25842,21 +20864,23 @@ func (msgs Messages) SupplierTemplateEditorNewTitle() string {
 
 // SupplierTemplateLabelEN says "Name (English)"
 // in the language the app shows under cx.
-func SupplierTemplateLabelEN(cx *core.Scope) string { return For(cx).SupplierTemplateLabelEN() }
+func SupplierTemplateLabelEN(cx *core.Scope) string { return textFor(cx, textSupplierTemplateLabelEN) }
 
 // SupplierTemplateLabelEN is the package's SupplierTemplateLabelEN in the language of msgs.
 func (msgs Messages) SupplierTemplateLabelEN() string { return msgs.text(textSupplierTemplateLabelEN) }
 
 // SupplierTemplateLabelZH says "Name (Chinese)"
 // in the language the app shows under cx.
-func SupplierTemplateLabelZH(cx *core.Scope) string { return For(cx).SupplierTemplateLabelZH() }
+func SupplierTemplateLabelZH(cx *core.Scope) string { return textFor(cx, textSupplierTemplateLabelZH) }
 
 // SupplierTemplateLabelZH is the package's SupplierTemplateLabelZH in the language of msgs.
 func (msgs Messages) SupplierTemplateLabelZH() string { return msgs.text(textSupplierTemplateLabelZH) }
 
 // SupplierTemplateQuestionAdd says "Add question"
 // in the language the app shows under cx.
-func SupplierTemplateQuestionAdd(cx *core.Scope) string { return For(cx).SupplierTemplateQuestionAdd() }
+func SupplierTemplateQuestionAdd(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateQuestionAdd)
+}
 
 // SupplierTemplateQuestionAdd is the package's SupplierTemplateQuestionAdd in the language of msgs.
 func (msgs Messages) SupplierTemplateQuestionAdd() string {
@@ -25865,7 +20889,9 @@ func (msgs Messages) SupplierTemplateQuestionAdd() string {
 
 // SupplierTemplateQuestionEN says "Question prompt (English)"
 // in the language the app shows under cx.
-func SupplierTemplateQuestionEN(cx *core.Scope) string { return For(cx).SupplierTemplateQuestionEN() }
+func SupplierTemplateQuestionEN(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateQuestionEN)
+}
 
 // SupplierTemplateQuestionEN is the package's SupplierTemplateQuestionEN in the language of msgs.
 func (msgs Messages) SupplierTemplateQuestionEN() string {
@@ -25875,7 +20901,7 @@ func (msgs Messages) SupplierTemplateQuestionEN() string {
 // SupplierTemplateQuestionKind says "Kind"
 // in the language the app shows under cx.
 func SupplierTemplateQuestionKind(cx *core.Scope) string {
-	return For(cx).SupplierTemplateQuestionKind()
+	return textFor(cx, textSupplierTemplateQuestionKind)
 }
 
 // SupplierTemplateQuestionKind is the package's SupplierTemplateQuestionKind in the language of msgs.
@@ -25886,7 +20912,7 @@ func (msgs Messages) SupplierTemplateQuestionKind() string {
 // SupplierTemplateQuestionRemove says "Remove"
 // in the language the app shows under cx.
 func SupplierTemplateQuestionRemove(cx *core.Scope) string {
-	return For(cx).SupplierTemplateQuestionRemove()
+	return textFor(cx, textSupplierTemplateQuestionRemove)
 }
 
 // SupplierTemplateQuestionRemove is the package's SupplierTemplateQuestionRemove in the language of msgs.
@@ -25897,7 +20923,7 @@ func (msgs Messages) SupplierTemplateQuestionRemove() string {
 // SupplierTemplateQuestionTier says "Tier"
 // in the language the app shows under cx.
 func SupplierTemplateQuestionTier(cx *core.Scope) string {
-	return For(cx).SupplierTemplateQuestionTier()
+	return textFor(cx, textSupplierTemplateQuestionTier)
 }
 
 // SupplierTemplateQuestionTier is the package's SupplierTemplateQuestionTier in the language of msgs.
@@ -25908,7 +20934,7 @@ func (msgs Messages) SupplierTemplateQuestionTier() string {
 // SupplierTemplateQuestionUnit says "Expected unit (optional)"
 // in the language the app shows under cx.
 func SupplierTemplateQuestionUnit(cx *core.Scope) string {
-	return For(cx).SupplierTemplateQuestionUnit()
+	return textFor(cx, textSupplierTemplateQuestionUnit)
 }
 
 // SupplierTemplateQuestionUnit is the package's SupplierTemplateQuestionUnit in the language of msgs.
@@ -25918,7 +20944,9 @@ func (msgs Messages) SupplierTemplateQuestionUnit() string {
 
 // SupplierTemplateQuestionZH says "Question prompt (Chinese)"
 // in the language the app shows under cx.
-func SupplierTemplateQuestionZH(cx *core.Scope) string { return For(cx).SupplierTemplateQuestionZH() }
+func SupplierTemplateQuestionZH(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateQuestionZH)
+}
 
 // SupplierTemplateQuestionZH is the package's SupplierTemplateQuestionZH in the language of msgs.
 func (msgs Messages) SupplierTemplateQuestionZH() string {
@@ -25927,7 +20955,9 @@ func (msgs Messages) SupplierTemplateQuestionZH() string {
 
 // SupplierTemplateQuestions says "Questions"
 // in the language the app shows under cx.
-func SupplierTemplateQuestions(cx *core.Scope) string { return For(cx).SupplierTemplateQuestions() }
+func SupplierTemplateQuestions(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateQuestions)
+}
 
 // SupplierTemplateQuestions is the package's SupplierTemplateQuestions in the language of msgs.
 func (msgs Messages) SupplierTemplateQuestions() string {
@@ -25936,21 +20966,23 @@ func (msgs Messages) SupplierTemplateQuestions() string {
 
 // SupplierTemplateSave says "Save template"
 // in the language the app shows under cx.
-func SupplierTemplateSave(cx *core.Scope) string { return For(cx).SupplierTemplateSave() }
+func SupplierTemplateSave(cx *core.Scope) string { return textFor(cx, textSupplierTemplateSave) }
 
 // SupplierTemplateSave is the package's SupplierTemplateSave in the language of msgs.
 func (msgs Messages) SupplierTemplateSave() string { return msgs.text(textSupplierTemplateSave) }
 
 // SupplierTemplateSaved says "Template saved."
 // in the language the app shows under cx.
-func SupplierTemplateSaved(cx *core.Scope) string { return For(cx).SupplierTemplateSaved() }
+func SupplierTemplateSaved(cx *core.Scope) string { return textFor(cx, textSupplierTemplateSaved) }
 
 // SupplierTemplateSaved is the package's SupplierTemplateSaved in the language of msgs.
 func (msgs Messages) SupplierTemplateSaved() string { return msgs.text(textSupplierTemplateSaved) }
 
 // SupplierTemplateTierMeta says "Metadata"
 // in the language the app shows under cx.
-func SupplierTemplateTierMeta(cx *core.Scope) string { return For(cx).SupplierTemplateTierMeta() }
+func SupplierTemplateTierMeta(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateTierMeta)
+}
 
 // SupplierTemplateTierMeta is the package's SupplierTemplateTierMeta in the language of msgs.
 func (msgs Messages) SupplierTemplateTierMeta() string {
@@ -25959,14 +20991,16 @@ func (msgs Messages) SupplierTemplateTierMeta() string {
 
 // SupplierTemplateTierOne says "Tier 1 (PCF)"
 // in the language the app shows under cx.
-func SupplierTemplateTierOne(cx *core.Scope) string { return For(cx).SupplierTemplateTierOne() }
+func SupplierTemplateTierOne(cx *core.Scope) string { return textFor(cx, textSupplierTemplateTierOne) }
 
 // SupplierTemplateTierOne is the package's SupplierTemplateTierOne in the language of msgs.
 func (msgs Messages) SupplierTemplateTierOne() string { return msgs.text(textSupplierTemplateTierOne) }
 
 // SupplierTemplateTierThree says "Tier 3 (Activity)"
 // in the language the app shows under cx.
-func SupplierTemplateTierThree(cx *core.Scope) string { return For(cx).SupplierTemplateTierThree() }
+func SupplierTemplateTierThree(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplateTierThree)
+}
 
 // SupplierTemplateTierThree is the package's SupplierTemplateTierThree in the language of msgs.
 func (msgs Messages) SupplierTemplateTierThree() string {
@@ -25975,7 +21009,7 @@ func (msgs Messages) SupplierTemplateTierThree() string {
 
 // SupplierTemplateTierTwo says "Tier 2 (Allocated)"
 // in the language the app shows under cx.
-func SupplierTemplateTierTwo(cx *core.Scope) string { return For(cx).SupplierTemplateTierTwo() }
+func SupplierTemplateTierTwo(cx *core.Scope) string { return textFor(cx, textSupplierTemplateTierTwo) }
 
 // SupplierTemplateTierTwo is the package's SupplierTemplateTierTwo in the language of msgs.
 func (msgs Messages) SupplierTemplateTierTwo() string { return msgs.text(textSupplierTemplateTierTwo) }
@@ -25983,7 +21017,7 @@ func (msgs Messages) SupplierTemplateTierTwo() string { return msgs.text(textSup
 // SupplierTemplatesBuiltInBadge says "Built-in"
 // in the language the app shows under cx.
 func SupplierTemplatesBuiltInBadge(cx *core.Scope) string {
-	return For(cx).SupplierTemplatesBuiltInBadge()
+	return textFor(cx, textSupplierTemplatesBuiltInBadge)
 }
 
 // SupplierTemplatesBuiltInBadge is the package's SupplierTemplatesBuiltInBadge in the language of msgs.
@@ -25994,7 +21028,7 @@ func (msgs Messages) SupplierTemplatesBuiltInBadge() string {
 // SupplierTemplatesBuiltInHeading says "Built-in templates"
 // in the language the app shows under cx.
 func SupplierTemplatesBuiltInHeading(cx *core.Scope) string {
-	return For(cx).SupplierTemplatesBuiltInHeading()
+	return textFor(cx, textSupplierTemplatesBuiltInHeading)
 }
 
 // SupplierTemplatesBuiltInHeading is the package's SupplierTemplatesBuiltInHeading in the language of msgs.
@@ -26004,14 +21038,14 @@ func (msgs Messages) SupplierTemplatesBuiltInHeading() string {
 
 // SupplierTemplatesButton says "Templates"
 // in the language the app shows under cx.
-func SupplierTemplatesButton(cx *core.Scope) string { return For(cx).SupplierTemplatesButton() }
+func SupplierTemplatesButton(cx *core.Scope) string { return textFor(cx, textSupplierTemplatesButton) }
 
 // SupplierTemplatesButton is the package's SupplierTemplatesButton in the language of msgs.
 func (msgs Messages) SupplierTemplatesButton() string { return msgs.text(textSupplierTemplatesButton) }
 
 // SupplierTemplatesClose says "Close"
 // in the language the app shows under cx.
-func SupplierTemplatesClose(cx *core.Scope) string { return For(cx).SupplierTemplatesClose() }
+func SupplierTemplatesClose(cx *core.Scope) string { return textFor(cx, textSupplierTemplatesClose) }
 
 // SupplierTemplatesClose is the package's SupplierTemplatesClose in the language of msgs.
 func (msgs Messages) SupplierTemplatesClose() string { return msgs.text(textSupplierTemplatesClose) }
@@ -26019,7 +21053,7 @@ func (msgs Messages) SupplierTemplatesClose() string { return msgs.text(textSupp
 // SupplierTemplatesCustomEmpty says "No custom templates yet. Duplicate a built-in template or create one from scratch."
 // in the language the app shows under cx.
 func SupplierTemplatesCustomEmpty(cx *core.Scope) string {
-	return For(cx).SupplierTemplatesCustomEmpty()
+	return textFor(cx, textSupplierTemplatesCustomEmpty)
 }
 
 // SupplierTemplatesCustomEmpty is the package's SupplierTemplatesCustomEmpty in the language of msgs.
@@ -26030,7 +21064,7 @@ func (msgs Messages) SupplierTemplatesCustomEmpty() string {
 // SupplierTemplatesCustomHeading says "Custom templates"
 // in the language the app shows under cx.
 func SupplierTemplatesCustomHeading(cx *core.Scope) string {
-	return For(cx).SupplierTemplatesCustomHeading()
+	return textFor(cx, textSupplierTemplatesCustomHeading)
 }
 
 // SupplierTemplatesCustomHeading is the package's SupplierTemplatesCustomHeading in the language of msgs.
@@ -26040,14 +21074,16 @@ func (msgs Messages) SupplierTemplatesCustomHeading() string {
 
 // SupplierTemplatesDelete says "Delete"
 // in the language the app shows under cx.
-func SupplierTemplatesDelete(cx *core.Scope) string { return For(cx).SupplierTemplatesDelete() }
+func SupplierTemplatesDelete(cx *core.Scope) string { return textFor(cx, textSupplierTemplatesDelete) }
 
 // SupplierTemplatesDelete is the package's SupplierTemplatesDelete in the language of msgs.
 func (msgs Messages) SupplierTemplatesDelete() string { return msgs.text(textSupplierTemplatesDelete) }
 
 // SupplierTemplatesDuplicate says "Duplicate"
 // in the language the app shows under cx.
-func SupplierTemplatesDuplicate(cx *core.Scope) string { return For(cx).SupplierTemplatesDuplicate() }
+func SupplierTemplatesDuplicate(cx *core.Scope) string {
+	return textFor(cx, textSupplierTemplatesDuplicate)
+}
 
 // SupplierTemplatesDuplicate is the package's SupplierTemplatesDuplicate in the language of msgs.
 func (msgs Messages) SupplierTemplatesDuplicate() string {
@@ -26056,91 +21092,93 @@ func (msgs Messages) SupplierTemplatesDuplicate() string {
 
 // SupplierTemplatesEdit says "Edit"
 // in the language the app shows under cx.
-func SupplierTemplatesEdit(cx *core.Scope) string { return For(cx).SupplierTemplatesEdit() }
+func SupplierTemplatesEdit(cx *core.Scope) string { return textFor(cx, textSupplierTemplatesEdit) }
 
 // SupplierTemplatesEdit is the package's SupplierTemplatesEdit in the language of msgs.
 func (msgs Messages) SupplierTemplatesEdit() string { return msgs.text(textSupplierTemplatesEdit) }
 
 // SupplierTemplatesNew says "New template"
 // in the language the app shows under cx.
-func SupplierTemplatesNew(cx *core.Scope) string { return For(cx).SupplierTemplatesNew() }
+func SupplierTemplatesNew(cx *core.Scope) string { return textFor(cx, textSupplierTemplatesNew) }
 
 // SupplierTemplatesNew is the package's SupplierTemplatesNew in the language of msgs.
 func (msgs Messages) SupplierTemplatesNew() string { return msgs.text(textSupplierTemplatesNew) }
 
 // SupplierTemplatesTitle says "Supplier disclosure templates"
 // in the language the app shows under cx.
-func SupplierTemplatesTitle(cx *core.Scope) string { return For(cx).SupplierTemplatesTitle() }
+func SupplierTemplatesTitle(cx *core.Scope) string { return textFor(cx, textSupplierTemplatesTitle) }
 
 // SupplierTemplatesTitle is the package's SupplierTemplatesTitle in the language of msgs.
 func (msgs Messages) SupplierTemplatesTitle() string { return msgs.text(textSupplierTemplatesTitle) }
 
 // TopbarBack says "Go back"
 // in the language the app shows under cx.
-func TopbarBack(cx *core.Scope) string { return For(cx).TopbarBack() }
+func TopbarBack(cx *core.Scope) string { return textFor(cx, textTopbarBack) }
 
 // TopbarBack is the package's TopbarBack in the language of msgs.
 func (msgs Messages) TopbarBack() string { return msgs.text(textTopbarBack) }
 
 // TopbarDetail says "Detail"
 // in the language the app shows under cx.
-func TopbarDetail(cx *core.Scope) string { return For(cx).TopbarDetail() }
+func TopbarDetail(cx *core.Scope) string { return textFor(cx, textTopbarDetail) }
 
 // TopbarDetail is the package's TopbarDetail in the language of msgs.
 func (msgs Messages) TopbarDetail() string { return msgs.text(textTopbarDetail) }
 
 // TopbarForward says "Go forward"
 // in the language the app shows under cx.
-func TopbarForward(cx *core.Scope) string { return For(cx).TopbarForward() }
+func TopbarForward(cx *core.Scope) string { return textFor(cx, textTopbarForward) }
 
 // TopbarForward is the package's TopbarForward in the language of msgs.
 func (msgs Messages) TopbarForward() string { return msgs.text(textTopbarForward) }
 
 // Undo says "Undo"
 // in the language the app shows under cx.
-func Undo(cx *core.Scope) string { return For(cx).Undo() }
+func Undo(cx *core.Scope) string { return textFor(cx, textUndo) }
 
 // Undo is the package's Undo in the language of msgs.
 func (msgs Messages) Undo() string { return msgs.text(textUndo) }
 
 // UndoDone says "Undone"
 // in the language the app shows under cx.
-func UndoDone(cx *core.Scope) string { return For(cx).UndoDone() }
+func UndoDone(cx *core.Scope) string { return textFor(cx, textUndoDone) }
 
 // UndoDone is the package's UndoDone in the language of msgs.
 func (msgs Messages) UndoDone() string { return msgs.text(textUndoDone) }
 
 // UndoFailed says "Could not undo the last action."
 // in the language the app shows under cx.
-func UndoFailed(cx *core.Scope) string { return For(cx).UndoFailed() }
+func UndoFailed(cx *core.Scope) string { return textFor(cx, textUndoFailed) }
 
 // UndoFailed is the package's UndoFailed in the language of msgs.
 func (msgs Messages) UndoFailed() string { return msgs.text(textUndoFailed) }
 
 // UnitKgCo2e says "kg CO2e"
 // in the language the app shows under cx.
-func UnitKgCo2e(cx *core.Scope) string { return For(cx).UnitKgCo2e() }
+func UnitKgCo2e(cx *core.Scope) string { return textFor(cx, textUnitKgCo2e) }
 
 // UnitKgCo2e is the package's UnitKgCo2e in the language of msgs.
 func (msgs Messages) UnitKgCo2e() string { return msgs.text(textUnitKgCo2e) }
 
 // UpdaterAutomaticHint says "Check for updates automatically in the background."
 // in the language the app shows under cx.
-func UpdaterAutomaticHint(cx *core.Scope) string { return For(cx).UpdaterAutomaticHint() }
+func UpdaterAutomaticHint(cx *core.Scope) string { return textFor(cx, textUpdaterAutomaticHint) }
 
 // UpdaterAutomaticHint is the package's UpdaterAutomaticHint in the language of msgs.
 func (msgs Messages) UpdaterAutomaticHint() string { return msgs.text(textUpdaterAutomaticHint) }
 
 // UpdaterAutomaticLabel says "Automatic update checks"
 // in the language the app shows under cx.
-func UpdaterAutomaticLabel(cx *core.Scope) string { return For(cx).UpdaterAutomaticLabel() }
+func UpdaterAutomaticLabel(cx *core.Scope) string { return textFor(cx, textUpdaterAutomaticLabel) }
 
 // UpdaterAutomaticLabel is the package's UpdaterAutomaticLabel in the language of msgs.
 func (msgs Messages) UpdaterAutomaticLabel() string { return msgs.text(textUpdaterAutomaticLabel) }
 
 // UpdaterCapabilityChannel says "Update checks are disabled in this build."
 // in the language the app shows under cx.
-func UpdaterCapabilityChannel(cx *core.Scope) string { return For(cx).UpdaterCapabilityChannel() }
+func UpdaterCapabilityChannel(cx *core.Scope) string {
+	return textFor(cx, textUpdaterCapabilityChannel)
+}
 
 // UpdaterCapabilityChannel is the package's UpdaterCapabilityChannel in the language of msgs.
 func (msgs Messages) UpdaterCapabilityChannel() string {
@@ -26150,7 +21188,7 @@ func (msgs Messages) UpdaterCapabilityChannel() string {
 // UpdaterCapabilityDevelopment says "Development builds do not check for updates."
 // in the language the app shows under cx.
 func UpdaterCapabilityDevelopment(cx *core.Scope) string {
-	return For(cx).UpdaterCapabilityDevelopment()
+	return textFor(cx, textUpdaterCapabilityDevelopment)
 }
 
 // UpdaterCapabilityDevelopment is the package's UpdaterCapabilityDevelopment in the language of msgs.
@@ -26185,7 +21223,7 @@ func (msgs Messages) UpdaterCapabilityStore(store string) string {
 // UpdaterCapabilityUnavailable says "Automatic updates are unavailable in this environment."
 // in the language the app shows under cx.
 func UpdaterCapabilityUnavailable(cx *core.Scope) string {
-	return For(cx).UpdaterCapabilityUnavailable()
+	return textFor(cx, textUpdaterCapabilityUnavailable)
 }
 
 // UpdaterCapabilityUnavailable is the package's UpdaterCapabilityUnavailable in the language of msgs.
@@ -26195,7 +21233,7 @@ func (msgs Messages) UpdaterCapabilityUnavailable() string {
 
 // UpdaterCheckButton says "Check for Updates"
 // in the language the app shows under cx.
-func UpdaterCheckButton(cx *core.Scope) string { return For(cx).UpdaterCheckButton() }
+func UpdaterCheckButton(cx *core.Scope) string { return textFor(cx, textUpdaterCheckButton) }
 
 // UpdaterCheckButton is the package's UpdaterCheckButton in the language of msgs.
 func (msgs Messages) UpdaterCheckButton() string { return msgs.text(textUpdaterCheckButton) }
@@ -26226,35 +21264,37 @@ func (msgs Messages) UpdaterCurrentVersion(version string) string {
 
 // UpdaterDownloadButton says "Open Download Page"
 // in the language the app shows under cx.
-func UpdaterDownloadButton(cx *core.Scope) string { return For(cx).UpdaterDownloadButton() }
+func UpdaterDownloadButton(cx *core.Scope) string { return textFor(cx, textUpdaterDownloadButton) }
 
 // UpdaterDownloadButton is the package's UpdaterDownloadButton in the language of msgs.
 func (msgs Messages) UpdaterDownloadButton() string { return msgs.text(textUpdaterDownloadButton) }
 
 // UpdaterDownloadUrl says "carbonink.xyz/download"
 // in the language the app shows under cx.
-func UpdaterDownloadUrl(cx *core.Scope) string { return For(cx).UpdaterDownloadUrl() }
+func UpdaterDownloadUrl(cx *core.Scope) string { return textFor(cx, textUpdaterDownloadUrl) }
 
 // UpdaterDownloadUrl is the package's UpdaterDownloadUrl in the language of msgs.
 func (msgs Messages) UpdaterDownloadUrl() string { return msgs.text(textUpdaterDownloadUrl) }
 
 // UpdaterInstallButton says "Restart & Update"
 // in the language the app shows under cx.
-func UpdaterInstallButton(cx *core.Scope) string { return For(cx).UpdaterInstallButton() }
+func UpdaterInstallButton(cx *core.Scope) string { return textFor(cx, textUpdaterInstallButton) }
 
 // UpdaterInstallButton is the package's UpdaterInstallButton in the language of msgs.
 func (msgs Messages) UpdaterInstallButton() string { return msgs.text(textUpdaterInstallButton) }
 
 // UpdaterSectionHeading says "Software Updates"
 // in the language the app shows under cx.
-func UpdaterSectionHeading(cx *core.Scope) string { return For(cx).UpdaterSectionHeading() }
+func UpdaterSectionHeading(cx *core.Scope) string { return textFor(cx, textUpdaterSectionHeading) }
 
 // UpdaterSectionHeading is the package's UpdaterSectionHeading in the language of msgs.
 func (msgs Messages) UpdaterSectionHeading() string { return msgs.text(textUpdaterSectionHeading) }
 
 // UpdaterSectionSubheading says "Keep CarbonInk up to date for the latest features and fixes."
 // in the language the app shows under cx.
-func UpdaterSectionSubheading(cx *core.Scope) string { return For(cx).UpdaterSectionSubheading() }
+func UpdaterSectionSubheading(cx *core.Scope) string {
+	return textFor(cx, textUpdaterSectionSubheading)
+}
 
 // UpdaterSectionSubheading is the package's UpdaterSectionSubheading in the language of msgs.
 func (msgs Messages) UpdaterSectionSubheading() string {
@@ -26311,7 +21351,7 @@ func (msgs Messages) UpdaterStatusAvailableManual(version string) string {
 
 // UpdaterStatusChecking says "Checking for updates..."
 // in the language the app shows under cx.
-func UpdaterStatusChecking(cx *core.Scope) string { return For(cx).UpdaterStatusChecking() }
+func UpdaterStatusChecking(cx *core.Scope) string { return textFor(cx, textUpdaterStatusChecking) }
 
 // UpdaterStatusChecking is the package's UpdaterStatusChecking in the language of msgs.
 func (msgs Messages) UpdaterStatusChecking() string { return msgs.text(textUpdaterStatusChecking) }
@@ -26390,14 +21430,16 @@ func (msgs Messages) UpdaterStatusError(message string) string {
 
 // UpdaterStatusIdle says "No update check performed yet."
 // in the language the app shows under cx.
-func UpdaterStatusIdle(cx *core.Scope) string { return For(cx).UpdaterStatusIdle() }
+func UpdaterStatusIdle(cx *core.Scope) string { return textFor(cx, textUpdaterStatusIdle) }
 
 // UpdaterStatusIdle is the package's UpdaterStatusIdle in the language of msgs.
 func (msgs Messages) UpdaterStatusIdle() string { return msgs.text(textUpdaterStatusIdle) }
 
 // UpdaterStatusNotAvailable says "You are running the latest version."
 // in the language the app shows under cx.
-func UpdaterStatusNotAvailable(cx *core.Scope) string { return For(cx).UpdaterStatusNotAvailable() }
+func UpdaterStatusNotAvailable(cx *core.Scope) string {
+	return textFor(cx, textUpdaterStatusNotAvailable)
+}
 
 // UpdaterStatusNotAvailable is the package's UpdaterStatusNotAvailable in the language of msgs.
 func (msgs Messages) UpdaterStatusNotAvailable() string {
@@ -26406,49 +21448,51 @@ func (msgs Messages) UpdaterStatusNotAvailable() string {
 
 // UpdaterStatusRestart says "An update is ready. Restart CarbonInk to finish installing."
 // in the language the app shows under cx.
-func UpdaterStatusRestart(cx *core.Scope) string { return For(cx).UpdaterStatusRestart() }
+func UpdaterStatusRestart(cx *core.Scope) string { return textFor(cx, textUpdaterStatusRestart) }
 
 // UpdaterStatusRestart is the package's UpdaterStatusRestart in the language of msgs.
 func (msgs Messages) UpdaterStatusRestart() string { return msgs.text(textUpdaterStatusRestart) }
 
 // UpdaterStatusShown says "Update check opened in the system updater."
 // in the language the app shows under cx.
-func UpdaterStatusShown(cx *core.Scope) string { return For(cx).UpdaterStatusShown() }
+func UpdaterStatusShown(cx *core.Scope) string { return textFor(cx, textUpdaterStatusShown) }
 
 // UpdaterStatusShown is the package's UpdaterStatusShown in the language of msgs.
 func (msgs Messages) UpdaterStatusShown() string { return msgs.text(textUpdaterStatusShown) }
 
 // WorkspaceActive says "Active workspace"
 // in the language the app shows under cx.
-func WorkspaceActive(cx *core.Scope) string { return For(cx).WorkspaceActive() }
+func WorkspaceActive(cx *core.Scope) string { return textFor(cx, textWorkspaceActive) }
 
 // WorkspaceActive is the package's WorkspaceActive in the language of msgs.
 func (msgs Messages) WorkspaceActive() string { return msgs.text(textWorkspaceActive) }
 
 // WorkspaceActiveBadge says "Active"
 // in the language the app shows under cx.
-func WorkspaceActiveBadge(cx *core.Scope) string { return For(cx).WorkspaceActiveBadge() }
+func WorkspaceActiveBadge(cx *core.Scope) string { return textFor(cx, textWorkspaceActiveBadge) }
 
 // WorkspaceActiveBadge is the package's WorkspaceActiveBadge in the language of msgs.
 func (msgs Messages) WorkspaceActiveBadge() string { return msgs.text(textWorkspaceActiveBadge) }
 
 // WorkspaceBody says "Each workspace is its own local database file — client data stays physically separate. Switching reloads the app."
 // in the language the app shows under cx.
-func WorkspaceBody(cx *core.Scope) string { return For(cx).WorkspaceBody() }
+func WorkspaceBody(cx *core.Scope) string { return textFor(cx, textWorkspaceBody) }
 
 // WorkspaceBody is the package's WorkspaceBody in the language of msgs.
 func (msgs Messages) WorkspaceBody() string { return msgs.text(textWorkspaceBody) }
 
 // WorkspaceCreateButton says "New workspace"
 // in the language the app shows under cx.
-func WorkspaceCreateButton(cx *core.Scope) string { return For(cx).WorkspaceCreateButton() }
+func WorkspaceCreateButton(cx *core.Scope) string { return textFor(cx, textWorkspaceCreateButton) }
 
 // WorkspaceCreateButton is the package's WorkspaceCreateButton in the language of msgs.
 func (msgs Messages) WorkspaceCreateButton() string { return msgs.text(textWorkspaceCreateButton) }
 
 // WorkspaceCreatePlaceholder says "New workspace name (e.g. client name)"
 // in the language the app shows under cx.
-func WorkspaceCreatePlaceholder(cx *core.Scope) string { return For(cx).WorkspaceCreatePlaceholder() }
+func WorkspaceCreatePlaceholder(cx *core.Scope) string {
+	return textFor(cx, textWorkspaceCreatePlaceholder)
+}
 
 // WorkspaceCreatePlaceholder is the package's WorkspaceCreatePlaceholder in the language of msgs.
 func (msgs Messages) WorkspaceCreatePlaceholder() string {
@@ -26479,14 +21523,14 @@ func (msgs Messages) WorkspaceCreatedAt(date string) string {
 
 // WorkspaceCreatedToast says "Workspace created — press Switch to open it"
 // in the language the app shows under cx.
-func WorkspaceCreatedToast(cx *core.Scope) string { return For(cx).WorkspaceCreatedToast() }
+func WorkspaceCreatedToast(cx *core.Scope) string { return textFor(cx, textWorkspaceCreatedToast) }
 
 // WorkspaceCreatedToast is the package's WorkspaceCreatedToast in the language of msgs.
 func (msgs Messages) WorkspaceCreatedToast() string { return msgs.text(textWorkspaceCreatedToast) }
 
 // WorkspaceDeleteButton says "Delete"
 // in the language the app shows under cx.
-func WorkspaceDeleteButton(cx *core.Scope) string { return For(cx).WorkspaceDeleteButton() }
+func WorkspaceDeleteButton(cx *core.Scope) string { return textFor(cx, textWorkspaceDeleteButton) }
 
 // WorkspaceDeleteButton is the package's WorkspaceDeleteButton in the language of msgs.
 func (msgs Messages) WorkspaceDeleteButton() string { return msgs.text(textWorkspaceDeleteButton) }
@@ -26517,56 +21561,56 @@ func (msgs Messages) WorkspaceDeleteConfirm(name string) string {
 
 // WorkspaceDeleteFailed says "Cannot delete — switch to another workspace first"
 // in the language the app shows under cx.
-func WorkspaceDeleteFailed(cx *core.Scope) string { return For(cx).WorkspaceDeleteFailed() }
+func WorkspaceDeleteFailed(cx *core.Scope) string { return textFor(cx, textWorkspaceDeleteFailed) }
 
 // WorkspaceDeleteFailed is the package's WorkspaceDeleteFailed in the language of msgs.
 func (msgs Messages) WorkspaceDeleteFailed() string { return msgs.text(textWorkspaceDeleteFailed) }
 
 // WorkspaceDeletedToast says "Workspace removed — database file archived"
 // in the language the app shows under cx.
-func WorkspaceDeletedToast(cx *core.Scope) string { return For(cx).WorkspaceDeletedToast() }
+func WorkspaceDeletedToast(cx *core.Scope) string { return textFor(cx, textWorkspaceDeletedToast) }
 
 // WorkspaceDeletedToast is the package's WorkspaceDeletedToast in the language of msgs.
 func (msgs Messages) WorkspaceDeletedToast() string { return msgs.text(textWorkspaceDeletedToast) }
 
 // WorkspaceHeading says "Client workspaces"
 // in the language the app shows under cx.
-func WorkspaceHeading(cx *core.Scope) string { return For(cx).WorkspaceHeading() }
+func WorkspaceHeading(cx *core.Scope) string { return textFor(cx, textWorkspaceHeading) }
 
 // WorkspaceHeading is the package's WorkspaceHeading in the language of msgs.
 func (msgs Messages) WorkspaceHeading() string { return msgs.text(textWorkspaceHeading) }
 
 // WorkspaceInvalidName says "Name must be 1–60 characters"
 // in the language the app shows under cx.
-func WorkspaceInvalidName(cx *core.Scope) string { return For(cx).WorkspaceInvalidName() }
+func WorkspaceInvalidName(cx *core.Scope) string { return textFor(cx, textWorkspaceInvalidName) }
 
 // WorkspaceInvalidName is the package's WorkspaceInvalidName in the language of msgs.
 func (msgs Messages) WorkspaceInvalidName() string { return msgs.text(textWorkspaceInvalidName) }
 
 // WorkspaceRenameButton says "Rename"
 // in the language the app shows under cx.
-func WorkspaceRenameButton(cx *core.Scope) string { return For(cx).WorkspaceRenameButton() }
+func WorkspaceRenameButton(cx *core.Scope) string { return textFor(cx, textWorkspaceRenameButton) }
 
 // WorkspaceRenameButton is the package's WorkspaceRenameButton in the language of msgs.
 func (msgs Messages) WorkspaceRenameButton() string { return msgs.text(textWorkspaceRenameButton) }
 
 // WorkspaceRenameCancel says "Cancel"
 // in the language the app shows under cx.
-func WorkspaceRenameCancel(cx *core.Scope) string { return For(cx).WorkspaceRenameCancel() }
+func WorkspaceRenameCancel(cx *core.Scope) string { return textFor(cx, textWorkspaceRenameCancel) }
 
 // WorkspaceRenameCancel is the package's WorkspaceRenameCancel in the language of msgs.
 func (msgs Messages) WorkspaceRenameCancel() string { return msgs.text(textWorkspaceRenameCancel) }
 
 // WorkspaceRenameSave says "Save"
 // in the language the app shows under cx.
-func WorkspaceRenameSave(cx *core.Scope) string { return For(cx).WorkspaceRenameSave() }
+func WorkspaceRenameSave(cx *core.Scope) string { return textFor(cx, textWorkspaceRenameSave) }
 
 // WorkspaceRenameSave is the package's WorkspaceRenameSave in the language of msgs.
 func (msgs Messages) WorkspaceRenameSave() string { return msgs.text(textWorkspaceRenameSave) }
 
 // WorkspaceSwitchButton says "Switch"
 // in the language the app shows under cx.
-func WorkspaceSwitchButton(cx *core.Scope) string { return For(cx).WorkspaceSwitchButton() }
+func WorkspaceSwitchButton(cx *core.Scope) string { return textFor(cx, textWorkspaceSwitchButton) }
 
 // WorkspaceSwitchButton is the package's WorkspaceSwitchButton in the language of msgs.
 func (msgs Messages) WorkspaceSwitchButton() string { return msgs.text(textWorkspaceSwitchButton) }
@@ -26597,7 +21641,7 @@ func (msgs Messages) WorkspaceSwitchConfirm(name string) string {
 
 // WorkspaceSwitchFailed says "Switch failed"
 // in the language the app shows under cx.
-func WorkspaceSwitchFailed(cx *core.Scope) string { return For(cx).WorkspaceSwitchFailed() }
+func WorkspaceSwitchFailed(cx *core.Scope) string { return textFor(cx, textWorkspaceSwitchFailed) }
 
 // WorkspaceSwitchFailed is the package's WorkspaceSwitchFailed in the language of msgs.
 func (msgs Messages) WorkspaceSwitchFailed() string { return msgs.text(textWorkspaceSwitchFailed) }
